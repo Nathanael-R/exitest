@@ -1,0 +1,244 @@
+"use client";
+
+import { useState, useMemo } from "react";
+import { Button } from "@/components/ui/button";
+import {
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+interface ProtocolItem {
+  Timestamp: string;
+  Transcript: string;
+  Emotion: string;
+  "Body Posture": string;
+  Highlight: string;
+  Recommendation: string;
+}
+
+interface ProtocolTableProps {
+  data: ProtocolItem[];
+  itemsPerPage?: number;
+}
+
+const DEFAULT_ITEMS_PER_PAGE = 10;
+
+export function ProtocolTable({
+  data,
+  itemsPerPage = DEFAULT_ITEMS_PER_PAGE,
+}: ProtocolTableProps) {
+  const [currentPage, setCurrentPage] = useState(1);
+  const totalPages = Math.ceil(data.length / itemsPerPage);
+
+  const currentItems = useMemo(() => {
+    const startIndex = (currentPage - 1) * itemsPerPage;
+    return data.slice(startIndex, startIndex + itemsPerPage);
+  }, [data, currentPage, itemsPerPage]);
+
+  const goToPage = (page: number) => {
+    setCurrentPage(Math.max(1, Math.min(page, totalPages)));
+  };
+
+  const goToFirstPage = () => goToPage(1);
+  const goToLastPage = () => goToPage(totalPages);
+  const goToNextPage = () => goToPage(currentPage + 1);
+  const goToPrevPage = () => goToPage(currentPage - 1);
+
+  return (
+    <div className="w-full border border-white/20 p-4 sm:p-5 md:p-6 rounded-2xl">
+      <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
+        2.5 Auto-generated protocol with annotations
+      </h2>
+      <p className="text-gray-400 mb-4 sm:mb-5 text-sm sm:text-base">
+        Suggests next steps based on user tone, reactions, and objections.
+      </p>
+
+      {/* Mobile View (default) */}
+      <div className="sm:hidden space-y-3 w-full">
+        {currentItems.map((item, index) => (
+          <div
+            key={`mobile-${index}`}
+            className="bg-gray-900/50 rounded-lg p-3 border border-white/10 w-full"
+          >
+            <div className="flex justify-between items-start">
+              <div className="font-medium text-sm">
+                {item.Timestamp.split(".")[0]} {/* Show only HH:MM:SS part */}
+              </div>
+              <div className="text-xs bg-gray-800 px-2 py-1 rounded-full whitespace-nowrap">
+                {item.Emotion}
+              </div>
+            </div>
+            <div className="mt-2 space-y-2">
+              <div className="break-words">
+                <div className="text-xs text-gray-400">Body Language</div>
+                <div className="text-sm break-words">
+                  {item["Body Posture"]}
+                </div>
+              </div>
+              <div className="break-words">
+                <div className="text-xs text-gray-400">Highlight</div>
+                <div className="text-sm break-words">{item.Highlight}</div>
+              </div>
+              <div className="break-words">
+                <div className="text-xs text-gray-400">Recommendation</div>
+                <div className="text-sm break-words">{item.Recommendation}</div>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      {/* Tablet View (sm to md) */}
+      <div className="hidden sm:block md:hidden">
+        <div className="overflow-x-auto w-full">
+          <table className="w-full">
+            <thead>
+              <tr className="text-left border-b border-white/20">
+                <th className="px-2 py-2 text-xs w-20">Time</th>
+                <th className="px-2 py-2 text-xs w-24">Emotion</th>
+                <th className="px-2 py-2 text-xs min-w-[200px]">Body</th>
+                <th className="px-2 py-2 text-xs min-w-[250px]">Highlight</th>
+              </tr>
+            </thead>
+            <tbody>
+              {currentItems.map((item, index) => (
+                <tr
+                  key={`tablet-${index}`}
+                  className="border-b border-white/10"
+                >
+                  <td className="px-2 py-2 text-sm align-top">
+                    {item.Timestamp.split(".")[0]}{" "}
+                    {/* Show only HH:MM:SS part */}
+                  </td>
+                  <td className="px-2 py-2 text-sm align-top">
+                    <span className="inline-block bg-gray-800 px-2 py-0.5 rounded-full text-xs">
+                      {item.Emotion}
+                    </span>
+                  </td>
+                  <td className="px-2 py-2 text-sm break-words min-w-[200px]">
+                    {item["Body Posture"]}
+                  </td>
+                  <td className="px-2 py-2 text-sm break-words min-w-[250px]">
+                    {item.Highlight}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      {/* Desktop View (md+) */}
+      <div className="hidden md:block">
+  <div className="w-full overflow-x-auto">
+    <table className="w-full min-w-[1024px] lg:w-full lg:min-w-0">
+      <thead>
+        <tr className="text-left border-b border-white/20">
+          <th className="px-3 py-3 text-sm w-[8%] whitespace-nowrap">Time</th>
+          <th className="px-3 py-3 text-sm w-[12%] whitespace-nowrap">Emotion</th>
+          <th className="px-3 py-3 text-sm w-[15%] min-w-[120px]">Body</th>
+          <th className="px-3 py-3 text-sm w-[30%] min-w-[200px]">Highlight</th>
+          <th className="px-3 py-3 text-sm w-[35%] min-w-[250px]">Recommendation</th>
+        </tr>
+      </thead>
+      <tbody className="divide-y divide-white/10">
+        {currentItems.map((item, index) => (
+          <tr
+            key={`desktop-${index}`}
+            className="hover:bg-white/5 transition-colors"
+          >
+            <td className="px-3 py-3 text-sm align-top whitespace-nowrap">
+              {item.Timestamp.split(".")[0]}
+            </td>
+            <td className="px-3 py-3 text-sm align-top">
+              <span className="inline-flex items-center  px-2.5 py-0.5 rounded-full text-xs leading-5 font-medium text-gray-100">
+                {item.Emotion}
+              </span>
+            </td>
+            <td className="px-3 py-3 text-sm text-gray-300 align-top">
+              {item["Body Posture"]}
+            </td>
+            <td className="px-3 py-3 text-sm text-gray-300 align-top ">
+              <div className="max-h-24 overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
+                {item.Highlight}
+              </div>
+            </td>
+            <td className="px-3 py-3 text-sm text-gray-300 align-top">
+              <div className="max-h-24 overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
+                {item.Recommendation}
+              </div>
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="flex items-center justify-between mt-4">
+          {/* Left controls */}
+          <div className="flex space-x-1">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToFirstPage}
+              disabled={currentPage === 1}
+              className="bg-white text-gray-800 hover:bg-white hover:text-gray-800 border border-gray-300 shadow-none"
+            >
+              <ChevronsLeft className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToPrevPage}
+              disabled={currentPage === 1}
+              className="bg-white text-gray-800 hover:bg-white hover:text-gray-800 border border-gray-300 shadow-none"
+            >
+              <ChevronLeft className="h-4 w-4" />
+            </Button>
+          </div>
+
+          {/* Page info */}
+          <div className="text-sm text-gray-800">
+            Page {currentPage} of {totalPages}
+          </div>
+
+          {/* Right controls */}
+          <div className="flex space-x-1">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToNextPage}
+              disabled={currentPage === totalPages}
+              className="bg-white text-gray-800 hover:bg-white hover:text-gray-800 border border-gray-300 shadow-none"
+            >
+              <ChevronRight className="h-4 w-4" />
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={goToLastPage}
+              disabled={currentPage === totalPages}
+              className="bg-white text-gray-800 hover:bg-white hover:text-gray-800 border border-gray-300 shadow-none"
+            >
+              <ChevronsRight className="h-4 w-4" />
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

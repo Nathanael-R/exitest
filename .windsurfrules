@@ -1,0 +1,156 @@
+📡 External Endpoint Integration — EXI-Avatar Workflow System
+This document outlines how the EXI-Avatar platform receives, processes, and interacts with data coming from external systems, such as Tavus or third-party emotion/gesture/transcript providers. It establishes expectations for how incoming data is handled, how workflows are structured, and how the frontend fetches results.
+
+🔁 Data Flow & Architecture
+The EXI-Avatar system is externally driven. All session data — including body language, facial expressions, emotional states, and user interactions — is sent into our system from third-party sources, typically via webhooks. We act as the receiver, processor, and summarizer.
+
+📥 Data Ingestion via Webhooks
+Each workflow begins with a Webhook Trigger. These webhook endpoints are exposed via n8n, not Django. External systems send structured JSON payloads to these endpoints.
+
+Example Endpoints:
+/webhook/live-body-transcription
+
+/webhook/emotion-timeline
+
+/webhook/object-detection
+
+/webhook/screenshot-highlights
+
+/webhook/extract-needs-objections
+
+/webhook/generate-session-protocol
+
+These endpoints receive and process data such as:
+
+Session ID & user ID
+
+Timestamps
+
+Emotional state and confidence
+
+Body/facial expression logs
+
+Transcripts and keyword analysis
+
+Detected objects or visual cues
+
+🧠 Processing Responsibilities
+Once a webhook receives data:
+
+It's looped, cleaned, and normalized
+
+Each timeline entry is extracted and stored
+
+Optionally enriched with color coding or behavior tags
+
+Structured for analysis or summarization
+
+Each workflow is isolated but designed to work together across a session lifecycle.
+
+📤 Output Format
+The system generates structured outputs that may include:
+
+Timeline-based emotion/state logs
+
+Visual summaries (via OpenAI)
+
+CRM-ready tags or recommendations
+
+Highlights and screenshots
+
+Persona classification
+
+Lead scores or behavioral labels
+
+These outputs can be pushed to:
+
+Google Sheets
+
+Airtable
+
+Cloud storage
+
+CRM systems
+
+Internal dashboards
+
+🌀 Frontend Data Access
+All frontend querying uses React Query with custom fetch() functions targeting either:
+
+Our storage layer (e.g. REST API or Firestore)
+
+Webhook-returned data (for testing)
+
+Aggregated session summaries
+
+✅ Recommended Pattern:
+ts
+Copy
+Edit
+const { data, isLoading } = useQuery({
+  queryKey: ['emotion-timeline', sessionId],
+  queryFn: async () => {
+    const res = await fetch(`https://api.exi-avatar.com/emotion-log/${sessionId}`);
+    if (!res.ok) throw new Error('Fetch failed');
+    return res.json();
+  }
+});
+Do not use auto-generated OpenAPI SDKs for these workflows. These are external-first, not internal CRUD APIs.
+
+🧾 Form Handling & Summarization
+Use:
+
+React Hook Form for internal user inputs (e.g. manual tags, feedback)
+
+Zod for form validation
+
+OpenAI for summarization prompts (after all emotion/body data is collected)
+
+AI summaries include:
+
+Non-verbal behavior recaps
+
+Objection or needs extraction
+
+Session protocols with emotion overlays
+
+🔔 Notification System (Optional)
+For internal workflows, the platform may support:
+
+In-app notifications (Notification model)
+
+Email alerts (via template system or third-party provider)
+
+Webhook responses or downstream automations (e.g. CRM tag updates)
+
+✅ Best Practices
+Treat all workflows as externally triggered
+
+Use one row per timestamped event
+
+Store structured data that enables future analytics
+
+Keep webhook payloads clean, normalized, and well-documented
+
+Always test workflows using mock payloads with varied inputs
+
+🛑 Do Not
+❌ Do not create local campaigns, sessions, or assignments via internal APIs
+
+❌ Do not rely on auto-generated SDKs for these workflows
+
+❌ Do not import anything from frontend/src/hooks — use TanStack Query only
+
+❌ Do not process raw data without normalization (timestamp, emotion, confidence, etc.)
+
+🔗 Dependencies & Integrations
+Tavus (or any vision/emotion/transcript platform)
+
+n8n for all webhook orchestration
+
+OpenAI for summaries, feedback, and insight generation
+
+Airtable, Google Sheets, Firebase, or Notion for data storage and retrieval
+
+CRM platforms for tagging, segmentation, and follow-ups (if used)
+
