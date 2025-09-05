@@ -101,7 +101,7 @@ export function ManageContentSectionsModal({
           {allContentSections.map((section) => (
             <div
               key={section.id}
-              className={`flex flex-col items-start space-y-3 border rounded-xl p-4 cursor-pointer transition-all backdrop-blur-sm ${
+              className={`flex flex-col items-start space-y-3 border rounded-xl p-4 cursor-pointer transition-all backdrop-blur-xs ${
                 tempSelectedSections.includes(section.id)
                   ? "border-white/30 bg-white/10 shadow-lg"
                   : "border-white/20 hover:border-white/40 hover:bg-white/5"

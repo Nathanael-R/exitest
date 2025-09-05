@@ -151,7 +151,7 @@ export function EmotionalObservastion({
     if (!active || !payload || !payload.length) return null;
 
     return (
-      <div className="bg-gray-900/90 backdrop-blur-sm text-white text-xs p-2 rounded border border-white/10">
+      <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
         <p className="font-medium">{payload[0].payload.subject}</p>
         <p>{`${payload[0].value}%`}</p>
       </div>

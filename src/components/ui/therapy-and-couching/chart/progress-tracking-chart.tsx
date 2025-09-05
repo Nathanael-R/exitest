@@ -52,7 +52,7 @@ export function ProgressTrackingChart({ progressData = defaultData }: ProgressTr
                 if (!active || !payload || !payload.length) return null;
                 const data = payload[0].payload;
                 return (
-                  <div className="bg-white p-2 border border-gray-200 rounded shadow">
+                  <div className="bg-white p-2 border border-gray-200 rounded shadow-sm">
                     <p className="font-medium">Session {data.session}</p>
                     <p>Emotional Score: {data.emotionalScore.toFixed(1)}</p>
                   </div>

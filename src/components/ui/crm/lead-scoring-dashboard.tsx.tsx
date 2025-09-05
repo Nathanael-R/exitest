@@ -416,14 +416,14 @@ export function LeadScoringDashboard({
 
             {/* ✅ Portal moves modal out of stacking context */}
             <DialogPortal>
-              <DialogOverlay className="fixed inset-0 z-[99] bg-black/80 backdrop-blur-sm" />
-              <DialogContent className="fixed left-1/2 top-1/2 z-[100] bg-white/10 backdrop-blur-sm  max-w-2xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 transform rounded-lg bg-gray-900 p-0 shadow-xl border border-white/20">
+              <DialogOverlay className="fixed inset-0 z-99 bg-black/80 backdrop-blur-xs" />
+              <DialogContent className="fixed left-1/2 top-1/2 z-100 bg-white/10 backdrop-blur-xs  max-w-2xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 transform rounded-lg bg-gray-900 p-0 shadow-xl border border-white/20">
                 {/* Header */}
                 <div className="px-6 pt-6 pb-4 border-b border-white/10">
                   <DialogTitle className="text-white text-lg font-semibold">
                     Persona Analysis Details
                   </DialogTitle>
-                  <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+                  <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
                     <X className="h-4 w-4 text-white" />
                   </DialogClose>
                   <p className="text-sm text-gray-400 mt-1">

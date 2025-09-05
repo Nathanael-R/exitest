@@ -1,13 +1,18 @@
 import {
   Breadcrumb,
-  BreadcrumbList,
   BreadcrumbItem,
   BreadcrumbLink,
-  BreadcrumbSeparator,
+  BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu";
 import { SectionSelectionModal as SectionModal } from "@/components/ui/observation/SectionSelectionModal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
@@ -18,47 +23,31 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Separator } from "@radix-ui/react-separator";
 import {
-  ChevronRight,
-  Home,
-  ChevronLeft,
-  ChevronsLeft,
-  ChevronsRight,
-  ChevronRightIcon,
-  Filter,
-  X,
-  Calendar,
-  Clock,
-  Check,
-  ChevronDown,
-  ArrowRight,
-} from "lucide-react";
-import { DateRangePicker } from "react-date-range";
-import "react-date-range/dist/styles.css";
-import "react-date-range/dist/theme/default.css";
-import React, { useState, useEffect, useMemo } from "react";
-import {
-  format,
-  parseISO,
   differenceInMinutes,
   differenceInSeconds,
+  format,
   isAfter,
   isBefore,
   parse,
-  isSameDay,
-  addDays,
+  parseISO
 } from "date-fns";
-import { cn } from "@/lib/utils";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  Filter,
+  Home,
+  X
+} from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { DateRangePicker } from "react-date-range";
+import "react-date-range/dist/styles.css";
+import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 
 // Simple Popover implementation
@@ -206,74 +195,73 @@ const PopoverContent = ({
 };
 
 // Calendar component with proper TypeScript types
-interface CalendarProps {
-  mode: "single" | "range" | "multiple";
-  selected: Date | undefined;
-  onSelect: (date: Date | undefined) => void;
-  className?: string;
-  classNames?: {
-    day_selected?: string;
-    day_today?: string;
-  };
-}
+// interface CalendarProps {
+//   mode: "single" | "range" | "multiple";
+//   selected: Date | undefined;
+//   onSelect: (date: Date | undefined) => void;
+//   className?: string;
+//   classNames?: {
+//     day_selected?: string;
+//     day_today?: string;
+//   };
+// }
 
-const CalendarComp = ({
-  mode,
-  selected,
-  onSelect,
-  className = "",
-  classNames = {},
-}: CalendarProps) => {
-  const [date, setDate] = useState<Date | undefined>(selected);
+// const CalendarComp = ({
+//   mode,
+//   selected,
+//   onSelect,
+//   className = "",
+//   classNames = {},
+// }: CalendarProps) => {
+//   const [date, setDate] = useState<Date | undefined>(selected);
 
-  useEffect(() => {
-    setDate(selected);
-  }, [selected]);
+//   useEffect(() => {
+//     setDate(selected);
+//   }, [selected]);
 
-  return (
-    <div className={`p-3 ${className}`}>
-      <div className="grid grid-cols-7 gap-1 mb-2">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
-          <div
-            key={day}
-            className="text-center text-xs font-medium text-gray-400"
-          >
-            {day}
-          </div>
-        ))}
-      </div>
-      <div className="grid grid-cols-7 gap-1">
-        {Array.from({ length: 31 }).map((_, i) => {
-          const day = i + 1;
-          const currentDate = new Date();
-          currentDate.setDate(day);
+//   return (
+//     <div className={`p-3 ${className}`}>
+//       <div className="grid grid-cols-7 gap-1 mb-2">
+//         {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
+//           <div
+//             key={day}
+//             className="text-center text-xs font-medium text-gray-400"
+//           >
+//             {day}
+//           </div>
+//         ))}
+//       </div>
+//       <div className="grid grid-cols-7 gap-1">
+//         {Array.from({ length: 31 }).map((_, i) => {
+//           const day = i + 1;
+//           const currentDate = new Date();
+//           currentDate.setDate(day);
 
-          const isSelected = date && date.getDate() === day;
-          const isToday = new Date().getDate() === day;
+//           const isSelected = date && date.getDate() === day;
+//           const isToday = new Date().getDate() === day;
 
-          return (
-            <button
-              key={day}
-              onClick={() => {
-                const newDate = new Date();
-                newDate.setDate(day);
-                setDate(newDate);
-                onSelect(newDate);
-              }}
-              className={`h-8 w-8 flex items-center justify-center rounded-full text-sm
-                ${isSelected ? "bg-blue-600 text-white" : ""}
-                ${isToday && !isSelected ? "bg-gray-700" : ""}
-                hover:bg-gray-600`}
-            >
-              {day}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-import { ConversationSelectionModal } from "@/components/ui/conversation-analysis/conversationSelectionModal";
+//           return (
+//             <button
+//               key={day}
+//               onClick={() => {
+//                 const newDate = new Date();
+//                 newDate.setDate(day);
+//                 setDate(newDate);
+//                 onSelect(newDate);
+//               }}
+//               className={`h-8 w-8 flex items-center justify-center rounded-full text-sm
+//                 ${isSelected ? "bg-blue-600 text-white" : ""}
+//                 ${isToday && !isSelected ? "bg-gray-700" : ""}
+//                 hover:bg-gray-600`}
+//             >
+//               {day}
+//             </button>
+//           );
+//         })}
+//       </div>
+//     </div>
+//   );
+// };
 
 interface Session {
   id: string;
@@ -718,7 +706,7 @@ export default function DashboardPage() {
                   placeholder="Search conversations..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                  className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 />
                 <svg
                   className="absolute left-3 top-2.5 h-5 w-5 text-gray-400"
@@ -880,7 +868,7 @@ export default function DashboardPage() {
                 </div>
                 <div>
                   <nav
-                    className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
+                    className="relative z-0 inline-flex rounded-md shadow-xs -space-x-px"
                     aria-label="Pagination"
                   >
                     <button
@@ -1014,7 +1002,7 @@ export default function DashboardPage() {
               placeholder="Search conversations..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+              className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
             />
             <svg
               className="absolute left-3 top-2.5 h-5 w-5 text-gray-400"

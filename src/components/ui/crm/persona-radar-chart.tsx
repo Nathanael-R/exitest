@@ -23,7 +23,7 @@ const DialogContent = React.forwardRef<
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
 >(({ className, children, ...props }, ref) => (
   <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
+    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
     <DialogPrimitive.Content
       ref={ref}
       className={cn(
@@ -215,7 +215,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   if (!active || !payload || !payload.length) return null;
 
   return (
-    <div className="bg-gray-900/90 backdrop-blur-sm text-white text-xs p-2 rounded border border-white/10">
+    <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
       <p className="font-medium">{payload[0].subject}</p>
       <p>{`${payload[0].value}%`}</p>
     </div>
@@ -396,7 +396,7 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
             </DialogTrigger>
             <DialogContent className="p-0 bg-white/5 backdrop-blur-md border border-white/20">
               {/* Header */}
-              <div className="flex-shrink-0">
+              <div className="shrink-0">
                <DialogHeader className="px-6 pt-6 pb-4 border-b border-white/10">
                  <DialogTitle className="text-white text-lg font-semibold">
                    3.3 – Persona Mapping
@@ -464,7 +464,7 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
               </div>
 
               {/* Footer */}
-              <div className="flex-shrink-0 px-6 py-4 border-t border-white/10 flex justify-end">
+              <div className="shrink-0 px-6 py-4 border-t border-white/10 flex justify-end">
                 <DialogClose asChild>
                   <Button
                     variant="outline"

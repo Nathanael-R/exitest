@@ -109,7 +109,7 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
         >
           <div className="flex items-center">
             <div
-              className="w-2 h-2 rounded-full mr-2 flex-shrink-0"
+              className="w-2 h-2 rounded-full mr-2 shrink-0"
               style={{ backgroundColor: color }}
             />
             <span className="capitalize">{emotion}</span>

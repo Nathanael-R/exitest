@@ -229,7 +229,7 @@ export function LiveTranscriptionSection({
             <div
               key={idx}
               onClick={() => setSelectedVideo(video)}
-              className={`flex-shrink-0 w-20 cursor-pointer border rounded-lg overflow-hidden ${
+              className={`shrink-0 w-20 cursor-pointer border rounded-lg overflow-hidden ${
                 selectedVideo?.url === video.url
                   ? "border-purple-500"
                   : "border-gray-700"

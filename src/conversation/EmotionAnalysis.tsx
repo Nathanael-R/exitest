@@ -17,7 +17,7 @@ export default function EmotionAnalysis({ conversationId }: Props) {
   if (!data) return <p>No emotion data found.</p>;
 
   return (
-    <div className="space-y-2 bg-white p-4 shadow rounded">
+    <div className="space-y-2 bg-white p-4 shadow-sm rounded">
       <h2 className="text-xl font-semibold mb-2 text-purple-700">🧠 Emotion Detection</h2>
 
       <p>

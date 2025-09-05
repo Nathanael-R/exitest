@@ -337,7 +337,7 @@ export function LongTermProgressChart({
         .sort((a, b) => b.value - a.value);
 
       return (
-        <div className="bg-gray-800 p-3 border border-gray-700 rounded-lg shadow-lg text-sm min-w-[200px] z-[9999] relative" style={{ 
+        <div className="bg-gray-800 p-3 border border-gray-700 rounded-lg shadow-lg text-sm min-w-[200px] z-9999 relative" style={{ 
           pointerEvents: 'auto',
           maxWidth: '300px',
           transform: 'translateX(-100%)',
@@ -355,7 +355,7 @@ export function LongTermProgressChart({
               >
                 <div className="flex items-center">
                   <div
-                    className="w-2.5 h-2.5 rounded-full mr-2 flex-shrink-0"
+                    className="w-2.5 h-2.5 rounded-full mr-2 shrink-0"
                     style={{ backgroundColor: entry.color }}
                   />{" "}
                   <span className="capitalize text-gray-300">
@@ -474,7 +474,7 @@ export function LongTermProgressChart({
                   <DialogTitle className="text-white text-lg font-semibold">
                     Session Summary
                   </DialogTitle>
-                  <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
+                  <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
                     <X className="h-4 w-4 text-white" />
                     <span className="sr-only">Close</span>
                   </DialogClose>
@@ -513,7 +513,7 @@ export function LongTermProgressChart({
           {availableMetrics.map((key) => (
             <div key={key} className="flex items-center gap-2">
               <div
-                className="w-3 h-3 rounded-full flex-shrink-0"
+                className="w-3 h-3 rounded-full shrink-0"
                 style={{ backgroundColor: getEmotionColor(key) }}
               />
               <span className="text-sm text-gray-300 capitalize truncate max-w-[100px]">

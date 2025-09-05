@@ -143,7 +143,7 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
                 ref={(el) => {
                   thumbnailRefs.current[index] = el;
                 }}
-                className={`flex-shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors ${
+                className={`shrink-0 w-16 h-16 rounded-lg overflow-hidden border-2 transition-colors ${
                   index === selectedImageIndex
                     ? "border-blue-500"
                     : "border-gray-600 hover:border-gray-500"

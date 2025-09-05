@@ -18,7 +18,7 @@ export default function ObjectRecognition({ conversationId }: Props) {
   if (!first || !first.output) return <p>No object recognition data found.</p>;
 
   return (
-    <div className="space-y-2 bg-white p-4 shadow rounded">
+    <div className="space-y-2 bg-white p-4 shadow-sm rounded">
       <h2 className="text-xl font-semibold mb-2 text-green-700">🧭 Object Recognition</h2>
 
       <p>

@@ -1,20 +1,19 @@
-import type { RouteObject } from "react-router-dom";
-import Home from "../Home";
-import ConversationDetails from "../conversation/conversationDetailstrash";
 import RootLayout from "@/layout/RootLayout";
-import ObservationTranscription from "@/workflows/ObservationTranscription";
-import ConversationAnalysisAndSummary from "@/workflows/ConversationAnalysis&Summarization";
-import ObservationDetailPage from "@/workflow-Details[id]/observationDetailPage";
+import SaleObjectionDetailsPage from "@/workflow-Details[id]/SaleObjectionDetailsPage";
+import TrainingAndLearningDetailsPage from "@/workflow-Details[id]/TrainingAndLearningDetailsPage";
 import ConversationAnalysisDetailsPage from "@/workflow-Details[id]/conversationAnaylsisDetailsPage";
-import TherapyAndCouching from "@/workflows/TherapyAndCouching";
+import CrmDetailsPage from "@/workflow-Details[id]/crmDetailsPage";
+import ObservationDetailPage from "@/workflow-Details[id]/observationDetailPage";
 import TherapyDetailPage from "@/workflow-Details[id]/therapyDetailsPage";
 import CRMIntegration from "@/workflows/CRMIntegration";
-import CrmDetailsPage from "@/workflow-Details[id]/crmDetailsPage";
+import ConversationAnalysisAndSummary from "@/workflows/ConversationAnalysis&Summarization";
+import ObservationTranscription from "@/workflows/ObservationTranscription";
 import SalesObjection from "@/workflows/Sales&Objection";
-import SaleObjectionDetailsPage from "@/workflow-Details[id]/SaleObjectionDetailsPage";
+import TherapyAndCouching from "@/workflows/TherapyAndCouching";
 import TrainingAndLearning from "@/workflows/TrainingAndLearning";
-import TrainingAndLearningDetailsPage from "@/workflow-Details[id]/TrainingAndLearningDetailsPage";
 import ExtendedTruthMatrix from "@/workflows/extendedTruthMatrix";
+import type { RouteObject } from "react-router-dom";
+import Home from "../Home";
 
 export const appRoutes: RouteObject[] = [
   {

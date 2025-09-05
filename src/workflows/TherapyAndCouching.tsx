@@ -1,14 +1,18 @@
 import {
   Breadcrumb,
-  BreadcrumbList,
   BreadcrumbItem,
   BreadcrumbLink,
-  BreadcrumbSeparator,
+  BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SectionSelectionModal as SectionModal } from "@/components/ui/observation/SectionSelectionModal";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   Table,
@@ -18,47 +22,32 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Separator } from "@radix-ui/react-separator";
+import { TherapySelectionModal } from "@/components/ui/therapy-and-couching/TherapySelectionModal";
 import {
-  ChevronRight,
-  Home,
-  ChevronLeft,
-  ChevronsLeft,
-  ChevronsRight,
-  ChevronRightIcon,
-  Filter,
-  X,
-  Calendar,
-  Clock,
-  Check,
-  ChevronDown,
-  ArrowRight,
-} from "lucide-react";
-import { DateRangePicker } from "react-date-range";
-import "react-date-range/dist/styles.css";
-import "react-date-range/dist/theme/default.css";
-import React, { useState, useEffect, useMemo } from "react";
-import {
-  format,
-  parseISO,
   differenceInMinutes,
   differenceInSeconds,
+  format,
   isAfter,
   isBefore,
   parse,
-  isSameDay,
-  addDays,
+  parseISO
 } from "date-fns";
-import { cn } from "@/lib/utils";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  Filter,
+  Home,
+  X
+} from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { DateRangePicker } from "react-date-range";
+import "react-date-range/dist/styles.css";
+import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 
 // Simple Popover implementation
@@ -273,8 +262,6 @@ const CalendarComp = ({
     </div>
   );
 };
-import { ConversationSelectionModal } from "@/components/ui/conversation-analysis/conversationSelectionModal";
-import { TherapySelectionModal } from "@/components/ui/therapy-and-couching/TherapySelectionModal";
 
 interface Session {
   id: string;
@@ -719,7 +706,7 @@ export default function TherapyAndCouching() {
                   placeholder="Search conversations..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                  className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                 />
                 <svg
                   className="absolute left-3 top-2.5 h-5 w-5 text-gray-400"
@@ -881,7 +868,7 @@ export default function TherapyAndCouching() {
                 </div>
                 <div>
                   <nav
-                    className="relative z-0 inline-flex rounded-md shadow-sm -space-x-px"
+                    className="relative z-0 inline-flex rounded-md shadow-xs -space-x-px"
                     aria-label="Pagination"
                   >
                     <button
@@ -1015,7 +1002,7 @@ export default function TherapyAndCouching() {
               placeholder="Search conversations..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+              className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
             />
             <svg
               className="absolute left-3 top-2.5 h-5 w-5 text-gray-400"

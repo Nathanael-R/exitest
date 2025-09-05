@@ -40,15 +40,15 @@ export const RealTimeFeedbackChart = () => (
       <CardTitle className="text-white text-lg sm:text-xl">8.2 – Real-Time Feedback</CardTitle>
       <div className="flex flex-wrap gap-4 mt-2">
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-green-500 rounded-full flex-shrink-0"></div>
+          <div className="w-3 h-3 bg-green-500 rounded-full shrink-0"></div>
           <span className="text-sm text-gray-300 whitespace-nowrap">Posture</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-orange-500 rounded-full flex-shrink-0"></div>
+          <div className="w-3 h-3 bg-orange-500 rounded-full shrink-0"></div>
           <span className="text-sm text-gray-300 whitespace-nowrap">Tone</span>
         </div>
         <div className="flex items-center gap-2">
-          <div className="w-3 h-3 bg-blue-500 rounded-full flex-shrink-0"></div>
+          <div className="w-3 h-3 bg-blue-500 rounded-full shrink-0"></div>
           <span className="text-sm text-gray-300 whitespace-nowrap">Expression</span>
         </div>
       </div>
@@ -226,11 +226,11 @@ export const SalesEmotionalChart = ({ conversationId }: { conversationId: string
         <CardTitle className="text-white text-lg sm:text-xl">8.5 – Sales Emotional Calibration</CardTitle>
         <div className="flex flex-wrap gap-4 mt-2">
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-yellow-500 rounded-full flex-shrink-0"></div>
+            <div className="w-3 h-3 bg-yellow-500 rounded-full shrink-0"></div>
             <span className="text-sm text-gray-300 whitespace-nowrap">Feedback Given</span>
           </div>
           <div className="flex items-center gap-2">
-            <div className="w-3 h-3 bg-gray-500 rounded-full flex-shrink-0"></div>
+            <div className="w-3 h-3 bg-gray-500 rounded-full shrink-0"></div>
             <span className="text-sm text-gray-300 whitespace-nowrap">Correction taken</span>
           </div>
         </div>

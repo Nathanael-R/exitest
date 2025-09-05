@@ -312,7 +312,7 @@ export default function ConversationDetails() {
           {Array.from({ length: totalPages }, (_, i) => (
             <Button
               key={i + 1}
-              variant={currentPage === i + 1 ? "default" : "outline"}
+              variant={currentPage === i + 1 ? "default" : "outline-solid"}
               size="sm"
               onClick={() => setCurrentPage(i + 1)}
             >

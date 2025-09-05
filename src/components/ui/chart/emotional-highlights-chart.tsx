@@ -120,7 +120,7 @@ const CustomTooltip = ({
         <div key={emotion} className="flex justify-between items-center py-1">
           <div className="flex items-center">
             <div
-              className="w-2 h-2 rounded-full mr-2 flex-shrink-0"
+              className="w-2 h-2 rounded-full mr-2 shrink-0"
               style={{ backgroundColor: color }}
             />
             <span className="capitalize">{emotion}</span>
@@ -281,7 +281,7 @@ export function EmotionalHighlightsChart({
           {emotions.map((emotion) => (
             <div key={emotion} className="flex items-center gap-2">
               <div
-                className="w-3 h-3 rounded-full flex-shrink-0"
+                className="w-3 h-3 rounded-full shrink-0"
                 style={{ backgroundColor: getEmotionColor(emotion) }}
               />
               <span className="text-gray-300 whitespace-nowrap capitalize">
