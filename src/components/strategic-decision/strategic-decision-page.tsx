@@ -1,5 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { Settings } from "lucide-react";
 import { useEffect } from "react";
 import ExtractionNonVerbal from "./components/extraction-nonverbal";
 import FeedbackMapping from "./components/feedback";
@@ -29,20 +27,8 @@ export default function StrategicDecisionDashboard({
     },
   ];
   return (
-    <div className="min-h-screen bg-[url(/bg.png)] bg-black/90 bg-no-repeat bg-cover bg-blend-overlay text-white p-6">
+    <div className="min-h-screen bg-[url(/bg.png)] bg-black/90 bg-no-repeat bg-cover bg-blend-overlay text-white">
       <div className="space-y-8">
-        <div className="flex items-center justify-between">
-          <h1 className="text-2xl font-semibold text-balance">
-            Strategic Decision Support
-          </h1>
-          <Button
-            variant="outline"
-            size="icon"
-            className="border-gray-700 bg-gray-800 hover:bg-gray-700"
-          >
-            <Settings className="h-4 w-4" />
-          </Button>
-        </div>
         {componentSections.map(
           (section) =>
             selectedSections.includes(section.id) &&

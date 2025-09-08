@@ -1,7 +1,24 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import React from "react";
+import InfoTable, { InfoTableColumn } from "@/components/ui/info-table";
 
 function FeedbackMapping() {
+  const columns: InfoTableColumn[] = [
+    { header: "Idea", accessor: "idea" },
+    { header: "Timestamp", accessor: "timestamp" },
+    { header: "Average Reaction", accessor: "avgReaction" },
+    { header: "Team Reaction", accessor: { title: "teamTitle", description: "teamList" } },
+    { header: "Top Reaction", accessor: "topReaction" },
+  ];
+
+  const data = [1, 2, 3].map(() => ({
+    idea: "Cut Internal Ops Budget",
+    timestamp: "00:45 - 01:17",
+    avgReaction: "Positive",
+    teamTitle: "Brian - Engaged",
+    teamList: "Alex - Concerned, Kelly - Interested",
+    topReaction: "Alex - Feels Risky",
+  }));
+
   return (
     <Card className="border-white/20 rounded-2xl backdrop-blur-md bg-white/5">
       <CardHeader>
@@ -10,52 +27,7 @@ function FeedbackMapping() {
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <div className="overflow-x-auto">
-          <table className="w-full">
-            <thead>
-              <tr className="border-b border-gray-800">
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
-                  Idea
-                </th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
-                  Timestamp
-                </th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
-                  Average Reaction
-                </th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
-                  Team Reaction
-                </th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
-                  Top Reaction
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {[1, 2, 3].map((_, index) => (
-                <tr key={index} className="border-b border-gray-800">
-                  <td className="py-4 px-4 text-sm text-white">
-                    Cut Internal Ops Budget
-                  </td>
-                  <td className="py-4 px-4 text-sm text-gray-300">
-                    00:45 - 01:17
-                  </td>
-                  <td className="py-4 px-4 text-sm text-white">Positive</td>
-                  <td className="py-4 px-4 text-sm text-gray-300">
-                    <div className="space-y-1">
-                      <div>Brian - Engaged</div>
-                      <div>Alex - Concerned</div>
-                      <div>Kelly - Interested</div>
-                    </div>
-                  </td>
-                  <td className="py-4 px-4 text-sm text-gray-300">
-                    Alex - Feels Risky
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <InfoTable columns={columns} data={data} />
       </CardContent>
     </Card>
   );

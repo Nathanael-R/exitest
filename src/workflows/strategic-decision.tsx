@@ -222,7 +222,6 @@ export default function StrategicDecision() {
           </CardTitle>
 
           <div className="flex items-center space-x-3">
-            {/* Date Range Picker */}
             <Popover>
               <PopoverTrigger asChild>
                 <button className="flex items-center px-3 py-2 bg-white/5 border border-white/20 rounded-md text-white hover:bg-white/10 transition-colors text-sm">
