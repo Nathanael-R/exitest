@@ -16,6 +16,8 @@ import type { RouteObject } from "react-router-dom";
 import Home from "../Home";
 import StrategicDecision from "@/workflows/strategic-decision";
 import StrategicDecisionsDetails from "@/workflow-details[id]/strategic-decisions-details";
+import UXProductFeedback from "@/workflows/ux-product-feedback";
+import UXProductFeedbackDetails from "@/workflow-details[id]/ux-product-feedback-details";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -47,6 +49,8 @@ export const appRoutes: RouteObject[] = [
       },
       { path: "/sessions/:sessionId", element: <ObservationDetailPage /> },
       { path: "workflows/strategic-decision", element: <StrategicDecision /> },
+      { path: "workflows/ux-product-feedback", element: <UXProductFeedback /> },
+      { path: "ux-product-feedback/:conversationId", element: <UXProductFeedbackDetails /> },
       {
         path: "strategic-decision/:therapyId",
         element: <StrategicDecisionsDetails />,

@@ -1,4 +1,3 @@
-import { useEffect } from "react";
 import ExtractionNonVerbal from "./components/extraction-nonverbal";
 import FeedbackMapping from "./components/feedback";
 import MoodAnalysis from "./components/mood-analysis";
@@ -11,10 +10,7 @@ export default function StrategicDecisionDashboard({
   conversationId?: string;
   selectedSections: string[];
 }) {
-  useEffect(() => {
-    console.log("Selected Sections:", selectedSections, conversationId);
-  }, [selectedSections]);
-
+  
   const componentSections = [
     { id: "5.1", comp: conversationId ? <MoodAnalysis /> : null },
     { id: "5.2", comp: conversationId ? <FeedbackMapping /> : null },

@@ -15,7 +15,8 @@
 
   --color-background: hsl(var(--background));
   --color-foreground: hsl(var(--foreground));
-
+  --color-brand-primary: hsl(var(--bg-primary));
+  --color-brand-border: hsl(var(--bg-border));
   --color-card: hsl(var(--card));
   --color-card-foreground: hsl(var(--card-foreground));
 
@@ -110,7 +111,10 @@
     --sidebar-accent: 240 4.8% 95.9%;
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
-    --sidebar-ring: 217.2 91.2% 59.8%}
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --bg-primary: 0 0% 7.06%;
+    --bg-border: 0 0% 100% / 0.1;
+  }
   .dark {
     --background: 0 0% 3.9%;
     --foreground: 0 0% 98%;
@@ -144,7 +148,12 @@
     --sidebar-accent: 240 3.7% 15.9%;
     --sidebar-accent-foreground: 240 4.8% 95.9%;
     --sidebar-border: 240 3.7% 15.9%;
-    --sidebar-ring: 217.2 91.2% 59.8%}
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Custom tokens available in dark mode as well */
+    --bg-121212: 0 0% 7.06%; /* #121212 */
+    --white: 0 0% 100%;
+    --white-10: 0 0% 100% / 0.1;
+  }
 }
 
 @layer base {
