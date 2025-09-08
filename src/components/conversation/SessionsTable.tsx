@@ -1,0 +1,211 @@
+import React from "react";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Button } from "@/components/ui/button";
+import { ArrowRight, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
+import StatusBadge from "@/components/ui/StatusBadge";
+import type { Session } from "@/hooks/useSessions";
+
+export type ColumnKey = "session" | "summary" | "duration" | "status" | "date" | "actions";
+
+type Props = {
+  items: Session[];
+  totalItems: number;
+  page: number;
+  pageSize: number;
+  onPageChange: (page: number) => void;
+  onOpen: (sessionId: string) => void;
+  columns?: ColumnKey[];
+};
+
+const defaultColumns: ColumnKey[] = ["session", "summary", "duration", "status", "date", "actions"];
+
+export const SessionsTable: React.FC<Props> = ({
+  items,
+  totalItems,
+  page,
+  pageSize,
+  onPageChange,
+  onOpen,
+  columns = defaultColumns,
+}) => {
+  const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
+  const colVisible = Object.fromEntries(columns.map((c) => [c, true])) as Record<ColumnKey, boolean>;
+
+  return (
+    <div className="w-full">
+      <div className="overflow-x-auto">
+        <Table>
+          <TableHeader>
+            <TableRow className="border-white/10 hover:bg-transparent">
+              {colVisible.session && (
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Session</TableHead>
+              )}
+              {colVisible.summary && (
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Summary</TableHead>
+              )}
+              {colVisible.duration && (
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Duration</TableHead>
+              )}
+              {colVisible.status && (
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Status</TableHead>
+              )}
+              {colVisible.date && (
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Date</TableHead>
+              )}
+              {colVisible.actions && (
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 w-10"></TableHead>
+              )}
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {items.map((session) => (
+              <TableRow key={session.id} className="border-white/10 hover:bg-white/10">
+                {colVisible.session && (
+                  <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
+                    {session.displayName || session.id}
+                  </TableCell>
+                )}
+                {colVisible.summary && (
+                  <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">{session.summary}</TableCell>
+                )}
+                {colVisible.duration && (
+                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">{session.duration}</TableCell>
+                )}
+                {colVisible.status && (
+                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
+                    <StatusBadge status={session.status} />
+                  </TableCell>
+                )}
+                {colVisible.date && (
+                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">{session.date}</TableCell>
+                )}
+                {colVisible.actions && (
+                  <TableCell className="px-3 py-4 sm:px-6 text-right">
+                    <Button
+                      variant="ghost"
+                      size="icon"
+                      className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onOpen(session.id);
+                      }}
+                    >
+                      <ArrowRight className="w-4 h-4" />
+                    </Button>
+                  </TableCell>
+                )}
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </div>
+
+      {/* Pagination */}
+      <div className="flex items-center justify-between px-4 py-3 border-t border-gray-700">
+        <div className="flex-1 flex justify-between sm:hidden">
+          <button
+            onClick={() => onPageChange(Math.max(1, page - 1))}
+            disabled={page === 1}
+            className={`relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${
+              page === 1 ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-white hover:bg-gray-800"
+            }`}
+          >
+            Previous
+          </button>
+          <button
+            onClick={() => onPageChange(Math.min(totalPages, page + 1))}
+            disabled={page === totalPages}
+            className={`ml-3 relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${
+              page === totalPages
+                ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                : "bg-gray-900 text-white hover:bg-gray-800"
+            }`}
+          >
+            Next
+          </button>
+        </div>
+        <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
+          <div>
+            <p className="text-sm text-gray-400">
+              Showing <span className="font-medium">{totalItems === 0 ? 0 : (page - 1) * pageSize + 1}</span> to
+              <span className="font-medium"> {Math.min(page * pageSize, totalItems)}</span> of
+              <span className="font-medium"> {totalItems}</span> {totalItems === 1 ? "result" : "results"}
+            </p>
+          </div>
+          <div>
+            <nav className="relative z-0 inline-flex rounded-md shadow-xs -space-x-px" aria-label="Pagination">
+              <button
+                onClick={() => onPageChange(1)}
+                disabled={page === 1}
+                className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-700 text-sm font-medium ${
+                  page === 1 ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                }`}
+              >
+                <span className="sr-only">First</span>
+                <ChevronsLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                onClick={() => onPageChange(Math.max(1, page - 1))}
+                disabled={page === 1}
+                className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${
+                  page === 1 ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                }`}
+              >
+                <span className="sr-only">Previous</span>
+                <ChevronLeft className="h-5 w-5" aria-hidden="true" />
+              </button>
+
+              {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
+                let pageNum;
+                if (totalPages <= 5) {
+                  pageNum = i + 1;
+                } else if (page <= 3) {
+                  pageNum = i + 1;
+                } else if (page >= totalPages - 2) {
+                  pageNum = totalPages - 4 + i;
+                } else {
+                  pageNum = page - 2 + i;
+                }
+
+                return (
+                  <button
+                    key={pageNum}
+                    onClick={() => onPageChange(pageNum)}
+                    className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
+                      page === pageNum ? "z-10 bg-blue-600 border-blue-600 text-white" : "bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800"
+                    }`}
+                  >
+                    {pageNum}
+                  </button>
+                );
+              })}
+
+              <button
+                onClick={() => onPageChange(Math.min(totalPages, page + 1))}
+                disabled={page === totalPages}
+                className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${
+                  page === totalPages ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                }`}
+              >
+                <span className="sr-only">Next</span>
+                <ChevronRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+              <button
+                onClick={() => onPageChange(totalPages)}
+                disabled={page === totalPages}
+                className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-700 text-sm font-medium ${
+                  page === totalPages ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                }`}
+              >
+                <span className="sr-only">Last</span>
+                <ChevronsRight className="h-5 w-5" aria-hidden="true" />
+              </button>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default SessionsTable;

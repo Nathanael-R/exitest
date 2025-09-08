@@ -1,24 +1,11 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import {
-  PolarGrid,
-  PolarAngleAxis,
-  PolarRadiusAxis,
-  Radar,
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  ResponsiveContainer,
-} from "recharts";
+import { useEffect, useState } from "react";
 import { EmotionalIntensityChart } from "./EmotionalIntensityChart";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { StressAnxietyChart } from "./StressAnxietyChart";
 import { EmotionalPatternsChart } from "./EmotionalPatternsChart";
 import { LongTermProgressChart } from "./LongTermProgressChart";
 import { PromptSuggestions } from "./PromptSuggestions";
+import { StressAnxietyChart } from "./StressAnxietyChart";
 
 type LoadingState = "idle" | "loading" | "succeeded" | "failed";
 
@@ -33,41 +20,6 @@ interface NeedsObjectionsIdeas {
   objections: string[];
   ideas: string[];
 }
-
-// This data is now handled by the StressAnxietyChart component
-
-// Data for long-term progress tracking
-const progressData = [
-  { session: 1, bodyLanguage: 80, posture: 70, presence: 60, warning: 40 },
-  { session: 2, bodyLanguage: 60, posture: 50, presence: 45, warning: 30 },
-  { session: 3, bodyLanguage: 75, posture: 65, presence: 55, warning: 35 },
-  { session: 4, bodyLanguage: 70, posture: 60, presence: 50, warning: 25 },
-];
-
-// Data for radar charts
-const familyData = [
-  { emotion: "sad", value: 30 },
-  { emotion: "excited", value: 60 },
-  { emotion: "scared", value: 20 },
-  { emotion: "confused", value: 40 },
-  { emotion: "disappointed", value: 25 },
-];
-
-const financeData = [
-  { emotion: "sad", value: 40 },
-  { emotion: "excited", value: 20 },
-  { emotion: "scared", value: 70 },
-  { emotion: "confused", value: 80 },
-  { emotion: "disappointed", value: 60 },
-];
-
-const childrenData = [
-  { emotion: "sad", value: 20 },
-  { emotion: "excited", value: 85 },
-  { emotion: "scared", value: 15 },
-  { emotion: "confused", value: 30 },
-  { emotion: "disappointed", value: 25 },
-];
 
 interface TherapyDashboardProps {
   conversationId?: string;
