@@ -14,32 +14,23 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
-// Table is now provided by reusable SessionsTable component
-import { TherapySelectionModal } from "@/components/ui/therapy-and-couching/TherapySelectionModal";
+import SessionsTable from "@/components/conversation/SessionsTable";
+import { StrategicDecisionSelectionModal } from "@/components/strategic-decision/strategic-decisions-selection-modal";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import StatusBadge from "@/components/ui/StatusBadge";
+import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
 import { Calendar, ChevronDown, ChevronRight, Filter, Home, X } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
-import { DateRangePicker } from "react-date-range";
 import type { RangeKeyDict } from "react-date-range";
+import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import SessionsTable from "@/components/conversation/SessionsTable";
-import StatusBadge from "@/components/ui/StatusBadge";
-import { useSessions } from "@/hooks/useSessions";
-import { StrategicDecisionSelectionModal } from "@/components/strategic-decision/strategic-decisions-selection-modal";
-import StrategicDecisionDashboard from "@/components/strategic-decision/strategic-decision-page";
 
-// removed unused custom CalendarComp
-
-// Types moved to src/api/types and hook useSessions
-
-// Status options for filtering
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
 
-// Duration options for filtering
 const durationOptions = [
   { label: "All", min: 0, max: Infinity },
   { label: "< 1 min", min: 0, max: 60 },
