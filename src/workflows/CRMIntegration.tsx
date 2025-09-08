@@ -1,14 +1,19 @@
 import {
   Breadcrumb,
-  BreadcrumbList,
   BreadcrumbItem,
   BreadcrumbLink,
-  BreadcrumbSeparator,
+  BreadcrumbList,
   BreadcrumbPage,
+  BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { SectionSelectionModal as SectionModal } from "@/components/ui/observation/SectionSelectionModal";
+import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { CrmSelectionModal } from "@/components/ui/crm/CrmSelectionModal";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger
+} from "@/components/ui/dropdown-menu";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   Table,
@@ -18,192 +23,34 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-import { Separator } from "@radix-ui/react-separator";
 import {
-  ChevronRight,
-  Home,
-  ChevronLeft,
-  ChevronsLeft,
-  ChevronsRight,
-  ChevronRightIcon,
-  Filter,
-  X,
-  Calendar,
-  Clock,
-  Check,
-  ChevronDown,
-  ArrowRight,
-} from "lucide-react";
-import { DateRangePicker } from "react-date-range";
-import "react-date-range/dist/styles.css";
-import "react-date-range/dist/theme/default.css";
-import React, { useState, useEffect, useMemo } from "react";
-import {
-  format,
-  parseISO,
   differenceInMinutes,
   differenceInSeconds,
+  format,
   isAfter,
   isBefore,
   parse,
-  isSameDay,
-  addDays,
+  parseISO
 } from "date-fns";
-import { cn } from "@/lib/utils";
 import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Input } from "@/components/ui/input";
+  ArrowRight,
+  Calendar,
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+  Filter,
+  Home,
+  X
+} from "lucide-react";
+import React, { useEffect, useMemo, useState } from "react";
+import { DateRangePicker } from "react-date-range";
+import "react-date-range/dist/styles.css";
+import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-// Simple Popover implementation
-const PopoverContext = React.createContext<{
-  isOpen: boolean;
-  setIsOpen: (isOpen: boolean) => void;
-} | null>(null);
-
-interface PopoverProps {
-  children: React.ReactNode;
-  open?: boolean;
-  onOpenChange?: (open: boolean) => void;
-}
-
-interface PopoverTriggerProps extends React.HTMLAttributes<HTMLElement> {
-  children: React.ReactNode;
-  className?: string;
-  asChild?: boolean;
-  onClick?: (e: React.MouseEvent) => void;
-}
-
-interface PopoverContentProps {
-  children: React.ReactNode;
-  className?: string;
-  align?: "start" | "center" | "end";
-  sideOffset?: number;
-}
-
-const Popover = ({ children, open, onOpenChange }: PopoverProps) => {
-  const [isOpen, setIsOpen] = useState(open || false);
-
-  useEffect(() => {
-    if (open !== undefined) {
-      setIsOpen(open);
-    }
-  }, [open]);
-
-  const handleOpenChange = (newOpen: boolean) => {
-    setIsOpen(newOpen);
-    onOpenChange?.(newOpen);
-  };
-
-  return (
-    <PopoverContext.Provider value={{ isOpen, setIsOpen: handleOpenChange }}>
-      <div className="relative">{children}</div>
-    </PopoverContext.Provider>
-  );
-};
-
-const PopoverTrigger = ({
-  children,
-  className = "",
-  asChild = false,
-  ...props
-}: PopoverTriggerProps) => {
-  const context = React.useContext(PopoverContext);
-
-  if (!context) {
-    throw new Error("PopoverTrigger must be used within a Popover");
-  }
-
-  const { isOpen, setIsOpen } = context;
-
-  const handleClick = (e: React.MouseEvent) => {
-    if ((e.target as HTMLElement).closest('[role="dialog"]')) {
-      return;
-    }
-    setIsOpen(!isOpen);
-  };
-
-  if (asChild && React.isValidElement(children)) {
-    type ChildProps = {
-      onClick?: (e: React.MouseEvent) => void;
-      className?: string;
-      [key: string]: any;
-    };
-
-    const childElement = children as React.ReactElement<ChildProps>;
-    const childProps: ChildProps = {
-      ...props,
-      onClick: (e: React.MouseEvent) => {
-        handleClick(e);
-        if (typeof childElement.props.onClick === "function") {
-          childElement.props.onClick(e);
-        }
-      },
-      className: `${
-        childElement.props.className || ""
-      } ${className} cursor-pointer`.trim(),
-      "aria-expanded": isOpen,
-      "aria-haspopup": "dialog",
-    };
-
-    return React.cloneElement(childElement, childProps);
-  }
-
-  return (
-    <button
-      className={`${className} cursor-pointer`}
-      onClick={handleClick}
-      aria-expanded={isOpen}
-      aria-haspopup="dialog"
-      {...props}
-    >
-      {children}
-    </button>
-  );
-};
-
-const PopoverContent = ({
-  children,
-  className = "",
-  align = "center",
-  sideOffset = 4,
-  ...props
-}: PopoverContentProps) => {
-  const context = React.useContext(PopoverContext);
-
-  if (!context) {
-    throw new Error("PopoverContent must be used within a Popover");
-  }
-
-  const { isOpen } = context;
-
-  if (!isOpen) return null;
-
-  return (
-    <div
-      role="dialog"
-      className={`absolute z-50 min-w-[200px] bg-gray-800 border border-gray-700 rounded-md shadow-lg p-1 ${className}`}
-      style={{
-        ...(align === "center" && {
-          left: "50%",
-          transform: "translateX(-50%)",
-        }),
-        ...(align === "start" && { left: 0 }),
-        ...(align === "end" && { right: 0 }),
-        marginTop: `${sideOffset}px`,
-      }}
-      {...props}
-    >
-      {children}
-    </div>
-  );
-};
 
 // Calendar component with proper TypeScript types
 interface CalendarProps {
@@ -273,8 +120,6 @@ const CalendarComp = ({
     </div>
   );
 };
-import { ConversationSelectionModal } from "@/components/ui/conversation-analysis/conversationSelectionModal";
-import { CrmSelectionModal } from "@/components/ui/crm/CrmSelectionModal";
 
 interface Session {
   id: string;
@@ -551,7 +396,7 @@ export default function CRMIntegration() {
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            Conversation Analysis and Summary 
+            CRM Integration and Qualification 
           </CardTitle>
 
           <div className="flex items-center space-x-3">

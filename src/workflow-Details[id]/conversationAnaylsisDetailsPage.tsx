@@ -1,11 +1,9 @@
-import { ChevronRight, Settings, SlidersHorizontal } from 'lucide-react'
-import { Link, useParams, useSearchParams } from "react-router-dom"
 import { Button } from "@/components/ui/button"
-import { useState, useEffect } from 'react'
-import { SessionDetailContent } from '@/components/ui/observation/SessionDetailContent'
-import { ManageContentSectionsModal } from '@/components/ui/observation/ManageContentSectionsModal'
 import { ConversationDetailContent } from '@/components/ui/conversation-analysis/ConversationDetailContent'
 import { ManageConversationPageSectionsModal } from '@/components/ui/conversation-analysis/ManageConversationPageSectionsModal'
+import { ChevronRight, SlidersHorizontal } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { Link, useParams, useSearchParams } from "react-router-dom"
 
 export default function ConversationAnalysisDetailsPage() {
   const { conversationId } = useParams<{ conversationId: string }>()

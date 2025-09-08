@@ -538,7 +538,7 @@ export default function DashboardPage() {
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            Conversation Analysis and Summary 
+            Obeservation and Transcription 
           </CardTitle>
 
           <div className="flex items-center space-x-3">
