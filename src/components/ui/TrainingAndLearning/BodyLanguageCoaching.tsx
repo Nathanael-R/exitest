@@ -6,7 +6,11 @@ import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 
 import { useBodyLanguage } from "@/data/hooks/useTraining";
 
-export function BodyLanguageCoaching({ conversationId }: { conversationId: string }) {
+export function BodyLanguageCoaching({
+  conversationId,
+}: {
+  conversationId: string;
+}) {
   const { data, isLoading, isError, error } = useBodyLanguage(conversationId);
   const result = useMemo(() => data?.result ?? [], [data]);
 
@@ -23,7 +27,9 @@ export function BodyLanguageCoaching({ conversationId }: { conversationId: strin
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
         <CardContent className="flex items-center justify-center h-32">
-          <div className="animate-pulse text-gray-400">Loading body language data...</div>
+          <div className="animate-pulse text-gray-400">
+            Loading body language data...
+          </div>
         </CardContent>
       </Card>
     );
@@ -33,7 +39,8 @@ export function BodyLanguageCoaching({ conversationId }: { conversationId: strin
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-red-500/20 rounded-2xl p-6 mb-6">
         <CardContent className="text-red-400">
-          Error loading body language data: {String((error as Error)?.message || error)}
+          Error loading body language data:{" "}
+          {String((error as Error)?.message || error)}
         </CardContent>
       </Card>
     );
@@ -52,7 +59,9 @@ export function BodyLanguageCoaching({ conversationId }: { conversationId: strin
   return (
     <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden mb-6">
       <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-2 sm:pb-4">
-        <CardTitle className="text-white text-lg sm:text-xl">8.1 – Body Language Coaching for Public Speaking</CardTitle>
+        <CardTitle className="text-white text-lg sm:text-xl">
+          8.1 – Body Language Coaching for Public Speaking
+        </CardTitle>
       </CardHeader>
       <CardContent className="p-0">
         {/* Desktop Table View (InfoTable) */}
@@ -63,10 +72,26 @@ export function BodyLanguageCoaching({ conversationId }: { conversationId: strin
            * we'll show the gesture as the title and tip as the description.
            */}
           {(() => {
-            const columns: InfoTableColumn[] = [
-              { header: "Timestamp", accessor: "timestamp", className: "w-[15%]" },
+            const columns: InfoTableColumn<
+              {
+                timestamp: string;
+                gesture: string;
+                severity: string;
+                tip: string;
+              },
+              "timestamp" | "gesture" | "severity" | "tip"
+            >[] = [
+              {
+                header: "Timestamp",
+                accessor: "timestamp",
+                className: "w-[15%]",
+              },
               { header: "Gesture", accessor: "gesture", className: "w-[20%]" },
-              { header: "Severity", accessor: "severity", className: "w-[15%]" },
+              {
+                header: "Severity",
+                accessor: "severity",
+                className: "w-[15%]",
+              },
               { header: "Tip", accessor: "tip", className: "50%" },
             ];
 
@@ -77,30 +102,35 @@ export function BodyLanguageCoaching({ conversationId }: { conversationId: strin
               tip: item.tip,
             }));
 
-            return <InfoTable columns={columns} data={rows} className="bg-white/5" />;
+            return (
+              <InfoTable columns={columns} data={rows} className="bg-white/5" />
+            );
           })()}
         </div>
 
         {/* Mobile Card View */}
         <div className="md:hidden">
           {result.map((item, index) => (
-            <div key={index} className="border-b border-white/10 p-4 hover:bg-white/5 transition-colors">
+            <div
+              key={index}
+              className="border-b border-white/10 p-4 hover:bg-white/5 transition-colors"
+            >
               <div className="flex justify-between items-start mb-2">
                 <span className="text-gray-400 text-sm">
                   {formatTime(item.timestamp)}
                 </span>
                 <div>
-                  <span className="text-gray-300">{formatSeverity(item.severity)}</span>
+                  <span className="text-gray-300">
+                    {formatSeverity(item.severity)}
+                  </span>
                 </div>
               </div>
-              
+
               <div className="mb-2">
                 <h4 className="text-white font-medium text-base mb-1 capitalize">
-                  {item.gesture.split('_').join(' ')}
+                  {item.gesture.split("_").join(" ")}
                 </h4>
-                <p className="text-gray-300 text-sm">
-                  {item.tip}
-                </p>
+                <p className="text-gray-300 text-sm">{item.tip}</p>
               </div>
             </div>
           ))}

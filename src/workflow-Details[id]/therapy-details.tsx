@@ -65,9 +65,7 @@ export default function TherapyDetailPage() {
             </Button>
           </div>
 
-          <TherapyDetailContent
-            conversationId={therapyId}
-          />
+          <TherapyDetailContent />
         </div>
       </div>
       <ManageTherapySectionModal

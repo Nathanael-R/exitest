@@ -1,21 +1,21 @@
 "use client";
 
-import { useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
+import { useMemo } from "react";
 import {
-  RadarChart,
-  PolarGrid,
   PolarAngleAxis,
+  PolarGrid,
   PolarRadiusAxis,
   Radar,
+  RadarChart,
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-
 // Types are provided via fetcher module hook
 
 import { useDetectionUncertainty } from "@/data/hooks/useTraining";
+import { TickItemTextProps } from "recharts/types/polar/PolarAngleAxis";
 // (response type imported via hook if needed)
 
 export const DetectionUncertainty = ({
@@ -63,19 +63,25 @@ export const DetectionUncertainty = ({
     { emotion: 'Confidence', value: 25 },
   ];
 
-  // Custom tick formatter to add percentage sign
-  const renderPolarAngleAxisTick = ({ x, y, payload, cx, cy, ...rest }: { x: number; y: number; payload: { value: string }; cx: number; cy: number }) => {
+  const renderPolarAngleAxisTick = (props: TickItemTextProps) => {
+    const { x, y, payload, cx, cy, ...rest } = props;
+    // Ensure x, y, cx, cy are numbers
+    const xNum = typeof x === "number" ? x : 0;
+    const yNum = typeof y === "number" ? y : 0;
+    const cxNum = typeof cx === "number" ? cx : 0;
+    const cyNum = typeof cy === "number" ? cy : 0;
+
     return (
       <text
         {...rest}
-        x={x + (x - cx) / 10}
-        y={y + (y - cy) / 10}
+        x={xNum + (xNum - cxNum) / 10}
+        y={yNum + (yNum - cyNum) / 10}
         fill="#9CA3AF"
         textAnchor="middle"
         fontSize={10}
         className="text-xs"
       >
-        {payload.value}
+        {payload?.value}
       </text>
     );
   };
@@ -124,11 +130,16 @@ export const DetectionUncertainty = ({
           <div className="overflow-x-auto">
             <div className="hidden sm:block  h-[300px]  p-4">
               {(() => {
-                const columns: InfoTableColumn[] = [
+                const columns: InfoTableColumn<{
+                  timestamp: string;
+                  score: number;
+                  detection: string;
+                  suggestion: string;
+                }, "timestamp" | "score" | "detection" | "suggestion">[] = [
                   { header: "Timestamp", accessor: "timestamp" },
                   { header: "Score", accessor: "score" },
                   { header: "Detection", accessor: "detection" },
-                  { header: "Suggestion", accessor: { title: "suggestion" } },
+                  { header: "Suggestion", accessor: "suggestion" },
                 ];
 
                 const rows = output.map((item) => ({

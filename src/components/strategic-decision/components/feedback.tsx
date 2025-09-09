@@ -2,11 +2,21 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { InfoTableColumn } from "@/components/ui/info-table";
 
 function FeedbackMapping() {
-  const columns: InfoTableColumn[] = [
+  const columns: InfoTableColumn<{
+    idea: string;
+    timestamp: string;
+    avgReaction: string;
+    teamTitle: string;
+    teamList: string;
+    topReaction: string;
+  }>[] = [
     { header: "Idea", accessor: "idea" },
     { header: "Timestamp", accessor: "timestamp" },
     { header: "Average Reaction", accessor: "avgReaction" },
-    { header: "Team Reaction", accessor: { title: "teamTitle", description: "teamList" } },
+    {
+      header: "Team Reaction",
+      accessor: { title: "teamTitle", description: "teamList" },
+    },
     { header: "Top Reaction", accessor: "topReaction" },
   ];
 
