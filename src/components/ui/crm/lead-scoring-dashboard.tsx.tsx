@@ -357,10 +357,6 @@ export function LeadScoringDashboard({
     },
   ];
 
-  // Debug log to check the data
-  console.log("Lead Scoring Data:", leadScoringData.data);
-  console.log("Bar Data:", barData);
-
   return (
     <div
       className="backdrop-blur-md bg-white/1 border border-white/20 rounded-2xl"
