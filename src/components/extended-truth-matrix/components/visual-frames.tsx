@@ -83,13 +83,7 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
         ))}
       </div>
       <div className="bg-black/70 text-white text-sm flex items-center gap-1">
-        {new Date(selectedFrame.timestamp).toLocaleTimeString([], {
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        })}
-        - {selectedFrame.facial_expression}
+        {selectedFrame.relativeTimestamp}- {selectedFrame.facial_expression}
       </div>
     </div>
   );
