@@ -1,4 +1,5 @@
 import type { EmotionResponse, ObjectRecognitionResponse } from "./types";
+import type { ApiSession } from "./types";
 
 // src/api/conversation.ts
 const BASE_URL = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook';
@@ -13,6 +14,13 @@ export const fetchAllFacialData = async () => {
 export const fetchConversations = async () => {
   const res = await fetch(`${BASE_URL}/c2d9bbe6-cdad-480e-b846-8bdac4c8486b`);
   if (!res.ok) throw new Error('Failed to fetch conversations');
+  return res.json();
+};
+
+// Fetch raw sessions used by StrategicDecision list (same endpoint as conversations for now)
+export const fetchSessions = async (): Promise<ApiSession[]> => {
+  const res = await fetch(`${BASE_URL}/c2d9bbe6-cdad-480e-b846-8bdac4c8486b`);
+  if (!res.ok) throw new Error('Failed to fetch sessions');
   return res.json();
 };
 

@@ -1,181 +1,164 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEffect, useMemo } from "react";
+import { useLearningFlow } from "@/data/hooks/useTraining";
+import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
+// types via fetcher
 
-type LoadingState = "idle" | "loading" | "succeeded" | "failed";
-
-interface LearningFlowData {
-  _id: string;
+export function PersonalizedLearningFlow({
+  conversationId,
+}: {
   conversationId: string;
-  action: string;
-  triggeredBy: string[];
-  contextNote: string;
-  timestamp?: string;
-}
+}) {
+  const { data, isLoading, isError, error } = useLearningFlow(conversationId);
 
-export function PersonalizedLearningFlow({ conversationId }: { conversationId: string }) {
-  const [data, setData] = useState<LearningFlowData[]>([]);
-  const [status, setStatus] = useState<LoadingState>("idle");
-  const [error, setError] = useState<string | null>(null);
+  // Row shape used by the table
+  interface LearningFlowRow extends Record<string, unknown> {
+    timestamp: string;
+    user_mood: string;
+    suggested_action: string;
+    contextNote?: string;
+  }
 
-  useEffect(() => {
-    const fetchData = async () => {
-      if (!conversationId) return;
-      
-      setStatus("loading");
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/fff6f1ee-884f-4e8b-96f2-813a417d51a6",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
+  // Normalize ANY of these possible backend shapes:
+  // 1) Array<LearningFlowDataOld> (current fetcher contract)
+  //    { _id, conversationId, action, triggeredBy[], contextNote, timestamp }
+  // 2) { _id, conversationId, output: Array<{ timestamp, user_mood, suggested_action }> }
+  // 3) Direct array of { timestamp, user_mood, suggested_action }
+  const rows = useMemo<LearningFlowRow[]>(() => {
+    if (!data) return [];
+    const raw: unknown = data;
 
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const result = await response.json();
-        // Convert single object to array if needed and ensure it's always an array
-        const dataArray = Array.isArray(result) ? result : [result];
-        setData(dataArray);
-        setStatus("succeeded");
-      } catch (err) {
-        console.error("Error fetching learning flow data:", err);
-        setError(err instanceof Error ? err.message : "An unknown error occurred");
-        setStatus("failed");
-      }
+    const extract = (arr: unknown[]): LearningFlowRow[] => {
+      return arr
+        .filter(Boolean)
+        .map((item) => {
+          if (!item || typeof item !== "object") return null;
+          const obj = item as Record<string, unknown>;
+          const timestamp = typeof obj.timestamp === "string" ? obj.timestamp : "";
+          // Prefer explicit backend mood field, else fallback to 'action'
+          const user_mood = typeof obj.user_mood === "string" ? obj.user_mood : (typeof obj.action === "string" ? obj.action : "");
+            const suggested_action = typeof obj.suggested_action === "string"
+            ? obj.suggested_action
+            : (typeof obj.action === "string" ? obj.action : "");
+          const contextNote = typeof obj.contextNote === "string"
+            ? obj.contextNote
+            : Array.isArray(obj.triggeredBy)
+              ? (obj.triggeredBy as unknown[]).filter(x => typeof x === 'string').join(', ')
+              : undefined;
+          return {
+            timestamp,
+            user_mood,
+            suggested_action,
+            contextNote,
+          } as LearningFlowRow;
+        })
+        .filter(Boolean) as LearningFlowRow[];
     };
 
-    fetchData();
-  }, [conversationId]);
+    // Case 2: object with output
+    if (!Array.isArray(raw) && typeof raw === 'object' && 'output' in (raw as Record<string, unknown>)) {
+      const maybeOut = (raw as Record<string, unknown>).output;
+      if (Array.isArray(maybeOut)) return extract(maybeOut);
+    }
+
+    // Case 1 or 3: array directly OR wrapper array containing one object with output
+    if (Array.isArray(raw)) {
+      if (raw.length === 1) {
+        const first = raw[0];
+        if (first && typeof first === 'object' && 'output' in (first as Record<string, unknown>)) {
+          const out = (first as Record<string, unknown>).output;
+          if (Array.isArray(out)) return extract(out);
+        }
+      }
+      return extract(raw);
+    }
+
+    return [];
+  }, [data]);
+
+  useEffect(() => {
+    // Dev trace
+    console.log("[LearningFlow] rows", rows);
+  }, [rows]);
 
   const formatAction = (action: string) => {
-    // Convert snake_case to Title Case
     return action
-      .split('_')
-      .map(word => word.charAt(0).toUpperCase() + word.slice(1))
-      .join(' ');
+      .split("_")
+      .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+      .join(" ");
   };
 
-  if (status === "loading") {
+  if (isLoading) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
         <CardContent className="flex items-center justify-center h-32">
-          <div className="animate-pulse text-gray-400">Loading learning flow data...</div>
+          <div className="animate-pulse text-gray-400">
+            Loading learning flow data...
+          </div>
         </CardContent>
       </Card>
     );
   }
 
-  if (status === "failed") {
+  if (isError) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-red-500/20 rounded-2xl p-6 mb-6">
         <CardContent className="text-red-400">
-          Error loading learning flow data: {error}
+          Error loading learning flow data:{" "}
+          {String((error as Error)?.message || error)}
         </CardContent>
       </Card>
     );
   }
 
-  if (!data.length) {
-    return (
-      <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
-        <CardContent className="text-gray-400">
-          No learning flow data available for this session.
-        </CardContent>
-      </Card>
-    );
-  }
+  // Define columns for InfoTable (retain original headers semantics)
+  const columns: InfoTableColumn<LearningFlowRow>[] = [
+    {
+      header: "Time",
+      accessor: "timestamp",
+      className: "w-[10%] text-xs uppercase tracking-wider text-gray-300",
+      cellClassName: "text-white/90 text-sm",
+      render: (val) => (typeof val === 'string' && val ? val : '--:--'),
+    },
+    {
+      header: "Emotional Cues",
+      accessor: "user_mood",
+      className: "w-[30%] text-xs uppercase tracking-wider text-gray-300",
+      cellClassName: "text-white/90 text-sm capitalize",
+      render: (val) => (typeof val === 'string' && val ? val : '—'),
+    },
+    {
+      header: "Response",
+      accessor: "suggested_action",
+      className: "w-[15%] text-xs uppercase tracking-wider text-gray-300",
+      cellClassName: "text-white/90 text-xs",
+      render: (val) => (typeof val === 'string' ? formatAction(val) : '—'),
+    },
+    {
+      header: "Context Note",
+      accessor: "contextNote",
+      className: "w-[45%] text-xs uppercase tracking-wider text-gray-300",
+      cellClassName: "text-white/70 text-xs",
+      render: (val) => (val ? String(val) : '—'),
+    },
+  ];
 
   return (
     <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden mb-6">
       <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-2 sm:pb-4">
-        <CardTitle className="text-white text-lg sm:text-xl">8.4 – Personalized Learning Flow Based on Mood</CardTitle>
+        <CardTitle className="text-white text-lg sm:text-xl">
+          8.4 – Personalized Learning Flow Based on Mood
+        </CardTitle>
       </CardHeader>
-      <CardContent className="p-0">
-        {/* Desktop Table View */}
-        <div className="hidden md:block">
-          <div className="overflow-x-auto">
-            <table className="w-full table-fixed">
-              <thead>
-                <tr className="border-b border-white/20">
-                  <th className="text-left py-3 px-4 text-gray-300 font-medium w-[10%] text-xs uppercase tracking-wider">Time</th>
-                  <th className="text-left py-3 px-4 text-gray-300 font-medium w-[30%] text-xs uppercase tracking-wider">Emotional Cues</th>
-                  <th className="text-left py-3 px-4 text-gray-300 font-medium w-[15%] text-xs uppercase tracking-wider">Response</th>
-                  <th className="text-left py-3 px-4 text-gray-300 font-medium w-[45%] text-xs uppercase tracking-wider">Context Note</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-white/10">
-                {data.map((item, index) => (
-                  <tr key={index} className="hover:bg-white/5 transition-colors">
-                    <td className="py-4 px-4 text-gray-300 text-sm align-top">
-                      {item.timestamp ? new Date(item.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '--:--'}
-                    </td>
-                    <td className="py-4 px-4">
-                      <div className="flex flex-wrap gap-1.5">
-                        {item.triggeredBy.map((indicator, i) => (
-                          <span 
-                            key={i} 
-                            className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-white/5 text-white/90 border border-white/10"
-                          >
-                            {indicator}
-                          </span>
-                        ))}
-                      </div>
-                    </td>
-                    <td className="py-4 px-4">
-                      <span className="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300">
-                        {formatAction(item.action)}
-                      </span>
-                    </td>
-                    <td className="py-4 px-4 text-gray-300 text-sm leading-relaxed">
-                      {item.contextNote}
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-        </div>
-
-        {/* Mobile Card View */}
-        <div className="md:hidden space-y-3">
-          {data.map((item, index) => (
-            <div key={index} className="bg-white/5 rounded-lg border border-white/10 p-4 hover:bg-white/10 transition-colors">
-              <div className="flex justify-between items-start mb-3">
-                <span className="text-gray-400 text-xs font-medium">
-                  {item.timestamp ? new Date(item.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '--:--'}
-                </span>
-                <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-blue-500/20 text-blue-300">
-                  {formatAction(item.action)}
-                </span>
-              </div>
-              
-              <div className="mb-3">
-                <div className="flex flex-wrap gap-1.5 mb-2">
-                  {item.triggeredBy.map((indicator, i) => (
-                    <span 
-                      key={i} 
-                      className="inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-white/5 text-white/90 border border-white/10"
-                    >
-                      {indicator}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              
-              <div className="text-sm text-gray-300 leading-relaxed bg-white/5 p-3 rounded-lg">
-                {item.contextNote}
-              </div>
-            </div>
-          ))}
-        </div>
+      <CardContent className="p-4">
+        <InfoTable<LearningFlowRow>
+          columns={columns}
+          data={rows}
+          rowKey={(row, i) => `${row.timestamp || i}-${i}`}
+          className="border-white/10"
+        />
       </CardContent>
     </Card>
   );

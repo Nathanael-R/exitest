@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { useEffect } from "react";
 
 export interface ObjectionAnalysisData {
   _id: string;
@@ -20,6 +20,9 @@ export function ObjectionAnalysis({
   loading,
   error,
 }: ObjectionAnalysisProps) {
+  useEffect(() => {
+    console.log("ObjectionAnalysis data:", data);
+  }, []);
   if (loading) {
     return (
       <div className="rounded-lg p-6">
@@ -66,50 +69,52 @@ export function ObjectionAnalysis({
       </div>
 
       <div className="bg-white/5 md:block hidden rounded-lg border border-white/10 overflow-hidden  h-[300px] md:h-[300px] lg:h-[350px] xl:h-[400px]">
-      <div className="h-full overflow-y-auto overflow-x-auto pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-      <table className="w-full">
-          <thead>
-            <tr className="border-b border-white/10">
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-20">
-                Agreement
-              </th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-20">
-                Confidence
-              </th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-1/2">
-                Reason
-              </th>
-              <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-1/4">
-                Follow Up
-              </th>
-            </tr>
-          </thead>
-
-          <tbody className="divide-y divide-white/5">
-            {data.map((item) => (
-              <tr key={item._id} className="hover:bg-white/5">
-                <td className="py-4 px-4 text-sm text-white">
-                  {item.agreementType}
-                </td>
-                <td className="py-4 px-4 text-sm text-gray-300">
-                  {getConfidencePercent(item.confidence)}%
-                </td>
-                <td className="py-4 px-4 text-sm text-gray-300">
-                  {item.reason}
-                </td>
-                <td className="py-4 px-4">
-                  <div className="flex items-center">
-                    <span className="text-sm text-gray-300">
-                      {item.followUpAction}
-                    </span>
-                  </div>
-                </td>
+        <div className="h-full overflow-y-auto overflow-x-auto pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b border-white/10">
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
+                  Agreement
+                </th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
+                  Confidence
+                </th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
+                  Reason
+                </th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
+                  Follow Up
+                </th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
+                  Action
+                </th>
               </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-       
+            </thead>
+
+            <tbody className="divide-y divide-white/5">
+              {data.map((item) => (
+                <tr key={item._id} className="hover:bg-white/5">
+                  <td className="py-4 px-4 text-sm text-white">
+                    {item.agreementType}
+                  </td>
+                  <td className="py-4 px-4 text-sm text-gray-300">
+                    {getConfidencePercent(item.confidence)}%
+                  </td>
+                  <td className="py-4 px-4 text-sm text-gray-300">
+                    {item.reason}
+                  </td>
+                  <td className="py-4 px-4">
+                    <div className="flex items-center">
+                      <span className="text-sm text-gray-300">
+                        {item.followUpAction}
+                      </span>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
 
       {/* Mobile View - Simplified to match desktop */}

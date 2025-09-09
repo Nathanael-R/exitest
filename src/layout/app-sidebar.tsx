@@ -1,48 +1,34 @@
 "use client";
 
-import * as React from "react";
 
 import {
-  Home,
-  LayoutDashboard,
-  Settings,
-  User2,
-  ChevronUp,
-  LogOut,
   BarChart3,
   Eye,
   GraduationCap,
   Handshake,
   HeartHandshake,
+  LayoutDashboard,
+  LogOut,
   MessageSquareText,
   ShieldCheck,
-  Workflow,
+  Workflow
 } from "lucide-react";
 
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import {
   Sidebar,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
   SidebarGroupContent,
-  SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
-  SidebarRail,
+  SidebarRail
 } from "@/components/ui/sidebar";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
-import { Link } from "react-router-dom";
-import { Button } from "@/components/ui/button";
+import { NavLink, useLocation } from "react-router-dom";
 
 const navItems = [
   {
@@ -72,18 +58,18 @@ const navItems = [
   },
   {
     title: "Strategic Decision Support",
-    url: "#",
+    url: "/workflows/strategic-decision",
     icon: ShieldCheck, // security/decision
   },
   {
     title: "UX & Product Feedback",
-    url: "#",
+    url: "/workflows/ux-product-feedback",
     icon: BarChart3, // feedback/data
   },
   {
     title: "Therapy & Coaching",
-    url: "/workflows/therapy-and-couching",
-    icon: HeartHandshake, // therapy/support
+    url: "/workflows/therapy-and-coaching",
+    icon: HeartHandshake,
   },
   {
     title: "Training & Learning",
@@ -98,6 +84,7 @@ const navItems = [
 ];
 
 export function AppSidebar() {
+  const location = useLocation();
   return (
     <Sidebar className="bg-[#09090b] text-white w-[18rem] overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
 
@@ -112,17 +99,30 @@ export function AppSidebar() {
         <SidebarGroup>
           {/* <SidebarGroupLabel>Navigation</SidebarGroupLabel> */}
           <SidebarGroupContent>
-            <SidebarMenu className="text-white gap-y-5 flex flex-col">
-              {navItems.map((item) => (
-                <SidebarMenuItem key={item.title}>
-                  <SidebarMenuButton asChild>
-                    <Link to={item.url}>
-                      <item.icon className="h-4 w-4" />
-                      <span className="font-bold">{item.title}</span>
-                    </Link>
-                  </SidebarMenuButton>
-                </SidebarMenuItem>
-              ))}
+            <SidebarMenu className="text-white gap-y-2 flex flex-col">
+              {navItems.map((item) => {
+                const isActive =
+                  item.url === "/"
+                    ? location.pathname === "/"
+                    : location.pathname === item.url || location.pathname.startsWith(item.url + "/");
+
+                return (
+                  <SidebarMenuItem key={item.title}>
+                    <SidebarMenuButton asChild>
+                      <NavLink
+                        to={item.url}
+                        end={item.url === "/"}
+                        className={`flex items-center gap-3 py-7 rounded-md transition-colors text-white ${
+                          isActive ? "bg-white/6 border border-white/10" : "hover:bg-white/90"
+                        }`}
+                      >
+                        <item.icon className="h-4 w-4" />
+                        <span className="font-bold">{item.title}</span>
+                      </NavLink>
+                    </SidebarMenuButton>
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

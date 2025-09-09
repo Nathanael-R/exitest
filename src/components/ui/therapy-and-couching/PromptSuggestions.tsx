@@ -1,76 +1,18 @@
-import { useEffect, useState } from 'react';
+import { useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { usePromptSuggestions } from '@/data/hooks/useTherapy';
 
-interface PromptSuggestion {
-  timestamp: string;
-  emotion: string;
-  suggestedPrompt: string;
-}
+// type PromptSuggestion imported via hook
 
-interface ApiResponse {
-  _id: string;
-  conversationId: string;
-  recommendations: PromptSuggestion[];
-}
+// Uses hook data shape
 
 interface PromptSuggestionsProps {
   conversationId: string;
 }
 
 export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
-  const [suggestions, setSuggestions] = useState<PromptSuggestion[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(
-          'https://n8n-nzgas-u27047.vm.elestio.app/webhook/a3087b29-df67-4c70-a1d3-db8bb0cd59c6',
-          {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
-    
-        if (!response.ok) {
-          const errorText = await response.text();
-          console.error('API Error Response:', {
-            status: response.status,
-            statusText: response.statusText,
-            body: errorText
-          });
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-    
-        const responseText = await response.text();
-        // console.log('Raw API Response:', responseText); // Log the raw response
-        
-        if (!responseText.trim()) {
-          setError('No data available from the server. The response was empty.');
-          setSuggestions([]);
-          return;
-        }
-    
-        const result: ApiResponse = JSON.parse(responseText);
-        setSuggestions(result.recommendations || []);
-      } catch (err: any) {
-        console.error('Error in fetchData:', {
-          error: err,
-          message: err.message,
-          name: err.name
-        });
-        // Only set error if it's not already set (to preserve the empty response message if that was the case)
-        setError(prevError => prevError || 'Failed to load prompt suggestions. Please try again later.');
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [conversationId]);
+  const { data, isLoading, isError, error } = usePromptSuggestions(conversationId);
+  const suggestions = useMemo(() => data ?? [], [data]);
 
   const formatTime = (timeString: string) => {
     // If the time string is already in HH:MM format, return it as is
@@ -89,7 +31,7 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
           hour12: false
         });
       }
-    } catch (e) {
+  } catch {
       console.warn('Could not parse time string:', timeString);
     }
     
@@ -97,7 +39,7 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
     return timeString;
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
@@ -110,14 +52,14 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
           <CardTitle className="text-white">7.4.2 – Post-Session Prompt Suggestions</CardTitle>
         </CardHeader>
         <CardContent>
-          <div className="text-red-400 text-center py-4">{error}</div>
+          <div className="text-red-400 text-center py-4">{String((error as Error)?.message ?? 'Failed to load prompt suggestions.')}</div>
         </CardContent>
       </Card>
     );

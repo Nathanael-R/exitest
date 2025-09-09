@@ -1,29 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  CartesianGrid,
   Line,
   LineChart,
-  XAxis,
-  YAxis,
-  CartesianGrid,
   ResponsiveContainer,
   Tooltip,
-  Legend,
+  XAxis,
+  YAxis,
 } from "recharts";
-import { Button } from "@/components/ui/button";
 
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogFooter,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { X } from "lucide-react";
 
 interface EmotionalMapItem {
   minute: string;
@@ -31,25 +18,13 @@ interface EmotionalMapItem {
   intensity: number;
 }
 
-interface EmotionalPatternsData {
-  conversationId: string;
-  summary: string;
-  emotionalMap: EmotionalMapItem[];
-  _id: string;
-  id: string;
-}
+// Types come from API; local helpers operate on EmotionalMapItem
 
 interface EmotionalPatternsChartProps {
   conversationId: string;
 }
 
-type LoadingState = "idle" | "loading" | "succeeded" | "failed";
-
-interface ApiState<T> {
-  data: T | null;
-  status: LoadingState;
-  error: string | null;
-}
+import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
 
 // Extract unique emotions from the emotional map
 const extractEmotions = (
@@ -76,123 +51,14 @@ const extractEmotions = (
   return Array.from(emotions);
 };
 
-// Group emotions by type and calculate their intensity per time segment
-const groupEmotionsByType = (emotionalMap: EmotionalMapItem[]) => {
-  if (!emotionalMap?.length)
-    return { emotions: [], timeSegments: [], emotionData: new Map() };
-
-  // Get all unique emotions from the data
-  const emotions = extractEmotions(emotionalMap);
-
-  // Create time segments based on the data range
-  const allMinutes = emotionalMap.map((item) => {
-    const [hours, minutes] = item.minute.split(":").map(Number);
-    return hours * 60 + minutes;
-  });
-  const minTime = Math.min(...allMinutes);
-  const maxTime = Math.max(...allMinutes);
-
-  // Create time segments every 5 minutes within the data range
-  const timeSegments: string[] = [];
-  for (
-    let min = Math.floor(minTime / 60) * 60;
-    min <= Math.ceil(maxTime / 60) * 60;
-    min += 5
-  ) {
-    const hours = Math.floor(min / 60);
-    const mins = min % 60;
-    timeSegments.push(
-      `${hours.toString().padStart(2, "0")}:${mins.toString().padStart(2, "0")}`
-    );
-  }
-
-  // Create a map of emotions with their data
-  const emotionData = new Map<string, number[]>();
-
-  // Initialize with zeros for all time segments
-  emotions.forEach((emotion: string) => {
-    emotionData.set(emotion, new Array(timeSegments.length).fill(0));
-  });
-
-  // Fill in the data from the emotional map
-  emotionalMap.forEach((item) => {
-    // Convert time to minutes since start (e.g., '00:18' -> 18)
-    const [hours, minutes] = item.minute.split(":").map(Number);
-    const totalMinutes = hours * 60 + minutes;
-
-    // Find which 10-minute segment this time falls into (0-6 segments for 60 minutes)
-    const timeIndex = Math.floor(totalMinutes / 10);
-
-    if (timeIndex >= 0 && timeIndex < 7) {
-      // Ensure it's within our 7 segments (0-6)
-      // Map similar emotions to our standard set
-      let emotion = item.emotion;
-      if (
-        emotion.toLowerCase().includes("happy") ||
-        emotion.toLowerCase().includes("positive")
-      ) {
-        emotion = "Happy";
-      } else if (
-        emotion.toLowerCase().includes("sad") ||
-        emotion.toLowerCase().includes("contemplation")
-      ) {
-        emotion = "Sad";
-      } else if (
-        emotion.toLowerCase().includes("confus") ||
-        emotion.toLowerCase().includes("surprise")
-      ) {
-        emotion = "Surprised";
-      } else if (
-        emotion.toLowerCase().includes("angry") ||
-        emotion.toLowerCase().includes("distress") ||
-        emotion.toLowerCase().includes("frustration")
-      ) {
-        emotion = "Angry";
-      }
-
-      const currentData = emotionData.get(emotion) || [];
-      // Only update if this intensity is higher than what's already there
-      if (Math.round(item.intensity * 100) > (currentData[timeIndex] || 0)) {
-        currentData[timeIndex] = Math.round(item.intensity * 100);
-        emotionData.set(emotion, currentData);
-      }
-    }
-  });
-
-  // Convert to the expected format
-  return Array.from(emotionData.entries()).map(([emotion, data], index) => {
-    // Ensure we have enough data points
-    const paddedData = Array(timeSegments.length)
-      .fill(0)
-      .map((_, i) => data[i] || 0);
-
-    return {
-      emotion,
-      data: paddedData,
-      color: getColorForEmotion(emotion, index),
-    };
-  });
-};
-
-// Get color for each emotion (using a light, pastel color scheme)
 const getColorForEmotion = (emotion: string, index: number) => {
-  // Map specific emotions to match the image colors exactly
   const emotionToColor: Record<string, string> = {
-    happy: "#FF4D6D", // Red/pink as shown in image
-    sad: "#4A9EFF", // Blue as shown in image
-    angry: "#00D084", // Green as shown in image
-    surprised: "#FFD93D", // Yellow as shown in image
-    fear: "#8B5CF6",
-    disgust: "#EC4899",
-    neutral: "#6B7280",
-    contempt: "#F97316",
-    "positive shift": "#FF4D6D",
-    "potential distress": "#00D084",
-    "confusion / surprise": "#FFD93D",
-    contemplation: "#4A9EFF",
+    happy: "#FF4D6D", 
+    sad: "#4A9EFF", 
+    angry: "#00D084", 
+    surprised: "#FFD93D",
   };
 
-  // Try to match the emotion name first, then fall back to index-based colors
   const lowerEmotion = emotion.toLowerCase();
   return (
     emotionToColor[lowerEmotion] ||
@@ -211,9 +77,7 @@ const getColorForEmotion = (emotion: string, index: number) => {
 };
 
 // Get bar color based on intensity
-const getBarColor = (intensity: number, index: number) => {
-  return getColorForEmotion("", index);
-};
+// Note: unused helper removed after refactor
 
 // Helper function to parse time string to minutes
 const parseTimeToMinutes = (timeStr: string): number => {
@@ -269,7 +133,7 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
   // Build chart data with all time points
   const chartData = timePoints.map((minutes) => {
     // Initialize with all emotions set to 0
-    const timeData: Record<string, any> = {
+    const timeData: { [key: string]: number | string } = {
       time: formatMinutesToTime(minutes),
       minutes,
     };
@@ -285,7 +149,7 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
       if (emotionData) {
         // If we have data for this emotion at this exact time, use it
         if (emotionData.has(minutes)) {
-          timeData[emotion] = emotionData.get(minutes);
+          timeData[emotion] = emotionData.get(minutes) ?? 0;
         }
         // Otherwise, find the closest previous data point
         else {
@@ -309,99 +173,25 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
 export function EmotionalPatternsChart({
   conversationId,
 }: EmotionalPatternsChartProps) {
-  const [isSummaryOpen, setIsSummaryOpen] = useState(false);
-  const [apiState, setApiState] = useState<ApiState<EmotionalPatternsData>>({
-    data: null,
-    status: "idle",
-    error: null,
-  });
+  const { data, isLoading, isError, error } =
+    useEmotionalPatterns(conversationId);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      if (!conversationId) return;
-
-      setApiState((prev) => ({ ...prev, status: "loading" }));
-
-      try {
-        const apiUrl =
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/9364d713-8c1f-40c1-a4f6-b337b627044b";
-        // console.log("Fetching emotional patterns from:", apiUrl)
-
-        const response = await fetch(apiUrl, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ conversationId }),
-        });
-
-        // console.log("Response status:", response.status, response.statusText)
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          console.error("Error response:", errorText);
-          throw new Error(
-            `HTTP error! status: ${response.status} - ${response.statusText}\n${errorText}`
-          );
-        }
-
-        const responseText = await response.text();
-        // console.log("Raw response:", responseText)
-
-        let data;
-        try {
-          data = responseText ? JSON.parse(responseText) : null;
-        } catch (error) {
-          console.error("Failed to parse JSON:", error);
-          throw new Error(
-            `Invalid JSON response: ${
-              error instanceof Error ? error.message : "Unknown error"
-            }`
-          );
-        }
-
-        if (!data) {
-          throw new Error("Empty response from server");
-        }
-
-        // console.log("Parsed emotional patterns data:", data)
-        setApiState({ data, status: "succeeded", error: null });
-      } catch (error) {
-        console.error("Error in fetchData:", error);
-        setApiState({
-          data: null,
-          status: "failed",
-          error:
-            error instanceof Error ? error.message : "Unknown error occurred",
-        });
-      }
-    };
-
-    fetchData();
-  }, [conversationId]);
-
-
-  
-  
-  if (apiState.status === "loading") {
+  if (isLoading) {
     return (
       <div className="text-center py-8">Loading emotional patterns data...</div>
     );
   }
 
-  if (apiState.status === "failed") {
+  if (isError) {
     return (
       <div className="text-center py-8 text-red-500">
-        Error loading emotional patterns: {apiState.error}
+        Error loading emotional patterns:{" "}
+        {String((error as Error)?.message ?? "Unknown error")}
       </div>
     );
   }
 
-  if (
-    !apiState.data ||
-    !apiState.data.emotionalMap ||
-    !Array.isArray(apiState.data.emotionalMap)
-  ) {
+  if (!data || !data.emotionalMap || !Array.isArray(data.emotionalMap)) {
     return (
       <div className="text-center py-8 text-yellow-500">
         No emotional data available for this session.
@@ -409,8 +199,8 @@ export function EmotionalPatternsChart({
     );
   }
 
-  const emotions = extractEmotions(apiState.data.emotionalMap);
-  const chartData = prepareChartData(apiState.data.emotionalMap);
+  const emotions = extractEmotions(data.emotionalMap);
+  const chartData = prepareChartData(data.emotionalMap);
 
   // If no emotions found after processing
   if (emotions.length === 0) {
@@ -424,65 +214,13 @@ export function EmotionalPatternsChart({
   return (
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/10 mb-6">
       <CardHeader>
-        <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-          <div>
-            <CardTitle className="text-lg md:text-xl text-white">
-              7.2 – Mapping Emotional Patterns Throughout a Session
-            </CardTitle>
-            <p className="text-sm text-gray-400">
-              Tracks emotional intensity and type over time to reveal recurring
-              patterns, escalation points, and moments of relief.
-            </p>
-          </div>
-          {/* Right Section (Filter + View More Info) */}
-          <div className="flex items-center gap-4">
-            <Dialog open={isSummaryOpen} onOpenChange={setIsSummaryOpen}>
-              <DialogTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="bg-white text-sm text-dark hover:text-gray-600 hover:bg-white"
-                  onClick={() => setIsSummaryOpen(true)}
-                >
-                  View Summary
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="bg-white/5 backdrop-blur-md border border-white/20 max-w-2xl max-h-[90vh] flex flex-col">
-                <DialogHeader>
-                  <DialogTitle className="text-white text-lg font-semibold">
-                    Session Summary
-                  </DialogTitle>
-                  <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-                    <X className="h-4 w-4 text-white" />
-                    <span className="sr-only">Close</span>
-                  </DialogClose>
-                </DialogHeader>
-
-                <div className="flex-1 overflow-y-auto px-1 py-2 -mx-2">
-                  <div className="px-3">
-                    {apiState.data?.summary ? (
-                      <div className="text-white/90 leading-relaxed whitespace-pre-line">
-                        {apiState.data.summary}
-                      </div>
-                    ) : (
-                      <p className="text-gray-400 italic">No summary available</p>
-                    )}
-                  </div>
-                </div>
-
-                <DialogFooter className="mt-4">
-                  <Button
-                    onClick={() => setIsSummaryOpen(false)}
-                    variant="outline"
-                    className="bg-white text-dark hover:bg-gray-100"
-                  >
-                    Close
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
-          </div>
-        </div>
+        <CardTitle className="text-lg md:text-xl text-white">
+          7.2 – Mapping Emotional Patterns Throughout a Session
+        </CardTitle>
+        <p className="text-sm text-gray-400">
+          Tracks emotional intensity and type over time to reveal recurring
+          patterns, escalation points, and moments of relief.
+        </p>
         <div className="flex flex-wrap gap-4 text-sm mt-4">
           {emotions.map((emotion, index) => (
             <div key={emotion} className="flex items-center gap-2">
@@ -520,7 +258,6 @@ export function EmotionalPatternsChart({
                 minTickGap={30}
                 interval="preserveStartEnd"
                 ticks={(() => {
-                  // Show approximately 6 ticks on the x-axis
                   const tickCount = Math.min(6, chartData.length);
                   const step = Math.max(
                     1,

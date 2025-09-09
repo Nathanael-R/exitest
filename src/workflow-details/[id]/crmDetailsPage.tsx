@@ -1,17 +1,12 @@
-import { ChevronRight, Settings, SlidersHorizontal } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/ui/observation/SessionDetailContent";
-import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
 import CrmDetailsContent from "@/components/ui/crm/CrmDetailsContent";
 import { ManageCrmContentModal } from "@/components/ui/crm/ManageCrmContentModal";
-import SaleObjectionDetailsContent from "@/components/ui/Sales&Objection/SaleObjectionDetailsContent";
-import { ManageSaleContentModal } from "@/components/ui/Sales&Objection/ManageSaleContentModal";
-import { TrainingAndLearningDetailsContent } from "@/components/ui/TrainingAndLearning/TrainingAndLearningDetailsContent";
+import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
-export default function TrainingAndLearningDetailsPage() {
-  const { trainingId } = useParams<{ trainingId: string }>();
+export default function CrmDetailsPage() {
+  const { crmId } = useParams<{ crmId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -45,15 +40,18 @@ export default function TrainingAndLearningDetailsPage() {
               Overview
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <Link to="/workflows/training-and-learning" className="hover:underline">
+            <Link to="/workflows/crm-integration" className="hover:underline">
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{trainingId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{crmId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold"> Sales & Objection Handling</h1>
+            <h1 className="text-3xl font-bold">
+              {" "}
+              CRM Integration & Qualification
+            </h1>
             <Button
               variant="ghost"
               size="icon"
@@ -65,13 +63,13 @@ export default function TrainingAndLearningDetailsPage() {
             </Button>
           </div>
 
-          <TrainingAndLearningDetailsContent
+          <CrmDetailsContent
             selectedSections={currentVisibleSections}
-            conversationId={trainingId}
+            conversationId={crmId}
           />
         </div>
       </div>
-      <ManageSaleContentModal
+      <ManageCrmContentModal
         isOpen={isManageModalOpen}
         onClose={() => setIsManageModalOpen(false)}
         currentSections={currentVisibleSections}

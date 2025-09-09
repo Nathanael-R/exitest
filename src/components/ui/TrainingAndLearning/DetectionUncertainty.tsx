@@ -1,96 +1,31 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
+import { useMemo } from "react";
 import {
-  RadarChart,
-  PolarGrid,
   PolarAngleAxis,
+  PolarGrid,
   PolarRadiusAxis,
   Radar,
+  RadarChart,
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+// Types are provided via fetcher module hook
 
-interface DetectionItem {
-  detection: string;
-  timestamp: string;
-  suggestion: string;
-  score: number;
-}
-
-interface ApiResponse {
-  _id: string;
-  conversationId: string;
-  output: DetectionItem[];
-}
+import { useDetectionUncertainty } from "@/data/hooks/useTraining";
+// (response type imported via hook if needed)
 
 export const DetectionUncertainty = ({
   conversationId,
 }: {
   conversationId: string;
 }) => {
-  const [data, setData] = useState<ApiResponse | null>(null);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  const { data, isLoading, isError, error } = useDetectionUncertainty(conversationId);
+  const output = useMemo(() => data?.output ?? [], [data]);
 
-  useEffect(() => {
-    const fetchData = async () => {
-      if (!conversationId) return;
-
-      setLoading(true);
-      setError(null);
-
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/8df97896-0b37-4a64-af3e-6dda97bfcd03",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const responseText = await response.text();
-        if (!responseText.trim()) {
-          throw new Error('Empty response received from server');
-        }
-
-        let result;
-        try {
-          result = JSON.parse(responseText);
-        } catch (parseError) {
-          console.error('Failed to parse JSON response:', responseText);
-          throw new Error('Invalid JSON response from server');
-        }
-
-        // Validate response structure
-        if (!result || !Array.isArray(result.output)) {
-          console.error('Invalid response structure:', result);
-          throw new Error('Invalid response format from server - expected output array');
-        }
-
-        setData(result);
-      } catch (err) {
-        console.error("Error fetching detection data:", err);
-        setError(
-          err instanceof Error ? err.message : "An unknown error occurred"
-        );
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [conversationId]);
-
-  if (loading) {
+  if (isLoading) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
         <CardContent className="flex items-center justify-center h-32">
@@ -102,17 +37,17 @@ export const DetectionUncertainty = ({
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-red-500/20 rounded-2xl p-6 mb-6">
         <CardContent className="text-red-400">
-          Error loading detection data: {error}
+          Error loading detection data: {String((error as Error)?.message || error)}
         </CardContent>
       </Card>
     );
   }
 
-  if (!data?.output?.length) {
+  if (!output.length) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
         <CardContent className="text-gray-400">
@@ -127,25 +62,31 @@ export const DetectionUncertainty = ({
     { emotion: 'Confidence', value: 25 },
   ];
 
-  // Custom tick formatter to add percentage sign
-  const renderPolarAngleAxisTick = ({ x, y, payload, cx, cy, ...rest }: any) => {
+  const renderPolarAngleAxisTick = (props: any) => {
+    const { x, y, payload, cx, cy, ...rest } = props;
+    // Ensure x, y, cx, cy are numbers
+    const xNum = typeof x === "number" ? x : 0;
+    const yNum = typeof y === "number" ? y : 0;
+    const cxNum = typeof cx === "number" ? cx : 0;
+    const cyNum = typeof cy === "number" ? cy : 0;
+
     return (
       <text
         {...rest}
-        x={x + (x - cx) / 10}
-        y={y + (y - cy) / 10}
+        x={xNum + (xNum - cxNum) / 10}
+        y={yNum + (yNum - cyNum) / 10}
         fill="#9CA3AF"
         textAnchor="middle"
         fontSize={10}
         className="text-xs"
       >
-        {payload.value}
+        {payload?.value}
       </text>
     );
   };
 
   // Custom radial axis tick with percentage
-  const renderPolarRadiusAxisTick = (props: any) => {
+  const renderPolarRadiusAxisTick = (props: { x: number; y: number; payload: { value: number }; cx: number; cy: number }) => {
     const { x, y, payload, cx, cy, ...rest } = props;
     
     return (
@@ -164,20 +105,20 @@ export const DetectionUncertainty = ({
   };
 
   // Custom tooltip
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload }: { active?: boolean; payload?: { value?: number; payload?: { emotion: string } }[] }) => {
     if (!active || !payload || !payload.length) return null;
 
+    const first = payload[0];
     return (
       <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
-        <p className="font-medium">{payload[0].payload.emotion}</p>
-        <p>{`${payload[0].value}%`}</p>
+        <p className="font-medium">{first?.payload?.emotion ?? '—'}</p>
+        <p>{first?.value != null ? `${first.value}%` : '—'}</p>
       </div>
     );
   };
 
   return (
     <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 mb-6">
-      {/* Detection Table - Full width on mobile, 8/12 on larger screens */}
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden lg:col-span-8">
         <CardHeader className="p-4 sm:p-6">
           <CardTitle className="text-white text-lg sm:text-xl">
@@ -186,58 +127,33 @@ export const DetectionUncertainty = ({
         </CardHeader>
         <CardContent className="p-0">
           <div className="overflow-x-auto">
-            {/* Desktop Table */}
-            <div className="hidden sm:block  h-[300px] md:h-[300px] lg:h-[350px] xl:h-[300px]">
-              <div className="h-full overflow-y-auto overflow-x-auto pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-                <table className="w-full">
-                  <thead>
-                    <tr className="border-b border-white/5">
-                      <th className="text-left py-3 px-4 text-gray-300 font-medium text-xs sm:text-sm">
-                        Timestamp
-                      </th>
-                      <th className="text-left py-3 px-4 text-gray-300 font-medium text-xs sm:text-sm">
-                        Score
-                      </th>
-                      <th className="text-left py-3 px-4 text-gray-300 font-medium text-xs sm:text-sm">
-                        Detection
-                      </th>
-                      <th className="text-left py-3 px-4 text-gray-300 font-medium text-xs sm:text-sm">
-                        Suggestion
-                      </th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {data.output.map((item, index) => (
-                      <tr
-                        key={index}
-                        className="border-b border-white/5 hover:bg-white/5 transition-colors"
-                      >
-                        <td className="py-3 px-4 text-gray-300 text-xs sm:text-sm">
-                          {item.timestamp}
-                        </td>
-                        <td className="py-3 px-4 text-white text-xs sm:text-sm">
-                          <span className="py-3 px-4 text-white text-xs sm:text-sm">
-                            {item.score}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4">
-                          <span className="py-3 px-4 text-gray-300 text-xs sm:text-sm">
-                            {item.detection}
-                          </span>
-                        </td>
-                        <td className="py-3 px-4 text-gray-300 text-xs sm:text-sm">
-                          {item.suggestion}
-                        </td>
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+            <div className="hidden sm:block  h-[300px]  p-4">
+              {(() => {
+                const columns: InfoTableColumn<{
+                  timestamp: string;
+                  score: number;
+                  detection: string;
+                  suggestion: string;
+                }, "timestamp" | "score" | "detection" | "suggestion">[] = [
+                  { header: "Timestamp", accessor: "timestamp" },
+                  { header: "Score", accessor: "score" },
+                  { header: "Detection", accessor: "detection" },
+                  { header: "Suggestion", accessor: "suggestion" },
+                ];
+
+                const rows = output.map((item) => ({
+                  timestamp: item.timestamp,
+                  score: item.score,
+                  detection: item.detection,
+                  suggestion: item.suggestion,
+                }));
+
+                return <InfoTable columns={columns} data={rows} className="bg-white/5 h-full" />;
+              })()}
             </div>
 
-            {/* Mobile Cards */}
             <div className="sm:hidden space-y-3 p-4">
-              {data.output.map((item, index) => (
+              {output.map((item, index) => (
                 <div
                   key={index}
                   className="bg-white/5 rounded-lg p-4 border border-white/10"

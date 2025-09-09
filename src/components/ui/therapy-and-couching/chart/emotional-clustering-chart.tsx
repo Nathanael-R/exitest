@@ -60,7 +60,6 @@ export function EmotionalClusteringChart({
   clusterData = defaultData,
 }: EmotionalClusteringChartProps) {
   const data = clusterData?.topicClusters || [];
-  const recommendation = clusterData?.recommendation || "";
 
   const sortedData = [...data]
     .sort((a, b) => b.avgIntensity - a.avgIntensity)
@@ -120,11 +119,6 @@ export function EmotionalClusteringChart({
               align="left"
               verticalAlign="bottom"
               iconType="circle"
-              payload={Object.keys(emotionColors).map((emotion) => ({
-                value: emotion.charAt(0).toUpperCase() + emotion.slice(1), // Capitalized
-                type: "circle",
-                color: emotionColors[emotion],
-              }))}
               wrapperStyle={{
                 paddingLeft: "10px",
                 color: "#FFFFFF",

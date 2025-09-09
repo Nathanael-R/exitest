@@ -1,14 +1,12 @@
-import { ChevronRight, Settings, SlidersHorizontal } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import StrategicDecisionDashboard from "@/components/strategic-decision/strategic-decision-page";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/ui/observation/SessionDetailContent";
-import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
-import CrmDetailsContent from "@/components/ui/crm/CrmDetailsContent";
-import { ManageCrmContentModal } from "@/components/ui/crm/ManageCrmContentModal";
+import { ManageTherapySectionModal } from "@/components/ui/therapy-and-couching/manageTherapySectionModal";
+import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
-export default function CrmDetailsPage() {
-  const { crmId } = useParams<{ crmId: string }>();
+export default function StrategicDecisionsDetails() {
+  const { therapyId } = useParams<{ therapyId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -31,10 +29,8 @@ export default function CrmDetailsPage() {
 
   return (
     <div
-      className="relative w-full min-h-scree bg-cover bg-center  bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
+      className="relative w-full min-h-screen bg-[url(/bg.png)] bg-black/80 bg-blend-overlay bg-cover bg-center bg-no-repeat"
     >
-      <div className="absolute inset-0 w-full h-full bg-linear-to-b from-transparent  via-black/60 to-black/90 z-0 pointer-events-none" />
       <div className="relative z-10">
         <div className="p-6 md:p-10">
           <header className="flex items-center space-x-2 text-sm text-gray-400 mb-6">
@@ -42,18 +38,18 @@ export default function CrmDetailsPage() {
               Overview
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <Link to="/workflows/crm-integration" className="hover:underline">
+            <Link
+              to="/workflows/therapy-and-couching"
+              className="hover:underline"
+            >
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{crmId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{therapyId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold">
-              {" "}
-              CRM Integration & Qualification
-            </h1>
+            <h1 className="text-3xl font-bold">Strategic Decision Support</h1>
             <Button
               variant="ghost"
               size="icon"
@@ -64,14 +60,11 @@ export default function CrmDetailsPage() {
               <span className="sr-only">Manage Sections</span>
             </Button>
           </div>
-
-          <CrmDetailsContent
-            selectedSections={currentVisibleSections}
-            conversationId={crmId}
-          />
+            <StrategicDecisionDashboard conversationId={therapyId} selectedSections={currentVisibleSections}/>
+        
         </div>
       </div>
-      <ManageCrmContentModal
+      <ManageTherapySectionModal
         isOpen={isManageModalOpen}
         onClose={() => setIsManageModalOpen(false)}
         currentSections={currentVisibleSections}

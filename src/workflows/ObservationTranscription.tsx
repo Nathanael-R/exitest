@@ -11,7 +11,7 @@ import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { SectionSelectionModal as SectionModal } from "@/components/ui/observation/SectionSelectionModal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -30,7 +30,7 @@ import {
   isAfter,
   isBefore,
   parse,
-  parseISO
+  parseISO,
 } from "date-fns";
 import {
   ArrowRight,
@@ -42,7 +42,7 @@ import {
   ChevronsRight,
   Filter,
   Home,
-  X
+  X,
 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import { DateRangePicker } from "react-date-range";
@@ -538,7 +538,7 @@ export default function DashboardPage() {
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            Conversation Analysis and Summary 
+            Obeservation and Transcription
           </CardTitle>
 
           <div className="flex items-center space-x-3">
@@ -1245,12 +1245,11 @@ export default function DashboardPage() {
 
           {/* Modal */}
           {selectedSessionIdForModal && (
-             <SectionModal
-             isOpen={isModalOpen}
-             onClose={() => setIsModalOpen(false)}
-             sessionId={selectedSessionIdForModal}
-             sessionData={selectedSession}
-           />
+            <SectionModal
+              isOpen={isModalOpen}
+              onClose={() => setIsModalOpen(false)}
+              sessionId={selectedSessionIdForModal}
+            />
           )}
         </div>
       </div>

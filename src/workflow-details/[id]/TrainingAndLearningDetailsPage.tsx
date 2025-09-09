@@ -1,14 +1,12 @@
-import { ChevronRight, Settings, SlidersHorizontal } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/ui/observation/SessionDetailContent";
-import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
-import TherapyDetailContent from "@/components/ui/therapy-and-couching/TherapyDetailsContent";
-import { ManageTherapySectionModal } from "@/components/ui/therapy-and-couching/manageTherapySectionModal";
+import { ManageSaleContentModal } from "@/components/ui/Sales&Objection/ManageSaleContentModal";
+import { TrainingAndLearningDetailsContent } from "@/components/ui/TrainingAndLearning/TrainingAndLearningDetailsContent";
+import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
-export default function TherapyDetailPage() {
-  const { therapyId } = useParams<{ therapyId: string }>();
+export default function TrainingAndLearningDetailsPage() {
+  const { trainingId } = useParams<{ trainingId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -42,18 +40,15 @@ export default function TherapyDetailPage() {
               Overview
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <Link
-              to="/workflows/therapy-and-couching"
-              className="hover:underline"
-            >
+            <Link to="/workflows/training-and-learning" className="hover:underline">
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{therapyId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{trainingId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold">Therapy, Coaching & Mental Processes</h1>
+            <h1 className="text-3xl font-bold"> Intelligent Feedback & Session Optimization </h1>
             <Button
               variant="ghost"
               size="icon"
@@ -65,13 +60,13 @@ export default function TherapyDetailPage() {
             </Button>
           </div>
 
-          <TherapyDetailContent
-          // selectedSections={currentVisibleSections}
-            conversationId={therapyId}
+          <TrainingAndLearningDetailsContent
+            selectedSections={currentVisibleSections}
+            conversationId={trainingId}
           />
         </div>
       </div>
-      <ManageTherapySectionModal
+      <ManageSaleContentModal
         isOpen={isManageModalOpen}
         onClose={() => setIsManageModalOpen(false)}
         currentSections={currentVisibleSections}
