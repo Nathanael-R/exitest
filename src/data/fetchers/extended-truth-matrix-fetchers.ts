@@ -14,18 +14,18 @@ export interface DeceptionProbabilityData {
   analysis: Analysis[];
 }
 
-interface StressAnalysis {
+interface StressAnalysisItem {
   timestamp: string;
   speech: string;
-  intensity: string;
-  type: string;
   facial_expression: string;
   body_language: string;
+  type: string; // e.g. "Mismatch"
+  intensity: string; // e.g. "93% Confidence"
 }
 export interface StressAnalysisData {
   conversation_id: string;
-  analysis_type: string;
-  analysis: StressAnalysis[];
+  analysis_type: string; // e.g. "Stress or Confidence Detection Table"
+  analysis: StressAnalysisItem[];
 }
 
 interface HiddenEmotions {
@@ -59,10 +59,15 @@ export const fetchDeceptionProbability = async (
     );
   }
   const data = await res.json();
-  console.log("Deception Probability Data:", data);
+  console.log("Deception Probability Data (raw):", data);
   if (!data)
     throw new Error("Empty response from deception probability endpoint");
-  return data as DeceptionProbabilityData;
+  const normalized: DeceptionProbabilityData[] = Array.isArray(data)
+    ? data
+    : [data];
+  if (normalized.length === 0)
+    throw new Error("Deception probability: normalized array empty");
+  return normalized[0];
 };
 export const fetchHiddenEmotions = async (
   conversationId: string,
@@ -81,9 +86,12 @@ export const fetchHiddenEmotions = async (
     );
   }
   const data = await res.json();
-  console.log("Hidden Emotions Data:", data);
+  console.log("Hidden Emotions Data (raw):", data);
   if (!data) throw new Error("Empty response from hidden emotions endpoint");
-  return data as HiddenEmotionsData;
+  const normalized: HiddenEmotionsData[] = Array.isArray(data) ? data : [data];
+  if (!normalized.length)
+    throw new Error("Hidden emotions: normalized array empty");
+  return normalized[0];
 };
 export const fetchStressDynamics = async (
   conversationId: string,
@@ -102,7 +110,11 @@ export const fetchStressDynamics = async (
     );
   }
   const data = await res.json();
-  console.log("Stress Analysis Data:", data);
+  console.log("Stress Analysis Data (raw):", data);
   if (!data) throw new Error("Empty response from Stress analysis endpoint");
-  return data as StressAnalysisData;
+  const normalized: StressAnalysisData[] = Array.isArray(data) ? data : [data];
+  if (normalized.length === 0) {
+    throw new Error("Stress analysis: normalized array empty");
+  }
+  return normalized[0];
 };

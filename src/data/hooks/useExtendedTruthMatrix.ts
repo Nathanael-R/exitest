@@ -3,10 +3,13 @@ import {
   fetchDeceptionProbability,
   fetchHiddenEmotions,
   fetchStressDynamics,
+  type StressAnalysisData,
+  type DeceptionProbabilityData,
+  type HiddenEmotionsData,
 } from "../fetchers/extended-truth-matrix-fetchers";
 
 export const useDeceptionProbability = (conversationId: string) => {
-  return useQuery({
+  return useQuery<DeceptionProbabilityData>({
     queryKey: ["deception-probability", conversationId],
     queryFn: () => fetchDeceptionProbability(conversationId),
     staleTime: 5 * 60 * 1000,
@@ -15,7 +18,7 @@ export const useDeceptionProbability = (conversationId: string) => {
 };
 
 export const useHiddenEmotions = (conversationId: string) => {
-  return useQuery({
+  return useQuery<HiddenEmotionsData>({
     queryKey: ["hidden-emotions", conversationId],
     queryFn: () => fetchHiddenEmotions(conversationId),
     staleTime: 5 * 60 * 1000,
@@ -24,7 +27,7 @@ export const useHiddenEmotions = (conversationId: string) => {
 };
 
 export const useStressAnalysis = (conversationId: string) => {
-  return useQuery({
+  return useQuery<StressAnalysisData>({
     queryKey: ["stress-analysis", conversationId],
     queryFn: () => fetchStressDynamics(conversationId),
     staleTime: 5 * 60 * 1000,

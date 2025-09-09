@@ -4,25 +4,15 @@ import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
-import { useMemo } from "react";
-import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
 
-export interface HiddenEmotionRow extends Record<string, unknown> {
+type HiddenEmotionRow = {
   type: string;
   timestamp: string;
   speech: string;
-  facialExpression: string;
-  bodyLanguage: string;
+  facial_expression: string;
+  body_language: string;
   leakage: string;
-}
+};
 
 export interface HiddenEmotionsProps {
   rows?: HiddenEmotionRow[];
@@ -39,7 +29,6 @@ export interface HiddenEmotionsProps {
 
 export function HiddenEmotions({
   leakageValue = 50,
-  radarSuppression,
   conversationId,
   className,
 }: HiddenEmotionsProps) {
@@ -52,11 +41,8 @@ export function HiddenEmotions({
     return <div>Error loading deception probability data</div>;
   }
 
-  if (!data) {
-    return null;
-  }
-  const results = data[0]?.analysis ?? [];
-  const columns: InfoTableColumn[] = [
+  const results = data?.analysis ?? [];
+  const columns: InfoTableColumn<HiddenEmotionRow>[] = [
     {
       header: "Type",
       accessor: "type",
@@ -99,43 +85,43 @@ export function HiddenEmotions({
   ];
 
   // Radar suppression data.
-  const radarData = useMemo(() => {
-    const src = radarSuppression || {
-      suppressedFear: 71,
-      suppressedAnger: 65,
-      suppressedJoy: 5,
-      suppressedFrustration: 50,
-    };
-    return [
-      { metric: "Suppressed Fear", value: src.suppressedFear },
-      { metric: "Suppressed Anger", value: src.suppressedAnger },
-      { metric: "Suppressed Joy", value: src.suppressedJoy },
-      {
-        metric: "Suppressed Frustration",
-        value: src.suppressedFrustration ?? 0,
-      },
-    ];
-  }, [radarSuppression]);
+//   const radarData = useMemo(() => {
+//     const src = radarSuppression || {
+//       suppressedFear: 71,
+//       suppressedAnger: 65,
+//       suppressedJoy: 5,
+//       suppressedFrustration: 50,
+//     };
+//     return [
+//       { metric: "Suppressed Fear", value: src.suppressedFear },
+//       { metric: "Suppressed Anger", value: src.suppressedAnger },
+//       { metric: "Suppressed Joy", value: src.suppressedJoy },
+//       {
+//         metric: "Suppressed Frustration",
+//         value: src.suppressedFrustration ?? 0,
+//       },
+//     ];
+//   }, [radarSuppression]);
 
-  type RadarTooltipPayload = Array<{
-    payload: { metric: string };
-    value: number;
-  }>;
-  const RadarTooltip = ({
-    active,
-    payload,
-  }: {
-    active?: boolean;
-    payload?: RadarTooltipPayload;
-  }) => {
-    if (!active || !payload || !payload.length) return null;
-    return (
-      <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
-        <p className="font-medium">{payload[0].payload.metric}</p>
-        <p>{payload[0].value}%</p>
-      </div>
-    );
-  };
+//   type RadarTooltipPayload = Array<{
+//     payload: { metric: string };
+//     value: number;
+//   }>;
+//   const RadarTooltip = ({
+//     active,
+//     payload,
+//   }: {
+//     active?: boolean;
+//     payload?: RadarTooltipPayload;
+//   }) => {
+//     if (!active || !payload || !payload.length) return null;
+//     return (
+//       <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
+//         <p className="font-medium">{payload[0].payload.metric}</p>
+//         <p>{payload[0].value}%</p>
+//       </div>
+//     );
+//   };
 
   return (
     <div className={`space-y-6 ${className}`}>
@@ -156,7 +142,7 @@ export function HiddenEmotions({
               Failed to load hidden-emotions — showing sample rows
             </div>
           ) : null}
-          <InfoTable columns={columns} data={results} />
+          <InfoTable<HiddenEmotionRow> columns={columns} data={results as HiddenEmotionRow[]} />
         </CardContent>
       </Card>
 
@@ -206,7 +192,7 @@ export function HiddenEmotions({
                   intensity.
                 </p>
               </div>
-              <div className="w-full h-72">
+              {/* <div className="w-full h-72">
                 <ResponsiveContainer width="100%" height="100%">
                   <RadarChart data={radarData} outerRadius="80%">
                     <PolarGrid stroke="#374151" gridType="circle" />
@@ -236,7 +222,7 @@ export function HiddenEmotions({
                     <Tooltip content={<RadarTooltip />} />
                   </RadarChart>
                 </ResponsiveContainer>
-              </div>
+              </div> */}
             </div>
           </CardContent>
         </Card>

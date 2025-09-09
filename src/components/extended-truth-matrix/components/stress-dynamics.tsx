@@ -2,14 +2,14 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useStressAnalysis } from "@/data/hooks/useExtendedTruthMatrix";
 
-interface StressConfidenceRow extends Record<string, unknown> {
+type StressConfidenceRow = {
   type: string;
   timestamp: string;
   speech: string;
   facial_expression: string;
   body_language: string;
   intensity: string;
-}
+};
 
 export interface StressConfidenceDetectionProps {
   rows?: StressConfidenceRow[];
@@ -21,7 +21,7 @@ export function StressConfidenceDetection({
   conversationId,
 }: StressConfidenceDetectionProps) {
   const { data, isLoading, isError } = useStressAnalysis(conversationId);
-  const columns: InfoTableColumn[] = [
+  const columns: InfoTableColumn<StressConfidenceRow>[] = [
     {
       header: "Type",
       accessor: "type",
@@ -79,7 +79,7 @@ export function StressConfidenceDetection({
   if (!data) {
     return null;
   }
-  const results = data[0]?.analysis ?? [];
+  const results = (data.analysis ?? []) as StressConfidenceRow[];
 
   return (
     <div className="space-y-6">
@@ -93,7 +93,7 @@ export function StressConfidenceDetection({
           </p>
         </CardHeader>
         <CardContent className="pt-0">
-          <InfoTable columns={columns} data={results} />
+          <InfoTable<StressConfidenceRow> columns={columns} data={results} />
         </CardContent>
       </Card>
 

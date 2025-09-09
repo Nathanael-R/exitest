@@ -1,11 +1,20 @@
 import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { InfoTableColumn } from "@/components/ui/info-table";
+type DeceptionRow = {
+  timestamp: string;
+  speech: string;
+  intent: string;
+  intent_conf: number;
+  type: string;
+  risk: string;
+  facial_expression: string;
+  body_language: string;
+};
 import { useDeceptionProbability } from "@/data/hooks/useExtendedTruthMatrix";
 
 function DeceptionProbability({ conversationId }: { conversationId: string }) {
-
-  const columns: InfoTableColumn[] = [
+  const columns: InfoTableColumn<DeceptionRow>[] = [
     {
       header: "Type",
       accessor: "type",
@@ -47,10 +56,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
   if (isError) {
     return <div>Error loading deception probability data</div>;
   }
-  if (!data) {
-    return null
-  }
-  const results = data[0]?.analysis ?? [];
+
   return (
     <div className="space-y-6">
       <Card className="mt-4 bg-transparent border border-gray-700/40">
@@ -63,9 +69,14 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
           </p>
         </CardHeader>
         <CardContent className="pt-0">
-          <InfoTable columns={columns} data={results} />
-          {!results.length && (
-            <p className="text-xs text-gray-400 mt-2">No deception events found.</p>
+          <InfoTable<DeceptionRow>
+            columns={columns}
+            data={(data?.analysis ?? []) as DeceptionRow[]}
+          />
+          {!data?.analysis?.length && (
+            <p className="text-xs text-gray-400 mt-2">
+              No deception events found.
+            </p>
           )}
         </CardContent>
       </Card>
