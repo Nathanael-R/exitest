@@ -15,7 +15,6 @@ import {
 // Types are provided via fetcher module hook
 
 import { useDetectionUncertainty } from "@/data/hooks/useTraining";
-import { TickItemTextProps } from "recharts/types/polar/PolarAngleAxis";
 // (response type imported via hook if needed)
 
 export const DetectionUncertainty = ({
@@ -63,7 +62,7 @@ export const DetectionUncertainty = ({
     { emotion: 'Confidence', value: 25 },
   ];
 
-  const renderPolarAngleAxisTick = (props: TickItemTextProps) => {
+  const renderPolarAngleAxisTick = (props: any) => {
     const { x, y, payload, cx, cy, ...rest } = props;
     // Ensure x, y, cx, cy are numbers
     const xNum = typeof x === "number" ? x : 0;
