@@ -1,4 +1,3 @@
-import { ArrowRight } from "lucide-react";
 import { useEffect } from "react";
 
 export interface ObjectionAnalysisData {
@@ -74,17 +73,20 @@ export function ObjectionAnalysis({
           <table className="w-full">
             <thead>
               <tr className="border-b border-white/10">
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-20">
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
                   Agreement
                 </th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-20">
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
                   Confidence
                 </th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-1/2">
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
                   Reason
                 </th>
-                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300 w-1/4">
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
                   Follow Up
+                </th>
+                <th className="text-left py-3 px-4 text-sm font-medium text-gray-300">
+                  Action
                 </th>
               </tr>
             </thead>
