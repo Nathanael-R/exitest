@@ -63,18 +63,18 @@ export function VideoComp({ conversationId }: VideoCompProps) {
     };
   }, [isVideoMounted, selected?.url]);
 
-//   // Update source when selected changes
-//   useEffect(() => {
-//     if (!selected?.url || !playerRef.current) return;
-//     const player = playerRef.current;
-//     if (!player.isDisposed()) {
-//       setLoadingVideo(true);
-//       player.src({ src: selected.url, type: "video/mp4" });
-//       player.load();
-//       player.play()?.catch(() => {
-//       });
-//     }
-//   }, [selected?.url]);
+  // Update source when selected changes
+  useEffect(() => {
+    if (!selected?.url || !playerRef.current) return;
+    const player = playerRef.current;
+    if (!player.isDisposed()) {
+      setLoadingVideo(true);
+      player.src({ src: selected.url, type: "video/mp4" });
+      player.load();
+      player.play()?.catch(() => {
+      });
+    }
+  }, [selected?.url]);
 
   return (
     <div className="md:p-6 p-2 bg-white/10 border border-white/20 rounded-2xl">

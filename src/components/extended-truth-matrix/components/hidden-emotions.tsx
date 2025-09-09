@@ -1,10 +1,15 @@
-"use client";
-
 import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
 import { VisualFrames } from "./visual-frames";
+import {
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
 
 type HiddenEmotionRow = {
   type: string;
@@ -96,44 +101,41 @@ export function HiddenEmotions({
     },
   ];
 
-//   const radarData = useMemo(() => {
-//     const src = radarSuppression || {
-//       suppressedFear: 71,
-//       suppressedAnger: 65,
-//       suppressedJoy: 5,
-//       suppressedFrustration: 50,
-//     };
-//     return [
-//       { metric: "Suppressed Fear", value: src.suppressedFear },
-//       { metric: "Suppressed Anger", value: src.suppressedAnger },
-//       { metric: "Suppressed Joy", value: src.suppressedJoy },
-//       {
-//         metric: "Suppressed Frustration",
-//         value: src.suppressedFrustration ?? 0,
-//       },
-//     ];
-//   }, [radarSuppression]);
+  function processEmotionData() {
+    const emotions: { [key: string]: number[] } = { joy: [], anger: [], fear: [] };
 
-//   type RadarTooltipPayload = Array<{
-//     payload: { metric: string };
-//     value: number;
-//   }>;
-//   const RadarTooltip = ({
-//     active,
-//     payload,
-//   }: {
-//     active?: boolean;
-//     payload?: RadarTooltipPayload;
-//   }) => {
-//     if (!active || !payload || !payload.length) return null;
-//     return (
-//       <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
-//         <p className="font-medium">{payload[0].payload.metric}</p>
-//         <p>{payload[0].value}%</p>
-//       </div>
-//     );
-//   };
+    data?.analysis.forEach((item) => {
+      const match = item.leakage.match(/(\d+)% suppressed (\w+)/);
+      if (match) {
+        const percentage = Number.parseInt(match[1]);
+        const emotion = match[2].toLowerCase();
+        if (emotions[emotion]) {
+          emotions[emotion].push(percentage);
+        }
+      }
+    });
 
+    const averages = Object.entries(emotions).map(([emotion, values]) => ({
+      emotion: `Suppressed ${
+        emotion.charAt(0).toUpperCase() + emotion.slice(1)
+      }`,
+      value:
+        values.length > 0
+          ? Math.round(values.reduce((a, b) => a + b, 0) / values.length)
+          : 0,
+    }));
+
+    return averages;
+  }
+
+  const chartData = processEmotionData();
+
+  const chartConfig = {
+    value: {
+      label: "Suppressed Emotion %",
+      color: "var(--chart-6)",
+    },
+  } satisfies ChartConfig;
   return (
     <div className={`space-y-6 ${className}`}>
       <Card className="bg-transparent border border-gray-700/40">
@@ -171,7 +173,7 @@ export function HiddenEmotions({
             </p>
           </CardHeader>
           <CardContent>
-			<VisualFrames conversationId={conversationId} />
+            <VisualFrames conversationId={conversationId} />
           </CardContent>
         </Card>
 
@@ -190,37 +192,33 @@ export function HiddenEmotions({
                   intensity.
                 </p>
               </div>
-              <div className="w-full h-72">
-                {/* <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart data={radarData} outerRadius="80%">
-                    <PolarGrid stroke="#374151" gridType="circle" />
-                    <PolarAngleAxis
-                      dataKey="metric"
-                      tick={{ fill: "#9CA3AF", fontSize: 11 }}
-                    />
-                    <PolarRadiusAxis
-                      domain={[0, 100]}
-                      tick={false}
-                      axisLine={{ stroke: "#374151" }}
-                    />
-                    <Radar
-                      dataKey="value"
-                      name="Suppression"
-                      stroke="#f59e0b"
-                      fill="#f59e0b"
-                      fillOpacity={0.25}
-                      strokeWidth={2}
-                      dot={{
-                        fill: "#f59e0b",
-                        r: 4,
-                        stroke: "#fff",
-                        strokeWidth: 1,
-                      }}
-                    />
-					<Tooltip content={<RadarTooltip />} />
-                  </RadarChart>
-                </ResponsiveContainer> */}
-              </div>
+              <ChartContainer
+                config={chartConfig}
+                className="mx-auto aspect-square max-h-[350px] w-full"
+              >
+                <RadarChart
+                  data={chartData}
+                  margin={{ top: 20, right: 80, bottom: 20, left: 80 }}
+                >
+                  <ChartTooltip
+                    cursor={false}
+                    content={<ChartTooltipContent hideLabel />}
+                  />
+                  <PolarGrid gridType="circle" />
+                  <PolarAngleAxis dataKey="emotion" tick={{ fontSize: 12 }} />
+                  <Radar
+                    dataKey="value"
+                    fill="#C47D3F"
+                    fillOpacity={0.6}
+					stroke="#C47D3F"
+					strokeWidth={3}
+                    dot={{
+                      r: 3,
+                      fillOpacity: 1,
+                    }}
+                  />
+                </RadarChart>
+              </ChartContainer>
             </div>
           </CardContent>
         </Card>

@@ -1,6 +1,5 @@
-import React, { useEffect, useRef, useState } from "react";
 import { useFrames } from "@/data/hooks/useFrames";
-import FaceLandmarkerComponent from "@/components/face-detector";
+import { useEffect, useRef, useState } from "react";
 
 interface VisualFrameProps {
   conversationId?: string;
@@ -58,10 +57,10 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
           alt={`Analysis snapshot ${selectedImageIndex + 1}`}
           className="w-full h-[400px] object-contain mx-auto"
         />
-        <FaceLandmarkerComponent />
+        {/* <FaceLandmarkerComponent imageUrl={selectedFrame.image} /> */}
       </div>
 
-      <div className="flex overflow-x-auto pb-3 space-x-2 pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex overflow-x-auto pb-3 space-x-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {frames.map((frame, index) => (
           <button
             key={frame._id}
