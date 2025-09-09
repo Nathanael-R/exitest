@@ -1,4 +1,5 @@
 import { ArrowRight } from "lucide-react";
+import { useEffect } from "react";
 
 export interface ObjectionAnalysisData {
   _id: string;
@@ -20,6 +21,9 @@ export function ObjectionAnalysis({
   loading,
   error,
 }: ObjectionAnalysisProps) {
+  useEffect(() => {
+    console.log("ObjectionAnalysis data:", data);
+  }, []);
   if (loading) {
     return (
       <div className="rounded-lg p-6">

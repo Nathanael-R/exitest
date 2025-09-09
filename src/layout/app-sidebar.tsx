@@ -2,9 +2,11 @@
 
 
 import {
+  BarChart3,
   Eye,
   GraduationCap,
   Handshake,
+  HeartHandshake,
   LayoutDashboard,
   LogOut,
   MessageSquareText,
@@ -59,16 +61,16 @@ const navItems = [
     url: "/workflows/strategic-decision",
     icon: ShieldCheck, // security/decision
   },
-  // {
-  //   title: "UX & Product Feedback",
-  //   url: "/workflows/ux-product-feedback",
-  //   icon: BarChart3, // feedback/data
-  // },
-  // {
-  //   title: "Therapy & Coaching",
-  //   url: "/workflows/therapy-and-coaching",
-  //   icon: HeartHandshake,
-  // },
+  {
+    title: "UX & Product Feedback",
+    url: "/workflows/ux-product-feedback",
+    icon: BarChart3, // feedback/data
+  },
+  {
+    title: "Therapy & Coaching",
+    url: "/workflows/therapy-and-coaching",
+    icon: HeartHandshake,
+  },
   {
     title: "Training & Learning",
     url: "/workflows/training-and-learning",

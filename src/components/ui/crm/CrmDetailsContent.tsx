@@ -1,52 +1,17 @@
 "use client";
 
-import { useState, useEffect, useMemo } from "react";
-import { Settings } from "lucide-react";
-import { Button } from "@/components/ui/button";
+// React imports (none currently needed beyond component itself)
+// Removed unused Settings and Button imports
 import { AutomationTrigger } from "./automation-trigger";
 import { FollowUpTable } from "./follow-up-table";
-import { LeadScoringBarChart } from "./lead-scoring-bar-chart";
+// Removed unused LeadScoringBarChart import
 import { PersonaRadarChart } from "./persona-radar-chart";
 import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
-
-type LoadingState = "idle" | "loading" | "succeeded" | "failed";
+import { useCrmTags, useCrmAutomation } from '@/data/hooks/useCrm';
 
 interface CrmDetailContentProps {
   selectedSections: string[];
   conversationId?: string;
-}
-
-interface ApiState<T> {
-  data: T;
-  status: LoadingState;
-  error: string | null;
-}
-
-interface AutomationData {
-  conversationId: string;
-  output: {
-    triggeredActions: Array<{
-      type: string;
-      template: string;
-      agent: string;
-      note: string;
-    }>;
-    contactUpdated: boolean;
-    automationsStarted: string[];
-  };
-  _id: string;
-  id: string;
-}
-
-interface FollowUpData {
-  _id: string;
-  conversationId: string;
-  output: {
-    contactStatus: string;
-    pipelineStage: string;
-    reason: string;
-    triggeredAutomation: string;
-  };
 }
 
 const LoadingIndicator = () => (
@@ -65,213 +30,15 @@ export default function CrmDetailsContent({
   selectedSections = [],
   conversationId,
 }: CrmDetailContentProps) {
-  const [automationData, setAutomationData] = useState<
-    ApiState<AutomationData | null>
-  >({
-    data: null,
-    status: "idle",
-    error: null,
-  });
+  // React Query hooks
+  const sectionTagsEnabled = selectedSections.includes("3.2");
+  const sectionAutomationEnabled = selectedSections.includes("3.5");
 
-  interface TagResponse {
-    _id: string;
-    conversationId: string;
-    tags: string[];
-    notes: string;
-  }
-
-  const [tagData, setTagData] = useState<
-    ApiState<{ tags: string[]; notes: string }>
-  >({
-    data: { tags: [], notes: "" },
-    status: "idle",
-    error: null,
-  });
-
-  // Simulate other data loading
-  useEffect(() => {
-    if (!conversationId) return;
-
-    setTagData((prev) => ({ ...prev, status: "loading" }));
-
-    // Fetch tag data
-    const fetchTagData = async () => {
-      if (!conversationId || !selectedSections.includes("3.2")) return;
-
-      setTagData((prev) => ({
-        ...prev,
-        status: "loading",
-        error: null,
-      }));
-
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/8f8cc816-74cc-40e5-8930-5c1d23d1d1de",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          throw new Error(
-            `Server responded with status: ${response.status} - ${errorText || "No error details"}`
-          );
-        }
-
-        // First get the response as text
-        const responseText = await response.text();
-
-        // Check if response is empty
-        if (!responseText.trim()) {
-          setTagData({
-            data: { tags: [], notes: "" },
-            status: "succeeded",
-            error: null,
-          });
-          return;
-        }
-
-        // Try to parse JSON
-        let responseData;
-        try {
-          responseData = JSON.parse(responseText);
-        } catch (parseError) {
-          console.error("Failed to parse tag data:", parseError);
-          throw new Error("Invalid data format received from server");
-        }
-
-        // Handle empty or invalid response data
-        if (!responseData || !Array.isArray(responseData) || responseData.length === 0) {
-          setTagData({
-            data: { tags: [], notes: "" },
-            status: "succeeded",
-            error: null,
-          });
-          return;
-        }
-
-        const tagInfo = responseData[0]; // Get the first item from the array
-
-        setTagData({
-          data: {
-            tags: Array.isArray(tagInfo?.tags) ? tagInfo.tags : [],
-            notes: typeof tagInfo?.notes === 'string' ? tagInfo.notes : "",
-          },
-          status: "succeeded",
-          error: null,
-        });
-      } catch (err) {
-        console.error("Error fetching tag data:", err);
-        setTagData({
-          data: { tags: [], notes: "" },
-          status: "failed",
-          error: err instanceof Error ? err.message : "Failed to load tag data",
-        });
-      }
-    };
-
-    // Initialize data fetching
-    const timer = setTimeout(() => {
-      fetchTagData();
-    }, 1000);
-
-    return () => clearTimeout(timer);
-  }, [conversationId, selectedSections]);
-
-  // Fetch automation data with improved error handling
-  useEffect(() => {
-    const fetchAutomationData = async () => {
-      if (!conversationId || !selectedSections.includes("3.5")) return;
-
-      setAutomationData({
-        data: null,
-        status: "loading",
-        error: null,
-      });
-
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/90dd98f3-463b-4117-87f7-bd0451ed45c5",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          throw new Error(
-            `Server responded with status: ${response.status} - ${
-              errorText || "No error details"
-            }`
-          );
-        }
-
-        // First get the response as text
-        const responseText = await response.text();
-
-        // Check if response is empty
-        if (!responseText.trim()) {
-          setAutomationData({
-            data: null,
-            status: "succeeded",
-            error: "No automation data available for this conversation",
-          });
-          return;
-        }
-
-        // Try to parse JSON
-        let responseData;
-        try {
-          responseData = JSON.parse(responseText);
-        } catch (parseError) {
-          console.error("Failed to parse automation data:", parseError);
-          throw new Error("Invalid data format received from server");
-        }
-
-        // Check if we have valid data
-        if (!Array.isArray(responseData) || responseData.length === 0) {
-          setAutomationData({
-            data: null,
-            status: "succeeded",
-            error: "No automation data available for this conversation",
-          });
-          return;
-        }
-
-        const automationInfo = responseData[0];
-
-        // Validate automation info structure
-        if (!automationInfo || typeof automationInfo !== "object") {
-          throw new Error("Received invalid automation data format");
-        }
-
-        setAutomationData({
-          data: automationInfo,
-          status: "succeeded",
-          error: null,
-        });
-      } catch (err) {
-        const errorMessage =
-          err instanceof Error
-            ? `Failed to load automation data: ${err.message}`
-            : "An unknown error occurred while loading automation data";
-
-        console.error(errorMessage, err);
-        setAutomationData({
-          data: null,
-          status: "failed",
-          error: errorMessage,
-        });
-      }
-    };
-
-    fetchAutomationData();
-  }, [conversationId, selectedSections]);
+  const { data: crmTags, status: tagsStatus, error: tagsError } = useCrmTags(
+    conversationId,
+    sectionTagsEnabled
+  );
+  useCrmAutomation(conversationId, sectionAutomationEnabled); 
 
   return (
     <div className="min-h-screen text-white">
@@ -328,17 +95,15 @@ export default function CrmDetailsContent({
               Automatically generated tags based on lead behavior and
               interactions.
             </p>
-            {tagData.status === "loading" && <LoadingIndicator />}
-            {tagData.status === "failed" && (
-              <ErrorMessage
-                message={tagData.error || "Failed to load tag data"}
-              />
+            {tagsStatus === 'pending' && <LoadingIndicator />}
+            {tagsStatus === 'error' && (
+              <ErrorMessage message={(tagsError as Error)?.message || 'Failed to load tag data'} />
             )}
-            {tagData.status === "succeeded" && (
+            {tagsStatus === 'success' && (
               <div className="space-y-4">
-                {tagData.data.tags.length > 0 ? (
+                {crmTags && crmTags.tags.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
-                    {tagData.data.tags.map((tag: string, index: number) => (
+                    {crmTags.tags.map((tag: string, index: number) => (
                       <span
                         key={index}
                         className="backdrop-blur-md bg-white/10 px-3 py-1 rounded-full text-sm border border-blue-400/30"
@@ -356,7 +121,7 @@ export default function CrmDetailsContent({
         )}
 
         {/* Automation Configuration */}
-        {selectedSections.includes("3.5") && conversationId && (
+  {selectedSections.includes("3.5") && conversationId && (
           <div className="col-span-12 md:col-span-8 lg:col-span-8 backdrop-blur-md bg-white/5 border border-white/20 p-6 rounded-2xl">
             <h2 className="text-xl font-semibold mb-4">
               3.5 – Automation Configuration
