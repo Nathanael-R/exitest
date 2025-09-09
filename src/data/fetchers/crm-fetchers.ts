@@ -20,7 +20,8 @@ export interface CrmAutomationAction {
 export interface CrmAutomationDataRaw {
   conversationId: string;
   output: {
-    triggeredActions: CrmAutomationAction[];
+    triggeredActions?: CrmAutomationAction[];
+    action: CrmAutomationAction[];
     contactUpdated: boolean;
     automationsStarted: string[];
   };
