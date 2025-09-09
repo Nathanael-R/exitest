@@ -4,6 +4,7 @@ import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
+import { VisualFrames } from "./visual-frames";
 
 type HiddenEmotionRow = {
   type: string;
@@ -42,7 +43,6 @@ export function HiddenEmotions({
   }
 
   const results = data?.analysis ?? [];
-  // compute average leakage percentage from strings like "57% suppressed joy"
   const leakageValues = (results as HiddenEmotionRow[])
     .map((r) => {
       const m = String(r.leakage || "").match(/(\d+(?:\.\d+)?)%/);
@@ -50,7 +50,9 @@ export function HiddenEmotions({
     })
     .filter((n) => !Number.isNaN(n));
   const avgLeakage = leakageValues.length
-    ? Math.round(leakageValues.reduce((s, v) => s + v, 0) / leakageValues.length)
+    ? Math.round(
+        leakageValues.reduce((s, v) => s + v, 0) / leakageValues.length
+      )
     : leakageValue;
   const columns: InfoTableColumn<HiddenEmotionRow>[] = [
     {
@@ -94,7 +96,6 @@ export function HiddenEmotions({
     },
   ];
 
-  // Radar suppression data.
 //   const radarData = useMemo(() => {
 //     const src = radarSuppression || {
 //       suppressedFear: 71,
@@ -152,7 +153,10 @@ export function HiddenEmotions({
               Failed to load hidden-emotions — showing sample rows
             </div>
           ) : null}
-          <InfoTable<HiddenEmotionRow> columns={columns} data={results as HiddenEmotionRow[]} />
+          <InfoTable<HiddenEmotionRow>
+            columns={columns}
+            data={results as HiddenEmotionRow[]}
+          />
         </CardContent>
       </Card>
 
@@ -167,23 +171,7 @@ export function HiddenEmotions({
             </p>
           </CardHeader>
           <CardContent>
-            <div className=" bg-black/40 rounded-lg mb-3 flex items-center justify-center text-gray-500 text-sm">
-              Visual Frame Placeholder
-            </div>
-            <div className="flex gap-2 overflow-x-auto pb-1">
-              {/* {rows.slice(0, 6).map((r, i) => (
-                <div
-                  key={i}
-                  className="bg-black/50 rounded-md border border-white/10 flex items-center justify-center text-[10px] text-gray-400"
-                >
-                  {r.timestamp}
-                </div>
-              ))} */}
-            </div>
-            <p className="text-xs text-gray-300 mt-3 leading-relaxed">
-              The subject says they understand, but their body language—looking
-              down, frowning, and touching jaw shows confusion.
-            </p>
+			<VisualFrames conversationId={conversationId} />
           </CardContent>
         </Card>
 
@@ -202,8 +190,8 @@ export function HiddenEmotions({
                   intensity.
                 </p>
               </div>
-              {/* <div className="w-full h-72">
-                <ResponsiveContainer width="100%" height="100%">
+              <div className="w-full h-72">
+                {/* <ResponsiveContainer width="100%" height="100%">
                   <RadarChart data={radarData} outerRadius="80%">
                     <PolarGrid stroke="#374151" gridType="circle" />
                     <PolarAngleAxis
@@ -229,10 +217,10 @@ export function HiddenEmotions({
                         strokeWidth: 1,
                       }}
                     />
-                    <Tooltip content={<RadarTooltip />} />
+					<Tooltip content={<RadarTooltip />} />
                   </RadarChart>
-                </ResponsiveContainer>
-              </div> */}
+                </ResponsiveContainer> */}
+              </div>
             </div>
           </CardContent>
         </Card>
