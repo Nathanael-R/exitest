@@ -1,5 +1,3 @@
-"use client";
-
 import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
@@ -102,44 +100,6 @@ export function HiddenEmotions({
       },
     },
   ];
-
-  //   const radarData = useMemo(() => {
-  //     const src = radarSuppression || {
-  //       suppressedFear: 71,
-  //       suppressedAnger: 65,
-  //       suppressedJoy: 5,
-  //       suppressedFrustration: 50,
-  //     };
-  //     return [
-  //       { metric: "Suppressed Fear", value: src.suppressedFear },
-  //       { metric: "Suppressed Anger", value: src.suppressedAnger },
-  //       { metric: "Suppressed Joy", value: src.suppressedJoy },
-  //       {
-  //         metric: "Suppressed Frustration",
-  //         value: src.suppressedFrustration ?? 0,
-  //       },
-  //     ];
-  //   }, [radarSuppression]);
-
-  //   type RadarTooltipPayload = Array<{
-  //     payload: { metric: string };
-  //     value: number;
-  //   }>;
-  //   const RadarTooltip = ({
-  //     active,
-  //     payload,
-  //   }: {
-  //     active?: boolean;
-  //     payload?: RadarTooltipPayload;
-  //   }) => {
-  //     if (!active || !payload || !payload.length) return null;
-  //     return (
-  //       <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
-  //         <p className="font-medium">{payload[0].payload.metric}</p>
-  //         <p>{payload[0].value}%</p>
-  //       </div>
-  //     );
-  //   };
 
   function processEmotionData() {
     const emotions = { joy: [], anger: [], fear: [] };
@@ -253,7 +213,7 @@ export function HiddenEmotions({
 					stroke="#C47D3F"
 					strokeWidth={3}
                     dot={{
-                      r: 4,
+                      r: 3,
                       fillOpacity: 1,
                     }}
                   />
