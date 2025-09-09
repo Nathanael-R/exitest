@@ -1,10 +1,4 @@
 import RootLayout from "@/layout/RootLayout";
-import SaleObjectionDetailsPage from "@/workflow-details[id]/SaleObjectionDetailsPage";
-import TrainingAndLearningDetailsPage from "@/workflow-details[id]/TrainingAndLearningDetailsPage";
-import ConversationAnalysisDetailsPage from "@/workflow-details[id]/conversationAnaylsisDetailsPage";
-import CrmDetailsPage from "@/workflow-details[id]/crmDetailsPage";
-import ObservationDetailPage from "@/workflow-details[id]/observationDetailPage";
-import TherapyDetailPage from "@/workflow-details[id]/therapy-details";
 import CRMIntegration from "@/workflows/CRMIntegration";
 import ConversationAnalysisAndSummary from "@/workflows/ConversationAnalysis&Summarization";
 import ObservationTranscription from "@/workflows/ObservationTranscription";
@@ -15,10 +9,16 @@ import ExtendedTruthMatrix from "@/workflows/extended-truth-matrix";
 import type { RouteObject } from "react-router-dom";
 import Home from "../Home";
 import StrategicDecision from "@/workflows/strategic-decision";
-import StrategicDecisionsDetails from "@/workflow-details[id]/strategic-decisions-details";
 import UXProductFeedback from "@/workflows/ux-product-feedback";
-import UXProductFeedbackDetails from "@/workflow-details[id]/ux-product-feedback-details";
 import ExtendedTruthMatrixDetails from "@/workflow-details[id]/extended-truth-matrix-details";
+import ObservationDetailPage from "@/workflow-details[id]/observationDetailPage";
+import UXProductFeedbackDetails from "@/workflow-details[id]/ux-product-feedback-details";
+import StrategicDecisionsDetails from "@/workflow-details[id]/strategic-decisions-details";
+import ConversationAnalysisDetailsPage from "@/workflow-details[id]/conversationAnaylsisDetailsPage";
+import CrmDetailsPage from "@/workflow-details[id]/crmDetailsPage";
+import TherapyDetailPage from "@/workflow-details[id]/therapy-details";
+import SaleObjectionDetailsPage from "@/workflow-details[id]/SaleObjectionDetailsPage";
+import TrainingAndLearningDetailsPage from "@/workflow-details[id]/TrainingAndLearningDetailsPage";
 
 export const appRoutes: RouteObject[] = [
   {
