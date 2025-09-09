@@ -47,6 +47,8 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
     confidenceThreshold: 0.5,
   });
 
+  console.log("imageUrl prop", imageUrl);
+  console.log("imageSrc state", imageSrc);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
@@ -189,7 +191,7 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
   }, []);
 
   return (
-    <div className="max-w-4xl mx-auto font-sans p-4">
+    <div className="max-w-4xl mx-auto py-3">
       <div className="relative border border-gray-200 bg-gray-50 min-h-[260px] flex items-center justify-center overflow-hidden">
         {imageSrc ? (
           <>
