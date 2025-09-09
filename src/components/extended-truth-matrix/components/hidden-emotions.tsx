@@ -102,15 +102,15 @@ export function HiddenEmotions({
   ];
 
   function processEmotionData() {
-    const emotions = { joy: [], anger: [], fear: [] };
+    const emotions: { [key: string]: number[] } = { joy: [], anger: [], fear: [] };
 
     data?.analysis.forEach((item) => {
       const match = item.leakage.match(/(\d+)% suppressed (\w+)/);
       if (match) {
         const percentage = Number.parseInt(match[1]);
         const emotion = match[2].toLowerCase();
-        if (emotions[emotion as keyof typeof emotions]) {
-          emotions[emotion as keyof typeof emotions].push(percentage);
+        if (emotions[emotion]) {
+          emotions[emotion].push(percentage);
         }
       }
     });
