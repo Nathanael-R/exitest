@@ -10,15 +10,15 @@ import type { RouteObject } from "react-router-dom";
 import Home from "../Home";
 import StrategicDecision from "@/workflows/strategic-decision";
 import UXProductFeedback from "@/workflows/ux-product-feedback";
-import ExtendedTruthMatrixDetails from "@/workflow-details[id]/extended-truth-matrix-details";
-import ObservationDetailPage from "@/workflow-details[id]/observationDetailPage";
-import UXProductFeedbackDetails from "@/workflow-details[id]/ux-product-feedback-details";
-import StrategicDecisionsDetails from "@/workflow-details[id]/strategic-decisions-details";
-import ConversationAnalysisDetailsPage from "@/workflow-details[id]/conversationAnaylsisDetailsPage";
-import CrmDetailsPage from "@/workflow-details[id]/crmDetailsPage";
-import TherapyDetailPage from "@/workflow-details[id]/therapy-details";
-import SaleObjectionDetailsPage from "@/workflow-details[id]/SaleObjectionDetailsPage";
-import TrainingAndLearningDetailsPage from "@/workflow-details[id]/TrainingAndLearningDetailsPage";
+import ExtendedTruthMatrixDetails from "@/workflow-details/[id]/extended-truth-matrix-details";
+import ObservationDetailPage from "@/workflow-details/[id]/observationDetailPage";
+import UXProductFeedbackDetails from "@/workflow-details/[id]/ux-product-feedback-details";
+import StrategicDecisionsDetails from "@/workflow-details/[id]/strategic-decisions-details";
+import ConversationAnalysisDetailsPage from "@/workflow-details/[id]/conversationAnaylsisDetailsPage";
+import CrmDetailsPage from "@/workflow-details/[id]/crmDetailsPage";
+import TherapyDetailPage from "@/workflow-details/[id]/therapy-details";
+import SaleObjectionDetailsPage from "@/workflow-details/[id]/SaleObjectionDetailsPage";
+import TrainingAndLearningDetailsPage from "@/workflow-details/[id]/TrainingAndLearningDetailsPage";
 
 export const appRoutes: RouteObject[] = [
   {
