@@ -1,15 +1,9 @@
 "use client";
 
-import { useState, useEffect } from "react";
-import { Settings } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { AutomationTrigger } from "../crm/automation-trigger";
-import { FollowUpTable } from "../crm/follow-up-table";
-import { LeadScoringDashboard } from "../crm/lead-scoring-dashboard.tsx";
-import { PersonaRadarChart } from "../crm/persona-radar-chart";
+import { useEffect, useState } from "react";
+import { FollowUpFlows } from "./follow-up-flows";
 import { ObjectionAnalysis, type ObjectionAnalysisData } from "./objection-analysis";
 import { WaveformSection } from "./WaveformSection";
-import { FollowUpFlows } from "./follow-up-flows";
 
 export interface WaveformData {
   _id: string;

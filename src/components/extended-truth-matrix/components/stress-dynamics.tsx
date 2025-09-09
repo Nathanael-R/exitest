@@ -1,6 +1,15 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useStressAnalysis } from "@/data/hooks/useExtendedTruthMatrix";
+import { useMemo } from "react";
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 type StressConfidenceRow = {
   type: string;
@@ -13,7 +22,6 @@ type StressConfidenceRow = {
 
 export interface StressConfidenceDetectionProps {
   rows?: StressConfidenceRow[];
-  series?: Array<{ time: string; stress: number; confidence: number }>;
   conversationId: string;
 }
 
@@ -57,19 +65,23 @@ export function StressConfidenceDetection({
       },
     },
   ];
+  const results = useMemo(
+    () => (data?.analysis ?? []) as StressConfidenceRow[],
+    [data]
+  );
 
-  //   const chartData = useMemo(() => {
-  //     if (series) return series;
-  //     return rows.map((r, idx) => {
-  //       const pct = parseInt(/^(\d+)%/.exec(r.intensity)?.[1] || "0", 10);
-  //       const isStress = /stress/i.test(r.intensity);
-  //       return {
-  //         time: r.timestamp || `T${idx + 1}`,
-  //         stress: isStress ? pct : Math.max(0, 100 - pct / 2),
-  //         confidence: !isStress ? pct : Math.max(0, 100 - pct / 2),
-  //       };
-  //     });
-  //   }, [rows, series]);
+  const chartData = useMemo(() => {
+    return results.map((r, idx) => {
+      const m = String(r.intensity || "").match(/(\d+(?:\.\d+)?)%/);
+      const pct = m ? Math.min(100, Math.max(0, parseFloat(m[1]))) : 0;
+      const isConfidence = /confidence/i.test(String(r.intensity || ""));
+      return {
+        time: r.timestamp || `T${idx + 1}`,
+        stress: isConfidence ? 0 : pct,
+        confidence: isConfidence ? pct : 0,
+      };
+    });
+  }, [results]);
   if (isLoading) {
     return <div>Loading...</div>;
   }
@@ -79,7 +91,6 @@ export function StressConfidenceDetection({
   if (!data) {
     return null;
   }
-  const results = (data.analysis ?? []) as StressConfidenceRow[];
 
   return (
     <div className="space-y-6">
@@ -97,7 +108,7 @@ export function StressConfidenceDetection({
         </CardContent>
       </Card>
 
-      {/* <Card className="bg-transparent border border-gray-700/40">
+      <Card className="bg-transparent border border-gray-700/40">
         <CardHeader className="gap-3">
           <CardTitle className="text-white text-base">
             Stress / Confidence Detection
@@ -181,7 +192,7 @@ export function StressConfidenceDetection({
             </ResponsiveContainer>
           </div>
         </CardContent>
-      </Card> */}
+      </Card>
     </div>
   );
 }

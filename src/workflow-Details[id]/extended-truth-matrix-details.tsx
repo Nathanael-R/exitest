@@ -3,6 +3,7 @@ import HiddenEmotions from "@/components/extended-truth-matrix/components/hidden
 import StressConfidenceDetection from "@/components/extended-truth-matrix/components/stress-dynamics";
 import { Card, CardContent } from "@/components/ui/card";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { VideoComp } from "@/components/video-comp";
 import { useParams } from "react-router-dom";
 
 export default function ExtendedTruthMatrixDetails() {
@@ -34,18 +35,9 @@ export default function ExtendedTruthMatrixDetails() {
         </TabsList>
         <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
           <CardContent className="p-0">
-            <div className="w-full h-80 bg-black/60 flex items-center justify-center text-gray-400">
-              Video Player Placeholder
-            </div>
-            <div className="p-4">
-              <div className="w-full h-12 bg-gray-900/40 rounded flex items-center px-3">
-                <div className="flex-1">
-                  <div className="h-2 bg-gray-700 rounded w-full relative">
-                    <div className="absolute inset-y-0 left-0 w-1 bg-white rounded-sm" />
-                  </div>
-                </div>
-              </div>
-            </div>
+            {
+              conversationId && <VideoComp conversationId={conversationId} />
+            }
           </CardContent>
         </Card>
         {conversationId && (

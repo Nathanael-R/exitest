@@ -42,6 +42,16 @@ export function HiddenEmotions({
   }
 
   const results = data?.analysis ?? [];
+  // compute average leakage percentage from strings like "57% suppressed joy"
+  const leakageValues = (results as HiddenEmotionRow[])
+    .map((r) => {
+      const m = String(r.leakage || "").match(/(\d+(?:\.\d+)?)%/);
+      return m ? parseFloat(m[1]) : NaN;
+    })
+    .filter((n) => !Number.isNaN(n));
+  const avgLeakage = leakageValues.length
+    ? Math.round(leakageValues.reduce((s, v) => s + v, 0) / leakageValues.length)
+    : leakageValue;
   const columns: InfoTableColumn<HiddenEmotionRow>[] = [
     {
       header: "Type",
@@ -186,7 +196,7 @@ export function HiddenEmotions({
           <CardContent>
             <div className="flex flex-col items-center w-full gap-10">
               <div className="w-full flex flex-col items-center justify-center">
-                <SemiCircularGauge value={leakageValue} />
+                <SemiCircularGauge value={avgLeakage} />
                 <p className="text-gray-400 text-center mt-3 max-w-xs">
                   Below is the detailed leakage score depending on emotion
                   intensity.

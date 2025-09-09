@@ -1,10 +1,9 @@
-import React, { useState } from "react";
-import { ObjectRecognitionSection } from "./ObjectRecognitionSection";
-import { VisualSummariesSection } from "./VisualSummariesSection";
-import { EmotionalHighlightsSection } from "./EmotionalHighlightsSection";
-import { ScreenshotTagging } from "./ScreenshotTagging";
-import { LiveTranscriptionSection } from "./LiveTranscriptionSection";
 import { BodyLanguageSection } from "./BodyLanguage";
+import { EmotionalHighlightsSection } from "./EmotionalHighlightsSection";
+import { LiveTranscriptionSection } from "./LiveTranscriptionSection";
+import { ObjectRecognitionSection } from "./ObjectRecognitionSection";
+import { ScreenshotTagging } from "./ScreenshotTagging";
+import { VisualSummariesSection } from "./VisualSummariesSection";
 
 interface SessionDetailContentProps {
   selectedSections: string[];

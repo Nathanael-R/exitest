@@ -57,6 +57,17 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
     return <div>Error loading deception probability data</div>;
   }
 
+  // derive match / mismatch stats
+  const rows = (data?.analysis ?? []) as DeceptionRow[];
+  const total = rows.length;
+  const matchCount = rows.filter(
+    (r) => String(r.type || "").toLowerCase() === "match"
+  ).length;
+  const mismatchCount = rows.filter(
+    (r) => String(r.type || "").toLowerCase() === "mismatch"
+  ).length;
+  const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0);
+
   return (
     <div className="space-y-6">
       <Card className="mt-4 bg-transparent border border-gray-700/40">
@@ -89,7 +100,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
           </CardHeader>
           <CardContent className="p-4">
             <div className="flex space-x-4 h-36">
-              <SemiCircularGauge value={30} />
+              <SemiCircularGauge value={pct(matchCount)} />
             </div>
             <p className="text-sm text-white mt-2">
               The speaker's words were supported by steady eye contact, nodding,
@@ -108,7 +119,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
           </CardHeader>
           <CardContent className="p-4">
             <div className="h-36">
-              <SemiCircularGauge value={100} />
+              <SemiCircularGauge value={pct(mismatchCount)} />
             </div>
             <p className="text-sm text-white mt-2">
               A few moments showed mild tension, such as crossed arms, but these
