@@ -121,7 +121,6 @@ export async function fetchObjectionAnalysis(conversationId: string): Promise<Ob
     const text = await res.text();
     throw new Error(`ObjectionAnalysis HTTP ${res.status} ${text}`);
   }
-  const json = await res.json();
-  const arr = Array.isArray(json) ? json : [json];
-  return arr.filter(Boolean);
+  const data = await res.json();
+  return data
 }
