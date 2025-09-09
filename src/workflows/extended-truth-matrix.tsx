@@ -1,5 +1,4 @@
 import SessionsTable from "@/components/conversation/SessionsTable";
-import { ExtendedTruthModal } from "@/components/extended-truth-matrix/truth-modal";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -37,6 +36,7 @@ import type { RangeKeyDict } from "react-date-range";
 import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
+import { useNavigate } from "react-router-dom";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
@@ -56,6 +56,7 @@ export default function ExtendedTruthMatrix() {
   const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
     string | null
   >(null);
+  const navigate = useNavigate();
   const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
@@ -132,10 +133,6 @@ export default function ExtendedTruthMatrix() {
     });
   }, [sessions, dateRange, statusFilter, durationFilter, searchQuery]);
 
-  // Calculate total pages based on filtered results
-  // total pages computed in SessionsTable for desktop; mobile uses sessions.length
-
-  // Reset to first page when filters change
   useEffect(() => {
     setCurrentPage(1);
   }, [dateRange, statusFilter, durationFilter]);
@@ -214,6 +211,15 @@ export default function ExtendedTruthMatrix() {
       </div>
     );
   }
+  const handleViewSelected = () => {
+    if (selectedSessionIdForModal) {
+      navigate(
+        `/extended-truth-matrix/${selectedSessionIdForModal}`
+      );
+    } else {
+      console.warn("No session ID provided to the modal for navigation.");
+    }
+  };
 
   // selected session derived when needed
 
@@ -436,6 +442,7 @@ export default function ExtendedTruthMatrix() {
             pageSize={itemsPerPage}
             onPageChange={setCurrentPage}
             onOpen={handleRowClick}
+            action={handleViewSelected}
           />
         </CardContent>
       </Card>
@@ -718,13 +725,6 @@ export default function ExtendedTruthMatrix() {
           {renderDesktopView()}
           {renderMobileView()}
 
-          {selectedSessionIdForModal && (
-            <ExtendedTruthModal
-              isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
-              therapyId={selectedSessionIdForModal}
-            />
-          )}
         </div>
       </div>
     </div>

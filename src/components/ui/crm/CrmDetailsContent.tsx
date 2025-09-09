@@ -7,7 +7,7 @@ import { FollowUpTable } from "./follow-up-table";
 // Removed unused LeadScoringBarChart import
 import { PersonaRadarChart } from "./persona-radar-chart";
 import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
-import { useCrmTags, useCrmAutomation } from '@/data/hooks/useCrm';
+import { useCrmTags, useCrmAutomation } from "@/data/hooks/useCrm";
 
 interface CrmDetailContentProps {
   selectedSections: string[];
@@ -34,11 +34,12 @@ export default function CrmDetailsContent({
   const sectionTagsEnabled = selectedSections.includes("3.2");
   const sectionAutomationEnabled = selectedSections.includes("3.5");
 
-  const { data: crmTags, status: tagsStatus, error: tagsError } = useCrmTags(
-    conversationId,
-    sectionTagsEnabled
-  );
-  useCrmAutomation(conversationId, sectionAutomationEnabled); 
+  const {
+    data: crmTags,
+    status: tagsStatus,
+    error: tagsError,
+  } = useCrmTags(conversationId, sectionTagsEnabled);
+  useCrmAutomation(conversationId, sectionAutomationEnabled);
 
   return (
     <div className="min-h-screen text-white">
@@ -95,11 +96,15 @@ export default function CrmDetailsContent({
               Automatically generated tags based on lead behavior and
               interactions.
             </p>
-            {tagsStatus === 'pending' && <LoadingIndicator />}
-            {tagsStatus === 'error' && (
-              <ErrorMessage message={(tagsError as Error)?.message || 'Failed to load tag data'} />
+            {tagsStatus === "pending" && <LoadingIndicator />}
+            {tagsStatus === "error" && (
+              <ErrorMessage
+                message={
+                  (tagsError as Error)?.message || "Failed to load tag data"
+                }
+              />
             )}
-            {tagsStatus === 'success' && (
+            {tagsStatus === "success" && (
               <div className="space-y-4">
                 {crmTags && crmTags.tags.length > 0 ? (
                   <div className="flex flex-wrap gap-2">
@@ -121,7 +126,7 @@ export default function CrmDetailsContent({
         )}
 
         {/* Automation Configuration */}
-  {selectedSections.includes("3.5") && conversationId && (
+        {selectedSections.includes("3.5") && conversationId && (
           <div className="col-span-12 md:col-span-8 lg:col-span-8 backdrop-blur-md bg-white/5 border border-white/20 p-6 rounded-2xl">
             <h2 className="text-xl font-semibold mb-4">
               3.5 – Automation Configuration
