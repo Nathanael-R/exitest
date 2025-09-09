@@ -21,7 +21,10 @@ type AccessorConfig =
 export type InfoTableColumn = {
   header: string;
   accessor: AccessorConfig;
-  className?: string;
+  className?: string; // header cell classes
+  cellClassName?: string; // body cell classes
+  /** Optional custom renderer. Receives the resolved value and full row */
+  render?: (value: unknown, row: { [key: string]: unknown }) => React.ReactNode;
 };
 
 export type InfoTableProps<T extends { [key: string]: unknown }> = {
@@ -43,7 +46,7 @@ export function InfoTable<T extends { [key: string]: unknown }>({
         <TableHeader>
           <TableRow className="border-b border-gray-700/50">
             {columns.map((col) => (
-              <TableHead key={col.header} className={cn("text-left py-3 px-4 text-gray-300 font-medium", col.className)}>
+              <TableHead key={col.header} className={cn("text-left py-3 px-4 text-white font-medium", col.className)}>
                 {col.header}
               </TableHead>
             ))}
@@ -55,19 +58,31 @@ export function InfoTable<T extends { [key: string]: unknown }>({
               {columns.map((col) => {
                 const acc = col.accessor;
                 if (typeof acc === "string") {
+                  const raw = row[acc];
+                  const content = col.render ? col.render(raw, row) : String(raw ?? "");
                   return (
-                    <TableCell key={col.header} className="py-3 px-4 text-gray-300 font-mono text-sm">
-                      {String(row[acc] ?? "")}
+                    <TableCell
+                      key={col.header}
+                      className={cn("py-3 px-4 text-white text-sm", col.cellClassName)}
+                    >
+                      {content}
                     </TableCell>
                   );
                 }
                 const titleVal = row[acc.title];
                 const descVal = acc.description ? row[acc.description] : undefined;
+                const rendered = col.render ? col.render(titleVal, row) : undefined;
                 return (
-                  <TableCell key={col.header} className="py-3 px-4">
-                    <div className="text-white font-medium">{String(titleVal ?? "")}</div>
-                    {acc.description && (
-                      <div className="text-gray-400 text-sm mt-1">{String(descVal ?? "")}</div>
+                  <TableCell key={col.header} className={cn("py-3 px-4", col.cellClassName)}>
+                    {rendered ? (
+                      rendered
+                    ) : (
+                      <>
+                        <div className="text-white font-medium">{String(titleVal ?? "")}</div>
+                        {acc.description && (
+                          <div className="text-white text-sm mt-1">{String(descVal ?? "")}</div>
+                        )}
+                      </>
                     )}
                   </TableCell>
                 );

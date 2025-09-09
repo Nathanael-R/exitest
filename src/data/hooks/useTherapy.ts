@@ -1,0 +1,56 @@
+import { useQuery } from "@tanstack/react-query";
+import {
+  fetchStressAnxiety,
+  fetchEmotionalPatterns,
+  fetchLongTermProgress,
+  fetchPromptSuggestions,
+  fetchAvatarReactions,
+  type StressAnxietyData,
+  type EmotionalPatternsData,
+  type LongTermProgressApiResponse,
+  type PromptSuggestion,
+  type AvatarReactionRow,
+} from "../fetchers/therapy-fetchers";
+
+export const useStressAnxiety = (conversationId?: string) =>
+  useQuery<StressAnxietyData>({
+    queryKey: ["therapy", "stress-anxiety", conversationId],
+    queryFn: () => fetchStressAnxiety(conversationId as string),
+    enabled: !!conversationId,
+    staleTime: 5 * 60 * 1000,
+  });
+
+export const useEmotionalPatterns = (conversationId?: string) =>
+  useQuery<EmotionalPatternsData>({
+    queryKey: ["therapy", "emotional-patterns", conversationId],
+    queryFn: () => fetchEmotionalPatterns(conversationId as string),
+    enabled: !!conversationId,
+    staleTime: 5 * 60 * 1000,
+  });
+
+export const useLongTermProgress = (
+  conversationId?: string,
+  sessionNumber: number = 1
+) =>
+  useQuery<LongTermProgressApiResponse>({
+    queryKey: ["therapy", "long-term", conversationId, sessionNumber],
+    queryFn: () => fetchLongTermProgress(conversationId as string, sessionNumber),
+    enabled: !!conversationId,
+    staleTime: 5 * 60 * 1000,
+  });
+
+export const usePromptSuggestions = (conversationId?: string) =>
+  useQuery<PromptSuggestion[]>({
+    queryKey: ["therapy", "prompt-suggestions", conversationId],
+    queryFn: () => fetchPromptSuggestions(conversationId as string),
+    enabled: !!conversationId,
+    staleTime: 5 * 60 * 1000,
+  });
+
+export const useAvatarReactions = (conversationId?: string) =>
+  useQuery<AvatarReactionRow[]>({
+    queryKey: ["therapy", "avatar-reactions", conversationId],
+    queryFn: () => fetchAvatarReactions(/* conversationId as string */),
+    enabled: !!conversationId,
+    staleTime: 5 * 60 * 1000,
+  });

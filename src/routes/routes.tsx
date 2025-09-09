@@ -4,20 +4,21 @@ import TrainingAndLearningDetailsPage from "@/workflow-details[id]/TrainingAndLe
 import ConversationAnalysisDetailsPage from "@/workflow-details[id]/conversationAnaylsisDetailsPage";
 import CrmDetailsPage from "@/workflow-details[id]/crmDetailsPage";
 import ObservationDetailPage from "@/workflow-details[id]/observationDetailPage";
-import TherapyDetailPage from "@/workflow-details[id]/therapyDetailsPage";
+import TherapyDetailPage from "@/workflow-details[id]/therapy-details";
 import CRMIntegration from "@/workflows/CRMIntegration";
 import ConversationAnalysisAndSummary from "@/workflows/ConversationAnalysis&Summarization";
 import ObservationTranscription from "@/workflows/ObservationTranscription";
 import SalesObjection from "@/workflows/Sales&Objection";
-import TherapyAndCouching from "@/workflows/TherapyAndCouching";
-import TrainingAndLearning from "@/workflows/TrainingAndLearning";
-import ExtendedTruthMatrix from "@/workflows/extendedTruthMatrix";
+import TherapyAndCouching from "@/workflows/therapy-and-coaching";
+import TrainingAndLearning from "@/workflows/training-and-learning";
+import ExtendedTruthMatrix from "@/workflows/extended-truth-matrix";
 import type { RouteObject } from "react-router-dom";
 import Home from "../Home";
 import StrategicDecision from "@/workflows/strategic-decision";
 import StrategicDecisionsDetails from "@/workflow-details[id]/strategic-decisions-details";
 import UXProductFeedback from "@/workflows/ux-product-feedback";
 import UXProductFeedbackDetails from "@/workflow-details[id]/ux-product-feedback-details";
+import ExtendedTruthMatrixDetails from "@/workflow-details[id]/extended-truth-matrix-details";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -34,12 +35,16 @@ export const appRoutes: RouteObject[] = [
         element: <ConversationAnalysisAndSummary />,
       },
       {
-        path: "workflows/therapy-and-couching",
+        path: "workflows/therapy-and-coaching",
         element: <TherapyAndCouching />,
       },
       {
         path: "workflows/extended-truth-matrix",
         element: <ExtendedTruthMatrix />,
+      },
+      {
+        path: "/extended-truth-matrix/:conversationId",
+        element: <ExtendedTruthMatrixDetails />,
       },
       { path: "workflows/crm-integration", element: <CRMIntegration /> },
       { path: "workflows/sales-objections", element: <SalesObjection /> },
@@ -59,7 +64,7 @@ export const appRoutes: RouteObject[] = [
         path: "/conversation/:conversationId",
         element: <ConversationAnalysisDetailsPage />,
       },
-      { path: "/therapy/:therapyId", element: <TherapyDetailPage /> },
+      { path: "/therapy-and-coaching/:conversationId", element: <TherapyDetailPage /> },
       { path: "/crm/:crmId", element: <CrmDetailsPage /> },
       {
         path: "/sales-objections/:saleId",

@@ -9,7 +9,6 @@ import {
   CartesianGrid,
   ResponsiveContainer,
   Tooltip,
-  Legend,
 } from "recharts";
 import {
   DropdownMenu,
@@ -19,7 +18,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Filter, X } from "lucide-react";
+import { X } from "lucide-react";
 import {
   Dialog,
   DialogClose,
@@ -54,11 +53,7 @@ interface ChartDataPoint {
   [key: string]: number | string;
 }
 
-interface ApiResponse {
-  data: SessionData[];
-  notes?: string;
-  summary?: string;
-}
+import { useLongTermProgress } from "@/data/hooks/useTherapy";
 
 interface LongTermProgressChartProps {
   conversationId: string;
@@ -116,13 +111,15 @@ export function LongTermProgressChart({
 }: LongTermProgressChartProps) {
   const [allData, setAllData] = useState<ChartDataPoint[]>([]);
   const [data, setData] = useState<ChartDataPoint[]>([]);
-  const [notes, setNotes] = useState<string[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+  // const [notes, setNotes] = useState<string[]>([]);
   const [dateFilter, setDateFilter] = useState("all");
   const [filterLabel, setFilterLabel] = useState("Filter Sessions");
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [summary, setSummary] = useState("");
+  const { data: apiData, isLoading, isError } = useLongTermProgress(
+    conversationId,
+    sessionNumber ?? 1
+  );
 
   // --- REFINED: Data Mapping Function with Clearer Comments ---
   const mapSessionToChartData = (
@@ -135,16 +132,11 @@ export function LongTermProgressChart({
       .map((session, index) => {
         const emotionCounts = session.emotionCounts || {};
 
-        // Step 1: Calculate the total number of emotion events in this session.
-        // Example: { happy: 20, confused: 10 } => totalCount = 30
         const totalCount = Object.values(emotionCounts).reduce(
           (sum, count) => sum + Number(count || 0),
           0
         );
 
-        // Step 2: Convert raw counts for each emotion into a percentage of the total.
-        // This normalizes the data for the 0-100 Y-axis on the chart.
-        // Example: happy: (20 / 30) * 100 = 67%
         const emotionPercentages = Object.entries(emotionCounts).reduce(
           (acc, [emotion, count]) => {
             const percentage =
@@ -157,7 +149,6 @@ export function LongTermProgressChart({
           {} as Record<string, number>
         );
 
-        // Step 3: Find the emotion with the highest percentage for the tooltip.
         let peakEmotion = "";
         let peakConfidence = 0;
         Object.entries(emotionPercentages).forEach(([emotion, percentage]) => {
@@ -167,81 +158,30 @@ export function LongTermProgressChart({
           }
         });
 
-        // Step 4: Assemble the final data point for the chart.
         return {
-          time: index + 1, // Sequential session number for the X-axis
+          time: index + 1,
           date: session.date || new Date().toISOString(),
           sessionId: session.sessionId,
-          ...emotionPercentages, // Add all calculated emotion percentages
+          ...emotionPercentages,
           totalEmotions: totalCount,
           peakEmotion: session.peakEmotion?.emotion || peakEmotion,
           peakConfidence: Math.round((session.peakEmotion?.confidence || 0) * 100) || peakConfidence,
-          // Convert avgConfidence (e.g., 0.77) to a percentage (77%)
           avgConfidence: Math.round((session.avgConfidence || 0) * 100),
         };
       })
       .filter(Boolean) as ChartDataPoint[];
   };
 
-  // --- Data Fetching (useEffect) is unchanged ---
   useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        setError(null);
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/276e2383-212f-4cdc-b236-7f200c49461e",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-              Accept: "application/json",
-            },
-            body: JSON.stringify({
-              conversationId,
-              sessionNumber: sessionNumber ?? 1,
-            }),
-          }
-        );
-        if (!response.ok)
-          throw new Error(`HTTP error! status: ${response.status}`);
-        const result: ApiResponse = await response.json();
-        if (!result || !result.data)
-          throw new Error("Invalid response: missing data field");
+    if (!apiData) return;
+    if (apiData.summary) setSummary(apiData.summary);
+    if (apiData.data?.length) {
+      setAllData(mapSessionToChartData(apiData.data));
+    } else {
+      setAllData([]);
+    }
+  }, [apiData]);
 
-        // Set the summary from the API response if available
-        if (result.summary) {
-          setSummary(result.summary);
-        }
-
-        if (result.data.length === 0) {
-          setError("No session data available");
-          setAllData([]);
-        } else {
-          const chartData = mapSessionToChartData(result.data);
-          setAllData(chartData);
-        }
-
-        setNotes(
-          result.notes
-            ? result.notes
-                .split(",")
-                .map((n) => n.trim())
-                .filter(Boolean)
-            : []
-        );
-      } catch (err: any) {
-        setError("Failed to load data. Please try again later.");
-        setAllData([]);
-        setNotes([]);
-      } finally {
-        setLoading(false);
-      }
-    };
-    if (conversationId) fetchData();
-  }, [conversationId, sessionNumber]);
-
-  // --- Date Filtering Logic (useEffect) is unchanged ---
   useEffect(() => {
     const now = new Date();
     const startOfToday = new Date(
@@ -258,21 +198,29 @@ export function LongTermProgressChart({
         case "today":
           return sessionDate >= startOfToday;
         case "yesterday":
-          const startOfYesterday = new Date(startOfToday);
-          startOfYesterday.setDate(startOfToday.getDate() - 1);
-          return sessionDate >= startOfYesterday && sessionDate < startOfToday;
+          {
+            const startOfYesterday = new Date(startOfToday);
+            startOfYesterday.setDate(startOfToday.getDate() - 1);
+            return sessionDate >= startOfYesterday && sessionDate < startOfToday;
+          }
         case "last7":
-          const sevenDaysAgo = new Date(startOfToday);
-          sevenDaysAgo.setDate(startOfToday.getDate() - 7);
-          return sessionDate >= sevenDaysAgo;
+          {
+            const sevenDaysAgo = new Date(startOfToday);
+            sevenDaysAgo.setDate(startOfToday.getDate() - 7);
+            return sessionDate >= sevenDaysAgo;
+          }
         case "last30":
-          const thirtyDaysAgo = new Date(startOfToday);
-          thirtyDaysAgo.setDate(startOfToday.getDate() - 30);
-          return sessionDate >= thirtyDaysAgo;
+          {
+            const thirtyDaysAgo = new Date(startOfToday);
+            thirtyDaysAgo.setDate(startOfToday.getDate() - 30);
+            return sessionDate >= thirtyDaysAgo;
+          }
         case "last365":
-          const yearAgo = new Date(startOfToday);
-          yearAgo.setFullYear(startOfToday.getFullYear() - 1);
-          return sessionDate >= yearAgo;
+          {
+            const yearAgo = new Date(startOfToday);
+            yearAgo.setFullYear(startOfToday.getFullYear() - 1);
+            return sessionDate >= yearAgo;
+          }
         case "all":
         default:
           return true;
@@ -287,7 +235,6 @@ export function LongTermProgressChart({
     setData(reindexedData);
   }, [allData, dateFilter]);
 
-  // --- `availableMetrics` and `CustomTooltip` are unchanged ---
   const availableMetrics = useMemo(() => {
     const allEmotions = new Set<string>();
     data.forEach((session) => {
@@ -310,7 +257,7 @@ export function LongTermProgressChart({
     return Array.from(allEmotions).sort();
   }, [data]);
 
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { payload?: ChartDataPoint }[]; label?: number }) => {
     if (active && payload && payload.length) {
       const dataPoint = data.find((d) => d.time === label);
       if (!dataPoint) return null;
@@ -337,7 +284,7 @@ export function LongTermProgressChart({
         .sort((a, b) => b.value - a.value);
 
       return (
-        <div className="bg-gray-800 p-3 border border-gray-700 rounded-lg shadow-lg text-sm min-w-[200px] z-9999 relative" style={{ 
+        <div className="bg-gray-800 p-3 border border-gray-700 rounded-lg shadow-lg text-sm min-w-[200px] relative" style={{ 
           pointerEvents: 'auto',
           maxWidth: '300px',
           transform: 'translateX(-100%)',
@@ -388,7 +335,6 @@ export function LongTermProgressChart({
     return null;
   };
 
-  // --- `handleFilterChange` and `ChartWrapper` are unchanged ---
   const handleFilterChange = (value: string, label: string) => {
     setDateFilter(value);
     setFilterLabel(label);
@@ -398,7 +344,6 @@ export function LongTermProgressChart({
     <Card className="backdrop-blur-md bg-white/10 border border-white/20 mb-6">
       <CardHeader>
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
-          {/* Left Section (Title + Subtitle) */}
           <div>
             <CardTitle className="text-white text-lg">
               7.3 – Long-Term Emotion & Confidence Feedback
@@ -408,7 +353,6 @@ export function LongTermProgressChart({
             </p>
           </div>
 
-          {/* Right Section (Filter + View More Info) */}
           <div className="flex items-center gap-4">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
@@ -466,7 +410,7 @@ export function LongTermProgressChart({
                   className="bg-white text-sm text-dark hover:text-gray-600 hover:bg-white"
                   onClick={() => setIsSummaryOpen(true)}
                 >
-                  View Summary
+                  View more info
                 </Button>
               </DialogTrigger>
               <DialogContent className="bg-white/5 backdrop-blur-md border border-white/20 max-w-2xl max-h-[90vh] flex flex-col">
@@ -508,7 +452,6 @@ export function LongTermProgressChart({
           </div>
         </div>
 
-        {/* Metrics Section */}
         <div className="flex gap-4 mt-2 flex-wrap pt-10">
           {availableMetrics.map((key) => (
             <div key={key} className="flex items-center gap-2">
@@ -528,8 +471,7 @@ export function LongTermProgressChart({
     </Card>
   );
 
-  // --- RENDER LOGIC (unchanged) ---
-  if (loading) {
+  if (isLoading) {
     return (
       <ChartWrapper>
         <div className="h-64 flex items-center justify-center">
@@ -538,11 +480,11 @@ export function LongTermProgressChart({
       </ChartWrapper>
     );
   }
-  if (error && allData.length === 0) {
+  if (isError && allData.length === 0) {
     return (
       <ChartWrapper>
         <div className="h-64 flex flex-col items-center justify-center text-center p-4">
-          <p className="text-red-400 font-medium">{error}</p>
+          <p className="text-red-400 font-medium">Failed to load data. Please try again later.</p>
         </div>
       </ChartWrapper>
     );
@@ -557,7 +499,6 @@ export function LongTermProgressChart({
     );
   }
 
-  // --- FINAL RENDER (unchanged) ---
   return (
     <ChartWrapper>
       <div className="h-[500px] w-full px-2">

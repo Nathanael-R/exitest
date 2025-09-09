@@ -1,11 +1,9 @@
-import { ChevronRight, Settings, SlidersHorizontal } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/ui/observation/SessionDetailContent";
-import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
 import TherapyDetailContent from "@/components/ui/therapy-and-couching/TherapyDetailsContent";
 import { ManageTherapySectionModal } from "@/components/ui/therapy-and-couching/manageTherapySectionModal";
+import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 export default function TherapyDetailPage() {
   const { therapyId } = useParams<{ therapyId: string }>();
@@ -53,7 +51,9 @@ export default function TherapyDetailPage() {
           </header>
 
           <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold">Therapy, Coaching & Mental Processes</h1>
+            <h1 className="text-3xl font-bold">
+              Therapy, Coaching & Mental Processes
+            </h1>
             <Button
               variant="ghost"
               size="icon"
@@ -66,7 +66,6 @@ export default function TherapyDetailPage() {
           </div>
 
           <TherapyDetailContent
-          // selectedSections={currentVisibleSections}
             conversationId={therapyId}
           />
         </div>

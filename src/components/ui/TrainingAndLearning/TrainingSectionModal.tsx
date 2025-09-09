@@ -54,7 +54,6 @@ export function TrainingSectionModal({ isOpen, onClose, trainingId }: TrainingSe
       navigate(`/training-and-learning/${trainingId}?sections=${sectionsQuery}`)
       onClose()
     } else {
-      // Handle case where sessionId is null (e.g., show an error or prevent navigation)
       console.warn("No session ID provided to the modal for navigation.")
     }
   }

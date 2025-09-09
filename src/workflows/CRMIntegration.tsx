@@ -14,6 +14,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   Table,
@@ -49,7 +50,6 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 
 // Calendar component with proper TypeScript types
@@ -1101,8 +1101,6 @@ export default function CRMIntegration() {
           {renderDesktopView()}
           {renderMobileView()}
 
-          {/* Modal */}
-          {/* Modal */}
           {selectedSessionIdForModal && (
             <CrmSelectionModal
               isOpen={isModalOpen}

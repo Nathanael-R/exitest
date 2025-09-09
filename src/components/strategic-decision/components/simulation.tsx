@@ -5,7 +5,6 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import React from "react";
 import { Pie, PieChart } from "recharts";
 
 function SimulationComp() {

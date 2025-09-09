@@ -39,7 +39,7 @@ const sectionsData: SectionItem[] = [
 ]
 
 export function CrmSelectionModal({ isOpen, onClose, crmId }: CrmSelectionModalProps) {
-  const [selectedSections, setSelectedSections] = useState<string[]>(["3.1", "3.2", "3.3", "3.4","3.5"]) // Default selected as per screenshot
+  const [selectedSections, setSelectedSections] = useState<string[]>(["3.1", "3.2", "3.3", "3.4","3.5"])
   const navigate = useNavigate()
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {

@@ -1,0 +1,180 @@
+// Centralized fetchers for Therapy & Coaching module
+
+export interface StressAnxietyData {
+  _id: string;
+  conversationId: string;
+  analysisTimeline: {
+    timestamp: string;
+    anxiety: number;
+    stress: number;
+    defensive_behaviour: number;
+  }[];
+  recommendation?: string;
+  chart_insight?: string;
+}
+
+export interface EmotionalMapItem {
+  minute: string;
+  emotion: string;
+  intensity: number;
+}
+
+export interface EmotionalPatternsData {
+  conversationId: string;
+  summary?: string;
+  emotionalMap: EmotionalMapItem[];
+  _id: string;
+  id: string;
+}
+
+export interface LongTermSessionData {
+  sessionId: string;
+  user_id: string;
+  date: string;
+  emotionCounts: Record<string, number>;
+  peakEmotion: {
+    emotion: string;
+    confidence: number;
+  };
+  avgConfidence: number; // 0..1
+}
+
+export interface LongTermProgressApiResponse {
+  data: LongTermSessionData[];
+  notes?: string;
+  summary?: string;
+}
+
+export interface PromptSuggestion {
+  timestamp: string;
+  emotion: string;
+  suggestedPrompt: string;
+}
+
+export interface PromptSuggestionsApiResponse {
+  _id: string;
+  conversationId: string;
+  recommendations: PromptSuggestion[];
+}
+
+export interface AvatarReactionRow {
+  timestamp: string;
+  trigger: string;
+  response: string;
+}
+
+async function parseJsonSafe(response: Response) {
+  const text = await response.text();
+  if (!text) return null;
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(`Invalid JSON response: ${text.substring(0, 200)}`);
+  }
+}
+
+export const fetchStressAnxiety = async (
+  conversationId: string
+): Promise<StressAnxietyData> => {
+  const url =
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/408247a3-4593-48a5-9a02-4ad730648f86";
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Stress/Anxiety fetch failed: ${res.status} ${res.statusText} - ${body}`);
+  }
+  const data = await parseJsonSafe(res);
+  if (!data) throw new Error("Empty response from stress/anxiety endpoint");
+  return data as StressAnxietyData;
+};
+
+export const fetchEmotionalPatterns = async (
+  conversationId: string
+): Promise<EmotionalPatternsData> => {
+  const url =
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/9364d713-8c1f-40c1-a4f6-b337b627044b";
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Emotional patterns fetch failed: ${res.status} ${res.statusText} - ${body}`);
+  }
+  const data = await parseJsonSafe(res);
+  if (!data) throw new Error("Empty response from emotional patterns endpoint");
+  return data as EmotionalPatternsData;
+};
+
+export const fetchLongTermProgress = async (
+  conversationId: string,
+  sessionNumber: number
+): Promise<LongTermProgressApiResponse> => {
+  const url =
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/276e2383-212f-4cdc-b236-7f200c49461e";
+  const res = await fetch(url, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Accept: "application/json",
+    },
+    body: JSON.stringify({ conversationId, sessionNumber }),
+  });
+  if (!res.ok) {
+    throw new Error(`Long-term progress fetch failed: ${res.status}`);
+  }
+  const data = await res.json();
+  if (!data || !data.data) throw new Error("Invalid long-term progress response");
+  return data as LongTermProgressApiResponse;
+};
+
+export const fetchPromptSuggestions = async (
+  conversationId: string
+): Promise<PromptSuggestion[]> => {
+  const url =
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/a3087b29-df67-4c70-a1d3-db8bb0cd59c6";
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(`Prompt suggestions fetch failed: ${res.status} ${res.statusText} - ${body}`);
+  }
+  const text = await res.text();
+  if (!text.trim()) return [];
+  const parsed = JSON.parse(text) as PromptSuggestionsApiResponse;
+  return parsed.recommendations || [];
+};
+
+// Temporary data until a real endpoint exists for 7.4.1
+export const fetchAvatarReactions = async (
+  /* conversationId: string */
+): Promise<AvatarReactionRow[]> => {
+  // TODO: Replace with real API when available
+  return [
+    {
+      timestamp: "00:00:15",
+      trigger: "Guided-breathing",
+      response:
+        "Let's take a moment, inhale deeply... and exhale slowly with me.",
+    },
+    {
+      timestamp: "00:00:35",
+      trigger: "Dance moves",
+      response: "You're doing great.",
+    },
+    {
+      timestamp: "00:00:55",
+      trigger: "Guided-breathing",
+      response:
+        "Let's take a moment, inhale deeply... and exhale slowly with me.",
+    },
+  ];
+};

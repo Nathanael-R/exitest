@@ -1,69 +1,24 @@
 "use client";
 
-import { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useMemo } from "react";
 
-type LoadingState = "idle" | "loading" | "succeeded" | "failed";
-
-interface LearningFlowData {
-  _id: string;
-  conversationId: string;
-  action: string;
-  triggeredBy: string[];
-  contextNote: string;
-  timestamp?: string;
-}
+import { useLearningFlow } from "@/data/hooks/useTraining";
+// types via fetcher
 
 export function PersonalizedLearningFlow({ conversationId }: { conversationId: string }) {
-  const [data, setData] = useState<LearningFlowData[]>([]);
-  const [status, setStatus] = useState<LoadingState>("idle");
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    const fetchData = async () => {
-      if (!conversationId) return;
-      
-      setStatus("loading");
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/fff6f1ee-884f-4e8b-96f2-813a417d51a6",
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
-
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const result = await response.json();
-        // Convert single object to array if needed and ensure it's always an array
-        const dataArray = Array.isArray(result) ? result : [result];
-        setData(dataArray);
-        setStatus("succeeded");
-      } catch (err) {
-        console.error("Error fetching learning flow data:", err);
-        setError(err instanceof Error ? err.message : "An unknown error occurred");
-        setStatus("failed");
-      }
-    };
-
-    fetchData();
-  }, [conversationId]);
+  const { data, isLoading, isError, error } = useLearningFlow(conversationId);
+  
+  const rows = useMemo(() => data ?? [], [data]);
 
   const formatAction = (action: string) => {
-    // Convert snake_case to Title Case
     return action
       .split('_')
       .map(word => word.charAt(0).toUpperCase() + word.slice(1))
       .join(' ');
   };
 
-  if (status === "loading") {
+  if (isLoading) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
         <CardContent className="flex items-center justify-center h-32">
@@ -73,17 +28,17 @@ export function PersonalizedLearningFlow({ conversationId }: { conversationId: s
     );
   }
 
-  if (status === "failed") {
+  if (isError) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-red-500/20 rounded-2xl p-6 mb-6">
         <CardContent className="text-red-400">
-          Error loading learning flow data: {error}
+          Error loading learning flow data: {String((error as Error)?.message || error)}
         </CardContent>
       </Card>
     );
   }
 
-  if (!data.length) {
+  if (!rows.length) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
         <CardContent className="text-gray-400">
@@ -112,7 +67,7 @@ export function PersonalizedLearningFlow({ conversationId }: { conversationId: s
                 </tr>
               </thead>
               <tbody className="divide-y divide-white/10">
-                {data.map((item, index) => (
+                {rows.map((item, index) => (
                   <tr key={index} className="hover:bg-white/5 transition-colors">
                     <td className="py-4 px-4 text-gray-300 text-sm align-top">
                       {item.timestamp ? new Date(item.timestamp).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : '--:--'}
@@ -146,7 +101,7 @@ export function PersonalizedLearningFlow({ conversationId }: { conversationId: s
 
         {/* Mobile Card View */}
         <div className="md:hidden space-y-3">
-          {data.map((item, index) => (
+          {rows.map((item, index) => (
             <div key={index} className="bg-white/5 rounded-lg border border-white/10 p-4 hover:bg-white/10 transition-colors">
               <div className="flex justify-between items-start mb-3">
                 <span className="text-gray-400 text-xs font-medium">
