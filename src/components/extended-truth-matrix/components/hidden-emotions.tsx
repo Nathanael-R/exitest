@@ -102,8 +102,13 @@ export function HiddenEmotions({
   ];
 
   function processEmotionData() {
-    const emotions: { [key: string]: number[] } = { joy: [], anger: [], fear: [] };
+    const emotions: { [key: string]: number[] } = {
+      joy: [],
+      anger: [],
+      fear: [],
+    };
 
+    if (!data?.analysis) return [];
     data?.analysis.forEach((item) => {
       const match = item.leakage.match(/(\d+)% suppressed (\w+)/);
       if (match) {
@@ -210,8 +215,8 @@ export function HiddenEmotions({
                     dataKey="value"
                     fill="#C47D3F"
                     fillOpacity={0.6}
-					stroke="#C47D3F"
-					strokeWidth={3}
+                    stroke="#C47D3F"
+                    strokeWidth={3}
                     dot={{
                       r: 3,
                       fillOpacity: 1,
