@@ -667,8 +667,7 @@ export default function TrainingAndLearning() {
 
   return (
     <div
-      className="min-h-screen bg-cove bg-cente bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
+      className="min-h-screen bg-cover bg-center bg-no-repeat bg-[url(/bg.png)]"
     >
       <div className="min-h-screen bg-black/70 overflow-hidden">
         <div className="container mx-auto p-4 h-full flex flex-col">
