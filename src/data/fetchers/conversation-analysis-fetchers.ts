@@ -1,0 +1,150 @@
+// Fetchers for Conversation Analysis sections (2.x)
+// Each function defensively parses variable backend shapes.
+
+export interface EmotionalDataPoint {
+  timestamp: string;
+  emotional_state: string | null;
+  confidence: number;
+  label?: string;
+  emotion?: string;
+}
+
+export interface EmotionalHighlightsData {
+  _id?: string;
+  conversationId?: string;
+  output: EmotionalDataPoint[];
+}
+
+export interface NeedsObjectionsIdeas {
+  needs: string[];
+  objections: string[];
+  ideas: string[];
+}
+
+export interface ProtocolItem {
+  Timestamp: string;
+  Transcript: string;
+  Emotion: string;
+  "Body Posture": string;
+  Highlight: string;
+  Recommendation: string;
+}
+
+export interface ProtocolData {
+  _id?: string;
+  conversationId?: string;
+  output: ProtocolItem[];
+}
+
+export interface FollowUpData {
+  _id?: string;
+  conversationId?: string;
+  action: string;
+  recommendation: string;
+  finalSentiment: string;
+  bodyLanguageSummary: string;
+}
+
+async function postJson(url: string, body: unknown): Promise<string> {
+  const res = await fetch(url, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(body)
+  });
+  if (!res.ok) {
+    const text = await res.text();
+    throw new Error(`${url} HTTP ${res.status} ${text}`);
+  }
+  return res.text();
+}
+
+export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise<NeedsObjectionsIdeas | null> {
+  const text = await postJson('https://n8n-nzgas-u27047.vm.elestio.app/webhook/42cd3c84-73c5-4116-915f-9548b24ca757', { conversationId });
+  if (!text.trim()) return null;
+  let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for needs/objections/ideas'); }
+  // Expected either direct object or array wrapper
+  const obj = Array.isArray(parsed) ? parsed[0] : parsed;
+  if (!obj || typeof obj !== 'object') return null;
+  const rec = obj as Record<string, unknown>;
+  const arr = (v: unknown): string[] => Array.isArray(v) ? v.filter(x => typeof x === 'string') as string[] : [];
+  return {
+    needs: arr(rec.needs),
+    objections: arr(rec.objections),
+    ideas: arr(rec.ideas)
+  };
+}
+
+export async function fetchEmotionalHighlights(conversationId: string): Promise<EmotionalHighlightsData | null> {
+  const text = await postJson('https://n8n-nzgas-u27047.vm.elestio.app/webhook/28e71c6e-f812-424a-a5ee-9b353cdbc95c', { conversationId });
+  if (!text.trim()) return null;
+  let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for emotional highlights'); }
+  // Could be the object itself or an array with one element
+  const obj = Array.isArray(parsed) ? parsed[0] : parsed;
+  if (!obj || typeof obj !== 'object') return null;
+  const rec = obj as Record<string, unknown>;
+  const rawOutput = (rec.output && Array.isArray(rec.output)) ? rec.output : [];
+  const output: EmotionalDataPoint[] = rawOutput.map(o => {
+    if (o && typeof o === 'object') {
+      const r = o as Record<string, unknown>;
+      return {
+        timestamp: typeof r.timestamp === 'string' ? r.timestamp : '',
+        emotional_state: typeof r.emotional_state === 'string' || r.emotional_state === null ? r.emotional_state as string | null : null,
+        confidence: typeof r.confidence === 'number' ? r.confidence : (typeof r.confidence === 'string' ? parseFloat(r.confidence) || 0 : 0),
+        label: typeof r.label === 'string' ? r.label : undefined,
+        emotion: typeof r.emotion === 'string' ? r.emotion : undefined
+      };
+    }
+    return { timestamp: '', emotional_state: null, confidence: 0 };
+  });
+  return {
+    _id: typeof rec._id === 'string' ? rec._id : undefined,
+    conversationId: typeof rec.conversationId === 'string' ? rec.conversationId : conversationId,
+    output
+  };
+}
+
+export async function fetchProtocolData(conversationId: string): Promise<ProtocolData | null> {
+  const text = await postJson('https://n8n-nzgas-u27047.vm.elestio.app/webhook/a02048e2-d8f6-40e5-b232-834ca9329c4f', { conversationId });
+  if (!text.trim()) return null;
+  let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for protocol'); }
+  const obj = Array.isArray(parsed) ? parsed[0] : parsed;
+  if (!obj || typeof obj !== 'object') return null;
+  const rec = obj as Record<string, unknown>;
+  const rawOutput = (rec.output && Array.isArray(rec.output)) ? rec.output : [];
+  const output: ProtocolItem[] = rawOutput.map(o => {
+    if (o && typeof o === 'object') {
+      const r = o as Record<string, unknown>;
+      return {
+        Timestamp: typeof r.Timestamp === 'string' ? r.Timestamp : '',
+        Transcript: typeof r.Transcript === 'string' ? r.Transcript : '',
+        Emotion: typeof r.Emotion === 'string' ? r.Emotion : '',
+        'Body Posture': typeof r['Body Posture'] === 'string' ? r['Body Posture'] as string : '',
+        Highlight: typeof r.Highlight === 'string' ? r.Highlight : '',
+        Recommendation: typeof r.Recommendation === 'string' ? r.Recommendation : ''
+      };
+    }
+    return { Timestamp: '', Transcript: '', Emotion: '', 'Body Posture': '', Highlight: '', Recommendation: '' };
+  });
+  return {
+    _id: typeof rec._id === 'string' ? rec._id : undefined,
+    conversationId: typeof rec.conversationId === 'string' ? rec.conversationId : conversationId,
+    output
+  };
+}
+
+export async function fetchFollowUpRecommendations(conversationId: string): Promise<FollowUpData | null> {
+  const text = await postJson('https://n8n-nzgas-u27047.vm.elestio.app/webhook/bf4eba88-e7e0-4993-91ae-e6cfcf344d5b', { conversationId });
+  if (!text.trim()) return null;
+  let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for follow-up'); }
+  const obj = Array.isArray(parsed) ? parsed[0] : parsed;
+  if (!obj || typeof obj !== 'object') return null;
+  const rec = obj as Record<string, unknown>;
+  return {
+    _id: typeof rec._id === 'string' ? rec._id : undefined,
+    conversationId: typeof rec.conversationId === 'string' ? rec.conversationId : conversationId,
+    action: typeof rec.action === 'string' ? rec.action : '',
+    recommendation: typeof rec.recommendation === 'string' ? rec.recommendation : '',
+    finalSentiment: typeof rec.finalSentiment === 'string' ? rec.finalSentiment : '',
+    bodyLanguageSummary: typeof rec.bodyLanguageSummary === 'string' ? rec.bodyLanguageSummary : ''
+  };
+}
