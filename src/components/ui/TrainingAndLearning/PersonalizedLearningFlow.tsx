@@ -116,32 +116,20 @@ export function PersonalizedLearningFlow({
   // Define columns for InfoTable (retain original headers semantics)
   const columns: InfoTableColumn<LearningFlowRow>[] = [
     {
-      header: "Time",
+      header: "Timestamp",
       accessor: "timestamp",
-      className: "w-[10%] text-xs uppercase tracking-wider text-gray-300",
-      cellClassName: "text-white/90 text-sm",
       render: (val) => (typeof val === 'string' && val ? val : '--:--'),
     },
     {
-      header: "Emotional Cues",
+      header: "User mood",
       accessor: "user_mood",
-      className: "w-[30%] text-xs uppercase tracking-wider text-gray-300",
-      cellClassName: "text-white/90 text-sm capitalize",
+      cellClassName: "capitalize",
       render: (val) => (typeof val === 'string' && val ? val : '—'),
     },
     {
-      header: "Response",
+      header: "Suggested action",
       accessor: "suggested_action",
-      className: "w-[15%] text-xs uppercase tracking-wider text-gray-300",
-      cellClassName: "text-white/90 text-xs",
       render: (val) => (typeof val === 'string' ? formatAction(val) : '—'),
-    },
-    {
-      header: "Context Note",
-      accessor: "contextNote",
-      className: "w-[45%] text-xs uppercase tracking-wider text-gray-300",
-      cellClassName: "text-white/70 text-xs",
-      render: (val) => (val ? String(val) : '—'),
     },
   ];
 
