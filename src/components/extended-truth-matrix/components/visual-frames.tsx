@@ -83,7 +83,7 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
         ))}
       </div>
       <div className="bg-black/70 text-white text-sm flex items-center gap-1">
-        {selectedFrame.relativeTimestamp}- {selectedFrame.facial_expression}
+        {selectedFrame.relativeTimestamp} - {selectedFrame.facial_expression}
       </div>
     </div>
   );

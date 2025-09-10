@@ -7,6 +7,7 @@ interface Frame {
   toolName: string;
   conversationId: string;
   body_language: string;
+  relativeTimestamp: string;
   facial_expression: string;
   confidence: string;
 }
@@ -107,8 +108,8 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
           </h2>
         </div>
 
-        <div className="flex-1 flex flex-col gap-4">
-          <div className="relative rounded-2xl overflow-hidden mb-4 bg-black/20 p-2">
+        <div className="flex-1 flex flex-col gap-2">
+          <div className="relative rounded-2xl overflow-hidden bg-black/20 p-2">
             <div className="relative">
               <img
                 src={selectedFrame.image}
@@ -116,27 +117,11 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
                 className="w-full h-[200px] object-contain mx-auto rounded-xl"
               />
               {/* <p className="text-gray-400 text-sm">{selectedFrame.toolName}</p> */}
-
-              <div className="absolute bottom-2 left-2 bg-black/70 text-white text-xs px-2 py-1 rounded flex items-center gap-1">
-                {new Date(selectedFrame.timestamp).toLocaleTimeString([], {
-                  hour: "2-digit",
-                  minute: "2-digit",
-                  second: "2-digit",
-                  hour12: true,
-                })} 
-                 - {selectedFrame.facial_expression}
-              </div>
-
-              {/* <div className="pt-0">
-            <div className="absolute bottom-2 left-2  text-gray-300 text-xs px-2  rounded">
-              {new Date(selectedFrame.timestamp).toLocaleString()}
-            </div>
-          </div> */}
             </div>
           </div>
 
           {/* Thumbnails */}
-          <div className="flex overflow-x-auto pb-5 space-x-2 pr-2 mt-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
+          <div className="flex overflow-x-auto pb-1 space-x-2 pr-2 mt-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {frameData.data.map((frame, index) => (
               <button
                 key={frame._id}
@@ -158,12 +143,9 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
               </button>
             ))}
           </div>
-          {/* Timestamp */}
-          {/* <div className="pt-0">
-         <div className="absolute bottom-2 left-2  text-gray-300 text-xs px-2  rounded">
-            {new Date(selectedFrame.timestamp).toLocaleString()}
+          <div className="bg-black/70 text-white text-sm flex items-center gap-1">
+            {selectedFrame.relativeTimestamp} - {selectedFrame.facial_expression}
           </div>
-         </div> */}
         </div>
       </div>
     </div>
