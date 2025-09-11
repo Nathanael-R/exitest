@@ -1,5 +1,5 @@
 import { useVideoPlaylist } from "@/data/hooks/useVideoPlaylist";
-import { useEffect, useRef } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import WaveSurfer from "wavesurfer.js";
 
 interface VideoCompProps {
@@ -20,10 +20,17 @@ export function VideoComp({ conversationId }: VideoCompProps) {
     helpers: { formatDuration },
   } = useVideoPlaylist({ conversationId });
 
+  // Build a dev-proxied media URL to satisfy CORS for analysis
+  const mediaSrc = useMemo(() => {
+    const url = selected?.url || "";
+    if (!url) return "";
+    return import.meta.env.DEV ? `/media-proxy?url=${encodeURIComponent(url)}` : url;
+  }, [selected?.url]);
+
   useEffect(() => {
     const container = waveformContainerRef.current;
     const video = videoRef.current;
-    if (!container || !video || !selected?.url) return;
+    if (!container || !video || !mediaSrc) return;
 
     // Clean any previous instance
     if (wsRef.current) {
@@ -36,40 +43,35 @@ export function VideoComp({ conversationId }: VideoCompProps) {
       const width = (container as HTMLDivElement).offsetWidth;
       if (!width) return false;
 
-      const proxied = `/media-proxy?url=${encodeURIComponent(selected.url)}`;
       const ws = WaveSurfer.create({
         container,
         waveColor: '#ef4444',
         progressColor: '#8b5cf6',
         height: 80,
-        backend: 'WebAudio',
+        backend: 'MediaElement',
         barGap: 1,
         barWidth: 3,
         normalize: true,
-        url: proxied,
+        url: mediaSrc, // Need URL for waveform generation
+        media: video, // But sync with this video element
       });
 
-      // Mute WS output; use video element audio
       ws.on('ready', () => {
+        console.log('WaveSurfer ready');
+        // Ensure WS doesn't interfere with video playback
         ws.setMuted(true);
-        if (!Number.isNaN(video.currentTime)) ws.setTime(video.currentTime);
       });
       ws.on('error', (e) => {
         console.error('WaveSurfer error', e);
       });
 
-      // Sync: video -> waveform
-      const onTimeUpdate = () => ws.setTime(video.currentTime || 0);
-      const onSeeked = () => ws.setTime(video.currentTime || 0);
-      video.addEventListener('timeupdate', onTimeUpdate);
-      video.addEventListener('seeked', onSeeked);
-
-      // Sync: waveform -> video
+      // Only allow waveform clicking to seek video
       const onWsInteract = () => {
         const t = ws.getCurrentTime();
-        if (!Number.isNaN(t)) video.currentTime = t;
+        if (!Number.isNaN(t)) {
+          video.currentTime = t;
+        }
       };
-      ws.on('interaction', onWsInteract);
       ws.on('click', onWsInteract);
 
       // Handle container resizes (e.g., layout changes/tabs)
@@ -84,9 +86,6 @@ export function VideoComp({ conversationId }: VideoCompProps) {
       // Cleanup
       return () => {
         ro.disconnect();
-        video.removeEventListener('timeupdate', onTimeUpdate);
-        video.removeEventListener('seeked', onSeeked);
-        ws.un('interaction', onWsInteract);
         ws.un('click', onWsInteract);
         ws.destroy();
         wsRef.current = null;
@@ -95,7 +94,8 @@ export function VideoComp({ conversationId }: VideoCompProps) {
 
     // Try immediate init; if width is 0, wait for resize/next frame
     let cleanup: (() => void) | null = null;
-    const tryInit = () => {
+
+    const startInit = () => {
       if (cleanup) return; // already initialized
       const res = ensureSizeAndInit();
       if (res === false) {
@@ -116,12 +116,21 @@ export function VideoComp({ conversationId }: VideoCompProps) {
       }
     };
 
-    tryInit();
+    // Ensure the <video> has metadata before binding the MediaElement backend
+    if (video.readyState >= 1) {
+      startInit();
+    } else {
+      const onMeta = () => {
+        startInit();
+        video.removeEventListener('loadedmetadata', onMeta);
+      };
+      video.addEventListener('loadedmetadata', onMeta);
+    }
 
     return () => {
       if (cleanup) cleanup();
     };
-  }, [selected?.url])
+  }, [mediaSrc])
 
   return (
     <div className="md:p-6 p-2 bg-white/10 border border-white/20 rounded-2xl">
@@ -140,9 +149,10 @@ export function VideoComp({ conversationId }: VideoCompProps) {
             <div className="relative w-full h-full">
               <video
                 ref={videoRef}
-                src={selected?.url}
+                src={mediaSrc}
                 controls
                 playsInline
+                crossOrigin="anonymous"
                 className="w-full aspect-video bg-black object-contain"
               />
               <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center space-x-1">
