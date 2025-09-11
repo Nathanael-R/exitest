@@ -51,9 +51,11 @@ export function VideoComp({ conversationId }: VideoCompProps) {
         backend: 'MediaElement',
         barGap: 1,
         barWidth: 3,
-        normalize: true,
-        url: mediaSrc, // Need URL for waveform generation
-        media: video, // But sync with this video element
+        normalize: import.meta.env.DEV, // Only normalize in dev
+        ...(import.meta.env.DEV 
+          ? { url: mediaSrc, media: video } // Dev: use proxy URL + sync with video
+          : { media: video } // Prod: only sync with video element
+        ),
       });
 
       ws.on('ready', () => {
@@ -152,6 +154,7 @@ export function VideoComp({ conversationId }: VideoCompProps) {
                 src={mediaSrc}
                 controls
                 playsInline
+                {...(import.meta.env.DEV ? { crossOrigin: "anonymous" as const } : {})}
                 className="w-full aspect-video bg-black object-contain"
               />
               <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center space-x-1">
