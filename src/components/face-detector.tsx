@@ -198,7 +198,6 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
             <img
               ref={imgRef}
               src={imageSrc}
-              crossOrigin="anonymous"
               alt="source"
               onLoad={onImageLoad}
               className="w-full h-[400px] object-contain mx-auto"
