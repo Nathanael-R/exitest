@@ -133,28 +133,16 @@ export function AppSidebar() {
             {/* Background Image */}
             <img
               src="/exilogo.png"
-              alt="EXODEUS Logo"
+              alt="EXIDEUS Logo"
               className="w-full h-full object-cover object-center absolute inset-0 z-0"
             />
-
-            {/* Avatar & Email (inside image background) */}
-            <div className="relative z-10 flex flex-col items-center">
-              <Avatar className="w-16px h-16px border-2 border-white bg-yellow-400 shadow-md mb-2">
-                <AvatarImage src="/placeholder-user.jpg" alt="User Avatar" />
-                <AvatarFallback>EM</AvatarFallback>
-              </Avatar>
-              <div className="text-white font-medium text-sm">
-                emmanuel.c.onyia@gmail.com
-              </div>
-            </div>
           </div>
 
           {/* Logout Button */}
           <Button
-            variant="outline"
-            className="w-full mt-6 justify-start text-black font-semibold bg-white border-zinc-400 hover:bg-zinc-100 rounded-md px-4 py-3 text-base"
+            className="w-full mt-2 justify-start items-center text-black font-semibold bg-white rounded-md"
           >
-            <LogOut className="w-5 h-5 mr-3" />
+            <LogOut className="size-5" />
             Logout
           </Button>
         </div>
