@@ -1,5 +1,5 @@
+import { ManageSaleContentModal } from "@/components/Sales&Objection/ManageSaleContentModal";
 import { Button } from "@/components/ui/button";
-import { ManageSaleContentModal } from "@/components/ui/Sales&Objection/ManageSaleContentModal";
 import { TrainingAndLearningDetailsContent } from "@/components/ui/TrainingAndLearning/TrainingAndLearningDetailsContent";
 import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";

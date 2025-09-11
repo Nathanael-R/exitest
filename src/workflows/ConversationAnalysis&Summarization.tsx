@@ -50,8 +50,8 @@ import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 
 
-import { ConversationSelectionModal } from "@/components/ui/conversation-analysis/conversationSelectionModal";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { ConversationSelectionModal } from "@/components/conversation-analysis/conversationSelectionModal";
 
 interface Session {
   id: string;

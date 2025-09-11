@@ -1,6 +1,6 @@
+import { ConversationDetailContent } from "@/components/conversation-analysis/ConversationDetailContent"
+import { ManageConversationPageSectionsModal } from "@/components/conversation-analysis/ManageConversationPageSectionsModal"
 import { Button } from "@/components/ui/button"
-import { ConversationDetailContent } from '@/components/ui/conversation-analysis/ConversationDetailContent'
-import { ManageConversationPageSectionsModal } from '@/components/ui/conversation-analysis/ManageConversationPageSectionsModal'
 import { ChevronRight, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from "react-router-dom"

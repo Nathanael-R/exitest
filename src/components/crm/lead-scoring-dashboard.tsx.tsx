@@ -18,8 +18,8 @@ import {
   Cell,
   ReferenceLine,
 } from "recharts";
-import { Button } from "../button";
 import { X } from "lucide-react";
+import { Button } from "../ui/button";
 
 function SemiCircularGauge({
   value,
@@ -410,7 +410,6 @@ export function LeadScoringDashboard({
               </DialogTrigger>
             </div>
 
-            {/* ✅ Portal moves modal out of stacking context */}
             <DialogPortal>
               <DialogOverlay className="fixed inset-0 z-99 bg-black/80 backdrop-blur-xs" />
               <DialogContent className="fixed left-1/2 top-1/2 z-100 bg-white/10 backdrop-blur-xs  max-w-2xl max-h-[90vh] -translate-x-1/2 -translate-y-1/2 transform rounded-lg bg-gray-900 p-0 shadow-xl border border-white/20">

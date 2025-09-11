@@ -1,3 +1,4 @@
+import { SectionSelectionModal } from "@/components/observation/SectionSelectionModal";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,7 +14,6 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { SectionSelectionModal as SectionModal } from "@/components/ui/observation/SectionSelectionModal";
 import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   Table,
@@ -1245,7 +1245,7 @@ export default function DashboardPage() {
 
           {/* Modal */}
           {selectedConversationIdForModal && (
-            <SectionModal
+            <SectionSelectionModal
               isOpen={isModalOpen}
               onClose={() => setIsModalOpen(false)}
               conversationId={selectedConversationIdForModal}

@@ -1,5 +1,3 @@
-"use client";
-
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useAvatarReactions } from "@/data/hooks/useTherapy";
 import { Card, CardContent, CardHeader, CardTitle } from "../card";

@@ -1,6 +1,6 @@
+import CrmDetailsContent from "@/components/crm/CrmDetailsContent";
+import { ManageCrmContentModal } from "@/components/crm/ManageCrmContentModal";
 import { Button } from "@/components/ui/button";
-import CrmDetailsContent from "@/components/ui/crm/CrmDetailsContent";
-import { ManageCrmContentModal } from "@/components/ui/crm/ManageCrmContentModal";
 import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";

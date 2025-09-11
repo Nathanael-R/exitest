@@ -7,8 +7,8 @@ import {
 import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/ui/observation/SessionDetailContent";
-import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
+import { SessionDetailContent } from "@/components/observation/SessionDetailContent";
+import { ManageContentSectionsModal } from "@/components/observation/ManageContentSectionsModal";
 
 export default function ObservationDetailPage() {
   const { conversationId } = useParams<{ conversationId: string }>();

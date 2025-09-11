@@ -1,6 +1,6 @@
+import { ManageSaleContentModal } from "@/components/Sales&Objection/ManageSaleContentModal";
+import SaleObjectionDetailsContent from "@/components/Sales&Objection/SaleObjectionDetailsContent";
 import { Button } from "@/components/ui/button";
-import { ManageSaleContentModal } from "@/components/ui/Sales&Objection/ManageSaleContentModal";
-import SaleObjectionDetailsContent from "@/components/ui/Sales&Objection/SaleObjectionDetailsContent";
 import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
