@@ -1,4 +1,4 @@
-import NewFaceLandmarkerComponent, { FaceLandmarkerComponent } from "@/components/face-detector";
+import NewFaceLandmarkerComponent from "@/components/face-detector";
 import { useFrames } from "@/data/hooks/useFrames";
 import { useEffect, useRef, useState } from "react";
 
