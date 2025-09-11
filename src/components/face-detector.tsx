@@ -4,7 +4,6 @@ import {
   type FaceLandmarkerResult,
 } from "@mediapipe/tasks-vision";
 import React, { useCallback, useEffect, useRef, useState } from "react";
-import { useQuery } from "@tanstack/react-query";
 
 type LoadState =
   | { status: "idle" }
@@ -28,7 +27,7 @@ interface Options {
 }
 
 interface FaceLandmarkerProps {
-  imageUrl?: string; // when provided, auto-load via react-query
+  imageUrl?: string;
 }
 
 export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
@@ -46,11 +45,9 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
     confidenceThreshold: 0.5,
   });
 
-  console.log("imageUrl prop", imageUrl);
   const imgRef = useRef<HTMLImageElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
-  // Initialize landmarker
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -63,7 +60,7 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
         const lm = await FaceLandmarker.createFromOptions(resolver, {
           baseOptions: {
             modelAssetPath: MODEL_URL,
-            delegate: "GPU", // fallback to CPU if unsupported
+            delegate: "GPU",
           },
           runningMode: "IMAGE",
           numFaces: options.numFaces,
@@ -101,7 +98,6 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
       if (!landmarker || !imgRef.current) return;
       try {
         setState((s) => (s.status === "ready" ? { status: "running" } : s));
-
         const detection = await landmarker.detect(imgRef.current);
         setResult(detection);
         draw(detection);
@@ -110,7 +106,16 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
         setState({ status: "error", error: e?.message || "Detection failed" });
       }
     })();
-  }, [landmarker, options.pointSize, options.showBoundingBox]);
+  }, [landmarker, imageUrl, options.pointSize, options.showBoundingBox]);
+
+  useEffect(() => {
+    if (!landmarker || !imageUrl || !imgRef.current) return;
+    
+    const img = imgRef.current;
+    if (img.complete && img.naturalWidth > 0) {
+      onImageLoad();
+    }
+  }, [landmarker, imageUrl, onImageLoad]);
 
   const draw = (res: FaceLandmarkerResult | null) => {
     const img = imgRef.current;
@@ -127,7 +132,6 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
     if (!res || !res.faceLandmarks.length) return;
 
     res.faceLandmarks.forEach((landmarks, faceIndex) => {
-      // Extract bounding box if requested
       if (options.showBoundingBox) {
         let minX = Infinity,
           minY = Infinity,
@@ -144,12 +148,11 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
         ctx.strokeStyle = "#00FFC2";
         ctx.lineWidth = 2;
         ctx.strokeRect(minX, minY, maxX - minX, maxY - minY);
-        ctx.font = "14px sans-serif";
+        ctx.font = "14px";
         ctx.fillStyle = "#00FFC2";
         ctx.fillText(`Face ${faceIndex + 1}`, minX + 4, minY + 16);
       }
 
-      // Draw points
       ctx.fillStyle = "#ff3d71";
       landmarks.forEach((lm) => {
         const x = lm.x * canvas.width;
@@ -162,7 +165,6 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
   };
 
 
-  // Cleanup on unmount
   useEffect(() => {
     return () => {
       if (lastObjectUrlRef.current)
@@ -172,6 +174,21 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
 
   return (
     <div className="max-w-4xl mx-auto py-3">
+      <div className="mb-2 text-sm">
+        {state.status === "loading-model" && (
+          <span className="text-blue-600">Loading MediaPipe model...</span>
+        )}
+        {state.status === "ready" && (
+          <span className="text-green-600">MediaPipe ready</span>
+        )}
+        {state.status === "running" && (
+          <span className="text-orange-600">Analyzing faces...</span>
+        )}
+        {state.status === "error" && (
+          <span className="text-red-600">Error: {state.error}</span>
+        )}
+      </div>
+
       <div className="relative border border-gray-200 bg-gray-50 min-h-[260px] flex items-center justify-center overflow-hidden">
         {imageUrl ? (
           <>
@@ -186,6 +203,13 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
               ref={canvasRef}
               className="absolute inset-0 max-w-full pointer-events-none"
             />
+            {state.status === "running" && (
+              <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+                <div className="bg-white/90 px-3 py-2 rounded">
+                  <span className="text-sm">Processing...</span>
+                </div>
+              </div>
+            )}
           </>
         ) : (
           <p className="text-gray-500 text-sm text-center px-4">
@@ -195,7 +219,7 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
         )}
       </div>
 
-      {/* {result?.faceBlendshapes?.length && options.showBlendshapes && (
+      {result?.faceBlendshapes?.length && options.showBlendshapes && (
         <details className="mt-4" open>
           <summary className="cursor-pointer">
             Blendshapes (Face 1) – Top 10
@@ -212,16 +236,13 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
               ))}
           </ul>
         </details>
-      )} */}
+      )}
 
-      {/* {result && (
-        <details className="mt-4">
-          <summary className="cursor-pointer">Raw Result JSON</summary>
-          <pre className="bg-black text-green-400 p-3 overflow-x-auto text-xs max-h-[400px] whitespace-pre-wrap">
-            {JSON.stringify(result, null, 2)}
-          </pre>
-        </details>
-      )} */}
+      {result && (
+        <div className="mt-4 text-sm text-gray-600">
+          Faces detected: {result.faceLandmarks.length}
+        </div>
+      )}
     </div>
   );
 };
