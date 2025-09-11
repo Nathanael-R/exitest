@@ -58,7 +58,7 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
           alt={`Analysis snapshot ${selectedImageIndex + 1}`}
           className="w-full h-[400px] object-contain mx-auto"
         />
-        <NewFaceLandmarkerComponent imageUrl={selectedFrame.image} />
+        <NewFaceLandmarkerComponent imageUrl={"https://images.unsplash.com/photo-1445053023192-8d45cb66099d?q=80&w=870&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"} />
       </div>
 
       <div className="flex overflow-x-auto pb-3 space-x-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">

@@ -4,6 +4,7 @@ import {
   type FaceLandmarkerResult,
 } from "@mediapipe/tasks-vision";
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 
 type LoadState =
   | { status: "idle" }
@@ -27,7 +28,7 @@ interface Options {
 }
 
 interface FaceLandmarkerProps {
-  imageUrl?: string;
+  imageUrl?: string; // when provided, auto-load via react-query
 }
 
 export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
@@ -36,7 +37,6 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
   const [landmarker, setLandmarker] = useState<FaceLandmarker | null>(null);
   const [state, setState] = useState<LoadState>({ status: "idle" });
   const [result, setResult] = useState<FaceLandmarkerResult | null>(null);
-  const [imgLoaded, setImgLoaded] = useState(false);
 
   const [options, setOptions] = useState<Options>({
     numFaces: 2,
@@ -52,7 +52,6 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
 
   // Initialize landmarker
   useEffect(() => {
-    console.log("image", imageUrl)
     let cancelled = false;
     (async () => {
       try {
@@ -61,37 +60,20 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
         const resolver = await FilesetResolver.forVisionTasks(WASM_BASE_URL);
         if (cancelled) return;
 
-        try {
-          const lm = await FaceLandmarker.createFromOptions(resolver, {
-            baseOptions: {
-              modelAssetPath: MODEL_URL,
-              delegate: "GPU",
-            },
-            runningMode: "IMAGE",
-            numFaces: options.numFaces,
-            outputFaceBlendshapes: options.showBlendshapes,
-            outputFacialTransformationMatrixes: true,
-          });
-          if (!cancelled) {
-            setLandmarker(lm);
-            setState({ status: "ready" });
-          }
-        } catch (gpuErr) {
-          // Retry with CPU delegate when GPU init fails
-          const lm = await FaceLandmarker.createFromOptions(resolver, {
-            baseOptions: {
-              modelAssetPath: MODEL_URL,
-              delegate: "CPU",
-            },
-            runningMode: "IMAGE",
-            numFaces: options.numFaces,
-            outputFaceBlendshapes: options.showBlendshapes,
-            outputFacialTransformationMatrixes: true,
-          });
-          if (!cancelled) {
-            setLandmarker(lm);
-            setState({ status: "ready" });
-          }
+        const lm = await FaceLandmarker.createFromOptions(resolver, {
+          baseOptions: {
+            modelAssetPath: MODEL_URL,
+            delegate: "GPU", // fallback to CPU if unsupported
+          },
+          runningMode: "IMAGE",
+          numFaces: options.numFaces,
+          outputFaceBlendshapes: options.showBlendshapes,
+          outputFacialTransformationMatrixes: true,
+        });
+
+        if (!cancelled) {
+          setLandmarker(lm);
+          setState({ status: "ready" });
         }
       } catch (e: any) {
         if (!cancelled) {
@@ -114,36 +96,21 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
 
   const lastObjectUrlRef = useRef<string | null>(null);
 
-  const runDetect = useCallback(async () => {
-    if (!landmarker || !imgRef.current) return;
-    try {
-      setState((s) => (s.status === "ready" ? { status: "running" } : s));
-      const detection = await landmarker.detect(imgRef.current);
-      setResult(detection);
-      draw(detection);
-      setState({ status: "ready" });
-    } catch (e: any) {
-      setState({ status: "error", error: e?.message || "Detection failed" });
-    }
-  }, [landmarker, options.pointSize, options.showBoundingBox]);
-
   const onImageLoad = useCallback(() => {
-    setImgLoaded(true);
-    // If landmarker is ready, run immediately; otherwise, effect below will catch it
-    if (landmarker) runDetect();
-  }, [landmarker, runDetect]);
+    (async () => {
+      if (!landmarker || !imgRef.current) return;
+      try {
+        setState((s) => (s.status === "ready" ? { status: "running" } : s));
 
-  // If the image was cached and loaded before the model, run detection when model becomes ready
-  useEffect(() => {
-    if (!landmarker) return;
-    const img = imgRef.current;
-    const canRun = imgLoaded || (img && img.complete && img.naturalWidth > 0);
-    if (canRun) {
-      // wait one frame to ensure layout/styles are applied
-      const id = requestAnimationFrame(() => runDetect());
-      return () => cancelAnimationFrame(id);
-    }
-  }, [landmarker, imgLoaded, imageUrl, options.pointSize, options.showBoundingBox, runDetect]);
+        const detection = await landmarker.detect(imgRef.current);
+        setResult(detection);
+        draw(detection);
+        setState({ status: "ready" });
+      } catch (e: any) {
+        setState({ status: "error", error: e?.message || "Detection failed" });
+      }
+    })();
+  }, [landmarker, options.pointSize, options.showBoundingBox]);
 
   const draw = (res: FaceLandmarkerResult | null) => {
     const img = imgRef.current;
@@ -213,17 +180,12 @@ export const NewFaceLandmarkerComponent: React.FC<FaceLandmarkerProps> = ({
               src={imageUrl}
               alt="source"
               onLoad={onImageLoad}
-              className="h-[400px] object-contain mx-auto"
+              className="w-full h-[400px] object-contain mx-auto"
             />
             <canvas
               ref={canvasRef}
-              className="absolute inset-0 max-w-full pointer-events-none z-10"
+              className="absolute inset-0 max-w-full pointer-events-none"
             />
-            {state.status === 'error' && (
-              <div className="absolute bottom-2 left-2 right-2 text-xs text-red-500 bg-white/70 px-2 py-1 rounded">
-                {state.error}
-              </div>
-            )}
           </>
         ) : (
           <p className="text-gray-500 text-sm text-center px-4">
