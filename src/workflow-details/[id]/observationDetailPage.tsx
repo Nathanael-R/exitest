@@ -11,7 +11,7 @@ import { SessionDetailContent } from "@/components/ui/observation/SessionDetailC
 import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
 
 export default function ObservationDetailPage() {
-  const { sessionId } = useParams<{ sessionId: string }>();
+  const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -52,7 +52,7 @@ export default function ObservationDetailPage() {
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{sessionId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{conversationId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
@@ -70,7 +70,7 @@ export default function ObservationDetailPage() {
 
           <SessionDetailContent
             selectedSections={currentVisibleSections}
-            conversationId={sessionId}
+            conversationId={conversationId}
           />
         </div>
       </div>

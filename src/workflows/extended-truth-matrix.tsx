@@ -53,7 +53,7 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function ExtendedTruthMatrix() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
   >(null);
   const navigate = useNavigate();
@@ -180,8 +180,8 @@ export default function ExtendedTruthMatrix() {
 
   // Data fetching moved to React Query (useSessions)
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -212,9 +212,9 @@ export default function ExtendedTruthMatrix() {
     );
   }
   const handleViewSelected = () => {
-    if (selectedSessionIdForModal) {
+    if (selectedConversationIdForModal) {
       navigate(
-        `/extended-truth-matrix/${selectedSessionIdForModal}`
+        `/workflows/extended-truth-matrix/session/${selectedConversationIdForModal}`
       );
     } else {
       console.warn("No session ID provided to the modal for navigation.");

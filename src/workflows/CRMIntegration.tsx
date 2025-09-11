@@ -158,7 +158,7 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function CRMIntegration() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
   >(null);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -357,8 +357,8 @@ export default function CRMIntegration() {
     fetchSessions();
   }, []);
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -387,8 +387,8 @@ export default function CRMIntegration() {
     );
   }
 
-  const selectedSession = selectedSessionIdForModal
-    ? sessions.find((s: Session) => s.id === selectedSessionIdForModal)
+  const selectedSession = selectedConversationIdForModal
+    ? sessions.find((s: Session) => s.id === selectedConversationIdForModal)
     : undefined;
 
   const renderDesktopView = () => (
@@ -1101,11 +1101,11 @@ export default function CRMIntegration() {
           {renderDesktopView()}
           {renderMobileView()}
 
-          {selectedSessionIdForModal && (
+      {selectedConversationIdForModal && (
             <CrmSelectionModal
               isOpen={isModalOpen}
               onClose={() => setIsModalOpen(false)}
-              crmId={selectedSessionIdForModal}
+        conversationId={selectedConversationIdForModal}
             />
           )}
         </div>

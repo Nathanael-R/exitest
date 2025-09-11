@@ -90,7 +90,7 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function ConversationAnalysisAndSummary() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+    const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
   >(null);
   const [sessions, setSessions] = useState<Session[]>([]);
@@ -299,8 +299,8 @@ export default function ConversationAnalysisAndSummary() {
     fetchSessions();
   }, []);
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+  setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -329,8 +329,8 @@ export default function ConversationAnalysisAndSummary() {
     );
   }
 
-  const selectedSession = selectedSessionIdForModal
-    ? sessions.find((s: Session) => s.id === selectedSessionIdForModal)
+  const selectedSession = selectedConversationIdForModal
+    ? sessions.find((s: Session) => s.id === selectedConversationIdForModal)
     : undefined;
 
   const renderDesktopView = () => (
@@ -1044,11 +1044,11 @@ export default function ConversationAnalysisAndSummary() {
           {renderMobileView()}
 
           {/* Modal */}
-          {selectedSessionIdForModal && (
+          {selectedConversationIdForModal && (
             <ConversationSelectionModal
               isOpen={isModalOpen}
               onClose={() => setIsModalOpen(false)}
-              conversationId={selectedSessionIdForModal}
+              conversationId={selectedConversationIdForModal}
             />
           )}
         </div>

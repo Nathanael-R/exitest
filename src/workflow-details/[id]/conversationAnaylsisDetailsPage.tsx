@@ -27,9 +27,8 @@ export default function ConversationAnalysisDetailsPage() {
 
 
   return (
-    <div  className="relative w-full min-h-scree bg-cover bg-center bg-no-repeat"
-    style={{ backgroundImage: "url(/bg.png)" }}>
-      <div className="absolute inset-0 w-full h-full bg-linear-to-b from-transparent via-black/90 to-black/90 z-0 pointer-events-none" />
+    <div className="relative w-full min-h-screen bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url(/bg.png)" }}>
+      <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-transparent via-black/90 to-black/90 z-0 pointer-events-none" />
       <div className="relative z-10">
       <div className="p-6 md:p-10">
         <header className="flex items-center space-x-2 text-sm text-gray-400 mb-6">

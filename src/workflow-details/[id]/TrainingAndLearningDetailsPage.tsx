@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
 export default function TrainingAndLearningDetailsPage() {
-  const { trainingId } = useParams<{ trainingId: string }>();
+  const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -44,7 +44,7 @@ export default function TrainingAndLearningDetailsPage() {
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{trainingId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{conversationId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
@@ -62,7 +62,7 @@ export default function TrainingAndLearningDetailsPage() {
 
           <TrainingAndLearningDetailsContent
             selectedSections={currentVisibleSections}
-            conversationId={trainingId}
+            conversationId={conversationId}
           />
         </div>
       </div>

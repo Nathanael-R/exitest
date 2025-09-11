@@ -42,9 +42,9 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function UXProductFeedback() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
-    string | null
-  >(null);
+    const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
+      string | null
+    >(null);
   const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
@@ -172,8 +172,8 @@ export default function UXProductFeedback() {
 
   // Data fetching moved to React Query (useSessions)
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+  setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -704,11 +704,11 @@ export default function UXProductFeedback() {
           {renderDesktopView()}
           {renderMobileView()}
 
-          {selectedSessionIdForModal && (
+          {selectedConversationIdForModal && (
             <UXProductFeedbackModal
               isOpen={isModalOpen}
               onClose={() => setIsModalOpen(false)}
-              therapyId={selectedSessionIdForModal}
+              conversationId={selectedConversationIdForModal}
             />
           )}
         </div>

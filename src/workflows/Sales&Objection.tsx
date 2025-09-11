@@ -159,9 +159,9 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function SalesObjection() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
-  >(null);
+  >(null)
   const [sessions, setSessions] = useState<Session[]>([]);
   const [isLoading, setIsLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -358,8 +358,8 @@ export default function SalesObjection() {
     fetchSessions();
   }, []);
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -388,8 +388,8 @@ export default function SalesObjection() {
     );
   }
 
-  const selectedSession = selectedSessionIdForModal
-    ? sessions.find((s: Session) => s.id === selectedSessionIdForModal)
+  const selectedSession = selectedConversationIdForModal
+    ? sessions.find((s: Session) => s.id === selectedConversationIdForModal)
     : undefined;
 
   const renderDesktopView = () => (
@@ -1103,11 +1103,11 @@ export default function SalesObjection() {
           {renderMobileView()}
 
           {/* Modal */}
-          {selectedSessionIdForModal && (
+          {selectedConversationIdForModal && (
             <SaleObjectionSelectionModal
             isOpen={isModalOpen}
             onClose={() => setIsModalOpen(false)}
-            saleId={selectedSessionIdForModal}
+            saleId={selectedConversationIdForModal}
           />
           )}
         </div>

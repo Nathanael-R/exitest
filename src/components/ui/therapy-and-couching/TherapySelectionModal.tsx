@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom"
 interface TherapySelectionModalProps {
   isOpen: boolean
   onClose: () => void
-  therapyId: string | null // Now accepts the session ID
+  conversationId: string | null // Now accepts the session ID
 }
 
 const sectionsData: SectionItem[] = [
@@ -42,7 +42,7 @@ const sectionsData: SectionItem[] = [
   },
 ]
 
-export function TherapySelectionModal({ isOpen, onClose, therapyId }: TherapySelectionModalProps) {
+export function TherapySelectionModal({ isOpen, onClose, conversationId }: TherapySelectionModalProps) {
   const [selectedSections, setSelectedSections] = useState<string[]>(["7.1", "7.2", "7.3", "7.4.2", "7.5"]) // Default selected as per screenshot
   const navigate = useNavigate()
 
@@ -53,9 +53,9 @@ export function TherapySelectionModal({ isOpen, onClose, therapyId }: TherapySel
   }
 
   const handleViewSelected = () => {
-    if (therapyId) {
+    if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/therapy/${therapyId}?sections=${sectionsQuery}`)
+      navigate(`/workflows/therapy/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No session ID provided to the modal for navigation.")

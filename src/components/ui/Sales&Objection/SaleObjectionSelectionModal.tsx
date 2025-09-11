@@ -39,10 +39,10 @@ export function SaleObjectionSelectionModal({ isOpen, onClose, saleId }: SaleObj
   const handleViewSelected = () => {
     if (saleId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/sales-objections/${saleId}?sections=${sectionsQuery}`)
+      navigate(`/workflows/sales-objections/session/${saleId}?sections=${sectionsQuery}`)
       onClose()
     } else {
-      // Handle case where sessionId is null (e.g., show an error or prevent navigation)
+      // Handle case where conversationId is null (e.g., show an error or prevent navigation)
       console.warn("No session ID provided to the modal for navigation.")
     }
   }

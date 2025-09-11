@@ -34,7 +34,7 @@ const sectionsData: SectionItem[] = [
 export function StrategicDecisionSelectionModal({
   isOpen,
   onClose,
-  therapyId,
+  conversationId,
 }: ModalProps) {
   const [selectedSections, setSelectedSections] = useState<string[]>([
     "5.1",
@@ -51,9 +51,9 @@ export function StrategicDecisionSelectionModal({
   };
 
   const handleViewSelected = () => {
-    if (therapyId) {
+    if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/strategic-decision/${therapyId}?sections=${sectionsQuery}`);
+      navigate(`/workflows/strategic-decision/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");

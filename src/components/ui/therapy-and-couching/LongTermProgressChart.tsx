@@ -31,7 +31,7 @@ import {
 
 // --- Interface definitions (unchanged) ---
 interface SessionData {
-  sessionId: string;
+  conversationId: string;
   user_id: string;
   date: string;
   emotionCounts: Record<string, number>;
@@ -45,7 +45,7 @@ interface SessionData {
 interface ChartDataPoint {
   time: number;
   date: string;
-  sessionId: string;
+  conversationId: string;
   totalEmotions: number;
   peakEmotion: string;
   peakConfidence: number;
@@ -161,7 +161,7 @@ export function LongTermProgressChart({
         return {
           time: index + 1,
           date: session.date || new Date().toISOString(),
-          sessionId: session.sessionId,
+          conversationId: session.conversationId,
           ...emotionPercentages,
           totalEmotions: totalCount,
           peakEmotion: session.peakEmotion?.emotion || peakEmotion,
@@ -243,7 +243,7 @@ export function LongTermProgressChart({
           ![
             "time",
             "date",
-            "sessionId",
+            "conversationId",
             "totalEmotions",
             "peakEmotion",
             "peakConfidence",
@@ -268,7 +268,7 @@ export function LongTermProgressChart({
             ![
               "time",
               "date",
-              "sessionId",
+              "conversationId",
               "totalEmotions",
               "peakEmotion",
               "peakConfidence",

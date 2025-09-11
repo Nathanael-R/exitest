@@ -53,7 +53,7 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function TherapyAndCoaching() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
   >(null);
   const { data: sessions = [], isLoading, error } = useSessions();
@@ -183,8 +183,8 @@ export default function TherapyAndCoaching() {
 
   // Data fetching moved to React Query (useSessions)
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -718,11 +718,11 @@ export default function TherapyAndCoaching() {
           {renderDesktopView()}
           {renderMobileView()}
 
-          {selectedSessionIdForModal && (
+          {selectedConversationIdForModal && (
             <TherapyAndCoachingModal
               isOpen={isModalOpen}
               onClose={() => setIsModalOpen(false)}
-              therapyId={selectedSessionIdForModal}
+              conversationId={selectedConversationIdForModal}
             />
           )}
         </div>

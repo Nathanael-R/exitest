@@ -28,7 +28,7 @@ export interface EmotionalPatternsData {
 }
 
 export interface LongTermSessionData {
-  sessionId: string;
+  conversationId: string;
   user_id: string;
   date: string;
   emotionCounts: Record<string, number>;

@@ -1,16 +1,12 @@
-import { ChevronRight, Settings, SlidersHorizontal } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/ui/observation/SessionDetailContent";
-import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
-import CrmDetailsContent from "@/components/ui/crm/CrmDetailsContent";
-import { ManageCrmContentModal } from "@/components/ui/crm/ManageCrmContentModal";
-import SaleObjectionDetailsContent from "@/components/ui/Sales&Objection/SaleObjectionDetailsContent";
 import { ManageSaleContentModal } from "@/components/ui/Sales&Objection/ManageSaleContentModal";
+import SaleObjectionDetailsContent from "@/components/ui/Sales&Objection/SaleObjectionDetailsContent";
+import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 export default function SaleObjectionDetailsPage() {
-  const { saleId } = useParams<{ saleId: string }>();
+  const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -32,11 +28,8 @@ export default function SaleObjectionDetailsPage() {
   }, [searchParams]);
 
   return (
-    <div
-      className="relative w-full min-h-scree bg-cover bg-center  bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
-    >
-      <div className="absolute inset-0 w-full h-full bg-linear-to-b from-transparent  via-black/60 to-black/90 z-0 pointer-events-none" />
+    <div className="relative w-full min-h-screen bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url(/bg.png)" }}>
+      <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-transparent via-black/60 to-black/90 z-0 pointer-events-none" />
       <div className="relative z-10">
         <div className="p-6 md:p-10">
           <header className="flex items-center space-x-2 text-sm text-gray-400 mb-6">
@@ -48,7 +41,7 @@ export default function SaleObjectionDetailsPage() {
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{saleId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{conversationId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
@@ -66,7 +59,7 @@ export default function SaleObjectionDetailsPage() {
 
           <SaleObjectionDetailsContent
             selectedSections={currentVisibleSections}
-            conversationId={saleId}
+            conversationId={conversationId}
           />
         </div>
       </div>

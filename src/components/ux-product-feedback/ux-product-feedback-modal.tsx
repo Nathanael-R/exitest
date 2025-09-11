@@ -34,7 +34,7 @@ const sectionsData: SectionItem[] = [
 export function UXProductFeedbackModal({
   isOpen,
   onClose,
-  therapyId,
+  conversationId,
 }: ModalProps) {
   const [selectedSections, setSelectedSections] = useState<string[]>([
     "6.1",
@@ -51,9 +51,9 @@ export function UXProductFeedbackModal({
   };
 
   const handleViewSelected = () => {
-    if (therapyId) {
+    if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/ux-product-feedback/${therapyId}?sections=${sectionsQuery}`);
+      navigate(`/workflows/ux-product-feedback/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");

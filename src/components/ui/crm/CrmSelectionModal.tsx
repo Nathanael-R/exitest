@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom"
 interface CrmSelectionModalProps {
   isOpen: boolean
   onClose: () => void
-  crmId: string | null // Now accepts the session ID
+    conversationId: string | null // Now accepts the session ID
 }
 
 const sectionsData: SectionItem[] = [
@@ -38,7 +38,7 @@ const sectionsData: SectionItem[] = [
  
 ]
 
-export function CrmSelectionModal({ isOpen, onClose, crmId }: CrmSelectionModalProps) {
+export function CrmSelectionModal({ isOpen, onClose, conversationId }: CrmSelectionModalProps) {
   const [selectedSections, setSelectedSections] = useState<string[]>(["3.1", "3.2", "3.3", "3.4","3.5"])
   const navigate = useNavigate()
 
@@ -49,12 +49,12 @@ export function CrmSelectionModal({ isOpen, onClose, crmId }: CrmSelectionModalP
   }
 
   const handleViewSelected = () => {
-    if (crmId) {
+    if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/crm/${crmId}?sections=${sectionsQuery}`)
+      navigate(`/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
-      console.warn("No session ID provided to the modal for navigation.")
+      console.warn("No conversationId provided to the CRM modal for navigation.")
     }
   }
 
