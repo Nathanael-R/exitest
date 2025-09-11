@@ -1,5 +1,6 @@
 import { useVideoPlaylist } from "@/data/hooks/useVideoPlaylist";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
+import { useAudioPreloader } from "@/hooks/useAudioPreloader";
 import WaveSurfer from "wavesurfer.js";
 
 interface VideoCompProps {
@@ -10,6 +11,7 @@ export function VideoComp({ conversationId }: VideoCompProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const waveformContainerRef = useRef<HTMLDivElement | null>(null)
   const wsRef = useRef<WaveSurfer | null>(null)
+  const [waveReady, setWaveReady] = useState(false)
   const {
     videos,
     selected,
@@ -20,42 +22,80 @@ export function VideoComp({ conversationId }: VideoCompProps) {
     helpers: { formatDuration },
   } = useVideoPlaylist({ conversationId });
 
+  const allUrls = videos.map(v => v.url);
+  const { getPreloadedUrl } = useAudioPreloader(allUrls, selected?.url, 4);
+
   useEffect(() => {
-    if (!waveformContainerRef.current || !videoRef.current || !selected?.url) return;
-    if (wsRef.current) {
-      wsRef.current.destroy();
-      wsRef.current = null;
+    const video = videoRef.current;
+    const container = waveformContainerRef.current;
+    if (!container || !video || !selected?.url) return;
+
+    // Create once and reuse
+    if (!wsRef.current) {
+      wsRef.current = WaveSurfer.create({
+        container,
+        waveColor: '#ef4444',
+        progressColor: '#8b5cf6',
+        height: 80,
+        backend: 'WebAudio',
+        barGap: 1,
+        barWidth: 3,
+        normalize: true,
+      });
+
+      wsRef.current.on('ready', () => setWaveReady(true));
+      wsRef.current.on('error', (e) => console.error('WaveSurfer error', e));
+
+      // Sync WS with video element without rebinding media
+      const syncTime = () => {
+        const ws = wsRef.current;
+        if (!ws || !waveReady) return;
+        const diff = Math.abs((ws.getCurrentTime?.() ?? 0) - video.currentTime);
+        if (diff > 0.1) ws.setTime?.(video.currentTime);
+      };
+      const onPlay = () => wsRef.current?.play();
+      const onPause = () => wsRef.current?.pause();
+      const onSeeked = () => wsRef.current?.setTime?.(video.currentTime);
+
+      video.addEventListener('timeupdate', syncTime);
+      video.addEventListener('play', onPlay);
+      video.addEventListener('pause', onPause);
+      video.addEventListener('seeked', onSeeked);
+
+      // Cleanup listeners on unmount
+      const cleanup = () => {
+        video.removeEventListener('timeupdate', syncTime);
+        video.removeEventListener('play', onPlay);
+        video.removeEventListener('pause', onPause);
+        video.removeEventListener('seeked', onSeeked);
+      };
+      // Store cleanup on element for later use in the return below
+      (video as any).__wsCleanup = cleanup;
     }
 
-    // Use a dev proxy to bypass CORS for audio decoding in WebAudio
-    const proxied = `/media-proxy?url=${encodeURIComponent(selected.url)}`;
-
-    const ws = WaveSurfer.create({
-      container: waveformContainerRef.current,
-      waveColor: '#ef4444',
-      progressColor: '#8b5cf6',
-      height: 80,
-      backend: 'WebAudio',
-      barGap: 1,
-      barWidth: 3,
-      normalize: true,
-      url: proxied,
-      media: videoRef.current, // keep sync with <video>
-    });
-
-    ws.on('ready', () => {
-    });
-    ws.on('error', (e) => {
-      console.error('WaveSurfer error', e);
-    });
-
-    wsRef.current = ws;
+    // Load/replace audio without touching the <video> element
+  const audioSrc = getPreloadedUrl(selected.url);
+  setWaveReady(false);
+  wsRef.current.load(audioSrc!);
 
     return () => {
-      ws.destroy();
-      wsRef.current = null;
+      // When component unmounts or selected changes before ready, do nothing special
+      // Cleanup when unmounting the component entirely
     };
-  }, [selected?.url])
+  }, [selected?.url, waveReady])
+
+  // Full cleanup on unmount
+  useEffect(() => {
+    return () => {
+      try {
+        const video = videoRef.current as any;
+        if (video && video.__wsCleanup) video.__wsCleanup();
+      } finally {
+        wsRef.current?.destroy();
+        wsRef.current = null;
+      }
+    };
+  }, [])
 
   return (
     <div className="md:p-6 p-2 bg-white/10 border border-white/20 rounded-2xl">
