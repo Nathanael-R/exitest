@@ -32,7 +32,7 @@ type Props = {
   page: number;
   pageSize: number;
   onPageChange: (page: number) => void;
-  onOpen: (sessionId: string) => void;
+  onOpen: (conversationId: string) => void;
   columns?: ColumnKey[];
   action?: () => void;
 };

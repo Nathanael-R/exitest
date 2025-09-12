@@ -10,6 +10,7 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
+import NewFaceLandmarkerComponent from "@/components/face-detector";
 
 type HiddenEmotionRow = {
   type: string;

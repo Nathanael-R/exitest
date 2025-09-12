@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { fetchVideoPlaylist, VideoItem } from "../fetchers/video-playlist";
+import { mediaUrl } from "@/lib/media";
 
 interface UseVideoPlaylistOptions {
   conversationId: string | undefined;
@@ -50,7 +51,7 @@ export function useVideoPlaylist({
       video.preload = "metadata";
       video.onloadedmetadata = () => resolve(video.duration || 0);
       video.onerror = () => resolve(0);
-      video.src = url;
+      video.src = mediaUrl(url);
     });
   }, []);
 

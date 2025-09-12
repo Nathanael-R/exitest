@@ -1,6 +1,3 @@
-"use client"
-
-// Define the emotion data structure for the timeline
 export interface EmotionSegment {
   startTime: number // in minutes
   endTime: number // in minutes

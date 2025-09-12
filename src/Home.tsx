@@ -13,8 +13,7 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { SidebarInset, SidebarTrigger } from "@/components/ui/sidebar";
+import PageBreadcrumb from "./components/ui/page-breadcrumb";
 
 export default function DashboardPage() {
   const ObservationTranscription = [
@@ -143,8 +142,7 @@ export default function DashboardPage() {
         { id: "4.5", text: "Avatar Objection Handling" },
       ],
       imageSrc: "/one.png",
-      viewLink: "/",
-      // viewLink: "/workflows/therapy-and-couching",
+      viewLink: "/workflows/therapy-and-coaching",
     },
   ];
 
@@ -179,123 +177,85 @@ export default function DashboardPage() {
 
   return (
     <div
-      className="relative w-full px-5 md:px-0 lg:px-0 min-h-screen bg-cove bg-cente bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
+      className="relative w-full px-5 md:py-12 min-h-screen"
     >
-      {/* Semi-transparent overlay */}
-      <div className="absolute inset-0 w-full h-full bg-black/80 z-0 pointer-events-none" />
-      <div className="relative z-10">
-        <header className="flex h-12 shrink-0 items-center ">
-          <div className="flex w-full items-center">
-            <Breadcrumb>
-              <BreadcrumbList className="flex items-center space-x-2">
-                <BreadcrumbItem className="flex items-center">
-                  <BreadcrumbLink
-                    href="/"
-                    className="flex items-center hover:text-gray-300"
-                  >
-                    <Home className="w-4 h-4" />
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                <BreadcrumbItem>
-                  <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
-                    Account
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-white text-sm">
-                    Overview
-                  </BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-            <SidebarTrigger className="ml-auto" />
-          </div>
-        </header>
+      <div className="max-w-7xl mx-auto w-full space-y-6">
+        <PageBreadcrumb
+          pageName="Overview"
+          pageHref="/"
+        />
+        <h1 className="text-2xl font-bold text-white">Overview</h1>
 
-        {/* <hr className="border-t border-white" /> */}
-
-        <main className="w-full px-4 sm:px-6 lg:px-8 py-4">
-          <div className="max-w-7xl mx-auto w-full space-y-8">
-            <h1 className="text-xl font-bold text-white">Overview</h1>
-
-            {allSections.map((section, index) => (
-              <div
-                key={section.id}
-                className={`grid md:grid-cols-2 gap-12 md:gap-16 items-center ${
-                  index % 2 === 1 ? "md:grid-flow-col-dense" : "py-8 md:py-12"
+        {allSections.map((section, index) => (
+          <div
+            key={section.id}
+            className={`grid md:grid-cols-2 gap-12 md:gap-16 items-center ${index % 2 === 1 ? "md:grid-flow-col-dense" : "py-8 md:py-12"
+              }`}
+          >
+            <div
+              className={`relative rounded-xl overflow-hidden ${index % 2 === 1 ? "md:order-2" : ""
                 }`}
-              >
-                <div
-                  className={`relative rounded-xl overflow-hidden ${
-                    index % 2 === 1 ? "md:order-2" : ""
-                  }`}
-                >
-                  {" "}
-                  {/* Conditional order for image */}
-                  <motion.img
-                    src={section.imageSrc || "/placeholder.svg"}
-                    alt={section.title}
-                    width={600} // Increased width for better display
-                    height={400} // Increased height for better display
-                    className="w-full h-full object-cover rounded-xl shadow-lg"
-                    // style={{
-                    //   boxShadow: "0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.2)",
-                    //   filter: "drop-shadow(0 0 10px rgba(212, 175, 55, 0.3))",
-                    // }}
-                    initial={{ scale: 1 }}
-                    animate={{
-                      scale: [1, 1.01, 1], // Subtle scale bounce
-                      y: [0, -2, 0], // Subtle vertical bounce
-                    }}
-                    transition={{
-                      duration: 3,
-                      repeat: Infinity,
-                      repeatType: "mirror",
-                      ease: "easeInOut",
-                    }}
-                    whileHover={{ scale: 1.05 }}
-                  />
-                </div>
-                <div
-                  className={`space-y-5 pb-6 sm:pb-8 ${
-                    index % 2 === 1 ? "md:order-1" : ""
-                  }`}
-                >
-                  <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium leading-tight tracking-[-0.02em] text-[#D4AF37]">
-                    {section.title}
-                  </h2>
+            >
+              {" "}
+              {/* Conditional order for image */}
+              <motion.img
+                src={section.imageSrc || "/placeholder.svg"}
+                alt={section.title}
+                width={600} // Increased width for better display
+                height={400} // Increased height for better display
+                className="w-full h-full object-cover rounded-xl shadow-lg"
+                // style={{
+                //   boxShadow: "0 0 20px rgba(212, 175, 55, 0.5), 0 0 40px rgba(212, 175, 55, 0.2)",
+                //   filter: "drop-shadow(0 0 10px rgba(212, 175, 55, 0.3))",
+                // }}
+                initial={{ scale: 1 }}
+                animate={{
+                  scale: [1, 1.01, 1], // Subtle scale bounce
+                  y: [0, -2, 0], // Subtle vertical bounce
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  repeatType: "mirror",
+                  ease: "easeInOut",
+                }}
+                whileHover={{ scale: 1.05 }}
+              />
+            </div>
+            <div
+              className={`space-y-5 pb-6 sm:pb-8 ${index % 2 === 1 ? "md:order-1" : ""
+                }`}
+            >
+              <h2 className="text-3xl sm:text-4xl md:text-5xl font-medium leading-tight tracking-[-0.02em] text-[#D4AF37]">
+                {section.title}
+              </h2>
 
-                  <p className="text-sm font-bold text-white/70 uppercase tracking-wider">
-                    {section.subtitle}
-                  </p>
-                  <ul className="space-y-2 text-white/90 text-sm leading-relaxed">
-                    {section.workflows.map((workflow) => (
-                      <li key={workflow.id} className="flex">
-                        <span className="font-bold text-white/90 mr-2">
-                          {workflow.id}
-                        </span>
-                        <span>{workflow.text}</span>
-                      </li>
-                    ))}
-                  </ul>
-                  <div className="pt-4">
-                    <Link to={section.viewLink}>
-                      <Button
-                        variant="outline"
-                        className="w-[84px] h-[38px] bg-white border-gray-300 text-gray-700 font-bold hover:bg-gray-100 hover:border-gray-400 px-4 py-3 text-sm  transition-colors duration-200 flex items-center justify-center rounded-[6px]"
-                      >
-                        View
-                      </Button>
-                    </Link>
-                  </div>
-                </div>
+              <p className="text-sm font-bold text-white/70 uppercase tracking-wider">
+                {section.subtitle}
+              </p>
+              <ul className="space-y-2 text-white/90 text-sm leading-relaxed">
+                {section.workflows.map((workflow) => (
+                  <li key={workflow.id} className="flex">
+                    <span className="font-bold text-white/90 mr-2">
+                      {workflow.id}
+                    </span>
+                    <span>{workflow.text}</span>
+                  </li>
+                ))}
+              </ul>
+              <div className="pt-4">
+                <Link to={section.viewLink}>
+                  <Button
+                    variant="outline"
+                    className="w-[84px] h-[38px] bg-white border-gray-300 text-gray-700 font-bold hover:bg-gray-100 hover:border-gray-400 px-4 py-3 text-sm  transition-colors duration-200 flex items-center justify-center rounded-[6px]"
+                  >
+                    View
+                  </Button>
+                </Link>
               </div>
-            ))}
+            </div>
           </div>
-        </main>
+        ))}
       </div>
     </div>
   );

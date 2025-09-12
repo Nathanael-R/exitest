@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEffect, useMemo } from "react";
 import { useLearningFlow } from "@/data/hooks/useTraining";

@@ -86,8 +86,8 @@ const DialogDescription = React.forwardRef<
 ))
 
 DialogDescription.displayName = DialogPrimitive.Description.displayName
-import { Button } from "../button";
 import { cn } from "@/lib/utils";
+import { Button } from "../ui/button";
 
 interface PersonaTrait {
   subject: string;

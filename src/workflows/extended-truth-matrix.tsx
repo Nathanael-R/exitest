@@ -19,7 +19,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
@@ -38,6 +37,7 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { useNavigate } from "react-router-dom";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -53,7 +53,7 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function ExtendedTruthMatrix() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
   >(null);
   const navigate = useNavigate();
@@ -180,8 +180,8 @@ export default function ExtendedTruthMatrix() {
 
   // Data fetching moved to React Query (useSessions)
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -212,9 +212,9 @@ export default function ExtendedTruthMatrix() {
     );
   }
   const handleViewSelected = () => {
-    if (selectedSessionIdForModal) {
+    if (selectedConversationIdForModal) {
       navigate(
-        `/extended-truth-matrix/${selectedSessionIdForModal}`
+        `/workflows/extended-truth-matrix/session/${selectedConversationIdForModal}`
       );
     } else {
       console.warn("No session ID provided to the modal for navigation.");
@@ -224,7 +224,7 @@ export default function ExtendedTruthMatrix() {
   // selected session derived when needed
 
   const renderDesktopView = () => (
-    <div className="hidden md:block">
+    <div className="hidden md:block w-full">
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
@@ -238,12 +238,12 @@ export default function ExtendedTruthMatrix() {
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                        dateRange[0].startDate,
-                        "MMM d, yyyy"
-                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                      dateRange[0].startDate,
+                      "MMM d, yyyy"
+                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                    ? format(dateRange[0].startDate, "MMM d, yyyy")
-                    : "Date"}
+                      ? format(dateRange[0].startDate, "MMM d, yyyy")
+                      : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -321,9 +321,8 @@ export default function ExtendedTruthMatrix() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${
-                      isFilterOpen ? "transform rotate-180" : ""
-                    }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
+                      }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -468,7 +467,7 @@ export default function ExtendedTruthMatrix() {
               onClick={() => setIsMobileFilterOpen(true)}
               className="flex items-center gap-2"
             >
-              <Filter className="h-4 w-4 text-gray-900" /> {/* 👈 dark icon */}
+              <Filter className="h-4 w-4 text-gray-900" />
               {isAnyFilterActive && (
                 <span className="w-5 h-5 rounded-full bg-blue-600 text-gray-900 text-xs flex items-center justify-center">
                   {
@@ -484,7 +483,6 @@ export default function ExtendedTruthMatrix() {
             </Button>
           </div>
 
-          {/* Mobile Search Bar */}
           <div className="relative mb-4">
             <input
               type="text"
@@ -690,42 +688,16 @@ export default function ExtendedTruthMatrix() {
   };
 
   return (
-    <div className="min-h-screen bg-cover bg-center bg-no-repeat bg-[url(/bg.png)]">
-      <div className="min-h-screen bg-black/70 overflow-hidden">
-        <div className="container mx-auto p-4 h-full flex flex-col">
-          <header className="h-16 shrink-0 items-center mb-6">
-            <div className="flex w-full items-center">
-              <Breadcrumb>
-                <BreadcrumbList className="flex items-center space-x-2">
-                  <BreadcrumbItem className="flex items-center">
-                    <BreadcrumbLink
-                      href="/"
-                      className="flex items-center hover:text-gray-300"
-                    >
-                      <Home className="w-4 h-4" />
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
-                      Account
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="text-white text-sm">
-                      Category
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
-            </div>
-          </header>
-          {renderDesktopView()}
-          {renderMobileView()}
+    <div className="min-h-screen overflow-hidden w-full">
+      <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col space-y-6">
+        <PageBreadcrumb
+          pageName="Extended Truth Matrix"
+          pageHref="/extended-truth-matrix"
+          sessionLabel="Session"
+        />
+        {renderDesktopView()}
+        {renderMobileView()}
 
-        </div>
       </div>
     </div>
   );

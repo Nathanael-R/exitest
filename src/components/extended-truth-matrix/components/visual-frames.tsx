@@ -1,3 +1,4 @@
+import NewFaceLandmarkerComponent from "@/components/face-detector";
 import { useFrames } from "@/data/hooks/useFrames";
 import { useEffect, useRef, useState } from "react";
 
@@ -18,6 +19,7 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
   }, [frames, selectedImageIndex]);
 
   useEffect(() => {
+    console.log("thumbnails", frames)
     if (thumbnailRefs.current[selectedImageIndex]) {
       thumbnailRefs.current[selectedImageIndex]?.scrollIntoView({
         behavior: "smooth",
@@ -57,7 +59,7 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
           alt={`Analysis snapshot ${selectedImageIndex + 1}`}
           className="w-full h-[400px] object-contain mx-auto"
         />
-        {/* <FaceLandmarkerComponent imageUrl={selectedFrame.image} /> */}
+        <NewFaceLandmarkerComponent imageUrl={selectedFrame.image} />
       </div>
 
       <div className="flex overflow-x-auto pb-3 space-x-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">

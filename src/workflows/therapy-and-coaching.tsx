@@ -20,7 +20,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
@@ -38,6 +37,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -53,7 +53,7 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function TherapyAndCoaching() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
   >(null);
   const { data: sessions = [], isLoading, error } = useSessions();
@@ -183,8 +183,8 @@ export default function TherapyAndCoaching() {
 
   // Data fetching moved to React Query (useSessions)
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -232,12 +232,12 @@ export default function TherapyAndCoaching() {
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                        dateRange[0].startDate,
-                        "MMM d, yyyy"
-                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                      dateRange[0].startDate,
+                      "MMM d, yyyy"
+                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                    ? format(dateRange[0].startDate, "MMM d, yyyy")
-                    : "Date"}
+                      ? format(dateRange[0].startDate, "MMM d, yyyy")
+                      : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -315,9 +315,8 @@ export default function TherapyAndCoaching() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${
-                      isFilterOpen ? "transform rotate-180" : ""
-                    }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
+                      }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -683,49 +682,22 @@ export default function TherapyAndCoaching() {
   };
 
   return (
-    <div className="min-h-screen bg-cover bg-center bg-no-repeat">
-      <div className="min-h-screen bg-black/70 overflow-hidden">
-        <div className="container mx-auto p-4 h-full flex flex-col">
-          <header className="h-16 shrink-0 items-center mb-6">
-            <div className="flex w-full items-center">
-              <Breadcrumb>
-                <BreadcrumbList className="flex items-center space-x-2">
-                  <BreadcrumbItem className="flex items-center">
-                    <BreadcrumbLink
-                      href="/"
-                      className="flex items-center hover:text-gray-300"
-                    >
-                      <Home className="w-4 h-4" />
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
-                      Account
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="text-white text-sm">
-                      Category
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
-            </div>
-          </header>
-          {renderDesktopView()}
-          {renderMobileView()}
+    <div className="min-h-screen w-full overflow-hidden">
+      <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col space-y-6">
+        <PageBreadcrumb
+          pageName="Therapy & Coaching"
+          pageHref="/workflows/therapy-and-coaching"
+        />
+        {renderDesktopView()}
+        {renderMobileView()}
 
-          {selectedSessionIdForModal && (
-            <TherapyAndCoachingModal
-              isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
-              therapyId={selectedSessionIdForModal}
-            />
-          )}
-        </div>
+        {selectedConversationIdForModal && (
+          <TherapyAndCoachingModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            conversationId={selectedConversationIdForModal}
+          />
+        )}
       </div>
     </div>
   );

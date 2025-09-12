@@ -1,5 +1,3 @@
-"use client";
-
 import { BodyLanguageCoaching } from "./BodyLanguageCoaching";
 import { DetectionUncertainty } from "./DetectionUncertainty";
 import { PersonalizedLearningFlow } from "./PersonalizedLearningFlow";

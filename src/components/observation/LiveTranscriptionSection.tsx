@@ -1,7 +1,8 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import videojs from "video.js";
 import "video.js/dist/video-js.css";
-import "../../../styles/video-overrides.css";
+import "@/styles/video-overrides.css";
+import { mediaUrl } from "@/lib/media";
 
 interface VideoItem {
   url: string;
@@ -43,7 +44,7 @@ export function LiveTranscriptionSection({
         resolve(0);
       };
       
-      video.src = url;
+      video.src = mediaUrl(url);
     });
   }, []);
 
@@ -151,7 +152,7 @@ export function LiveTranscriptionSection({
 
     if (selectedVideo) {
       setLoadingVideo(true);
-      player.src({ src: selectedVideo.url, type: "video/mp4" });
+  player.src({ src: mediaUrl(selectedVideo.url), type: "video/mp4" });
       player.load();
     }
 
@@ -167,7 +168,7 @@ export function LiveTranscriptionSection({
 
     if (!player.isDisposed()) {
       setLoadingVideo(true);
-      player.src({ src: selectedVideo.url, type: "video/mp4" });
+  player.src({ src: mediaUrl(selectedVideo.url), type: "video/mp4" });
       player.load();
       player.play().catch(() => {
         // Autoplay blocked — let user click play
@@ -237,7 +238,7 @@ export function LiveTranscriptionSection({
             >
               <div className="relative">
                 <video
-                  src={video.url}
+                  src={mediaUrl(video.url)}
                   className="w-20 h-10 object-cover"
                   muted
                 />

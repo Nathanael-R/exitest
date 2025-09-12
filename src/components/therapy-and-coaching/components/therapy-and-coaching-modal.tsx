@@ -42,7 +42,7 @@ const sectionsData: SectionItem[] = [
 export function TherapyAndCoachingModal({
   isOpen,
   onClose,
-  therapyId,
+  conversationId,
 }: ModalProps) {
   const [selectedSections, setSelectedSections] = useState<string[]>([
     "7.1",
@@ -61,9 +61,9 @@ export function TherapyAndCoachingModal({
   };
 
   const handleViewSelected = () => {
-    if (therapyId) {
+    if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/therapy-and-coaching/${therapyId}?sections=${sectionsQuery}`);
+      navigate(`/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");

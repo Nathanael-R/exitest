@@ -1,4 +1,3 @@
-"use client";
 import { useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { EmotionalIntensityChart } from "./EmotionalIntensityChart";
