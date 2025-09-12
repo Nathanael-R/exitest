@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import UserEmotion from "@/components/ux-product-feedback/components/user-emotion";
 import UserPosture from "@/components/ux-product-feedback/components/user-posture";
 import UserResponseMapping from "@/components/ux-product-feedback/components/user-response-mapping";
@@ -42,6 +43,12 @@ function UXProductFeedbackDetails() {
   return (
     <div className="p-5 md:py-12">
       <div className="space-y-6">
+        <PageBreadcrumb
+          conversationId={conversationId}
+          pageName="UX & Product Feedback"
+          pageHref="/ux-product-feedback"
+          sessionLabel="Session"
+        />
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold text-balance text-white">
             UX & Product Feedback

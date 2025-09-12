@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { useState, useEffect } from "react";
 import { SessionDetailContent } from "@/components/observation/SessionDetailContent";
 import { ManageContentSectionsModal } from "@/components/observation/ManageContentSectionsModal";
+import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 
 export default function ObservationDetailPage() {
   const { conversationId } = useParams<{ conversationId: string }>();
@@ -34,45 +35,33 @@ export default function ObservationDetailPage() {
 
   return (
     <div
-      className="relative w-full min-h-scree bg-cover bg-center  bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
+      className="relative w-full min-h-screen"
     >
-      <div className="absolute inset-0 w-full h-full bg-linear-to-b from-transparent  via-black/60 to-black/90 z-0 pointer-events-none" />
-      <div className="relative z-10">
-        <div className="p-6 md:p-10">
-          <header className="flex items-center space-x-2 text-sm text-gray-400 mb-6">
-            <Link to="/" className="hover:underline">
-              Overview
-            </Link>
-            <ChevronRight className="w-3 h-3" />
-            <Link
-              to="/workflows/observation-transcription"
-              className="hover:underline"
-            >
-              Sessions
-            </Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{conversationId?.replace(/_/g, " ")}</span>
-          </header>
+      <div className="p-6 md:p-10 space-y-6">
+        <PageBreadcrumb
+          conversationId={conversationId}
+          pageName="Observation & Transcription"
+          pageHref="/workflows/observation-transcription"
+          sessionLabel="Session"
+        />
 
-          <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold">Observation & Transcription</h1>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsManageModalOpen(true)}
-              className="text-gray-900 hover:text-gray-700 bg-white"
-            >
-              <SlidersHorizontal className="w-5 h-5" />
-              <span className="sr-only">Manage Sections</span>
-            </Button>
-          </div>
-
-          <SessionDetailContent
-            selectedSections={currentVisibleSections}
-            conversationId={conversationId}
-          />
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-bold">Observation & Transcription</h1>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsManageModalOpen(true)}
+            className="text-gray-900 hover:text-gray-700 bg-white"
+          >
+            <SlidersHorizontal className="w-5 h-5" />
+            <span className="sr-only">Manage Sections</span>
+          </Button>
         </div>
+
+        <SessionDetailContent
+          selectedSections={currentVisibleSections}
+          conversationId={conversationId}
+        />
       </div>
       <ManageContentSectionsModal
         isOpen={isManageModalOpen}

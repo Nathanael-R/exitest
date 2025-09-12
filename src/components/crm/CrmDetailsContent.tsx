@@ -30,7 +30,6 @@ export default function CrmDetailsContent({
   selectedSections = [],
   conversationId,
 }: CrmDetailContentProps) {
-  // React Query hooks
   const sectionTagsEnabled = selectedSections.includes("3.2");
   const sectionAutomationEnabled = selectedSections.includes("3.5");
 
