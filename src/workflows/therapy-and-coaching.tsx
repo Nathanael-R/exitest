@@ -20,7 +20,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
@@ -712,7 +711,6 @@ export default function TherapyAndCoaching() {
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
             </div>
           </header>
           {renderDesktopView()}

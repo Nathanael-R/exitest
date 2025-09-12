@@ -15,7 +15,6 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { TrainingSectionModal } from "@/components/ui/TrainingAndLearning/TrainingSectionModal";
 import { useSessions } from "@/hooks/useSessions";
@@ -697,7 +696,6 @@ export default function TrainingAndLearning() {
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
             </div>
           </header>
           {renderDesktopView()}

@@ -1,3 +1,5 @@
+import SessionsTable from "@/components/conversation/SessionsTable";
+import { StrategicDecisionSelectionModal } from "@/components/strategic-decision/strategic-decisions-selection-modal";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -13,9 +15,6 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
-import { SidebarTrigger } from "@/components/ui/sidebar";
-import SessionsTable from "@/components/conversation/SessionsTable";
-import { StrategicDecisionSelectionModal } from "@/components/strategic-decision/strategic-decisions-selection-modal";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useSessions } from "@/hooks/useSessions";
@@ -698,7 +697,6 @@ export default function StrategicDecision() {
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
             </div>
           </header>
           {renderDesktopView()}

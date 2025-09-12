@@ -15,7 +15,6 @@ import {
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { UXProductFeedbackModal } from "@/components/ux-product-feedback/ux-product-feedback-modal";
 import { useSessions } from "@/hooks/useSessions";
@@ -698,7 +697,6 @@ export default function UXProductFeedback() {
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
             </div>
           </header>
           {renderDesktopView()}

@@ -13,7 +13,6 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import {
   Table,
   TableBody,
@@ -50,8 +49,8 @@ import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 
 
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { ConversationSelectionModal } from "@/components/conversation-analysis/conversationSelectionModal";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
 interface Session {
   id: string;
@@ -1037,7 +1036,6 @@ export default function ConversationAnalysisAndSummary() {
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
             </div>
           </header>
           {renderDesktopView()}

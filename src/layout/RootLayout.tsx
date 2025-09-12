@@ -1,16 +1,21 @@
+import {
+  SidebarInset,
+  SidebarProvider,
+  SidebarTrigger,
+} from "@/components/ui/sidebar";
 import { Outlet } from "react-router-dom";
-import { AppSidebar } from "./app-sidebar";
-import { SidebarProvider } from "@/components/ui/sidebar";
+import { AppSidebar } from "../components/app-sidebar";
 
 export default function RootLayout() {
   return (
     <SidebarProvider>
-      <div className="flex min-h-screen  text-white relative">
-        <AppSidebar />
-        <main className="flex-1 min-h-screen bg-zinc-950 transition-all duration-300 ease-in-out">
+      <AppSidebar />
+      <SidebarTrigger />
+      <SidebarInset>
+        <main className="flex flex-1 bg-black/80 w-full bg-[url(/bg.png)] bg-cover bg-no-repeat bg-blend-overlay p-5">
           <Outlet />
         </main>
-      </div>
+      </SidebarInset>
     </SidebarProvider>
   );
 }
