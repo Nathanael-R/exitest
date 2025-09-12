@@ -1,6 +1,6 @@
+import { ConversationDetailContent } from "@/components/conversation-analysis/ConversationDetailContent"
+import { ManageConversationPageSectionsModal } from "@/components/conversation-analysis/ManageConversationPageSectionsModal"
 import { Button } from "@/components/ui/button"
-import { ConversationDetailContent } from '@/components/ui/conversation-analysis/ConversationDetailContent'
-import { ManageConversationPageSectionsModal } from '@/components/ui/conversation-analysis/ManageConversationPageSectionsModal'
 import { ChevronRight, SlidersHorizontal } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from "react-router-dom"
@@ -27,9 +27,8 @@ export default function ConversationAnalysisDetailsPage() {
 
 
   return (
-    <div  className="relative w-full min-h-scree bg-cover bg-center bg-no-repeat"
-    style={{ backgroundImage: "url(/bg.png)" }}>
-      <div className="absolute inset-0 w-full h-full bg-linear-to-b from-transparent via-black/90 to-black/90 z-0 pointer-events-none" />
+    <div className="relative w-full min-h-screen bg-cover bg-center bg-no-repeat" style={{ backgroundImage: "url(/bg.png)" }}>
+      <div className="absolute inset-0 w-full h-full bg-gradient-to-b from-transparent via-black/90 to-black/90 z-0 pointer-events-none" />
       <div className="relative z-10">
       <div className="p-6 md:p-10">
         <header className="flex items-center space-x-2 text-sm text-gray-400 mb-6">

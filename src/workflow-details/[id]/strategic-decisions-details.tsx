@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Link, useParams, useSearchParams } from "react-router-dom";
 
 export default function StrategicDecisionsDetails() {
-  const { therapyId } = useParams<{ therapyId: string }>();
+  const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -45,7 +45,7 @@ export default function StrategicDecisionsDetails() {
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{therapyId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{conversationId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
@@ -60,8 +60,8 @@ export default function StrategicDecisionsDetails() {
               <span className="sr-only">Manage Sections</span>
             </Button>
           </div>
-            <StrategicDecisionDashboard conversationId={therapyId} selectedSections={currentVisibleSections}/>
-        
+          <StrategicDecisionDashboard conversationId={conversationId} selectedSections={currentVisibleSections} />
+
         </div>
       </div>
       <ManageTherapySectionModal

@@ -1,5 +1,3 @@
-"use client";
-
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useMemo } from "react";

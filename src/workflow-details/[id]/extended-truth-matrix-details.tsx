@@ -12,6 +12,7 @@ export default function ExtendedTruthMatrixDetails() {
   return (
     <div className="p-5 md:py-12 space-y-6">
       <h1>Extended Truth Matrix</h1>
+      
       <Tabs defaultValue="deception-probability" className="space-y-6">
         <TabsList className="bg-transparent rounded-none border-b w-full flex justify-start px-0 pb-5 gap-5">
           <TabsTrigger

@@ -1,11 +1,30 @@
-import React from "react";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
-import { ArrowRight, ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import StatusBadge from "@/components/ui/StatusBadge";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
 import type { Session } from "@/hooks/useSessions";
+import {
+  ArrowRight,
+  ChevronLeft,
+  ChevronRight,
+  ChevronsLeft,
+  ChevronsRight,
+} from "lucide-react";
+import React from "react";
 
-export type ColumnKey = "session" | "summary" | "duration" | "status" | "date" | "actions";
+export type ColumnKey =
+  | "session"
+  | "summary"
+  | "duration"
+  | "status"
+  | "date"
+  | "actions";
 
 type Props = {
   items: Session[];
@@ -13,11 +32,19 @@ type Props = {
   page: number;
   pageSize: number;
   onPageChange: (page: number) => void;
-  onOpen: (sessionId: string) => void;
+  onOpen: (conversationId: string) => void;
   columns?: ColumnKey[];
+  action?: () => void;
 };
 
-const defaultColumns: ColumnKey[] = ["session", "summary", "duration", "status", "date", "actions"];
+const defaultColumns: ColumnKey[] = [
+  "session",
+  "summary",
+  "duration",
+  "status",
+  "date",
+  "actions",
+];
 
 export const SessionsTable: React.FC<Props> = ({
   items,
@@ -26,10 +53,13 @@ export const SessionsTable: React.FC<Props> = ({
   pageSize,
   onPageChange,
   onOpen,
+  action,
   columns = defaultColumns,
 }) => {
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
-  const colVisible = Object.fromEntries(columns.map((c) => [c, true])) as Record<ColumnKey, boolean>;
+  const colVisible = Object.fromEntries(
+    columns.map((c) => [c, true])
+  ) as Record<ColumnKey, boolean>;
 
   return (
     <div className="w-full">
@@ -38,19 +68,29 @@ export const SessionsTable: React.FC<Props> = ({
           <TableHeader>
             <TableRow className="border-white/10 hover:bg-transparent">
               {colVisible.session && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Session</TableHead>
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                  Session
+                </TableHead>
               )}
               {colVisible.summary && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Summary</TableHead>
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                  Summary
+                </TableHead>
               )}
               {colVisible.duration && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Duration</TableHead>
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                  Duration
+                </TableHead>
               )}
               {colVisible.status && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Status</TableHead>
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                  Status
+                </TableHead>
               )}
               {colVisible.date && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">Date</TableHead>
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                  Date
+                </TableHead>
               )}
               {colVisible.actions && (
                 <TableHead className="text-gray-400 px-3 py-3 sm:px-6 w-10"></TableHead>
@@ -59,17 +99,24 @@ export const SessionsTable: React.FC<Props> = ({
           </TableHeader>
           <TableBody>
             {items.map((session) => (
-              <TableRow key={session.id} className="border-white/10 hover:bg-white/10">
+              <TableRow
+                key={session.id}
+                className="border-white/10 hover:bg-white/10"
+              >
                 {colVisible.session && (
                   <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
                     {session.displayName || session.id}
                   </TableCell>
                 )}
                 {colVisible.summary && (
-                  <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">{session.summary}</TableCell>
+                  <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
+                    {session.summary}
+                  </TableCell>
                 )}
                 {colVisible.duration && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">{session.duration}</TableCell>
+                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
+                    {session.duration}
+                  </TableCell>
                 )}
                 {colVisible.status && (
                   <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
@@ -77,7 +124,9 @@ export const SessionsTable: React.FC<Props> = ({
                   </TableCell>
                 )}
                 {colVisible.date && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">{session.date}</TableCell>
+                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
+                    {session.date}
+                  </TableCell>
                 )}
                 {colVisible.actions && (
                   <TableCell className="px-3 py-4 sm:px-6 text-right">
@@ -88,6 +137,9 @@ export const SessionsTable: React.FC<Props> = ({
                       onClick={(e) => {
                         e.stopPropagation();
                         onOpen(session.id);
+                        if (action) {
+                          action();
+                        }
                       }}
                     >
                       <ArrowRight className="w-4 h-4" />
@@ -107,7 +159,9 @@ export const SessionsTable: React.FC<Props> = ({
             onClick={() => onPageChange(Math.max(1, page - 1))}
             disabled={page === 1}
             className={`relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${
-              page === 1 ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-white hover:bg-gray-800"
+              page === 1
+                ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                : "bg-gray-900 text-white hover:bg-gray-800"
             }`}
           >
             Previous
@@ -127,18 +181,32 @@ export const SessionsTable: React.FC<Props> = ({
         <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-gray-400">
-              Showing <span className="font-medium">{totalItems === 0 ? 0 : (page - 1) * pageSize + 1}</span> to
-              <span className="font-medium"> {Math.min(page * pageSize, totalItems)}</span> of
-              <span className="font-medium"> {totalItems}</span> {totalItems === 1 ? "result" : "results"}
+              Showing{" "}
+              <span className="font-medium">
+                {totalItems === 0 ? 0 : (page - 1) * pageSize + 1}
+              </span>{" "}
+              to
+              <span className="font-medium">
+                {" "}
+                {Math.min(page * pageSize, totalItems)}
+              </span>{" "}
+              of
+              <span className="font-medium"> {totalItems}</span>{" "}
+              {totalItems === 1 ? "result" : "results"}
             </p>
           </div>
           <div>
-            <nav className="relative z-0 inline-flex rounded-md shadow-xs -space-x-px" aria-label="Pagination">
+            <nav
+              className="relative z-0 inline-flex rounded-md shadow-xs -space-x-px"
+              aria-label="Pagination"
+            >
               <button
                 onClick={() => onPageChange(1)}
                 disabled={page === 1}
                 className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-700 text-sm font-medium ${
-                  page === 1 ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                  page === 1
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
                 <span className="sr-only">First</span>
@@ -148,7 +216,9 @@ export const SessionsTable: React.FC<Props> = ({
                 onClick={() => onPageChange(Math.max(1, page - 1))}
                 disabled={page === 1}
                 className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${
-                  page === 1 ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                  page === 1
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
                 <span className="sr-only">Previous</span>
@@ -172,7 +242,9 @@ export const SessionsTable: React.FC<Props> = ({
                     key={pageNum}
                     onClick={() => onPageChange(pageNum)}
                     className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
-                      page === pageNum ? "z-10 bg-blue-600 border-blue-600 text-white" : "bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800"
+                      page === pageNum
+                        ? "z-10 bg-blue-600 border-blue-600 text-white"
+                        : "bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800"
                     }`}
                   >
                     {pageNum}
@@ -184,7 +256,9 @@ export const SessionsTable: React.FC<Props> = ({
                 onClick={() => onPageChange(Math.min(totalPages, page + 1))}
                 disabled={page === totalPages}
                 className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${
-                  page === totalPages ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                  page === totalPages
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
                 <span className="sr-only">Next</span>
@@ -194,7 +268,9 @@ export const SessionsTable: React.FC<Props> = ({
                 onClick={() => onPageChange(totalPages)}
                 disabled={page === totalPages}
                 className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-700 text-sm font-medium ${
-                  page === totalPages ? "bg-gray-800 text-gray-500 cursor-not-allowed" : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                  page === totalPages
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
                 <span className="sr-only">Last</span>

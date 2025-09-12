@@ -1,5 +1,3 @@
-"use client"
-
 import { Area, AreaChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts"
 
 export interface StressSignal {

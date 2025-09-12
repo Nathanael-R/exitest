@@ -7,6 +7,7 @@ export interface FrameItem {
   body_language: string;
   facial_expression: string;
   confidence: string;
+  relativeTimestamp: string;
 }
 
 interface FramesApiOptions {

@@ -1,11 +1,11 @@
-import GenericSectionsModal, { SectionItem } from "@/components/ui/generic-sections-modal"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import GenericSectionsModal, { SectionItem } from "../generic-sections-modal"
 
 interface CrmSelectionModalProps {
   isOpen: boolean
   onClose: () => void
-  crmId: string | null // Now accepts the session ID
+  conversationId: string | null // Now accepts the session ID
 }
 
 const sectionsData: SectionItem[] = [
@@ -35,11 +35,11 @@ const sectionsData: SectionItem[] = [
     title: " 3.5 – Triggers for Follow-Up Automations Based on Behavior",
     description: "Check what follow-up actions were triggered based on behavior, and which conditions led to each step.",
   },
- 
+
 ]
 
-export function CrmSelectionModal({ isOpen, onClose, crmId }: CrmSelectionModalProps) {
-  const [selectedSections, setSelectedSections] = useState<string[]>(["3.1", "3.2", "3.3", "3.4","3.5"])
+export function CrmSelectionModal({ isOpen, onClose, conversationId }: CrmSelectionModalProps) {
+  const [selectedSections, setSelectedSections] = useState<string[]>(["3.1", "3.2", "3.3", "3.4", "3.5"])
   const navigate = useNavigate()
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
@@ -49,12 +49,12 @@ export function CrmSelectionModal({ isOpen, onClose, crmId }: CrmSelectionModalP
   }
 
   const handleViewSelected = () => {
-    if (crmId) {
+    if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/crm/${crmId}?sections=${sectionsQuery}`)
+      navigate(`/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
-      console.warn("No session ID provided to the modal for navigation.")
+      console.warn("No conversationId provided to the CRM modal for navigation.")
     }
   }
 

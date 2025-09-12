@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import videojs from "video.js";
 import "video.js/dist/video-js.css";
-import "../../../styles/video-overrides.css";
+import "@/styles/video-overrides.css";
 
 interface VideoItem {
   url: string;

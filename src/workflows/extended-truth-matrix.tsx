@@ -1,5 +1,4 @@
 import SessionsTable from "@/components/conversation/SessionsTable";
-import { ExtendedTruthModal } from "@/components/extended-truth-matrix/truth-modal";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -20,7 +19,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { SidebarTrigger } from "@/components/ui/sidebar";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
@@ -37,6 +35,7 @@ import type { RangeKeyDict } from "react-date-range";
 import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
+import { useNavigate } from "react-router-dom";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
@@ -53,9 +52,10 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function ExtendedTruthMatrix() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedSessionIdForModal, setSelectedSessionIdForModal] = useState<
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
     string | null
   >(null);
+  const navigate = useNavigate();
   const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
@@ -132,10 +132,6 @@ export default function ExtendedTruthMatrix() {
     });
   }, [sessions, dateRange, statusFilter, durationFilter, searchQuery]);
 
-  // Calculate total pages based on filtered results
-  // total pages computed in SessionsTable for desktop; mobile uses sessions.length
-
-  // Reset to first page when filters change
   useEffect(() => {
     setCurrentPage(1);
   }, [dateRange, statusFilter, durationFilter]);
@@ -183,8 +179,8 @@ export default function ExtendedTruthMatrix() {
 
   // Data fetching moved to React Query (useSessions)
 
-  const handleRowClick = (sessionId: string) => {
-    setSelectedSessionIdForModal(sessionId);
+  const handleRowClick = (conversationId: string) => {
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -214,11 +210,20 @@ export default function ExtendedTruthMatrix() {
       </div>
     );
   }
+  const handleViewSelected = () => {
+    if (selectedConversationIdForModal) {
+      navigate(
+        `/workflows/extended-truth-matrix/session/${selectedConversationIdForModal}`
+      );
+    } else {
+      console.warn("No session ID provided to the modal for navigation.");
+    }
+  };
 
   // selected session derived when needed
 
   const renderDesktopView = () => (
-    <div className="hidden md:block">
+    <div className="hidden md:block w-full">
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
@@ -436,6 +441,7 @@ export default function ExtendedTruthMatrix() {
             pageSize={itemsPerPage}
             onPageChange={setCurrentPage}
             onOpen={handleRowClick}
+            action={handleViewSelected}
           />
         </CardContent>
       </Card>
@@ -683,9 +689,8 @@ export default function ExtendedTruthMatrix() {
   };
 
   return (
-    <div className="min-h-screen bg-cover bg-center bg-no-repeat">
-      <div className="min-h-screen bg-black/70 overflow-hidden">
-        <div className="container mx-auto p-4 h-full flex flex-col">
+      <div className="min-h-screen overflow-hidden w-full">
+        <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col">
           <header className="h-16 shrink-0 items-center mb-6">
             <div className="flex w-full items-center">
               <Breadcrumb>
@@ -712,21 +717,12 @@ export default function ExtendedTruthMatrix() {
                   </BreadcrumbItem>
                 </BreadcrumbList>
               </Breadcrumb>
-              <SidebarTrigger className="ml-auto" />
             </div>
           </header>
           {renderDesktopView()}
           {renderMobileView()}
 
-          {selectedSessionIdForModal && (
-            <ExtendedTruthModal
-              isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
-              therapyId={selectedSessionIdForModal}
-            />
-          )}
         </div>
       </div>
-    </div>
   );
 }

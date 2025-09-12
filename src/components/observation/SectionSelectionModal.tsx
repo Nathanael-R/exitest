@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 interface SectionSelectionModalProps {
   isOpen: boolean;
   onClose: () => void;
-  sessionId: string | null;
+  conversationId: string | null;
 }
 
 const sectionsData: SectionItem[] = [
@@ -49,7 +49,7 @@ const sectionsData: SectionItem[] = [
 export function SectionSelectionModal({
   isOpen,
   onClose,
-  sessionId,
+  conversationId,
 }: SectionSelectionModalProps) {
   const [selectedSections, setSelectedSections] = useState<string[]>([
     "1.1",
@@ -68,12 +68,12 @@ export function SectionSelectionModal({
   };
 
   const handleViewSelected = () => {
-    if (sessionId) {
+    if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/sessions/${sessionId}?sections=${sectionsQuery}`);
+      navigate(`/workflows/observation-transcription/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
-      // Handle case where sessionId is null (e.g., show an error or prevent navigation)
+      // Handle case where conversationId is null (e.g., show an error or prevent navigation)
       console.warn("No session ID provided to the modal for navigation.");
     }
   };

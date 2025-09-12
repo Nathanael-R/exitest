@@ -1,14 +1,12 @@
-import { ChevronRight, Settings, SlidersHorizontal } from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import CrmDetailsContent from "@/components/crm/CrmDetailsContent";
+import { ManageCrmContentModal } from "@/components/crm/ManageCrmContentModal";
 import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/ui/observation/SessionDetailContent";
-import { ManageContentSectionsModal } from "@/components/ui/observation/ManageContentSectionsModal";
-import CrmDetailsContent from "@/components/ui/crm/CrmDetailsContent";
-import { ManageCrmContentModal } from "@/components/ui/crm/ManageCrmContentModal";
+import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Link, useParams, useSearchParams } from "react-router-dom";
 
 export default function CrmDetailsPage() {
-  const { crmId } = useParams<{ crmId: string }>();
+  const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
@@ -46,7 +44,7 @@ export default function CrmDetailsPage() {
               Sessions
             </Link>
             <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{crmId?.replace(/_/g, " ")}</span>
+            <span className="font-medium">{conversationId?.replace(/_/g, " ")}</span>
           </header>
 
           <div className="flex items-center justify-between mb-8">
@@ -67,7 +65,7 @@ export default function CrmDetailsPage() {
 
           <CrmDetailsContent
             selectedSections={currentVisibleSections}
-            conversationId={crmId}
+            conversationId={conversationId}
           />
         </div>
       </div>

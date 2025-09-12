@@ -45,10 +45,10 @@ export function ConversationSelectionModal({ isOpen, onClose, conversationId }: 
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/conversation/${conversationId}?sections=${sectionsQuery}`)
+      navigate(`/workflows/conversation-analysis/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
-      // Handle case where sessionId is null (e.g., show an error or prevent navigation)
+      // Handle case where conversationId is null (e.g., show an error or prevent navigation)
       console.warn("No session ID provided to the modal for navigation.")
     }
   }

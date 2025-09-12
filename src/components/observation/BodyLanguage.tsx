@@ -1,11 +1,10 @@
-import { useState, useEffect, useRef } from "react";
-import videojs from "video.js";
-import "video.js/dist/video-js.css";
-import "../../../styles/video-overrides.css";
 import {
   BODY_LANGUAGE_DESCRIPTIONS,
   FACIAL_EXPRESSION_DESCRIPTIONS,
 } from "@/lib/constants/expressions";
+import { useEffect, useState } from "react";
+import "video.js/dist/video-js.css";
+import "@/styles/video-overrides.css";
 
 interface VideoItem {
   url: string;
