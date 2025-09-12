@@ -181,7 +181,6 @@ export const DetectionUncertainty = ({
         </CardContent>
       </Card>
 
-      {/* Radar Chart - Full width on mobile, 4/12 on larger screens */}
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden lg:col-span-4">
         <CardHeader className="p-4 sm:p-6">
           <CardTitle className="text-white text-lg sm:text-xl">
