@@ -49,6 +49,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 
 
 // Calendar component with proper TypeScript types
@@ -1053,35 +1054,11 @@ export default function CRMIntegration() {
 
   return (
     <div className="min-h-screen w-full overflow-hidden">
-      <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col">
-        <header className="h-16 shrink-0 items-center mb-6">
-          <div className="flex w-full items-center">
-            <Breadcrumb>
-              <BreadcrumbList className="flex items-center space-x-2">
-                <BreadcrumbItem className="flex items-center">
-                  <BreadcrumbLink
-                    href="/"
-                    className="flex items-center hover:text-gray-300"
-                  >
-                    <Home className="w-4 h-4" />
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                <BreadcrumbItem>
-                  <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
-                    Account
-                  </BreadcrumbLink>
-                </BreadcrumbItem>
-                <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                <BreadcrumbItem>
-                  <BreadcrumbPage className="text-white text-sm">
-                    Category
-                  </BreadcrumbPage>
-                </BreadcrumbItem>
-              </BreadcrumbList>
-            </Breadcrumb>
-          </div>
-        </header>
+      <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col space-y-6">
+        <PageBreadcrumb
+          pageName="CRM Integration and Qualification"
+          pageHref="/workflows/crm-integration"
+        />
         {renderDesktopView()}
         {renderMobileView()}
 

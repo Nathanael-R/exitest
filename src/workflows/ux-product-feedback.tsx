@@ -26,6 +26,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -41,9 +42,9 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function UXProductFeedback() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-    const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
-      string | null
-    >(null);
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
+    string | null
+  >(null);
   const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
@@ -172,7 +173,7 @@ export default function UXProductFeedback() {
   // Data fetching moved to React Query (useSessions)
 
   const handleRowClick = (conversationId: string) => {
-  setSelectedConversationIdForModal(conversationId);
+    setSelectedConversationIdForModal(conversationId);
     setIsModalOpen(true);
   };
 
@@ -208,7 +209,7 @@ export default function UXProductFeedback() {
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            UX & Product Feedback 
+            UX & Product Feedback
           </CardTitle>
 
           <div className="flex items-center space-x-3">
@@ -218,12 +219,12 @@ export default function UXProductFeedback() {
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                        dateRange[0].startDate,
-                        "MMM d, yyyy"
-                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                      dateRange[0].startDate,
+                      "MMM d, yyyy"
+                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                    ? format(dateRange[0].startDate, "MMM d, yyyy")
-                    : "Date"}
+                      ? format(dateRange[0].startDate, "MMM d, yyyy")
+                      : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -301,9 +302,8 @@ export default function UXProductFeedback() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${
-                      isFilterOpen ? "transform rotate-180" : ""
-                    }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
+                      }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -665,47 +665,24 @@ export default function UXProductFeedback() {
   };
 
   return (
-      <div className="min-h-screen w-full overflow-hidden">
-        <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col">
-          <header className="h-16 shrink-0 items-center mb-6">
-            <div className="flex w-full items-center">
-              <Breadcrumb>
-                <BreadcrumbList className="flex items-center space-x-2">
-                  <BreadcrumbItem className="flex items-center">
-                    <BreadcrumbLink
-                      href="/"
-                      className="flex items-center hover:text-gray-300"
-                    >
-                      <Home className="w-4 h-4" />
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
-                      Account
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="text-white text-sm">
-                      Category
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-            </div>
-          </header>
-          {renderDesktopView()}
-          {renderMobileView()}
+    <div className="min-h-screen w-full overflow-hidden">
+      <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col space-y-6">
+        <PageBreadcrumb
+          pageName="UX & Product Feedback"
+          pageHref="/ux-product-feedback"
+          sessionLabel="Session"
+        />
+        {renderDesktopView()}
+        {renderMobileView()}
 
-          {selectedConversationIdForModal && (
-            <UXProductFeedbackModal
-              isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
-              conversationId={selectedConversationIdForModal}
-            />
-          )}
-        </div>
+        {selectedConversationIdForModal && (
+          <UXProductFeedbackModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            conversationId={selectedConversationIdForModal}
+          />
+        )}
       </div>
+    </div>
   );
 }

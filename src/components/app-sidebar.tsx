@@ -64,7 +64,7 @@ const data = {
     },
     {
       title: "UX & Product Feedback",
-      url: "/workflows/ui-product-feedback",
+      url: "/workflows/ux-product-feedback",
       icon: BarChart3,
     },
     {

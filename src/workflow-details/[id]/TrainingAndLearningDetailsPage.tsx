@@ -1,5 +1,6 @@
 import { ManageSaleContentModal } from "@/components/Sales&Objection/ManageSaleContentModal";
 import { Button } from "@/components/ui/button";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import { TrainingAndLearningDetailsContent } from "@/components/ui/TrainingAndLearning/TrainingAndLearningDetailsContent";
 import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
@@ -29,42 +30,33 @@ export default function TrainingAndLearningDetailsPage() {
 
   return (
     <div
-      className="relative w-full min-h-scree bg-cover bg-center  bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
+      className="relative w-full min-h-screen"
     >
-      <div className="absolute inset-0 w-full h-full bg-linear-to-b from-transparent  via-black/60 to-black/90 z-0 pointer-events-none" />
-      <div className="relative z-10">
-        <div className="p-6 md:p-10">
-          <header className="flex items-center space-x-2 text-sm text-gray-400 mb-6">
-            <Link to="/" className="hover:underline">
-              Overview
-            </Link>
-            <ChevronRight className="w-3 h-3" />
-            <Link to="/workflows/training-and-learning" className="hover:underline">
-              Sessions
-            </Link>
-            <ChevronRight className="w-3 h-3" />
-            <span className="font-medium">{conversationId?.replace(/_/g, " ")}</span>
-          </header>
-
-          <div className="flex items-center justify-between mb-8">
-            <h1 className="text-3xl font-bold"> Intelligent Feedback & Session Optimization </h1>
-            <Button
-              variant="ghost"
-              size="icon"
-              onClick={() => setIsManageModalOpen(true)}
-              className="text-gray-900 hover:text-gray-700 bg-white"
-            >
-              <SlidersHorizontal className="w-5 h-5" />
-              <span className="sr-only">Manage Sections</span>
-            </Button>
-          </div>
-
-          <TrainingAndLearningDetailsContent
-            selectedSections={currentVisibleSections}
-            conversationId={conversationId}
-          />
+      <div className="p-6 md:p-10 space-y-6">
+        <PageBreadcrumb
+          conversationId={conversationId}
+          pageName="Training & Learning"
+          pageHref="/workflows/training-and-learning"
+          sessionLabel="Session"
+        
+        />
+        <div className="flex items-center justify-between mb-8">
+          <h1 className="text-3xl font-bold"> Intelligent Feedback & Session Optimization </h1>
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setIsManageModalOpen(true)}
+            className="text-gray-900 hover:text-gray-700 bg-white"
+          >
+            <SlidersHorizontal className="w-5 h-5" />
+            <span className="sr-only">Manage Sections</span>
+          </Button>
         </div>
+
+        <TrainingAndLearningDetailsContent
+          selectedSections={currentVisibleSections}
+          conversationId={conversationId}
+        />
       </div>
       <ManageSaleContentModal
         isOpen={isManageModalOpen}
