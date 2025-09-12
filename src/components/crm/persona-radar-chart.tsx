@@ -1,93 +1,18 @@
-"use client";
-
-import React, { useState, useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import React from "react";
 import {
-  RadarChart,
-  PolarGrid,
   PolarAngleAxis,
+  PolarGrid,
   PolarRadiusAxis,
   Radar,
-  ResponsiveContainer,
-  Tooltip,
+  RadarChart,
+  ResponsiveContainer
 } from "recharts";
-import * as DialogPrimitive from "@radix-ui/react-dialog"
-import { X } from "lucide-react"
 
-const Dialog = DialogPrimitive.Root
-const DialogTrigger = DialogPrimitive.Trigger
-const DialogClose = DialogPrimitive.Close
-
-const DialogContent = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Content>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content>
->(({ className, children, ...props }, ref) => (
-  <DialogPrimitive.Portal>
-    <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/80 backdrop-blur-xs data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0" />
-    <DialogPrimitive.Content
-      ref={ref}
-      className={cn(
-        "fixed left-[50%] top-[50%] z-50 w-full max-w-3xl translate-x-[-50%] translate-y-[-50%] h-[80vh] flex flex-col bg-gray-900 border border-white/20 rounded-lg shadow-lg overflow-hidden",
-        className
-      )}
-      {...props}
-    >
-      {children}
-      <DialogPrimitive.Close className="absolute right-4 top-4 rounded-full p-1.5 text-white/70 hover:bg-white/10 hover:text-white transition-colors">
-        <X className="h-4 w-4" />
-        <span className="sr-only">Close</span>
-      </DialogPrimitive.Close>
-    </DialogPrimitive.Content>
-  </DialogPrimitive.Portal>
-))
-
-DialogContent.displayName = DialogPrimitive.Content.displayName
-
-const DialogHeader = ({
-  className,
-  ...props
-}: React.HTMLAttributes<HTMLDivElement>) => (
-  <div
-    className={cn(
-      "flex flex-col space-y-1.5 text-center sm:text-left",
-      className
-    )}
-    {...props}
-  />
-)
-
-DialogHeader.displayName = "DialogHeader"
-
-const DialogTitle = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Title>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
->(({ className, ...props }, ref) => (
-  <DialogPrimitive.Title
-    ref={ref}
-    className={cn(
-      "text-lg font-semibold leading-none tracking-tight",
-      className
-    )}
-    {...props}
-  />
-))
-
-DialogTitle.displayName = DialogPrimitive.Title.displayName
-
-const DialogDescription = React.forwardRef<
-  React.ElementRef<typeof DialogPrimitive.Description>,
-  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
->(({ className, ...props }, ref) => (
-  <DialogPrimitive.Description
-    ref={ref}
-    className={cn("text-sm text-muted-foreground", className)}
-    {...props}
-  />
-))
-
-DialogDescription.displayName = DialogPrimitive.Description.displayName
-import { cn } from "@/lib/utils";
+import { useCrmPersonaMap } from "@/data/hooks/useCrm";
 import { Button } from "../ui/button";
+import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
 
 interface PersonaTrait {
   subject: string;
@@ -108,71 +33,6 @@ interface PersonaRadarChartProps {
   conversationId: string;
 }
 
-// Default data in case no traits are found
-const defaultTraits: PersonaTrait[] = [
-  { subject: "Tone", score: 0, fullMark: 100 },
-  { subject: "Emotion", score: 0, fullMark: 100 },
-  { subject: "Risk Aversion", score: 0, fullMark: 100 },
-  { subject: "Engagement", score: 0, fullMark: 100 },
-  { subject: "Sentiment", score: 0, fullMark: 100 },
-];
-
-// Helper function to extract traits from matchedTraits string
-const extractTraits = (matchedTraits: string): PersonaTrait[] => {
-  if (!matchedTraits) return defaultTraits;
-
-  // Initialize scores for each trait
-  const scores = {
-    Tone: 50,
-    Emotion: 50,
-    "Risk Aversion": 50,
-    Engagement: 50,
-    Sentiment: 50,
-  };
-
-  // Analyze the matched traits text
-  const lowerTraits = matchedTraits.toLowerCase();
-
-  // Adjust scores based on keywords
-  if (lowerTraits.includes("overwhelm") || lowerTraits.includes("frustrat")) {
-    scores["Tone"] += 30;
-    scores["Emotion"] += 20;
-    scores["Sentiment"] -= 20;
-  }
-
-  if (
-    lowerTraits.includes("hesitation") ||
-    lowerTraits.includes("subdued") ||
-    lowerTraits.includes("passive")
-  ) {
-    scores["Risk Aversion"] += 40;
-    scores["Engagement"] -= 20;
-  }
-
-  if (
-    lowerTraits.includes("sadness") ||
-    lowerTraits.includes("weariness") ||
-    lowerTraits.includes("burnout")
-  ) {
-    scores["Emotion"] += 30;
-    scores["Sentiment"] -= 25;
-  }
-
-  if (
-    lowerTraits.includes("focus") ||
-    lowerTraits.includes("effort") ||
-    lowerTraits.includes("elaborate")
-  ) {
-    scores["Engagement"] += 30;
-  }
-
-  // Convert to array and ensure scores are within 0-100 range
-  return Object.entries(scores).map(([subject, score]) => ({
-    subject,
-    score: Math.min(Math.max(0, score), 100),
-    fullMark: 100,
-  }));
-};
 
 // Custom tick formatter for the radar chart
 const renderPolarAngleAxisTick = ({ x, y, payload, cx, cy, ...rest }: any) => {
@@ -191,7 +51,6 @@ const renderPolarAngleAxisTick = ({ x, y, payload, cx, cy, ...rest }: any) => {
   );
 };
 
-// Custom radial axis tick with percentage
 const renderPolarRadiusAxisTick = (props: any) => {
   const { x, y, payload, cx, cy, ...rest } = props;
 
@@ -210,122 +69,21 @@ const renderPolarRadiusAxisTick = (props: any) => {
   );
 };
 
-// Custom tooltip
-const CustomTooltip = ({ active, payload, label }: any) => {
-  if (!active || !payload || !payload.length) return null;
-
-  return (
-    <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
-      <p className="font-medium">{payload[0].subject}</p>
-      <p>{`${payload[0].value}%`}</p>
-    </div>
-  );
-};
-
-type LoadingState = "idle" | "loading" | "succeeded" | "failed";
-
-interface ApiState<T> {
-  data: T | null;
-  status: LoadingState;
-  error: string | null;
-}
 
 export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
-  const [personaData, setPersonaData] = useState<ApiState<PersonaData>>({
-    data: null,
-    status: "idle",
-    error: null,
-  });
+  const { data, isLoading, isError, error } = useCrmPersonaMap(conversationId);
+  const radarData = React.useMemo(() => {
+    console.log("Persona data:", data);
+    return [
+      { metric: "Tone", value: data?.output.tone },
+      { metric: "Emotion", value: data?.output.emotion },
+      { metric: "Sentiment", value: data?.output.sentiment },
+      { metric: "Engagement", value: data?.output.engagement },
+      { metric: "Risk Aversion", value: data?.output.risk_aversion },
+    ]
+  }, [data])
 
-  useEffect(() => {
-    const fetchPersonaData = async () => {
-      if (!conversationId) return;
-
-      setPersonaData((prev) => ({
-        ...prev,
-        status: "loading",
-        error: null,
-      }));
-
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/c53bad94-b6f5-413b-b09b-7dd553f3fd2e",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
-
-        if (!response.ok) {
-          const errorText = await response.text();
-          throw new Error(
-            `Server responded with status: ${response.status} - ${
-              errorText || "No error details"
-            }`
-          );
-        }
-
-        const responseText = await response.text();
-
-        if (!responseText.trim()) {
-          setPersonaData({
-            data: null,
-            status: "succeeded",
-            error: "No data available for this conversation",
-          });
-          return;
-        }
-
-        let responseData;
-        try {
-          responseData = JSON.parse(responseText);
-        } catch (parseError) {
-          console.error("Failed to parse persona data:", parseError);
-          throw new Error(`Invalid data format received from server`);
-        }
-
-        if (!Array.isArray(responseData) || responseData.length === 0) {
-          setPersonaData({
-            data: null,
-            status: "succeeded",
-            error: "No persona data available for this conversation",
-          });
-        } else {
-          setPersonaData({
-            data: responseData[0],
-            status: "succeeded",
-            error: null,
-          });
-        }
-      } catch (err) {
-        const errorMessage =
-          err instanceof Error
-            ? `Failed to load persona data: ${err.message}`
-            : "An unknown error occurred while loading persona data";
-
-        console.error(errorMessage, err);
-        setPersonaData({
-          data: null,
-          status: "failed",
-          error: errorMessage,
-        });
-      }
-    };
-
-    fetchPersonaData();
-  }, [conversationId]);
-
-  const { data, status, error } = personaData;
-  // Prepare chart data from server response
-  const chartData = React.useMemo(() => {
-    if (!data?.matchedTraits) return defaultTraits;
-
-    const traits = extractTraits(data.matchedTraits);
-    return traits.length > 0 ? traits : defaultTraits;
-  }, [data]);
-
-  if (error) {
+  if (isError) {
     return (
       <Card className="w-full  bg-transparent border-none">
         <CardHeader>
@@ -334,14 +92,14 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
         <CardContent className=" flex items-center justify-center ">
           <div className="text-center text-red-500">
             <p className="font-medium">Error loading persona data</p>
-            <p className="text-sm mt-1">{error}</p>
+            <p className="text-sm mt-1">{error.message}</p>
           </div>
         </CardContent>
       </Card>
     );
   }
 
-  if (status === "loading") {
+  if (isLoading) {
     return (
       <Card className="w-full bg-transparent border-none">
         <CardHeader>
@@ -383,8 +141,7 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
         <CardTitle className="text-white text-lg">
           3.3 – Persona Mapping
         </CardTitle>
-        {personaData.status === 'succeeded' && personaData.data && (
-          <Dialog>
+        {/* <Dialog>
             <DialogTrigger asChild>
               <Button
                 variant="outline"
@@ -395,7 +152,6 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
               </Button>
             </DialogTrigger>
             <DialogContent className="p-0 bg-white/5 backdrop-blur-md border border-white/20">
-              {/* Header */}
               <div className="shrink-0">
                <DialogHeader className="px-6 pt-6 pb-4 border-b border-white/10">
                  <DialogTitle className="text-white text-lg font-semibold">
@@ -404,9 +160,8 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
                </DialogHeader>
              </div>
 
-              {/* Scrollable Content */}
               <div className="flex-1 overflow-y-auto px-6 py-4 text-white [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
-                {/* Intro */}
+                
                 <div className="mb-6">
                   <h3 className="flex items-center gap-2 font-medium text-white mb-3">
                     <span className="text-xl">📑</span> Chart Insight
@@ -416,7 +171,6 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
                   </p>
                 </div>
 
-                {/* Matched Traits */}
                 <div className="mb-6">
                   <h3 className="text-white font-medium mb-3">
                     Matched Persona Traits
@@ -463,7 +217,6 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
                 </div>
               </div>
 
-              {/* Footer */}
               <div className="shrink-0 px-6 py-4 border-t border-white/10 flex justify-end">
                 <DialogClose asChild>
                   <Button
@@ -475,40 +228,43 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
                 </DialogClose>
               </div>
 
-              {/* Close button is already included in the DialogContent component */}
             </DialogContent>
-          </Dialog>
-        )}
+          </Dialog>*/}
       </div>
 
-      <div className="h-64">
-      <ResponsiveContainer width="100%" height="100%">
-        <RadarChart data={chartData}>
-          <PolarGrid stroke="#374151" gridType="circle" />
-          <PolarAngleAxis dataKey="subject" tick={renderPolarAngleAxisTick} />
-          <PolarRadiusAxis
-            angle={60}
-            domain={[0, 100]}
-            tick={renderPolarRadiusAxisTick}
-            axisLine={{ stroke: "#374151" }}
-          />
-          <Radar
-            name="Score"
-            dataKey="score"
-            stroke="#3B82F6"
-            fill="#3B82F6"
-            fillOpacity={0.3}
-            strokeWidth={2}
-            dot={{
-              fill: "#3B82F6",
-              stroke: "#fff",
-              strokeWidth: 1,
-              r: 4,
-            }}
-          />
-          <Tooltip content={<CustomTooltip />} />
-        </RadarChart>
-      </ResponsiveContainer>
+      <div className="aspect-square max-w-xl mx-auto">
+        <ChartContainer
+          config={{
+            value: {
+              label: "Score",
+              color: "var(--color-chart-6)",
+            },
+          }}
+          className="h-full w-full"
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <RadarChart data={radarData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+              <PolarGrid gridType="circle" />
+              <PolarAngleAxis dataKey="metric" tick={{ fontSize: 14, fill: "white" }} className="capitalize"/>
+              <PolarRadiusAxis
+                angle={60}
+                domain={[0, 100]}
+                tick={{ fontSize: 12, fill: "white" }}
+                tickCount={6}
+                tickFormatter={(value) => `${value}`}
+              />
+              <ChartTooltip content={<ChartTooltipContent />} />
+              <Radar
+                name="Performance"
+                dataKey="value"
+                stroke="green"
+                fill="green"
+                fillOpacity={0.3}
+                strokeWidth={2}
+              />
+            </RadarChart>
+          </ResponsiveContainer>
+        </ChartContainer>
       </div>
 
     </div>
