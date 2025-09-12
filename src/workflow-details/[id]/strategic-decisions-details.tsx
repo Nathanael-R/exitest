@@ -10,13 +10,11 @@ export default function StrategicDecisionsDetails() {
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
 
-  // State to manage currently visible sections
   const [currentVisibleSections, setCurrentVisibleSections] = useState<
     string[]
   >(initialSectionsParam ? initialSectionsParam.split(",") : []);
   const [isManageModalOpen, setIsManageModalOpen] = useState(false);
 
-  // Update currentVisibleSections if URL search params change (e.g., direct link with different sections)
   useEffect(() => {
     const newSectionsParam = searchParams.get("sections");
     const newSections = newSectionsParam ? newSectionsParam.split(",") : [];
