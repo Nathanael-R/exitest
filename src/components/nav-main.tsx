@@ -24,21 +24,29 @@ type NavMainProps = {
 export function NavMain({ items }: NavMainProps) {
   const location = useLocation();
   const pathname = location.pathname;
+  const matchPath = (itemUrl: string, path: string) => {
+    if (!itemUrl) return false;
+    if (itemUrl === "/") return path === "/";
+    if (path === itemUrl) return true;
+    // match prefix only if followed by a slash to avoid '/workflows' matching '/workflows-other'
+    return path.startsWith(itemUrl + "/");
+  };
+
   const navItems = items.map((item) => ({
     ...item,
-    isActive: item.url === pathname,
+    isActive: matchPath(item.url, pathname),
   }));
   return (
     <SidebarGroup>
       <SidebarMenu>
         {navItems.map((item) => (
           <SidebarMenuItem key={item.title}>
-            <SidebarMenuButton asChild>
+            <SidebarMenuButton asChild tooltip={item.title} >
               <Link
                 to={item.url}
-                className={`flex w-full items-center space-x-2 rounded-md py-6 px-3 hover:bg-brand-primary hover:text-accent-foreground ${
-                  item.isActive ? "bg-brand-primary text-white border border-brand-border" : ""
-                }`}
+                aria-current={item.isActive ? "page" : undefined}
+                className={`flex w-full items-center space-x-2 rounded-md py-6 px-3 hover:bg-brand-primary hover:text-accent-foreground ${item.isActive ? "bg-brand-primary text-white border border-brand-border" : ""
+                  }`}
               >
                 {item.icon && <item.icon className="h-4 w-4" />}
                 <span className="font-bold">{item.title}</span>

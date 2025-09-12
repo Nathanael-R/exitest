@@ -634,8 +634,8 @@ export default function CRMIntegration() {
                     <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
                       <span
                         className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${session.status === "In progress"
-                            ? "bg-orange-500/20 text-orange-400"
-                            : "bg-green-500/20 text-green-400"
+                          ? "bg-orange-500/20 text-orange-400"
+                          : "bg-green-500/20 text-green-400"
                           }`}
                       >
                         {session.status}
@@ -671,8 +671,8 @@ export default function CRMIntegration() {
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
                   className={`relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${currentPage === 1
-                      ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                      : "bg-gray-900 text-white hover:bg-gray-800"
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-gray-900 text-white hover:bg-gray-800"
                     }`}
                 >
                   Previous
@@ -683,8 +683,8 @@ export default function CRMIntegration() {
                   }
                   disabled={currentPage === totalPages}
                   className={`ml-3 relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${currentPage === totalPages
-                      ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                      : "bg-gray-900 text-white hover:bg-gray-800"
+                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                    : "bg-gray-900 text-white hover:bg-gray-800"
                     }`}
                 >
                   Next
@@ -728,8 +728,8 @@ export default function CRMIntegration() {
                       onClick={() => setCurrentPage(1)}
                       disabled={currentPage === 1}
                       className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-700 text-sm font-medium ${currentPage === 1
-                          ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                          : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                         }`}
                     >
                       <span className="sr-only">First</span>
@@ -739,8 +739,8 @@ export default function CRMIntegration() {
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
                       className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${currentPage === 1
-                          ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                          : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                         }`}
                     >
                       <span className="sr-only">Previous</span>
@@ -765,8 +765,8 @@ export default function CRMIntegration() {
                           key={pageNum}
                           onClick={() => setCurrentPage(pageNum)}
                           className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === pageNum
-                              ? "z-10 bg-blue-600 border-blue-600 text-white"
-                              : "bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800"
+                            ? "z-10 bg-blue-600 border-blue-600 text-white"
+                            : "bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800"
                             }`}
                         >
                           {pageNum}
@@ -780,8 +780,8 @@ export default function CRMIntegration() {
                       }
                       disabled={currentPage === totalPages}
                       className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${currentPage === totalPages
-                          ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                          : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                         }`}
                     >
                       <span className="sr-only">Next</span>
@@ -791,8 +791,8 @@ export default function CRMIntegration() {
                       onClick={() => setCurrentPage(totalPages)}
                       disabled={currentPage === totalPages}
                       className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-700 text-sm font-medium ${currentPage === totalPages
-                          ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                          : "bg-gray-900 text-gray-300 hover:bg-gray-800"
+                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
+                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                         }`}
                     >
                       <span className="sr-only">Last</span>
@@ -1006,8 +1006,8 @@ export default function CRMIntegration() {
                 <div className="mt-2">
                   <span
                     className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${session.status === "In progress"
-                        ? "bg-orange-500/20 text-orange-400"
-                        : "bg-green-500/20 text-green-400"
+                      ? "bg-orange-500/20 text-orange-400"
+                      : "bg-green-500/20 text-green-400"
                       }`}
                   >
                     {session.status}
@@ -1052,51 +1052,46 @@ export default function CRMIntegration() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-cove bg-cente bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
-    >
-      <div className="min-h-screen bg-black/70 overflow-hidden">
-        <div className="container mx-auto p-4 h-full flex flex-col">
-          <header className="h-16 shrink-0 items-center mb-6">
-            <div className="flex w-full items-center">
-              <Breadcrumb>
-                <BreadcrumbList className="flex items-center space-x-2">
-                  <BreadcrumbItem className="flex items-center">
-                    <BreadcrumbLink
-                      href="/"
-                      className="flex items-center hover:text-gray-300"
-                    >
-                      <Home className="w-4 h-4" />
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
-                      Account
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="text-white text-sm">
-                      Category
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-            </div>
-          </header>
-          {renderDesktopView()}
-          {renderMobileView()}
+    <div className="min-h-screen w-full overflow-hidden">
+      <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col">
+        <header className="h-16 shrink-0 items-center mb-6">
+          <div className="flex w-full items-center">
+            <Breadcrumb>
+              <BreadcrumbList className="flex items-center space-x-2">
+                <BreadcrumbItem className="flex items-center">
+                  <BreadcrumbLink
+                    href="/"
+                    className="flex items-center hover:text-gray-300"
+                  >
+                    <Home className="w-4 h-4" />
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-gray-400 mx-1" />
+                <BreadcrumbItem>
+                  <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
+                    Account
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-gray-400 mx-1" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="text-white text-sm">
+                    Category
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </header>
+        {renderDesktopView()}
+        {renderMobileView()}
 
-          {selectedConversationIdForModal && (
-            <CrmSelectionModal
-              isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
-              conversationId={selectedConversationIdForModal}
-            />
-          )}
-        </div>
+        {selectedConversationIdForModal && (
+          <CrmSelectionModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            conversationId={selectedConversationIdForModal}
+          />
+        )}
       </div>
     </div>
   );

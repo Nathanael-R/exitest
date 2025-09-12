@@ -133,9 +133,8 @@ const PopoverTrigger = ({
           childElement.props.onClick(e);
         }
       },
-      className: `${
-        childElement.props.className || ""
-      } ${className} cursor-pointer`.trim(),
+      className: `${childElement.props.className || ""
+        } ${className} cursor-pointer`.trim(),
       "aria-expanded": isOpen,
       "aria-haspopup": "dialog",
     };
@@ -548,12 +547,12 @@ export default function DashboardPage() {
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                        dateRange[0].startDate,
-                        "MMM d, yyyy"
-                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                      dateRange[0].startDate,
+                      "MMM d, yyyy"
+                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                    ? format(dateRange[0].startDate, "MMM d, yyyy")
-                    : "Date"}
+                      ? format(dateRange[0].startDate, "MMM d, yyyy")
+                      : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -623,9 +622,8 @@ export default function DashboardPage() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${
-                      isFilterOpen ? "transform rotate-180" : ""
-                    }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
+                      }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -776,11 +774,10 @@ export default function DashboardPage() {
                     </TableCell>
                     <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
                       <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                          session.status === "In progress"
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${session.status === "In progress"
                             ? "bg-orange-500/20 text-orange-400"
                             : "bg-green-500/20 text-green-400"
-                        }`}
+                          }`}
                       >
                         {session.status}
                       </span>
@@ -814,11 +811,10 @@ export default function DashboardPage() {
                 <button
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                   disabled={currentPage === 1}
-                  className={`relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${
-                    currentPage === 1
+                  className={`relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${currentPage === 1
                       ? "bg-gray-800 text-gray-500 cursor-not-allowed"
                       : "bg-gray-900 text-white hover:bg-gray-800"
-                  }`}
+                    }`}
                 >
                   Previous
                 </button>
@@ -827,11 +823,10 @@ export default function DashboardPage() {
                     setCurrentPage((p) => Math.min(totalPages, p + 1))
                   }
                   disabled={currentPage === totalPages}
-                  className={`ml-3 relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${
-                    currentPage === totalPages
+                  className={`ml-3 relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${currentPage === totalPages
                       ? "bg-gray-800 text-gray-500 cursor-not-allowed"
                       : "bg-gray-900 text-white hover:bg-gray-800"
-                  }`}
+                    }`}
                 >
                   Next
                 </button>
@@ -873,11 +868,10 @@ export default function DashboardPage() {
                     <button
                       onClick={() => setCurrentPage(1)}
                       disabled={currentPage === 1}
-                      className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-700 text-sm font-medium ${
-                        currentPage === 1
+                      className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-700 text-sm font-medium ${currentPage === 1
                           ? "bg-gray-800 text-gray-500 cursor-not-allowed"
                           : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                      }`}
+                        }`}
                     >
                       <span className="sr-only">First</span>
                       <ChevronsLeft className="h-5 w-5" aria-hidden="true" />
@@ -885,11 +879,10 @@ export default function DashboardPage() {
                     <button
                       onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
                       disabled={currentPage === 1}
-                      className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${
-                        currentPage === 1
+                      className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${currentPage === 1
                           ? "bg-gray-800 text-gray-500 cursor-not-allowed"
                           : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                      }`}
+                        }`}
                     >
                       <span className="sr-only">Previous</span>
                       <ChevronLeft className="h-5 w-5" aria-hidden="true" />
@@ -912,11 +905,10 @@ export default function DashboardPage() {
                         <button
                           key={pageNum}
                           onClick={() => setCurrentPage(pageNum)}
-                          className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${
-                            currentPage === pageNum
+                          className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === pageNum
                               ? "z-10 bg-blue-600 border-blue-600 text-white"
                               : "bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800"
-                          }`}
+                            }`}
                         >
                           {pageNum}
                         </button>
@@ -928,11 +920,10 @@ export default function DashboardPage() {
                         setCurrentPage((p) => Math.min(totalPages, p + 1))
                       }
                       disabled={currentPage === totalPages}
-                      className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${
-                        currentPage === totalPages
+                      className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${currentPage === totalPages
                           ? "bg-gray-800 text-gray-500 cursor-not-allowed"
                           : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                      }`}
+                        }`}
                     >
                       <span className="sr-only">Next</span>
                       <ChevronRight className="h-5 w-5" aria-hidden="true" />
@@ -940,11 +931,10 @@ export default function DashboardPage() {
                     <button
                       onClick={() => setCurrentPage(totalPages)}
                       disabled={currentPage === totalPages}
-                      className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-700 text-sm font-medium ${
-                        currentPage === totalPages
+                      className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-700 text-sm font-medium ${currentPage === totalPages
                           ? "bg-gray-800 text-gray-500 cursor-not-allowed"
                           : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                      }`}
+                        }`}
                     >
                       <span className="sr-only">Last</span>
                       <ChevronsRight className="h-5 w-5" aria-hidden="true" />
@@ -1156,11 +1146,10 @@ export default function DashboardPage() {
                 </div>
                 <div className="mt-2">
                   <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                      session.status === "In progress"
+                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${session.status === "In progress"
                         ? "bg-orange-500/20 text-orange-400"
                         : "bg-green-500/20 text-green-400"
-                    }`}
+                      }`}
                   >
                     {session.status}
                   </span>
@@ -1204,52 +1193,48 @@ export default function DashboardPage() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-cove bg-cente bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
-    >
-      <div className="min-h-screen bg-black/70 overflow-hidden">
-        <div className="container mx-auto p-4 h-full flex flex-col">
-          <header className="h-16 shrink-0 items-center mb-6">
-            <div className="flex w-full items-center">
-              <Breadcrumb>
-                <BreadcrumbList className="flex items-center space-x-2">
-                  <BreadcrumbItem className="flex items-center">
-                    <BreadcrumbLink
-                      href="/"
-                      className="flex items-center hover:text-gray-300"
-                    >
-                      <Home className="w-4 h-4" />
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
-                      Account
-                    </BreadcrumbLink>
-                  </BreadcrumbItem>
-                  <BreadcrumbSeparator className="text-gray-400 mx-1" />
-                  <BreadcrumbItem>
-                    <BreadcrumbPage className="text-white text-sm">
-                      Category
-                    </BreadcrumbPage>
-                  </BreadcrumbItem>
-                </BreadcrumbList>
-              </Breadcrumb>
-            </div>
-          </header>
-          {renderDesktopView()}
-          {renderMobileView()}
 
-          {/* Modal */}
-          {selectedConversationIdForModal && (
-            <SectionSelectionModal
-              isOpen={isModalOpen}
-              onClose={() => setIsModalOpen(false)}
-              conversationId={selectedConversationIdForModal}
-            />
-          )}
-        </div>
+    <div className="min-h-screen w-full overflow-hidden">
+      <div className="container mx-auto p-4 max-w-6xl h-full flex flex-col">
+        <header className="h-16 shrink-0 items-center mb-6">
+          <div className="flex w-full items-center">
+            <Breadcrumb>
+              <BreadcrumbList className="flex items-center space-x-2">
+                <BreadcrumbItem className="flex items-center">
+                  <BreadcrumbLink
+                    href="/"
+                    className="flex items-center hover:text-gray-300"
+                  >
+                    <Home className="w-4 h-4" />
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-gray-400 mx-1" />
+                <BreadcrumbItem>
+                  <BreadcrumbLink className="text-gray-400 hover:text-gray-300 text-sm">
+                    Account
+                  </BreadcrumbLink>
+                </BreadcrumbItem>
+                <BreadcrumbSeparator className="text-gray-400 mx-1" />
+                <BreadcrumbItem>
+                  <BreadcrumbPage className="text-white text-sm">
+                    Category
+                  </BreadcrumbPage>
+                </BreadcrumbItem>
+              </BreadcrumbList>
+            </Breadcrumb>
+          </div>
+        </header>
+        {renderDesktopView()}
+        {renderMobileView()}
+
+        {/* Modal */}
+        {selectedConversationIdForModal && (
+          <SectionSelectionModal
+            isOpen={isModalOpen}
+            onClose={() => setIsModalOpen(false)}
+            conversationId={selectedConversationIdForModal}
+          />
+        )}
       </div>
     </div>
   );

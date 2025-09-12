@@ -665,12 +665,8 @@ export default function StrategicDecision() {
   };
 
   return (
-    <div
-      className="min-h-screen bg-cove bg-cente bg-no-repeat"
-      style={{ backgroundImage: "url(/bg.png)" }}
-    >
-      <div className="min-h-screen bg-black/70 overflow-hidden">
-        <div className="container mx-auto p-4 h-full flex flex-col">
+      <div className="min-h-screen w-full overflow-hidden">
+        <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col">
           <header className="h-16 shrink-0 items-center mb-6">
             <div className="flex w-full items-center">
               <Breadcrumb>
@@ -712,6 +708,5 @@ export default function StrategicDecision() {
           )}
         </div>
       </div>
-    </div>
   );
 }

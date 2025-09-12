@@ -12,7 +12,7 @@ export default function RootLayout() {
       <AppSidebar />
       <SidebarTrigger />
       <SidebarInset>
-        <main className="flex flex-1 bg-black/80 w-full bg-[url(/bg.png)] bg-cover bg-no-repeat bg-blend-overlay p-5">
+        <main className="flex flex-1 bg-black/70 w-full bg-[url(/bg.png)] bg-cover bg-no-repeat bg-blend-overlay p-5">
           <Outlet />
         </main>
       </SidebarInset>
