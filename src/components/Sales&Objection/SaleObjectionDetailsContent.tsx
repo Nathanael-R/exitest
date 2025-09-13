@@ -1,6 +1,3 @@
-"use client";
-
-// Removed unused useEffect
 import {
   useFollowUp,
   useObjectionAnalysis,

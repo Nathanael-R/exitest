@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { useEffect, useMemo } from "react";
-import { useLearningFlow } from "@/data/hooks/useTraining";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
+import { useLearningFlow } from "@/data/hooks/useTraining";
+import { useMemo } from "react";
 // types via fetcher
 
 export function PersonalizedLearningFlow({
@@ -76,10 +76,6 @@ export function PersonalizedLearningFlow({
     return [];
   }, [data]);
 
-  useEffect(() => {
-    // Dev trace
-    console.log("[LearningFlow] rows", rows);
-  }, [rows]);
 
   const formatAction = (action: string) => {
     return action

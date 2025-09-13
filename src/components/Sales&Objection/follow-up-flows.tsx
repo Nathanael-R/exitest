@@ -1,4 +1,4 @@
-import { ArrowRight, ArrowDown } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
 
 export interface FollowUpData {
   _id: string;

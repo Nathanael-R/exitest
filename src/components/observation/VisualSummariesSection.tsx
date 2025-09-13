@@ -1,4 +1,3 @@
-import React, { useEffect } from 'react';
 import { Skeleton } from "@/components/ui/skeleton";
 import { useVisualSummaries } from "@/data/hooks/useObservation";
 
@@ -10,9 +9,6 @@ interface VisualSummariesSectionProps {
 export function VisualSummariesSection({ conversationId }: VisualSummariesSectionProps) {
   const { data, isLoading, error } = useVisualSummaries(conversationId);
 
-  useEffect(() => {
-    console.log("Visual summaries data:", data);
-  }, [data]);
   return (
     <div className="col-span-12 md:col-span-6 lg:col-span-8 border border-white/20 p-6 rounded-2xl backdrop-blur-md bg-white/10">
       <h2 className="text-xl font-semibold mb-4">1.4 Visual Summaries</h2>

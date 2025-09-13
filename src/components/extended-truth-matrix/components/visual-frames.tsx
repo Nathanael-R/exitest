@@ -19,7 +19,6 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
   }, [frames, selectedImageIndex]);
 
   useEffect(() => {
-    console.log("thumbnails", frames)
     if (thumbnailRefs.current[selectedImageIndex]) {
       thumbnailRefs.current[selectedImageIndex]?.scrollIntoView({
         behavior: "smooth",
