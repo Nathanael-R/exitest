@@ -7,10 +7,12 @@ export interface CrmScoringData {
             emotionalScore: number,
             objectionPenalty: number,
             verbalIntent: number
-        }
+        },
+        scoreLabel: string,
+        chart_insight: string
+        score_explain: string
     },
     _id: string,
-    id: string
 }
 
 export interface CrmDescriptionData {

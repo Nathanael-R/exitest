@@ -2,9 +2,9 @@ import CrmDetailsContent from "@/components/crm/CrmDetailsContent";
 import { ManageCrmContentModal } from "@/components/crm/ManageCrmContentModal";
 import { Button } from "@/components/ui/button";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
-import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 
 export default function CrmDetailsPage() {
   const { conversationId } = useParams<{ conversationId: string }>();

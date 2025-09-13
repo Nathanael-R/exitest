@@ -1,8 +1,8 @@
 import { useCrmLeadScores } from "@/data/hooks/useCrm";
+import CRMtagcomp from "./crm-tag";
 import { FollowUpTable } from "./follow-up-table";
 import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
 import { PersonaRadarChart } from "./persona-radar-chart";
-import CRMtagcomp from "./crm-tag";
 
 interface CrmDetailContentProps {
   selectedSections: string[];
