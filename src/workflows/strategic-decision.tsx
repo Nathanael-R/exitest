@@ -1,13 +1,5 @@
 import SessionsTable from "@/components/conversation/SessionsTable";
 import { StrategicDecisionSelectionModal } from "@/components/strategic-decision/strategic-decisions-selection-modal";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import {
@@ -15,18 +7,18 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
-import { Calendar, ChevronDown, ChevronRight, Filter, Home, X } from "lucide-react";
+import { Calendar, ChevronDown, ChevronRight, Filter, X } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import type { RangeKeyDict } from "react-date-range";
 import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -440,7 +432,7 @@ export default function StrategicDecision() {
         <div className="px-4 pt-4">
           <div className="flex justify-between items-center mb-4">
             <CardTitle className="text-white text-xl font-bold">
-              Conversation Analysis
+              Strategic Decision Support
             </CardTitle>
             <Button
               variant="outline"

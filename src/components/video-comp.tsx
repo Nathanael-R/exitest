@@ -1,8 +1,8 @@
 import { useVideoPlaylist } from "@/data/hooks/useVideoPlaylist";
-import { useEffect, useMemo, useRef } from "react";
-import WaveSurfer from "wavesurfer.js";
-import { mediaUrl } from "@/lib/media";
 import { toObjectUrlViaArrayBuffer } from "@/lib/audio";
+import { mediaUrl } from "@/lib/media";
+import { useEffect, useRef } from "react";
+import WaveSurfer from "wavesurfer.js";
 
 interface VideoCompProps {
   conversationId: string;

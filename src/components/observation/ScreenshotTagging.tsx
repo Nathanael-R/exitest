@@ -1,16 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
+import { useFrames } from "@/data/hooks/useFrames";
 
-interface Frame {
-  _id: string;
-  image: string;
-  timestamp: string;
-  toolName: string;
-  conversationId: string;
-  body_language: string;
-  relativeTimestamp: string;
-  facial_expression: string;
-  confidence: string;
-}
+// Frame shape provided by useFrames hook
 
 interface ScreenshotTaggingProps {
   conversationId?: string;
@@ -18,52 +9,13 @@ interface ScreenshotTaggingProps {
 
 export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
-  const [frameData, setFrameData] = useState<{
-    status: "idle" | "loading" | "succeeded" | "failed";
-    data: Frame[] | null;
-    error: string | null;
-  }>({
-    status: "idle",
-    data: null,
-    error: null,
-  });
+  const { frames, isLoading, error } = useFrames({ conversationId });
 
   // store refs for thumbnails
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
-    if (!conversationId) return;
-
-    const fetchFrameData = async () => {
-      setFrameData((prev) => ({ ...prev, status: "loading" }));
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-frames",
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
-
-        if (!response.ok) throw new Error("Failed to fetch frame data");
-
-        const data = await response.json();
-        setFrameData({
-          status: "succeeded",
-          data,
-          error: null,
-        });
-      } catch (error) {
-        setFrameData({
-          status: "failed",
-          data: null,
-          error: error instanceof Error ? error.message : "An error occurred",
-        });
-      }
-    };
-
-    fetchFrameData();
+    setSelectedImageIndex(0);
   }, [conversationId]);
 
   // scroll selected thumbnail into view when index changes
@@ -81,7 +33,7 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
     return <div className="p-4 text-gray-400">No conversation selected</div>;
   }
 
-  if (frameData.status === "loading") {
+  if (isLoading) {
     return (
       <div className="flex items-center justify-center p-8">
         <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-blue-500"></div>
@@ -89,15 +41,15 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
     );
   }
 
-  if (frameData.status === "failed") {
-    return <div className="p-4 text-red-400">Error: {frameData.error}</div>;
+  if (error) {
+    return <div className="p-4 text-red-400">Error: {(error as string) || 'Failed to load frames'}</div>;
   }
 
-  if (!frameData.data || frameData.data.length === 0) {
+  if (!frames || frames.length === 0) {
     return <div className="p-4 text-gray-400">No frame data available</div>;
   }
 
-  const selectedFrame = frameData.data[selectedImageIndex];
+  const selectedFrame = frames[selectedImageIndex];
 
   return (
     <div className="col-span-12 md:col-span-6 lg:col-span-4 h-full flex flex-col">
@@ -122,7 +74,7 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
 
           {/* Thumbnails */}
           <div className="flex overflow-x-auto pb-1 space-x-2 pr-2 mt-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-            {frameData.data.map((frame, index) => (
+            {frames.map((frame, index) => (
               <button
                 key={frame._id}
                 ref={(el) => {

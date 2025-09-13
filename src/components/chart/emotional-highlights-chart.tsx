@@ -1,19 +1,17 @@
 "use client";
 
-import React from "react";
-import { useState, useEffect, useMemo } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
-  AreaChart,
   Area,
+  AreaChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  CartesianGrid,
-  Tooltip,
-  ResponsiveContainer,
 } from "recharts";
 
 // Import ReactNode for type safety
-import type { ReactNode } from "react";
 
 // Default colors for specific emotions
 const EMOTION_COLORS: Record<string, string> = {

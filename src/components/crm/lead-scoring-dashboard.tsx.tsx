@@ -1,5 +1,4 @@
-import { useCrmLeadDescription } from "@/data/hooks/useCrm";
-import { CrmScoringData } from "@/types/data/crm-types";
+import { useCrmLeadScores } from "@/data/hooks/useCrm";
 import { BookOpen, Component } from "lucide-react";
 import React, { useState } from "react";
 import {
@@ -18,20 +17,12 @@ import { Dialog, DialogContent } from "../ui/dialog";
 
 interface LeadScoringDashboardProps {
   conversationId: string;
-  data?: CrmScoringData | null;
 }
 
 export function LeadScoringDashboard({
   conversationId,
-  data,
 }: LeadScoringDashboardProps) {
-  const {
-    data: descriptionData,
-    isError,
-    isLoading,
-    error,
-  } = useCrmLeadDescription(conversationId);
-
+  const { data, isLoading, isError, error } = useCrmLeadScores(conversationId);
   const [openDialog, setOpenDialog] = useState(false);
 
   const barData = React.useMemo(() => {
@@ -65,14 +56,6 @@ export function LeadScoringDashboard({
     );
   }
 
-  if (!descriptionData) {
-    return (
-      <div className="p-4 bg-yellow-500/10 border border-yellow-500/20 rounded-lg text-yellow-400">
-        No lead scoring data available
-      </div>
-    );
-  }
-
   return (
     <div className="flex flex-col md:flex-row md:space-x-4 bg-white/5 border border-white/20 rounded-2xl w-full py-5">
       <div className="px-10 flex flex-col py-5 items-center">
@@ -83,7 +66,8 @@ export function LeadScoringDashboard({
 
           <SemiCircularGauge
             value={data?.output.score ?? 0}
-            label={descriptionData?.description}
+            label={data?.output.scoreLabel ?? ""}
+            showClassification={false}
           />
 
           <p className="text-gray-300 text-center">
@@ -91,7 +75,7 @@ export function LeadScoringDashboard({
           </p>
         </div>
 
-        <Button className="mt-6 bg-white/20 w-fit">Need Human Review</Button>
+        <Button className="mt-6 bg-white/20 w-fit">Needs Human Review</Button>
       </div>
       <div className="w-0.5 bg-white/20" />
       <div className="w-full">

@@ -1,10 +1,6 @@
-import { Badge } from "@/components/ui/badge";
-import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useCrmFollowUpTriggers } from "@/data/hooks/useCrm";
-import { useEffect } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { AutomationItem } from "./automation-item";
-import { da } from "date-fns/locale";
 
 interface FollowUpTableProps {
   conversationId: string;

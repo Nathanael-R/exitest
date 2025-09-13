@@ -1,15 +1,12 @@
-import {
-  ChevronRight,
-  FilterIcon,
-  Settings,
-  SlidersHorizontal,
-} from "lucide-react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
-import { Button } from "@/components/ui/button";
-import { useState, useEffect } from "react";
-import { SessionDetailContent } from "@/components/observation/SessionDetailContent";
 import { ManageContentSectionsModal } from "@/components/observation/ManageContentSectionsModal";
+import { SessionDetailContent } from "@/components/observation/SessionDetailContent";
+import { Button } from "@/components/ui/button";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
+import {
+  SlidersHorizontal
+} from "lucide-react";
+import { useEffect, useState } from "react";
+import { useParams, useSearchParams } from "react-router-dom";
 
 export default function ObservationDetailPage() {
   const { conversationId } = useParams<{ conversationId: string }>();

@@ -1,13 +1,5 @@
 import SessionsTable from "@/components/conversation/SessionsTable";
 import { TherapyAndCoachingModal } from "@/components/therapy-and-coaching/components/therapy-and-coaching-modal";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import {
@@ -15,6 +7,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import {
   Popover,
   PopoverContent,
@@ -28,8 +21,7 @@ import {
   ChevronDown,
   ChevronRight,
   Filter,
-  Home,
-  X,
+  X
 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import type { RangeKeyDict } from "react-date-range";
@@ -37,7 +29,6 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];

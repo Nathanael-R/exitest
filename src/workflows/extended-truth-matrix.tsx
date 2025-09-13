@@ -1,12 +1,4 @@
 import SessionsTable from "@/components/conversation/SessionsTable";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import {
@@ -14,6 +6,7 @@ import {
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import {
   Popover,
   PopoverContent,
@@ -27,8 +20,7 @@ import {
   ChevronDown,
   ChevronRight,
   Filter,
-  Home,
-  X,
+  X
 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import type { RangeKeyDict } from "react-date-range";
@@ -37,7 +29,6 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import { useNavigate } from "react-router-dom";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -459,7 +450,7 @@ export default function ExtendedTruthMatrix() {
         <div className="px-4 pt-4">
           <div className="flex justify-between items-center mb-4">
             <CardTitle className="text-white text-xl font-bold">
-              Therapy and Coaching
+              Extended Truth Matrix
             </CardTitle>
             <Button
               variant="outline"

@@ -1,152 +1,32 @@
+import SessionsTable from "@/components/conversation/SessionsTable";
 import { CrmSelectionModal } from "@/components/crm/CrmSelectionModal";
-import {
-  Breadcrumb,
-  BreadcrumbItem,
-  BreadcrumbLink,
-  BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
-} from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
-import {
-  differenceInMinutes,
-  differenceInSeconds,
-  format,
-  isAfter,
-  isBefore,
-  parse,
-  parseISO
-} from "date-fns";
-import {
-  ArrowRight,
-  Calendar,
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  Filter,
-  Home,
-  X
-} from "lucide-react";
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
+import StatusBadge from "@/components/ui/StatusBadge";
+import { useSessions } from "@/hooks/useSessions";
+import { format, isAfter, isBefore, parse } from "date-fns";
+import { Calendar, ChevronDown, ChevronRight, Filter, X } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
+import type { RangeKeyDict } from "react-date-range";
 import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 
-
-// Calendar component with proper TypeScript types
-interface CalendarProps {
-  mode: "single" | "range" | "multiple";
-  selected: Date | undefined;
-  onSelect: (date: Date | undefined) => void;
-  className?: string;
-  classNames?: {
-    day_selected?: string;
-    day_today?: string;
-  };
-}
-
-const CalendarComp = ({
-  mode,
-  selected,
-  onSelect,
-  className = "",
-  classNames = {},
-}: CalendarProps) => {
-  const [date, setDate] = useState<Date | undefined>(selected);
-
-  useEffect(() => {
-    setDate(selected);
-  }, [selected]);
-
-  return (
-    <div className={`p-3 ${className}`}>
-      <div className="grid grid-cols-7 gap-1 mb-2">
-        {["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"].map((day) => (
-          <div
-            key={day}
-            className="text-center text-xs font-medium text-gray-400"
-          >
-            {day}
-          </div>
-        ))}
-      </div>
-      <div className="grid grid-cols-7 gap-1">
-        {Array.from({ length: 31 }).map((_, i) => {
-          const day = i + 1;
-          const currentDate = new Date();
-          currentDate.setDate(day);
-
-          const isSelected = date && date.getDate() === day;
-          const isToday = new Date().getDate() === day;
-
-          return (
-            <button
-              key={day}
-              onClick={() => {
-                const newDate = new Date();
-                newDate.setDate(day);
-                setDate(newDate);
-                onSelect(newDate);
-              }}
-              className={`h-8 w-8 flex items-center justify-center rounded-full text-sm
-                ${isSelected ? "bg-blue-600 text-white" : ""}
-                ${isToday && !isSelected ? "bg-gray-700" : ""}
-                hover:bg-gray-600`}
-            >
-              {day}
-            </button>
-          );
-        })}
-      </div>
-    </div>
-  );
-};
-
-interface Session {
-  id: string;
-  summary: string;
-  duration: string;
-  status: string;
-  date: string;
-  fullAnalysis: string;
-  displayName: string;
-  email: string;
-}
-
-interface ApiSession {
-  conversationId: string;
-  timeOfStart?: string;
-  timeOfEnd?: string;
-  hasConversationEnded?: boolean;
-  displayName?: string;
-  email?: string;
-  analysis?: string;
-}
-
-// Status options for filtering
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
 
-// Duration options for filtering
 const durationOptions = [
   { label: "All", min: 0, max: Infinity },
   { label: "< 1 min", min: 0, max: 60 },
@@ -158,12 +38,9 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function CRMIntegration() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
-    string | null
-  >(null);
-  const [sessions, setSessions] = useState<Session[]>([]);
-  const [isLoading, setIsLoading] = useState<boolean>(true);
-  const [error, setError] = useState<string | null>(null);
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
+    useState<string | null>(null);
+  const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
     {
@@ -240,7 +117,7 @@ export default function CRMIntegration() {
   }, [sessions, dateRange, statusFilter, durationFilter, searchQuery]);
 
   // Calculate total pages based on filtered results
-  const totalPages = Math.ceil(filteredSessions.length / itemsPerPage);
+  // total pages computed in SessionsTable for desktop; mobile uses sessions.length
 
   // Reset to first page when filters change
   useEffect(() => {
@@ -288,74 +165,7 @@ export default function CRMIntegration() {
     durationFilter !== "All" ||
     searchQuery !== "";
 
-  useEffect(() => {
-    const fetchSessions = async () => {
-      try {
-        const response = await fetch(
-          "https://n8n-nzgas-u27047.vm.elestio.app/webhook/c2d9bbe6-cdad-480e-b846-8bdac4c8486b"
-        );
-        if (!response.ok) {
-          throw new Error("Failed to fetch sessions");
-        }
-        const data = await response.json();
-
-        const formattedSessions: Session[] = data.map((session: ApiSession) => {
-          // Calculate duration in MM:SS format
-          let duration = "00:00";
-          if (session.timeOfStart && session.timeOfEnd) {
-            const start = new Date(session.timeOfStart);
-            const end = new Date(session.timeOfEnd);
-            const minutes = differenceInMinutes(end, start);
-            const seconds = differenceInSeconds(end, start) % 60;
-            duration = `${minutes.toString().padStart(2, "0")}:${seconds
-              .toString()
-              .padStart(2, "0")}`;
-          }
-
-          // Format date as YYYY-MM-DD
-          const date = session.timeOfStart
-            ? format(parseISO(session.timeOfStart), "yyyy-MM-dd")
-            : format(new Date(), "yyyy-MM-dd");
-
-          // Get status based on hasConversationEnded
-          const status = session.hasConversationEnded
-            ? "Completed"
-            : "In progress";
-
-          // Create summary from analysis or use a default message
-          let summary = "No analysis available";
-          if (session.analysis) {
-            // Take first 60 characters of analysis or the whole thing if shorter
-            const maxLength = 60;
-            summary =
-              session.analysis.length > maxLength
-                ? `${session.analysis.substring(0, maxLength)}...`
-                : session.analysis;
-          }
-
-          return {
-            id: session.conversationId,
-            summary,
-            duration,
-            status,
-            date,
-            fullAnalysis: session.analysis || "",
-            displayName: session.displayName || "Unknown User",
-            email: session.email || "",
-          };
-        });
-
-        setSessions(formattedSessions);
-      } catch (err: any) {
-        setError(err?.message || "An error occurred");
-        console.error("Error fetching sessions:", err);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    fetchSessions();
-  }, []);
+  // Data fetching moved to React Query (useSessions)
 
   const handleRowClick = (conversationId: string) => {
     setSelectedConversationIdForModal(conversationId);
@@ -383,43 +193,50 @@ export default function CRMIntegration() {
 
   if (error) {
     return (
-      <div className="p-4 text-red-500">Error loading sessions: {error}</div>
+      <div className="p-4 text-red-500">
+        Error loading sessions: {error.message}
+      </div>
     );
   }
 
-  const selectedSession = selectedConversationIdForModal
-    ? sessions.find((s: Session) => s.id === selectedConversationIdForModal)
-    : undefined;
+  // selected session derived when needed
 
   const renderDesktopView = () => (
     <div className="hidden md:block">
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            CRM Integration and Qualification
+            CRM Integration and qualification
           </CardTitle>
 
           <div className="flex items-center space-x-3">
-            {/* Date Range Picker */}
             <Popover>
               <PopoverTrigger asChild>
                 <button className="flex items-center px-3 py-2 bg-white/5 border border-white/20 rounded-md text-white hover:bg-white/10 transition-colors text-sm">
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                      dateRange[0].startDate,
-                      "MMM d, yyyy"
-                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                        dateRange[0].startDate,
+                        "MMM d, yyyy"
+                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                      ? format(dateRange[0].startDate, "MMM d, yyyy")
-                      : "Date"}
+                    ? format(dateRange[0].startDate, "MMM d, yyyy")
+                    : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
               <PopoverContent className="w-auto p-0 border-gray-600 overflow-visible">
                 <div className={dateRangePickerStyles.dateRangePicker}>
                   <DateRangePicker
-                    onChange={(item: any) => setDateRange([item.selection])}
+                    onChange={(item: RangeKeyDict) =>
+                      setDateRange([
+                        {
+                          startDate: item.selection.startDate,
+                          endDate: item.selection.endDate,
+                          key: "selection",
+                        },
+                      ])
+                    }
                     showPreview={true}
                     moveRangeOnFirstSelection={false}
                     months={2}
@@ -482,8 +299,9 @@ export default function CRMIntegration() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
-                      }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${
+                      isFilterOpen ? "transform rotate-180" : ""
+                    }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -595,215 +413,14 @@ export default function CRMIntegration() {
 
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 text-white">
         <CardContent className="p-0">
-          <div className="overflow-x-auto">
-            <Table>
-              <TableHeader className="">
-                <TableRow className="border-white/10 hover:bg-transparent">
-                  <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                    Session
-                  </TableHead>
-                  <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                    Summary
-                  </TableHead>
-                  <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                    Duration
-                  </TableHead>
-                  <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                    Status
-                  </TableHead>
-                  <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                    Date
-                  </TableHead>
-                  <TableHead className="text-gray-400 px-3 py-3 sm:px-6 w-10"></TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {currentItems.map((session, index) => (
-                  <TableRow
-                    key={session.id}
-                    className="border-white/10 hover:bg-white/10 cursor-pointer transition-colors"
-                  >
-                    <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
-                      {session.displayName || session.id}
-                    </TableCell>
-                    <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
-                      {session.summary}
-                    </TableCell>
-                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
-                      {session.duration}
-                    </TableCell>
-                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
-                      <span
-                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${session.status === "In progress"
-                          ? "bg-orange-500/20 text-orange-400"
-                          : "bg-green-500/20 text-green-400"
-                          }`}
-                      >
-                        {session.status}
-                      </span>
-                    </TableCell>
-                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
-                      {session.date}
-                    </TableCell>
-                    <TableCell
-                      className="px-3 py-4 sm:px-6 text-right"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        handleRowClick(session.id);
-                      }}
-                    >
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
-                      >
-                        <ArrowRight className="w-4 h-4" />
-                      </Button>
-                    </TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-
-            {/* Pagination */}
-            <div className="flex items-center justify-between px-4 py-3 border-t border-gray-700">
-              <div className="flex-1 flex justify-between sm:hidden">
-                <button
-                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  disabled={currentPage === 1}
-                  className={`relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${currentPage === 1
-                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                    : "bg-gray-900 text-white hover:bg-gray-800"
-                    }`}
-                >
-                  Previous
-                </button>
-                <button
-                  onClick={() =>
-                    setCurrentPage((p) => Math.min(totalPages, p + 1))
-                  }
-                  disabled={currentPage === totalPages}
-                  className={`ml-3 relative inline-flex items-center px-4 py-2 border border-gray-700 text-sm font-medium rounded-md ${currentPage === totalPages
-                    ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                    : "bg-gray-900 text-white hover:bg-gray-800"
-                    }`}
-                >
-                  Next
-                </button>
-              </div>
-              <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
-                <div>
-                  <p className="text-sm text-gray-400">
-                    Showing{" "}
-                    <span className="font-medium">
-                      {filteredSessions.length === 0
-                        ? 0
-                        : (currentPage - 1) * itemsPerPage + 1}
-                    </span>{" "}
-                    to{" "}
-                    <span className="font-medium">
-                      {Math.min(
-                        currentPage * itemsPerPage,
-                        filteredSessions.length
-                      )}
-                    </span>{" "}
-                    of{" "}
-                    <span className="font-medium">
-                      {filteredSessions.length}
-                    </span>{" "}
-                    {filteredSessions.length === 1 ? "result" : "results"}
-                    {isAnyFilterActive &&
-                      filteredSessions.length < sessions.length && (
-                        <span className="ml-2 text-xs text-blue-400">
-                          (filtered from {sessions.length})
-                        </span>
-                      )}
-                  </p>
-                </div>
-                <div>
-                  <nav
-                    className="relative z-0 inline-flex rounded-md shadow-xs -space-x-px"
-                    aria-label="Pagination"
-                  >
-                    <button
-                      onClick={() => setCurrentPage(1)}
-                      disabled={currentPage === 1}
-                      className={`relative inline-flex items-center px-2 py-2 rounded-l-md border border-gray-700 text-sm font-medium ${currentPage === 1
-                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                        }`}
-                    >
-                      <span className="sr-only">First</span>
-                      <ChevronsLeft className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                    <button
-                      onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                      disabled={currentPage === 1}
-                      className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${currentPage === 1
-                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                        }`}
-                    >
-                      <span className="sr-only">Previous</span>
-                      <ChevronLeft className="h-5 w-5" aria-hidden="true" />
-                    </button>
-
-                    {/* Page numbers */}
-                    {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                      let pageNum;
-                      if (totalPages <= 5) {
-                        pageNum = i + 1;
-                      } else if (currentPage <= 3) {
-                        pageNum = i + 1;
-                      } else if (currentPage >= totalPages - 2) {
-                        pageNum = totalPages - 4 + i;
-                      } else {
-                        pageNum = currentPage - 2 + i;
-                      }
-
-                      return (
-                        <button
-                          key={pageNum}
-                          onClick={() => setCurrentPage(pageNum)}
-                          className={`relative inline-flex items-center px-4 py-2 border text-sm font-medium ${currentPage === pageNum
-                            ? "z-10 bg-blue-600 border-blue-600 text-white"
-                            : "bg-gray-900 border-gray-700 text-gray-300 hover:bg-gray-800"
-                            }`}
-                        >
-                          {pageNum}
-                        </button>
-                      );
-                    })}
-
-                    <button
-                      onClick={() =>
-                        setCurrentPage((p) => Math.min(totalPages, p + 1))
-                      }
-                      disabled={currentPage === totalPages}
-                      className={`relative inline-flex items-center px-2 py-2 border border-gray-700 text-sm font-medium ${currentPage === totalPages
-                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                        }`}
-                    >
-                      <span className="sr-only">Next</span>
-                      <ChevronRight className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                    <button
-                      onClick={() => setCurrentPage(totalPages)}
-                      disabled={currentPage === totalPages}
-                      className={`relative inline-flex items-center px-2 py-2 rounded-r-md border border-gray-700 text-sm font-medium ${currentPage === totalPages
-                        ? "bg-gray-800 text-gray-500 cursor-not-allowed"
-                        : "bg-gray-900 text-gray-300 hover:bg-gray-800"
-                        }`}
-                    >
-                      <span className="sr-only">Last</span>
-                      <ChevronsRight className="h-5 w-5" aria-hidden="true" />
-                    </button>
-                  </nav>
-                </div>
-              </div>
-            </div>
-          </div>
+          <SessionsTable
+            items={currentItems}
+            totalItems={filteredSessions.length}
+            page={currentPage}
+            pageSize={itemsPerPage}
+            onPageChange={setCurrentPage}
+            onOpen={handleRowClick}
+          />
         </CardContent>
       </Card>
     </div>
@@ -820,7 +437,7 @@ export default function CRMIntegration() {
         <div className="px-4 pt-4">
           <div className="flex justify-between items-center mb-4">
             <CardTitle className="text-white text-xl font-bold">
-              Conversation Analysis
+              CRM Integration and qualification
             </CardTitle>
             <Button
               variant="outline"
@@ -1005,14 +622,7 @@ export default function CRMIntegration() {
                   </Button>
                 </div>
                 <div className="mt-2">
-                  <span
-                    className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium ${session.status === "In progress"
-                      ? "bg-orange-500/20 text-orange-400"
-                      : "bg-green-500/20 text-green-400"
-                      }`}
-                  >
-                    {session.status}
-                  </span>
+                  <StatusBadge status={session.status} />
                 </div>
               </CardContent>
             </Card>
@@ -1031,17 +641,21 @@ export default function CRMIntegration() {
               Previous
             </Button>
             <span className="text-sm text-gray-300">
-              Page {currentPage} of {Math.ceil(sessions.length / itemsPerPage)}
+              Page {currentPage} of{" "}
+              {Math.ceil(filteredSessions.length / itemsPerPage) || 1}
             </span>
             <Button
               variant="outline"
               size="sm"
               onClick={() =>
                 setCurrentPage((p) =>
-                  Math.min(Math.ceil(sessions.length / itemsPerPage), p + 1)
+                  Math.min(
+                    Math.ceil(filteredSessions.length / itemsPerPage) || 1,
+                    p + 1
+                  )
                 )
               }
-              disabled={currentPage * itemsPerPage >= sessions.length}
+              disabled={currentPage * itemsPerPage >= filteredSessions.length}
               className="bg-white text-black border-white hover:bg-gray-200 disabled:opacity-50 shadow-[0_0_2px_black]"
             >
               Next
@@ -1056,12 +670,13 @@ export default function CRMIntegration() {
     <div className="min-h-screen w-full overflow-hidden">
       <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col space-y-6">
         <PageBreadcrumb
-          pageName="CRM Integration and Qualification"
+          pageName="CRM Integration"
           pageHref="/workflows/crm-integration"
         />
         {renderDesktopView()}
         {renderMobileView()}
 
+        {/* Modal */}
         {selectedConversationIdForModal && (
           <CrmSelectionModal
             isOpen={isModalOpen}

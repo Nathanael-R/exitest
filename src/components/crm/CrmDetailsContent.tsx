@@ -1,4 +1,3 @@
-import { useCrmLeadScores } from "@/data/hooks/useCrm";
 import CRMtagcomp from "./crm-tag";
 import { FollowUpTable } from "./follow-up-table";
 import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
@@ -13,16 +12,15 @@ export default function CrmDetailsContent({
   selectedSections = [],
   conversationId,
 }: CrmDetailContentProps) {
-  const sectionTagsEnabled = selectedSections.includes("3.2");
-  const sectionAutomationEnabled = selectedSections.includes("3.5");
+  // const sectionTagsEnabled = selectedSections.includes("3.2");
+  // const sectionAutomationEnabled = selectedSections.includes("3.5");
 
-  const { data, isLoading, isError, error } = useCrmLeadScores(conversationId);
 
   return (
     <div className="min-h-screen text-white space-y-6">
       {selectedSections.includes("3.1") && conversationId && (
         <div className="col-span-12">
-          <LeadScoringDashboard conversationId={conversationId} data={data} />
+          <LeadScoringDashboard conversationId={conversationId} />
         </div>
       )}
       {selectedSections.includes("3.3") && (
