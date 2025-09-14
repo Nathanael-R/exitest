@@ -2,9 +2,9 @@ import { ManageSaleContentModal } from "@/components/Sales&Objection/ManageSaleC
 import SaleObjectionDetailsContent from "@/components/Sales&Objection/SaleObjectionDetailsContent";
 import { Button } from "@/components/ui/button";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
-import { ChevronRight, SlidersHorizontal } from "lucide-react";
+import { SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useParams, useSearchParams } from "react-router-dom";
 
 export default function SaleObjectionDetailsPage() {
   const { conversationId } = useParams<{ conversationId: string }>();

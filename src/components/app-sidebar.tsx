@@ -3,18 +3,18 @@ import {
   Eye,
   GalleryVerticalEnd,
   GraduationCap,
+  Group,
   Handshake,
   HeartHandshake,
   LogOut,
   MessageSquareText,
   ShieldCheck,
   SquareTerminal,
-  Workflow
+  Workflow,
 } from "lucide-react";
 import * as React from "react";
 
 import { NavMain } from "@/components/nav-main";
-import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
   SidebarContent,
@@ -81,6 +81,11 @@ const data = {
       title: "Extended Truth Matrix",
       url: "/workflows/extended-truth-matrix",
       icon: Workflow,
+    },
+    {
+      title: "Dashboard",
+      url: "/admin-dashboard",
+      icon: Group,
     },
   ],
 };
