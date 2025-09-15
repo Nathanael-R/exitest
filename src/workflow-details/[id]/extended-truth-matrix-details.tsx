@@ -1,5 +1,6 @@
 import DeceptionProbability from "@/components/extended-truth-matrix/components/deception-probability";
 import HiddenEmotions from "@/components/extended-truth-matrix/components/hidden-emotions";
+import ObjectionAuthenticity from "@/components/extended-truth-matrix/components/objection-authenticity";
 import StressConfidenceDetection from "@/components/extended-truth-matrix/components/stress-dynamics";
 import { Card, CardContent } from "@/components/ui/card";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
@@ -40,6 +41,12 @@ export default function ExtendedTruthMatrixDetails() {
           >
             Stress/Confidence Dynamics
           </TabsTrigger>
+          <TabsTrigger
+            className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
+            value="objection-authenticity"
+          >
+            Objection Authenticity
+          </TabsTrigger>
         </TabsList>
         <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
           <CardContent className="p-0">
@@ -58,6 +65,9 @@ export default function ExtendedTruthMatrixDetails() {
             </TabsContent>
             <TabsContent value="stress-confidence-dynamics">
               <StressConfidenceDetection conversationId={conversationId} />
+            </TabsContent>
+            <TabsContent value="objection-authenticity">
+              <ObjectionAuthenticity conversationId={conversationId} />
             </TabsContent>
           </>
         )}

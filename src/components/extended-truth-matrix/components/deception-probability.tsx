@@ -1,6 +1,7 @@
 import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { InfoTableColumn } from "@/components/ui/info-table";
+import { useDeceptionProbability } from "@/data/hooks/useExtendedTruthMatrix";
 type DeceptionRow = {
   timestamp: string;
   speech: string;
@@ -11,7 +12,6 @@ type DeceptionRow = {
   facial_expression: string;
   body_language: string;
 };
-import { useDeceptionProbability } from "@/data/hooks/useExtendedTruthMatrix";
 
 function DeceptionProbability({ conversationId }: { conversationId: string }) {
   const columns: InfoTableColumn<DeceptionRow>[] = [
@@ -47,11 +47,9 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
   ];
 
   const { data, isLoading, isError } = useDeceptionProbability(conversationId);
-  // Always provide an array to InfoTable to satisfy its prop type
-  // Coerce analysis objects to generic indexable records for InfoTable
 
   if (isLoading) {
-    return <div>Loading...</div>;
+    return <div className="w-full">Loading...</div>;
   }
   if (isError) {
     return <div>Error loading deception probability data</div>;
