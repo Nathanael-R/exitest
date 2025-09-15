@@ -100,18 +100,15 @@ export default function AdminDashboard() {
           <ConfidenceChart />
         </div>
 
-        {/* Rings + Focus chart */}
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Card className="border-white/10 bg-white/5 lg:col-span-1">
             <CardContent className="flex items-center justify-center gap-6 p-6">
-              <div className="text-center">
-                <div className="mx-auto size-28 rounded-full border border-white/20 p-2">
-                  <div className="size-full rounded-full border-4 border-cyan-400/60" />
+              
+                <div className="aspect-square size-28 rounded-full border border-white/20 p-2">
+                  <div className="size-full rounded-full border-4 border-cyan-400/60 text-white flex justify-center items-center">
+                    <p>Text</p>
+                  </div>
                 </div>
-                <div className="mt-2 text-sm text-white/80">
-                  20 Students Streak
-                </div>
-              </div>
               <div className="text-center">
                 <div className="mx-auto size-28 rounded-full border border-white/20 p-2">
                   <div className="size-full rounded-full border-4 border-fuchsia-500/70" />
