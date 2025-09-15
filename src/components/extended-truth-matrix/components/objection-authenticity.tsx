@@ -63,10 +63,10 @@ export default function ObjectionAuthenticity({
     <Card className="mt-4 bg-transparent border border-gray-700/40">
       <CardHeader className="pb-4">
         <CardTitle className="text-white text-lg">
-          Deception Probability
+          Objection Authenticity Table
         </CardTitle>
         <p className="text-xs text-white mt-1">
-          Highlights moments for speech vs. facial/body language or lies
+          Highlights moments for speech objection vs. facial/body language
         </p>
       </CardHeader>
       <CardContent className="pt-0">
