@@ -103,26 +103,19 @@ export default function AdminDashboard() {
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Card className="border-white/10 bg-white/5 lg:col-span-1">
             <CardContent className="flex items-center justify-center gap-6 p-6">
-              
-                <div className="aspect-square size-28 rounded-full border border-white/20 p-2">
-                  <div className="size-full rounded-full border-4 border-cyan-400/60 text-white flex justify-center items-center">
-                    <p>Text</p>
-                  </div>
-                </div>
-              <div className="text-center">
-                <div className="mx-auto size-28 rounded-full border border-white/20 p-2">
-                  <div className="size-full rounded-full border-4 border-fuchsia-500/70" />
-                </div>
-                <div className="mt-2 text-sm text-white/80">
-                  Peak Confidence Unlocked
+              <div className="aspect-square min-h-28 rounded-full border border-white/20 p-3">
+                <div className="size-full rounded-full border-4 border-cyan-400/60 text-white flex justify-center items-center p-6 text-center">
+                  <p>20 students break</p>
                 </div>
               </div>
-              <div className="text-center">
-                <div className="mx-auto size-28 rounded-full border border-white/20 p-2">
-                  <div className="size-full rounded-full border-4 border-amber-400/80" />
+              <div className="aspect-square min-h-28 rounded-full border border-white/20 p-3">
+                <div className="size-full rounded-full border-4 border-cyan-400/60 text-white flex justify-center items-center p-6 text-center">
+                  <p>Peak confidence unlocked</p>
                 </div>
-                <div className="mt-2 text-sm text-white/80">
-                  Top Emotion: Anxiety
+              </div>
+              <div className="aspect-square min-h-28 rounded-full border border-white/20 p-3">
+                <div className="size-full rounded-full border-4 border-cyan-400/60 text-white flex justify-center items-center p-6 text-center">
+                  <p>Top Emotion: Anxiety</p>
                 </div>
               </div>
             </CardContent>

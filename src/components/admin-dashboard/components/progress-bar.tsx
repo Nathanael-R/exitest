@@ -30,7 +30,7 @@ export function FuturisticProgressBar({
         </div>
       )}
 
-      <div className="bg-gray-900/90 backdrop-blur-sm rounded-sm p-1 shadow-2xl border border-gray-800/50">
+      <div className="rounded-sm p-1">
         <div
             className="grid h-4 gap-[2px] sm:gap-[5px]"
           style={{

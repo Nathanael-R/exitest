@@ -62,7 +62,7 @@ export default function Metric({
                 <stop
                   offset="5%"
                   stopColor="var(--color-mobile)"
-                  stopOpacity={0.8}
+                  stopOpacity={0.1}
                 />
                 <stop
                   offset="95%"
@@ -75,7 +75,7 @@ export default function Metric({
               dataKey="mobile"
               type="natural"
               fill="green"
-              fillOpacity={0.1}
+              fillOpacity={0.01}
               stroke="green"
               strokeWidth={3}
               stackId="a"
