@@ -82,11 +82,11 @@ const data = {
       url: "/workflows/extended-truth-matrix",
       icon: Workflow,
     },
-    {
-      title: "Dashboard",
-      url: "/admin-dashboard",
-      icon: Group,
-    },
+    // {
+    //   title: "Dashboard",
+    //   url: "/admin-dashboard",
+    //   icon: Group,
+    // },
   ],
 };
 
