@@ -1,5 +1,4 @@
-@import 'tailwindcss';
-
+@import "tailwindcss";
 @plugin 'tailwindcss-animate';
 
 @custom-variant dark (&:is(.dark *));
@@ -7,7 +6,9 @@
 @theme {
   --font-medieval: MedievalSharp, cursive;
   --font-geist: Geist, sans-serif;
-  --font-cinzel: 'Cinzel Decorative', serif;
+  --font-cinzel: "Cinzel Decorative", serif;
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-zendot: "Zen Dots", cursive;
 
   --radius-lg: var(--radius);
   --radius-md: calc(var(--radius) - 2px);
@@ -104,8 +105,7 @@
     --chart-5: 27 87% 67%;
     --chart-6: 45 100% 80%;
     --chart-7: 38 92% 55%;
-    --radius: 0.5rem
-  ;
+    --radius: 0.5rem;
     --sidebar-background: 0 0% 98%;
     --sidebar-foreground: 240 5.3% 26.1%;
     --sidebar-primary: 240 5.9% 10%;
@@ -141,8 +141,7 @@
     --chart-2: 160 60% 45%;
     --chart-3: 30 80% 55%;
     --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%
-  ;
+    --chart-5: 340 75% 55%;
     --sidebar-background: 240 5.9% 10%;
     --sidebar-foreground: 240 4.8% 95.9%;
     --sidebar-primary: 224.3 76.3% 48%;
@@ -165,6 +164,16 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+/* Fallback utility in case Tailwind doesn't generate a font-orbitron class */
+.font-orbitron {
+  font-family: var(--font-orbitron) !important;
+}
+
+/* Fallback utility for Zen Dots */
+.font-zendot {
+  font-family: var(--font-zendot) !important;
 }
 
 /*

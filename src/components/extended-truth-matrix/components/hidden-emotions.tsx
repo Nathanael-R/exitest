@@ -1,16 +1,15 @@
 import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
-import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
-import { VisualFrames } from "./visual-frames";
 import {
   ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
+import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
-import NewFaceLandmarkerComponent from "@/components/face-detector";
+import { VisualFrames } from "./visual-frames";
 
 type HiddenEmotionRow = {
   type: string;
