@@ -139,6 +139,10 @@ export const appRoutes: RouteObject[] = [
           // },
         ],
       },
+      {
+        path: "/login",
+        
+      }
     ],
   },
 ];

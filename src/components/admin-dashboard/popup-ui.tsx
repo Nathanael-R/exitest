@@ -26,12 +26,7 @@ export type ExportRow = {
 };
 
 type PopupUIProps = {
-  open: boolean;
-  onOpenChange?: (open: boolean) => void;
-  onClose?: () => void;
   rows?: ExportRow[];
-  defaultFormat?: ExportFormat;
-  onExport?: (format: ExportFormat, rows: ExportRow[]) => void | Promise<void>;
   className?: string;
 };
 
