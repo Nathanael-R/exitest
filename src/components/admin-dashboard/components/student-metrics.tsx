@@ -1,29 +1,26 @@
 import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
 } from "@/components/ui/card";
 import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
+    ChartConfig,
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
 } from "@/components/ui/chart";
-import { IconNode } from "lucide-react";
 import { Area, AreaChart } from "recharts";
 
 export default function Metric({
   label,
   value,
   trend,
-  icon: Icon,
 }: {
   label: string;
   value: string;
   trend?: string;
-  icon?: React.ReactElement<IconNode>;
 }) {
   const chartData = [
     { month: "January", mobile: 80 },
@@ -50,7 +47,13 @@ export default function Metric({
         <div className="flex items-baseline gap-2">
           <div className="text-3xl font-semibold">{value}</div>
           {trend ? (
-            <span className="text-emerald-400 text-xs">{trend}</span>
+            <span
+              className={
+                "text-xs " + (trend.trim().startsWith("-") ? "text-red-400" : "text-emerald-400")
+              }
+            >
+              {trend}
+            </span>
           ) : null}
         </div>
         <ChartContainer config={chartConfig} className="h-20 w-full">
