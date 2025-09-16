@@ -16,6 +16,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { ChevronDown, Clock, Eye, Heart } from "lucide-react";
+import WelcomeScreen from "@/components/admin-dashboard/welcome-screen";
 
 const focusData = [
   { month: "Jan", focus: 40 },
@@ -69,7 +70,8 @@ export default function AdminDashboard() {
         </div>
 
         <WelcomeHeader progressPercentage={progressPercentage} />
-        <StudentMetrics />
+        <WelcomeScreen />
+        {/* <StudentMetrics />
 
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <Card className="border-white/10 bg-transparent lg:col-span-2 backdrop-blur-xl">
@@ -214,7 +216,7 @@ export default function AdminDashboard() {
             </CardContent>
           </Card>
         </div>
-        <ProgressEngagement />
+        <ProgressEngagement /> */}
       </div>
     </div>
   );
