@@ -64,7 +64,7 @@ export function FuturisticProgressBar({
 
       {showIndicator && (
         <div
-          className="absolute -bottom-3 transition-all duration-500 ease-out"
+          className="absolute -bottom-3 transform -translate-x-1/2 transition-all duration-500 ease-out"
           style={{
             left: `${Math.min(Math.max(progress, 2), 98)}%`,
           }}
