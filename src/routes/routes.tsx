@@ -1,3 +1,5 @@
+import AdminDashboard from "@/(dashboard)/admin-dashboard";
+import ViewStudentsDashboard from "@/(dashboard)/view-students-dashboard";
 import RootLayout from "@/layout/RootLayout";
 import SaleObjectionDetailsPage from "@/workflow-details/[id]/SaleObjectionDetailsPage";
 import TrainingAndLearningDetailsPage from "@/workflow-details/[id]/TrainingAndLearningDetailsPage";
@@ -19,7 +21,7 @@ import TrainingAndLearning from "@/workflows/training-and-learning";
 import UXProductFeedback from "@/workflows/ux-product-feedback";
 import type { RouteObject } from "react-router-dom";
 import Home from "../Home";
-import AdminDashboard from "@/(dashboard)/admin-dashboard";
+import StudentDashboard from "@/(dashboard)/student-dashboard";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -119,7 +121,23 @@ export const appRoutes: RouteObject[] = [
       },
       {
         path: "/admin-dashboard",
-        children: [{ index: true, element: <AdminDashboard /> }],
+        children: [
+          { index: true, element: <AdminDashboard /> },
+          {
+            path: "/admin-dashboard/all-students",
+            element: <ViewStudentsDashboard />,
+          },
+        ],
+      },
+      {
+        path: "/student-dashboard",
+        children: [
+          { index: true, element: <StudentDashboard /> },
+          // {
+          //   path: "/admin-dashboard/all-students",
+          //   element: <ViewStudentsDashboard />,
+          // },
+        ],
       },
     ],
   },

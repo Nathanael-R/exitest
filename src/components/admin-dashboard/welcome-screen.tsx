@@ -1,5 +1,6 @@
 import React from "react";
 import { Card } from "../ui/card";
+import PopupUI from "./popup-ui";
 
 export default function WelcomeScreen() {
   return (
@@ -25,6 +26,7 @@ export default function WelcomeScreen() {
           className="absolute rotate-180 bottom-40 -right-50 opacity-50"
         />
       </div>
+      <PopupUI open={false}/>
     </Card>
   );
 }
