@@ -1,28 +1,26 @@
+import { Button } from "@/components/ui/button";
 import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
+    Card,
+    CardContent,
+    CardDescription,
+    CardHeader,
 } from "@/components/ui/card";
 import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
+    ChartConfig,
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
 } from "@/components/ui/chart";
-import { IconNode } from "lucide-react";
 import { Area, AreaChart } from "recharts";
 
 export default function Metric({
   label,
   value,
   trend,
-  icon: Icon,
 }: {
   label: string;
   value: string;
   trend?: string;
-  icon: React.ReactElement<IconNode>;
 }) {
   const chartData = [
     { month: "January", mobile: 80 },
@@ -40,43 +38,40 @@ export default function Metric({
     },
   } satisfies ChartConfig;
   return (
-    <Card className="backdrop-blur supports-[backdrop-filter]:bg-white/5 border-white/10 text-white">
-      <CardHeader className="pb-2 flex justify-between">
+    <Card className="backdrop-blur-xl bg-transparent border-white/10 text-white py-0">
+      <CardHeader className="flex justify-between items-center pt-4">
         <CardDescription className="text-white/60">{label}</CardDescription>
-        <div className="bg-blue-600/20 p-2 rounded-lg border border-blue-500">
-          {Icon}
-        </div>
+        <Button className="bg-white/5">View</Button>
       </CardHeader>
-      <CardContent className="flex justify-between items-center">
+      <CardContent className="space-y-4">
         <div className="flex items-baseline gap-2">
           <div className="text-3xl font-semibold">{value}</div>
           {trend ? (
-            <span className="text-emerald-400 text-xs">{trend}</span>
+            <span
+              className={
+                "text-xs " + (trend.trim().startsWith("-") ? "text-red-400" : "text-emerald-400")
+              }
+            >
+              {trend}
+            </span>
           ) : null}
         </div>
-        <ChartContainer config={chartConfig} className="h-20">
+        <ChartContainer config={chartConfig} className="h-20 w-full">
           <AreaChart accessibilityLayer data={chartData}>
             <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
             <defs>
-              <linearGradient id="fillMobile" x1="0" y1="0" x2="0" y2="1">
-                <stop
-                  offset="5%"
-                  stopColor="var(--color-mobile)"
-                  stopOpacity={0.8}
-                />
-                <stop
-                  offset="95%"
-                  stopColor="var(--color-mobile)"
-                  stopOpacity={0.1}
-                />
+              <linearGradient id="whiteGradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="5%" stopColor="white" stopOpacity={0.8} />
+                <stop offset="50%" stopColor="white" stopOpacity={0.1} />
+                <stop offset="95%" stopColor="white" stopOpacity={0.01} />
               </linearGradient>
             </defs>
             <Area
               dataKey="mobile"
               type="natural"
-              fill="green"
-              fillOpacity={0.1}
-              stroke="green"
+              fill="url(#whiteGradient)"
+              fillOpacity={0.2}
+              stroke="white"
               strokeWidth={3}
               stackId="a"
             />

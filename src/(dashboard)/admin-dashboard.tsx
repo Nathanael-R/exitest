@@ -1,19 +1,15 @@
-import {
-  Area,
-  AreaChart,
-  Bar,
-  BarChart,
-  CartesianGrid,
-  XAxis,
-  YAxis,
-} from "recharts";
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
+import ProgressEngagement from "@/components/admin-dashboard/progress-engagement";
+import StudentMetrics from "@/components/admin-dashboard/student-metrics";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import { Button } from "@/components/ui/button";
+
 import {
   Card,
   CardContent,
   CardDescription,
+  CardFooter,
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
@@ -22,30 +18,37 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import Metric from "@/components/admin-dashboard/components/student-metrics";
-import { Award, Group } from "lucide-react";
-import ConfidenceChart from "@/components/admin-dashboard/confidence-chart";
-// no-op
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
+import { ChevronDown, Clock, Eye, Heart } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import Login from "@/(auth)/login";
 
 const focusData = [
-  { day: "Mon", focus: 64 },
-  { day: "Tue", focus: 58 },
-  { day: "Wed", focus: 66 },
-  { day: "Thu", focus: 61 },
-  { day: "Fri", focus: 63 },
-  { day: "Sat", focus: 82 },
-  { day: "Sun", focus: 60 },
+  { month: "Jan", focus: 40 },
+  { month: "Feb", focus: 58 },
+  { month: "Mar", focus: 66 },
+  { month: "Apr", focus: 55 },
+  { month: "May", focus: 63 },
+  { month: "Jun", focus: 82 },
+  { month: "Jul", focus: 40 },
+  { month: "Aug", focus: 20 },
+  { month: "Sep", focus: 10 },
+  { month: "Oct", focus: 70 },
+  { month: "Nov", focus: 32 },
+  { month: "Dec", focus: 24 },
 ];
-
-const journeyData = Array.from({ length: 18 }).map((_, i) => ({
-  step: i + 1,
-  val: Math.round(10 + Math.random() * 40),
-}));
-
-const stressData = Array.from({ length: 28 }).map((_, i) => ({
-  t: i + 1,
-  val: Math.round(20 + Math.random() * 50),
-}));
 
 const progressPercentage = 62;
 const chartConfig = {
@@ -57,193 +60,286 @@ const chartConfig = {
 };
 
 export default function AdminDashboard() {
+  const navigate = useNavigate();
+  {/* <WelcomeScreen /> */}
   return (
-    <div className="min-h-[100dvh] w-full bg-[#0e0f12] text-white">
-      <div className="mx-auto w-full max-w-7xl px-4 py-6 sm:px-6 lg:px-8">
-        {/* Top bar actions */}
-        <div className="flex items-center justify-between">
-          <div className="text-lg font-semibold tracking-wider">EXIDEUS</div>
-          <div className="flex gap-3">
-            <Button
-              variant="outline"
-              className="bg-white/5 border-white/20 text-white"
-            >
-              Test Avatar
-            </Button>
-            <Button
-              variant="outline"
-              className="bg-white/5 border-white/20 text-white"
-            >
-              View Sessions
-            </Button>
-            <Button className="bg-white text-black hover:bg-white/90">
-              View Students
-            </Button>
-          </div>
-        </div>
+    // <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
+    //   <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
+    //     <div className="flex items-center justify-between">
+    //       <div className="text-lg font-semibold tracking-wider font-orbitron">
+    //         EXIDEUS
+    //       </div>
+    //       <div className="flex gap-3">
+    //         <Button
+    //           variant="outline"
+    //           className="bg-white/5 border-white/20 text-white rounded-full px-6"
+    //         >
+    //           Test Avatar
+    //         </Button>
+    //         <Button
+    //           variant="outline"
+    //           className="bg-white/5 border-white/20 text-white rounded-full px-6"
+    //         >
+    //           View Sessions
+    //         </Button>
+    //         <Button
+    //           className="bg-white text-black hover:bg-white/90 rounded-full font-semibold"
+    //           onClick={() => navigate("/admin-dashboard/all-students")}
+    //         >
+    //           View Students
+    //         </Button>
+    //       </div>
+    //     </div>
 
-        <WelcomeHeader progressPercentage={progressPercentage} />
+    //     <WelcomeHeader progressPercentage={progressPercentage} />
+    //     <StudentMetrics />
 
-        <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-3">
-          <Metric
-            label="Total Students"
-            value="120"
-            trend="+5%"
-            icon={<Group className="text-blue-400" size={20} />}
-          />
-          <Metric
-            label="Average Progress Score"
-            value="78%"
-            trend="+5%"
-            icon={<Award className="text-blue-400" size={20} />}
-          />
-          <ConfidenceChart />
-        </div>
-
-        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <Card className="border-white/10 bg-white/5 lg:col-span-1">
-            <CardContent className="flex items-center justify-center gap-6 p-6">
-              
-                <div className="aspect-square size-28 rounded-full border border-white/20 p-2">
-                  <div className="size-full rounded-full border-4 border-cyan-400/60 text-white flex justify-center items-center">
-                    <p>Text</p>
-                  </div>
-                </div>
-              <div className="text-center">
-                <div className="mx-auto size-28 rounded-full border border-white/20 p-2">
-                  <div className="size-full rounded-full border-4 border-fuchsia-500/70" />
-                </div>
-                <div className="mt-2 text-sm text-white/80">
-                  Peak Confidence Unlocked
-                </div>
-              </div>
-              <div className="text-center">
-                <div className="mx-auto size-28 rounded-full border border-white/20 p-2">
-                  <div className="size-full rounded-full border-4 border-amber-400/80" />
-                </div>
-                <div className="mt-2 text-sm text-white/80">
-                  Top Emotion: Anxiety
-                </div>
-              </div>
-            </CardContent>
-          </Card>
-
-          <Card className="border-white/10 bg-white/5 lg:col-span-2">
-            <CardHeader className="pb-0">
-              <CardTitle>Average Focus Level</CardTitle>
-              <CardDescription>Focus improved 10% this week</CardDescription>
-            </CardHeader>
-            <CardContent className="pt-4">
-              <ChartContainer config={chartConfig} className="h-56">
-                <AreaChart
-                  data={focusData}
-                  margin={{ left: 0, right: 0, top: 10, bottom: 0 }}
-                >
-                  <defs>
-                    <linearGradient
-                      id="focusGradient"
-                      x1="0"
-                      y1="0"
-                      x2="0"
-                      y2="1"
-                    >
-                      <stop
-                        offset="5%"
-                        stopColor="hsl(var(--chart-1))"
-                        stopOpacity={0.8}
-                      />
-                      <stop
-                        offset="95%"
-                        stopColor="hsl(var(--chart-1))"
-                        stopOpacity={0.05}
-                      />
-                    </linearGradient>
-                  </defs>
-                  <CartesianGrid
-                    stroke="hsl(var(--border))"
-                    opacity={0.2}
-                    vertical={false}
-                  />
-                  <XAxis dataKey="day" tickLine={false} axisLine={false} />
-                  <YAxis hide />
-                  <ChartTooltip
-                    cursor={{ stroke: "hsl(var(--border))" }}
-                    content={<ChartTooltipContent />}
-                  />
-                  <Area
-                    type="monotone"
-                    dataKey="focus"
-                    stroke="hsl(var(--chart-1))"
-                    fill="url(#focusGradient)"
-                  />
-                </AreaChart>
-              </ChartContainer>
-            </CardContent>
-          </Card>
-        </div>
-
-        {/* Bottom charts */}
-        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <Card className="border-white/10 bg-white/5 lg:col-span-2">
-            <CardHeader>
-              <CardTitle>Emotional Journey Per Progress</CardTitle>
-              <CardDescription>
-                Beginners lose confidence near the end of sessions
-              </CardDescription>
-            </CardHeader>
-            <CardContent>
-              <ChartContainer config={chartConfig} className="h-48">
-                <BarChart
-                  data={journeyData}
-                  margin={{ left: 0, right: 0, top: 5, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    stroke="hsl(var(--border))"
-                    opacity={0.2}
-                    vertical={false}
-                  />
-                  <XAxis dataKey="step" tickLine={false} axisLine={false} />
-                  <YAxis hide />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar
-                    dataKey="val"
-                    radius={[4, 4, 0, 0]}
-                    fill="hsl(var(--chart-3))"
-                  />
-                </BarChart>
-              </ChartContainer>
-            </CardContent>
-          </Card>
-
-          <Card className="border-white/10 bg-white/5">
-            <CardHeader>
-              <CardTitle>Average Stress Levels</CardTitle>
-            </CardHeader>
-            <CardContent>
-              <ChartContainer config={chartConfig} className="h-48">
-                <BarChart
-                  data={stressData}
-                  margin={{ left: 0, right: 0, top: 5, bottom: 0 }}
-                >
-                  <CartesianGrid
-                    stroke="hsl(var(--border))"
-                    opacity={0.2}
-                    vertical={false}
-                  />
-                  <XAxis dataKey="t" tickLine={false} axisLine={false} />
-                  <YAxis hide />
-                  <ChartTooltip content={<ChartTooltipContent />} />
-                  <Bar
-                    dataKey="val"
-                    radius={[3, 3, 0, 0]}
-                    fill="hsl(var(--chart-4))"
-                  />
-                </BarChart>
-              </ChartContainer>
-            </CardContent>
-          </Card>
-        </div>
-      </div>
-    </div>
+    //     <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+    //       <Card className="border-white/10 bg-transparent lg:col-span-2 backdrop-blur-xl">
+    //         <CardHeader className="flex items-center justify-between">
+    //           <CardTitle className="text-white text-xl font-orbitron">
+    //             Avg Emotional Trend over Time
+    //           </CardTitle>
+    //           <div className="space-x-4">
+    //             <Dialog>
+    //               <DialogTrigger asChild>
+    //                 <Button className="bg-white/5 border border-white/20 text-white rounded-md px-6">
+    //                   Export Data
+    //                   <ChevronDown />
+    //                 </Button>
+    //               </DialogTrigger>
+    //               <DialogContent className="max-w-2xl bg-black/80 text-white backdrop-blur-lg border-0">
+    //                 <Card className="bg-black border-0">
+    //                   <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
+    //                     <div className="grid flex-1 gap-1">
+    //                       <CardTitle>Area Chart - Interactive</CardTitle>
+    //                       <CardDescription>
+    //                         Showing total visitors for the last 3 months
+    //                       </CardDescription>
+    //                     </div>
+    //                     {/* <Select defaultValue="90d">
+    //                       <SelectTrigger
+    //                         className="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
+    //                         aria-label="Select a value"
+    //                       >
+    //                         <SelectValue placeholder="Last 3 months" />
+    //                       </SelectTrigger>
+    //                       <SelectContent className="rounded-xl">
+    //                         <SelectItem value="90d" className="rounded-lg">
+    //                           Last 3 months
+    //                         </SelectItem>
+    //                         <SelectItem value="30d" className="rounded-lg">
+    //                           Last 30 days
+    //                         </SelectItem>
+    //                         <SelectItem value="7d" className="rounded-lg">
+    //                           Last 7 days
+    //                         </SelectItem>
+    //                       </SelectContent>
+    //                     </Select> */}
+    //                   </CardHeader>
+    //                   <CardContent className="p-0 pr-10 bg-transparent  border backdrop-blur-xl">
+    //                     <ChartContainer
+    //                       config={chartConfig}
+    //                       className="h-56 w-full"
+    //                     >
+    //                       <AreaChart data={focusData}>
+    //                         <defs>
+    //                           <filter
+    //                             id="glow"
+    //                             x="-50%"
+    //                             y="-50%"
+    //                             width="200%"
+    //                             height="200%"
+    //                           >
+    //                             <feGaussianBlur
+    //                               stdDeviation="10"
+    //                               result="coloredBlur"
+    //                             />
+    //                             <feMerge>
+    //                               <feMergeNode in="coloredBlur" />
+    //                               <feMergeNode in="SourceGraphic" />
+    //                             </feMerge>
+    //                           </filter>
+    //                         </defs>
+    //                         <CartesianGrid
+    //                           stroke="hsl(var(--border))"
+    //                           opacity={0.2}
+    //                           vertical={false}
+    //                         />
+    //                         <XAxis
+    //                           dataKey="month"
+    //                           tickLine={false}
+    //                           axisLine={false}
+    //                           tickMargin={5}
+    //                         />
+    //                         <YAxis
+    //                           dataKey="focus"
+    //                           axisLine={false}
+    //                           tickMargin={10}
+    //                         />
+    //                         <ChartTooltip
+    //                           cursor={{ stroke: "hsl(var(--border))" }}
+    //                           content={<ChartTooltipContent />}
+    //                         />
+    //                         <Area
+    //                           type="bump"
+    //                           dataKey="focus"
+    //                           stroke="white"
+    //                           strokeWidth={3}
+    //                           fill="transparent"
+    //                           style={{ filter: "url(#glow)" }}
+    //                         />
+    //                       </AreaChart>
+    //                     </ChartContainer>
+    //                   </CardContent>
+    //                   <CardFooter className="bg-transparent border-t border-white/20"></CardFooter>
+    //                 </Card>
+    //               </DialogContent>
+    //             </Dialog>
+    //             {/* <DropdownMenu>
+    //               <DropdownMenuTrigger asChild>
+    //                 <Button
+    //                   variant="outline"
+    //                   className="bg-white/10 border-white/20 text-white px-3"
+    //                 >
+    //                   Confidence
+    //                   <ChevronDown />
+    //                 </Button>
+    //               </DropdownMenuTrigger>
+    //               <DropdownMenuContent>
+    //                 <div className="p-4">
+    //                   <div className="flex items-center gap-2 mb-2">
+    //                     <div className="w-3 h-3 bg-green-400 rounded-sm" />
+    //                     <div className="text-sm">Confidence</div>
+    //                   </div>
+    //                   <div className="flex items-center gap-2 mb-2">
+    //                     <div className="w-3 h-3 bg-yellow-400 rounded-sm" />
+    //                     <div className="text-sm">Focus</div>
+    //                   </div>
+    //                   <div className="flex items-center gap-2 mb-2">
+    //                     <div className="w-3 h-3 bg-red-400 rounded-sm" />
+    //                     <div className="text-sm">Stress</div>
+    //                   </div>
+    //                 </div>
+    //               </DropdownMenuContent>
+    //             </DropdownMenu> */}
+    //             <DropdownMenu>
+    //               <DropdownMenuTrigger asChild>
+    //                 <Button
+    //                   variant="outline"
+    //                   className="bg-white/10 border-white/20 text-white px-3"
+    //                 >
+    //                   1 yr
+    //                   <ChevronDown />
+    //                 </Button>
+    //               </DropdownMenuTrigger>
+    //               <DropdownMenuContent>
+    //                 <div className="p-4">
+    //                   <div className="flex items-center gap-2 mb-2">
+    //                     <div className="w-3 h-3 bg-green-400 rounded-sm" />
+    //                     <div className="text-sm">Confidence</div>
+    //                   </div>
+    //                   <div className="flex items-center gap-2 mb-2">
+    //                     <div className="w-3 h-3 bg-yellow-400 rounded-sm" />
+    //                     <div className="text-sm">Focus</div>
+    //                   </div>
+    //                   <div className="flex items-center gap-2 mb-2">
+    //                     <div className="w-3 h-3 bg-red-400 rounded-sm" />
+    //                     <div className="text-sm">Stress</div>
+    //                   </div>
+    //                 </div>
+    //               </DropdownMenuContent>
+    //             </DropdownMenu>
+    //           </div>
+    //         </CardHeader>
+    //         <CardContent className="p-0 pr-10">
+    //           <ChartContainer config={chartConfig} className="h-56 w-full">
+    //             <AreaChart data={focusData}>
+    //               <defs>
+    //                 <filter
+    //                   id="glow"
+    //                   x="-50%"
+    //                   y="-50%"
+    //                   width="200%"
+    //                   height="200%"
+    //                 >
+    //                   <feGaussianBlur stdDeviation="10" result="coloredBlur" />
+    //                   <feMerge>
+    //                     <feMergeNode in="coloredBlur" />
+    //                     <feMergeNode in="SourceGraphic" />
+    //                   </feMerge>
+    //                 </filter>
+    //               </defs>
+    //               <CartesianGrid
+    //                 stroke="hsl(var(--border))"
+    //                 opacity={0.2}
+    //                 vertical={false}
+    //               />
+    //               <XAxis
+    //                 dataKey="month"
+    //                 tickLine={false}
+    //                 axisLine={false}
+    //                 tickMargin={5}
+    //               />
+    //               <YAxis dataKey="focus" axisLine={false} tickMargin={10} />
+    //               <ChartTooltip
+    //                 cursor={{ stroke: "hsl(var(--border))" }}
+    //                 content={<ChartTooltipContent />}
+    //               />
+    //               <Area
+    //                 type="bump"
+    //                 dataKey="focus"
+    //                 stroke="white"
+    //                 strokeWidth={3}
+    //                 fill="transparent"
+    //                 style={{ filter: "url(#glow)" }}
+    //               />
+    //             </AreaChart>
+    //           </ChartContainer>
+    //         </CardContent>
+    //       </Card>
+    //       <Card className="border-white/20 bg-transparent backdrop-blur-xl">
+    //         <CardHeader>
+    //           <CardTitle className="text-white text-center font-orbitron text-lg">
+    //             Top Challenges and Suggestions
+    //           </CardTitle>
+    //         </CardHeader>
+    //         <CardContent className="text-white/70 space-y-4">
+    //           <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
+    //             <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
+    //               <Clock className="text-white/50" size={20} />
+    //             </div>
+    //             <div className="space-y-1">
+    //               <p>Difficulty with deadlines</p>
+    //               <p className="text-xs">Focus: Time Management</p>
+    //             </div>
+    //           </div>
+    //           <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
+    //             <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
+    //               <Heart className="text-white/50" size={20} />
+    //             </div>
+    //             <div className="space-y-1">
+    //               <p>High stress levels</p>
+    //               <p className="text-xs">Focus: Stress Management</p>
+    //             </div>
+    //           </div>
+    //           <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
+    //             <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
+    //               <Eye className="text-white/50" size={20} />
+    //             </div>
+    //             <div className="space-y-1">
+    //               <p>Lack of Focus in Mid-call</p>
+    //               <p className="text-xs">
+    //                 Focus: Maintain conversation mid-call
+    //               </p>
+    //             </div>
+    //           </div>
+    //         </CardContent>
+    //       </Card>
+    //     </div>
+    //     <ProgressEngagement />
+    //   </div>
+    // </div>
+    <Login />
   );
 }

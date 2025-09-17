@@ -4,9 +4,9 @@ import { FuturisticProgressBar } from "./components/progress-bar";
 
 function WelcomeHeader({progressPercentage}: {progressPercentage: number}) {
   return (
-    <Card className="mt-5 border-white/10 bg-white/5">
+    <Card className="mt-5 border-white/10 backdrop-blur-xl bg-transparent">
       <CardHeader className="flex flex-col items-center">
-        <CardTitle className="text-2xl tracking-[0.2em] text-white mb-2">
+        <CardTitle className="font-zendot text-2xl tracking-[0.2em] text-white mb-2">
           WELCOME ADRI
         </CardTitle>
         <CardDescription className="text-white/70">
