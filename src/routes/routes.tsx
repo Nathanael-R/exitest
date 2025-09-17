@@ -1,4 +1,5 @@
 import Login from "@/(auth)/login";
+import Signup from "@/(auth)/signup";
 import AdminDashboard from "@/(dashboard)/admin-dashboard";
 import StudentDashboard from "@/(dashboard)/student-dashboard";
 import ViewStudentsDashboard from "@/(dashboard)/view-students-dashboard";
@@ -24,16 +25,28 @@ import TherapyAndCoaching from "@/workflows/therapy-and-coaching";
 import TrainingAndLearning from "@/workflows/training-and-learning";
 import UXProductFeedback from "@/workflows/ux-product-feedback";
 import type { RouteObject } from "react-router-dom";
+import ProtectedRoute from "./ProtectedRoute";
 
 export const appRoutes: RouteObject[] = [
   {
     path: "/",
     element: <RootLayout />,
     children: [
-      { index: true, element: <AdminDashboard /> },
+      {
+        index: true,
+        element: (
+          <ProtectedRoute>
+            <AdminDashboard />
+          </ProtectedRoute>
+        ),
+      },
       {
         path: "admin-dashboard/workflows",
-        element: <SessionsDashboardLayout />,
+        element: (
+          <ProtectedRoute>
+            <SessionsDashboardLayout />
+          </ProtectedRoute>
+        ),
         children: [
           { index: true, element: <OverviewDashboardPage /> },
           { path: "overview", element: <OverviewDashboardPage /> },
@@ -129,10 +142,21 @@ export const appRoutes: RouteObject[] = [
       {
         path: "/admin-dashboard",
         children: [
-          { index: true, element: <AdminDashboard /> },
+          {
+            index: true,
+            element: (
+              <ProtectedRoute>
+                <AdminDashboard />
+              </ProtectedRoute>
+            ),
+          },
           {
             path: "/admin-dashboard/all-students",
-            element: <ViewStudentsDashboard />,
+            element: (
+              <ProtectedRoute>
+                <ViewStudentsDashboard />
+              </ProtectedRoute>
+            ),
           },
         ],
       },
@@ -140,15 +164,15 @@ export const appRoutes: RouteObject[] = [
         path: "/student-dashboard",
         children: [
           { index: true, element: <StudentDashboard /> },
-          // {
-          //   path: "/admin-dashboard/all-students",
-          //   element: <ViewStudentsDashboard />,
-          // },
         ],
       },
       {
         path: "/login",
         element: <Login />,
+      },
+      {
+        path: "/signup",
+        element: <Signup />,
       },
     ],
   },

@@ -4,14 +4,17 @@ import ProgressEngagement from "@/components/admin-dashboard/progress-engagement
 import StudentMetrics from "@/components/admin-dashboard/student-metrics";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import { Button } from "@/components/ui/button";
+import { useAuthStore } from "@/lib/authStore";
+import { flags } from "@/lib/flags";
 
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Navigate } from "react-router-dom";
 
 const progressPercentage = 62;
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
-  //const user = useAuthStore((s) => s.user);
+  const user = useAuthStore((s) => s.user);
+  const signOut = useAuthStore((s) => s.signOut);
   //const signOut = useAuthStore((s) => s.signOut);
   {
     /* <WelcomeScreen /> 
@@ -27,8 +30,9 @@ export default function AdminDashboard() {
       {/* existing dashboard UI... 
       */
   }
-  //if (!user) return <Login />;
+  if (!user) return <Navigate to="/login" replace />;
 
+  const goToAvatar = () => window.open("https://awaken.exideus.de", "_blank");
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -37,9 +41,28 @@ export default function AdminDashboard() {
             EXIDEUS
           </div>
           <div className="flex gap-3">
+            {/**
+             * Auth Controls (feature flagged)
+             * Set VITE_SHOW_SIGN_OUT=true to show this in non-prod.
+             */}
+            {flags.showSignOut ? (
+              <>
+                <div className="hidden md:flex items-center mr-2 text-white/80">
+                  {user?.email}
+                </div>
+                <Button
+                  variant="outline"
+                  className="bg-white/5 border-white/20 text-white rounded-full px-6"
+                  onClick={() => signOut()}
+                >
+                  Sign out
+                </Button>
+              </>
+            ) : null}
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
+              onClick={() => goToAvatar()}
             >
               Test Avatar
             </Button>
