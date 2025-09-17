@@ -2,13 +2,15 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { app } from "@/lib/firebase";
+import { auth } from "@/lib/firebase";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { Key } from "lucide-react";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
+import { useLogin } from "@/hooks/useLogin";
+import { useAuth } from "@/lib/useAuth";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -33,6 +35,7 @@ function removeControlChars(s: string) {
 }
 
 export default function Login() {
+  const { user, initializing } = useAuth();
   const {
     register,
     handleSubmit,
@@ -42,8 +45,8 @@ export default function Login() {
     defaultValues: { email: "", password: "" },
   });
 
-  const auth = getAuth(app);
-  //const { login, isLoading: authLoading, error: authError } = useLogin(auth);
+  const navigate = useNavigate();
+  const { login, isLoading: authLoading, error: authError } = useLogin(auth);
 
   async function onSubmit(data: LoginForm) {
     const sanitize = (str: string) => removeControlChars(str).trim();
@@ -53,23 +56,16 @@ export default function Login() {
     };
 
     try {
-      //await login(payload.email, payload.password);
-      signInWithEmailAndPassword(auth, payload.email, payload.password)
-        .then((userCredential) => {
-          const user = userCredential.user;
-          console.log("user", user);
-        })
-        .catch((error) => {
-          const errorCode = error.code;
-          const errorMessage = error.message;
-          console.log("error message", errorMessage, errorCode);
-        });
+      await login(payload.email, payload.password);
+      navigate("/admin-dashboard", { replace: true });
     } catch (err) {
+      // surfaced via authError
       console.error("Login error", err);
-      throw err;
     }
     return;
   }
+
+  if (!initializing && user) return <Navigate to="/admin-dashboard" replace />;
 
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">
@@ -88,11 +84,11 @@ export default function Login() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              {/* {authError && (
+              {authError && (
                 <div className="text-sm text-rose-400">
                   {String((authError as Error).message || authError)}
                 </div>
-              )} */}
+              )}
               <div>
                 <Label htmlFor="email" className="text-sm text-white/90">
                   Email
@@ -135,11 +131,17 @@ export default function Login() {
                 <Button
                   type="submit"
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting  ? "Signing in..." : "Sign in"}
+                  {isSubmitting || authLoading ? "Signing in..." : "Sign in"}
                 </Button>
               </div>
+              <p className="text-sm text-white/80 text-center">
+                Don&apos;t have an account?{" "}
+                <Link to="/signup" className="underline hover:text-white">
+                  Sign up
+                </Link>
+              </p>
             </form>
           </CardContent>
         </Card>

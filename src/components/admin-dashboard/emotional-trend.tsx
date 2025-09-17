@@ -3,6 +3,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -15,18 +16,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "../ui/card";
-import { Button } from "../ui/button";
-import { ChevronDown } from "lucide-react";
+import { BookOpenText, ChevronDown } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
+import { Button } from "../ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 function EmotionalTrend() {
   const focusData = [
     { month: "Jan", focus: 40 },
@@ -56,45 +49,95 @@ function EmotionalTrend() {
         <CardTitle className="text-white text-xl font-orbitron">
           Avg Emotional Trend over Time
         </CardTitle>
-        <div className="space-x-4">
-          <Dialog>
+        <div className="flex gap-4">
+          <Select defaultValue="">
+            <SelectTrigger
+              className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
+              aria-label="Select a value"
+            >
+              <SelectValue placeholder="Confidence" className="text-white/90" />
+            </SelectTrigger>
+            <SelectContent className="rounded-xl bg-black text-white w-48" sideOffset={5}>
+              <SelectItem
+                value="first"
+                className="hover:bg-white/10"
+              >
+                0 - 19
+              </SelectItem>
+              <SelectItem
+                value="second"
+                className="hover:bg-white/10"
+              >
+                20 - 39
+              </SelectItem>
+              <SelectItem
+                value="third"
+                className="hover:bg-white/10"
+              >
+                40 - 59
+              </SelectItem>
+              <SelectItem
+                value="fourth"
+                className="hover:bg-white/10"
+              >
+                60 - 79
+              </SelectItem>
+              <SelectItem
+                value="fifth"
+                className="hover:bg-white/10"
+              >
+                80 - 100
+              </SelectItem>
+            </SelectContent>
+          </Select>
+          {/* <Dialog>
             <DialogTrigger asChild>
               <Button className="bg-white/5 border border-white/20 text-white rounded-md px-6">
-                Export Data
+                Confidence
                 <ChevronDown />
               </Button>
             </DialogTrigger>
-            <DialogContent className="max-w-2xl bg-black/80 text-white backdrop-blur-lg border-0">
-              <Card className="bg-black border-0">
-                <CardHeader className="flex items-center gap-2 space-y-0 border-b py-5 sm:flex-row">
-                  <div className="grid flex-1 gap-1">
-                    <CardTitle>Area Chart - Interactive</CardTitle>
-                    <CardDescription>
-                      Showing total visitors for the last 3 months
-                    </CardDescription>
-                  </div>
+            <DialogContent className="max-w-2xl bg-black/80 border border-white/20 text-white backdrop-blur-lg">
+              <p>More Info</p>
+              <Card className="bg-black/90 border border-white/20 rounded-xl py-0">
+                <CardHeader className="flex items-center gap-2 py-5 sm:flex-row">
+                  <CardTitle className="text-white font-orbitron text-xl">
+                    Avg. Emotional Trend over Time
+                  </CardTitle>
                   <Select defaultValue="90d">
                     <SelectTrigger
-                      className="hidden w-[160px] rounded-lg sm:ml-auto sm:flex"
+                      className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
                       aria-label="Select a value"
                     >
-                      <SelectValue placeholder="Last 3 months" />
+                      <SelectValue
+                        placeholder="Last 3 months"
+                        className="text-white/90"
+                      />
                     </SelectTrigger>
-                    <SelectContent className="rounded-xl">
-                      <SelectItem value="90d" className="rounded-lg">
+                    <SelectContent className="rounded-xl bg-black text-white">
+                      <SelectItem
+                        value="90d"
+                        className="rounded-lg hover:bg-white/10"
+                      >
                         Last 3 months
                       </SelectItem>
-                      <SelectItem value="30d" className="rounded-lg">
+                      <SelectItem
+                        value="30d"
+                        className="rounded-lg hover:bg-white/10"
+                      >
                         Last 30 days
                       </SelectItem>
-                      <SelectItem value="7d" className="rounded-lg">
+                      <SelectItem
+                        value="7d"
+                        className="rounded-lg hover:bg-white/10"
+                      >
                         Last 7 days
                       </SelectItem>
                     </SelectContent>
                   </Select>
                 </CardHeader>
-                <CardContent className="p-0 pr-10 bg-transparent  border backdrop-blur-xl">
-                  <ChartContainer config={chartConfig} className="h-56 w-full">
+                <CardContent className="p-0 pr-10 bg-transparent  backdrop-blur-xl">
+                  <ChartContainer config={chartConfig} className="h-48 w-full">
                     <AreaChart data={focusData}>
                       <defs>
                         <filter
@@ -141,37 +184,24 @@ function EmotionalTrend() {
                     </AreaChart>
                   </ChartContainer>
                 </CardContent>
-                <CardFooter className="bg-transparent border-t border-white/20"></CardFooter>
               </Card>
-            </DialogContent>
-          </Dialog>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="outline"
-                className="bg-white/10 border-white/20 text-white px-3"
-              >
-                Confidence
-                <ChevronDown />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent>
-              <div className="p-4">
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-3 h-3 bg-green-400 rounded-sm" />
-                  <div className="text-sm">Confidence</div>
+              <div className="space-y-3">
+                <div className="flex items-center gap-3">
+                  <BookOpenText size={15} />
+                  <p className="text-sm">Summarized Insight</p>
                 </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-3 h-3 bg-yellow-400 rounded-sm" />
-                  <div className="text-sm">Focus</div>
-                </div>
-                <div className="flex items-center gap-2 mb-2">
-                  <div className="w-3 h-3 bg-red-400 rounded-sm" />
-                  <div className="text-sm">Stress</div>
+                <div className="flex gap-6 pl-2">
+                  <div className="bg-gray-600 min-h-8 w-[1px]" />
+                  <p className="text-xs text-gray-300 leading-4">
+                    Confidence has steadily risen over the past three months,
+                    with a peak in July. The June dip suggests challenges in
+                    maintaining confidence after summer, consider motivational
+                    boosters or mid-course reinforcement.
+                  </p>
                 </div>
               </div>
-            </DropdownMenuContent>
-          </DropdownMenu>
+            </DialogContent>
+          </Dialog> */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button

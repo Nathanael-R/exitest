@@ -1,5 +1,5 @@
 import type { Auth } from "firebase/auth";
-import { signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 
 export type LoginResult = {
   uid: string;
@@ -22,6 +22,34 @@ export async function loginWithEmail(
     const user = userCredential.user;
     const token = await user.getIdToken?.();
     console.log("loginWithEmail: user", user, "token", token);
+    return {
+      uid: user.uid,
+      email: user.email,
+      displayName: user.displayName,
+      token,
+    };
+  } catch (err: unknown) {
+    const { code, message } = normalizeFirebaseError(err);
+    const e: Error & { code?: string } = new Error(String(message));
+    e.code = String(code);
+    throw e;
+  }
+}
+
+export async function signUpWithEmail(
+  auth: Auth,
+  email: string,
+  password: string
+): Promise<LoginResult> {
+  try {
+    const userCredential = await createUserWithEmailAndPassword(
+      auth,
+      email,
+      password
+    );
+    const user = userCredential.user;
+    const token = await user.getIdToken?.();
+    console.log("signUpWithEmail: user", user, "token", token);
     return {
       uid: user.uid,
       email: user.email,
