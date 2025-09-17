@@ -9,12 +9,11 @@ import {
   MessageSquareText,
   ShieldCheck,
   SquareTerminal,
-  Workflow
+  Workflow,
 } from "lucide-react";
 import * as React from "react";
 
 import { NavMain } from "@/components/nav-main";
-import { NavUser } from "@/components/nav-user";
 import {
   Sidebar,
   SidebarContent,
@@ -33,53 +32,53 @@ const data = {
   navMain: [
     {
       title: "Overview",
-      url: "/",
+      url: "/admin-dashboard/workflows/overview",
       icon: SquareTerminal,
       isActive: true,
     },
     {
       title: "Observation & Transcription",
-      url: "/workflows/observation-transcription",
+      url: "/admin-dashboard/workflows/observation-transcription",
       icon: Eye,
     },
     {
       title: "Conversation Analysis",
-      url: "/workflows/conversation-analysis",
+      url: "/admin-dashboard/workflows/conversation-analysis",
       icon: MessageSquareText,
     },
     {
       title: "CRM Integration & Qualification",
-      url: "/workflows/crm-integration",
+      url: "/admin-dashboard/workflows/crm-integration",
       icon: Workflow,
     },
     {
       title: "Sales & Objection Handling",
-      url: "/workflows/sales-objections",
+      url: "/admin-dashboard/workflows/sales-objections",
       icon: Handshake,
     },
     {
       title: "Strategic Decision Support",
-      url: "/workflows/strategic-decision",
+      url: "/admin-dashboard/workflows/strategic-decision",
       icon: ShieldCheck,
     },
     {
       title: "UX & Product Feedback",
-      url: "/workflows/ux-product-feedback",
+      url: "/admin-dashboard/workflows/ux-product-feedback",
       icon: BarChart3,
     },
     {
       title: "Therapy & Coaching",
-      url: "/workflows/therapy-and-coaching",
+      url: "/admin-dashboard/workflows/therapy-and-coaching",
       icon: HeartHandshake,
     },
     {
       title: "Training & Learning",
-      url: "/workflows/training-and-learning",
+      url: "/admin-dashboard/workflows/training-and-learning",
       icon: GraduationCap,
     },
     {
       title: "Extended Truth Matrix",
-      url: "/workflows/extended-truth-matrix",
+      url: "/admin-dashboard/workflows/extended-truth-matrix",
       icon: Workflow,
     },
   ],

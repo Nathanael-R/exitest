@@ -53,7 +53,7 @@ export function UXProductFeedbackModal({
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/workflows/ux-product-feedback/session/${conversationId}?sections=${sectionsQuery}`);
+      navigate(`/admin-dashboard/workflows/ux-product-feedback/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");

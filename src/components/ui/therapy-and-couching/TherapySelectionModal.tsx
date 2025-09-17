@@ -55,7 +55,7 @@ export function TherapySelectionModal({ isOpen, onClose, conversationId }: Thera
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/workflows/therapy/session/${conversationId}?sections=${sectionsQuery}`)
+      navigate(`/admin-dashboard/workflows/therapy/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No session ID provided to the modal for navigation.")

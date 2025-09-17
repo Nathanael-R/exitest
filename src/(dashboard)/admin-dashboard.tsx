@@ -1,0 +1,73 @@
+import ChallengesChart from "@/components/admin-dashboard/challenges-graph";
+import EmotionalTrend from "@/components/admin-dashboard/emotional-trend";
+import ProgressEngagement from "@/components/admin-dashboard/progress-engagement";
+import StudentMetrics from "@/components/admin-dashboard/student-metrics";
+import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
+import { Button } from "@/components/ui/button";
+
+import { useNavigate } from "react-router-dom";
+
+const progressPercentage = 62;
+
+export default function AdminDashboard() {
+  const navigate = useNavigate();
+  //const user = useAuthStore((s) => s.user);
+  //const signOut = useAuthStore((s) => s.signOut);
+  {
+    /* <WelcomeScreen /> 
+    
+        <div>
+      <div className="flex justify-end p-4">
+        <div className="text-white/80 mr-4">{user.email}</div>
+        <Button onClick={() => signOut()} className="bg-white/5 text-white">
+          Sign out
+        </Button>
+      </div>
+      </div>
+      {/* existing dashboard UI... 
+      */
+  }
+  //if (!user) return <Login />;
+
+  return (
+    <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
+      <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
+        <div className="flex items-center justify-between">
+          <div className="text-lg font-semibold tracking-wider font-orbitron">
+            EXIDEUS
+          </div>
+          <div className="flex gap-3">
+            <Button
+              variant="outline"
+              className="bg-white/5 border-white/20 text-white rounded-full px-6"
+            >
+              Test Avatar
+            </Button>
+            <Button
+              variant="outline"
+              className="bg-white/5 border-white/20 text-white rounded-full px-6"
+              onClick={() => navigate("/admin-dashboard/workflows")}
+            >
+              View Sessions
+            </Button>
+            <Button
+              className="bg-white text-black hover:bg-white/90 rounded-full font-semibold"
+              onClick={() => navigate("/admin-dashboard/all-students")}
+            >
+              View Students
+            </Button>
+          </div>
+        </div>
+
+        <WelcomeHeader progressPercentage={progressPercentage} />
+        <StudentMetrics />
+
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
+          <EmotionalTrend />
+          <ChallengesChart />
+        </div>
+        <ProgressEngagement />
+      </div>
+    </div>
+  );
+}

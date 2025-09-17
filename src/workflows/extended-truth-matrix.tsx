@@ -15,13 +15,7 @@ import {
 import StatusBadge from "@/components/ui/StatusBadge";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
-import {
-  Calendar,
-  ChevronDown,
-  ChevronRight,
-  Filter,
-  X
-} from "lucide-react";
+import { Calendar, ChevronDown, ChevronRight, Filter, X } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import type { RangeKeyDict } from "react-date-range";
 import { DateRangePicker } from "react-date-range";
@@ -44,9 +38,8 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function ExtendedTruthMatrix() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
-    string | null
-  >(null);
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
+    useState<string | null>(null);
   const navigate = useNavigate();
   const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
@@ -205,7 +198,7 @@ export default function ExtendedTruthMatrix() {
   const handleViewSelected = () => {
     if (selectedConversationIdForModal) {
       navigate(
-        `/workflows/extended-truth-matrix/session/${selectedConversationIdForModal}`
+        `/admin-dashboard/workflows/extended-truth-matrix/session/${selectedConversationIdForModal}`
       );
     } else {
       console.warn("No session ID provided to the modal for navigation.");
@@ -229,12 +222,12 @@ export default function ExtendedTruthMatrix() {
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                      dateRange[0].startDate,
-                      "MMM d, yyyy"
-                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                        dateRange[0].startDate,
+                        "MMM d, yyyy"
+                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                      ? format(dateRange[0].startDate, "MMM d, yyyy")
-                      : "Date"}
+                    ? format(dateRange[0].startDate, "MMM d, yyyy")
+                    : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -312,8 +305,9 @@ export default function ExtendedTruthMatrix() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
-                      }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${
+                      isFilterOpen ? "transform rotate-180" : ""
+                    }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -688,7 +682,6 @@ export default function ExtendedTruthMatrix() {
         />
         {renderDesktopView()}
         {renderMobileView()}
-
       </div>
     </div>
   );

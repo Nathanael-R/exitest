@@ -44,7 +44,7 @@ export function ExtendedTruthModal({
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/workflows/extended-truth-matrix/session/${conversationId}?sections=${sectionsQuery}`);
+      navigate(`/admin-dashboard/workflows/extended-truth-matrix/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");

@@ -59,13 +59,6 @@ interface TooltipPayload {
   payload: DataPoint;
 }
 
-interface ProcessedEmotion {
-  emotion: string;
-  confidence: number;
-  color: string;
-  percentage: number;
-}
-
 const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: TooltipPayload[]; label?: string }) => {
   if (!active || !payload || payload.length === 0) return null;
   
@@ -102,7 +95,7 @@ const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?:
   return (
     <div className="bg-gray-800 border border-gray-600 p-2 sm:p-3 rounded-lg shadow-lg text-xs sm:text-sm min-w-[180px]">
       <p className="text-white font-medium mb-1">Emotional state at {label}</p>
-      {sortedEntries.map(({ emotion, confidence, color, percentage }) => (
+      {sortedEntries.map(({ emotion, color, percentage }) => (
         <div
           key={emotion}
           className="flex justify-between items-center py-1"
@@ -178,22 +171,15 @@ function processData(inputData: EmotionalDataPoint[]): {
       : 0;
   });
 
-  // Process each timestamp to create chart data
   const chartData: DataPoint[] = [];
   
-  // Sort timestamps chronologically
   const sortedTimes = Object.entries(timeMap)
     .sort(([timeA], [timeB]) => timeA.localeCompare(timeB));
 
-  // Process each time point
   sortedTimes.forEach(([time, timePoint]) => {
     const point: DataPoint = { time };
     const emotionsAtTime = timePoint.emotions;
     
-    // Calculate total confidence at this timestamp
-    const totalAtTime = Object.values(emotionsAtTime).reduce((sum, val) => sum + val, 0);
-    
-    // Set values for each emotion (0 if not present at this time)
     emotions.forEach(emotion => {
       const value = emotionsAtTime[emotion] || 0;
       // Store the raw confidence value (0-1 scale)
@@ -208,7 +194,6 @@ function processData(inputData: EmotionalDataPoint[]): {
 
 export default function EmotionalHighlightsChart({
   data = [],
-  sessionDuration = "04:00",
 }: {
   data: EmotionalDataPoint[];
   sessionDuration?: string;

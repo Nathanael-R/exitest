@@ -63,7 +63,7 @@ export function TherapyAndCoachingModal({
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`);
+      navigate(`/admin-dashboard/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");
