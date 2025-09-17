@@ -7,7 +7,7 @@ import { Key } from "lucide-react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-
+//import 
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -26,7 +26,6 @@ function removeControlChars(s: string) {
   let out = "";
   for (let i = 0; i < s.length; i++) {
     const code = s.charCodeAt(i);
-    // allow printable ASCII and above (>= 32) except DEL (127)
     if ((code >= 32 && code !== 127) || code > 127) out += s[i];
   }
   return out;
@@ -43,21 +42,14 @@ export default function Login() {
   });
 
   async function onSubmit(data: LoginForm) {
-    // Sanitized + validated data from Zod via resolver
-    // Additional runtime sanitization (if needed) before sending to API
     const sanitize = (str: string) => removeControlChars(str).trim();
     const payload = {
       email: sanitize(data.email).toLowerCase(),
       password: sanitize(data.password),
     };
 
-    // placeholder submit handler - replace with real auth call
-    // NEVER log passwords in production; this is for local dev only
-    console.log("Login submit (sanitized)", { email: payload.email });
     try {
-      // simulate network delay
       await new Promise((res) => setTimeout(res, 800));
-      // TODO: call your auth API here, e.g. fetch('/api/login', { method: 'POST', body: JSON.stringify(payload) })
     } catch (err) {
       console.error("Login error", err);
       throw err;
@@ -68,15 +60,15 @@ export default function Login() {
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">
       <div className="mx-auto size-full border border-white/30 rounded-4xl flex flex-col items-center justify-center">
-        <p className="text-lg font-semibold tracking-wider font-orbitron text-center mb-4">
+        <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
           EXIDEUS
         </p>
-        <Card className="w-xl bg-transparent border-white/10 backdrop-blur-md">
+        <Card className="w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
             <div className="border p-2 rounded-full">
               <Key className="text-white" />
             </div>
-            <CardTitle className="text-white text-xl">
+            <CardTitle className="text-white text-xl font-zendot font-medium">
               Neural Link Login
             </CardTitle>
           </CardHeader>
