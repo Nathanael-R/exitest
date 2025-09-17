@@ -13,19 +13,21 @@ import {
 } from "@/components/ui/chart";
 import { Area, AreaChart } from "recharts";
 
-export default function Metric({
+type MetricProps<T extends object> = {
+  label: string;
+  value: string;
+  trend?: string;
+  dataKey: keyof T;
+  chartData?: T[];
+};
+
+export default function Metric<T extends object>({
   label,
   value,
   trend,
   chartData = [],
   dataKey,
-}: {
-  label: string;
-  value: string;
-  trend?: string;
-  dataKey?: string;
-  chartData?: { month: string; userCount: number }[];
-}) {
+}: MetricProps<T>) {
   const chartConfig = {
     mobile: {
       label: "Mobile",
@@ -65,7 +67,7 @@ export default function Metric({
               </linearGradient>
             </defs>
             <Area
-              dataKey={dataKey}
+              dataKey={dataKey as string}
               type="natural"
               fill="url(#whiteGradient)"
               fillOpacity={0.2}

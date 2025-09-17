@@ -1,10 +1,18 @@
 import { useQuery } from "@tanstack/react-query";
-import { fetchTotalStudents } from "../fetchers/admin";
+import { fetchActiveStudents, fetchTotalSessions, fetchTotalStudents } from "../fetchers/admin";
 
 const fiveMinutes = 5 * 60 * 1000;
 export interface TotalStudentsPoint {
   month: string;
   userCount: number;
+}
+export interface TotalSessionsPoint {
+  month: string;
+  conversationCount: number;
+}
+export interface ActiveStudentsPoint {
+  month: string;
+  totalConversationCount: number;
 }
 export function useTotalStudents() {
   return useQuery<TotalStudentsPoint[] | null>({
@@ -12,5 +20,21 @@ export function useTotalStudents() {
     enabled: true,
     staleTime: fiveMinutes,
     queryFn: fetchTotalStudents,
+  });
+}
+export function useTotalSessions() {
+  return useQuery<TotalSessionsPoint[] | null>({
+    queryKey: ["total-sessions"],
+    enabled: true,
+    staleTime: fiveMinutes,
+    queryFn: fetchTotalSessions,
+  });
+}
+export function useActiveStudents() {
+  return useQuery<ActiveStudentsPoint[] | null>({
+    queryKey: ["active-students"],
+    enabled: true,
+    staleTime: fiveMinutes,
+    queryFn: fetchActiveStudents,
   });
 }
