@@ -1,36 +1,33 @@
 import { Button } from "@/components/ui/button";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
 } from "@/components/ui/card";
 import {
-    ChartConfig,
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
+  ChartConfig,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
 } from "@/components/ui/chart";
 import { Area, AreaChart } from "recharts";
 
-export default function Metric({
-  label,
-  value,
-  trend,
-}: {
+type MetricProps<T extends object> = {
   label: string;
   value: string;
   trend?: string;
-}) {
-  const chartData = [
-    { month: "January", mobile: 80 },
-    { month: "February", mobile: 200 },
-    { month: "March", mobile: 120 },
-    { month: "April", mobile: 190 },
-    { month: "May", mobile: 130 },
-    { month: "June", mobile: 140 },
-  ];
+  dataKey: keyof T;
+  chartData?: T[];
+};
 
+export default function Metric<T extends object>({
+  label,
+  value,
+  trend,
+  chartData = [],
+  dataKey,
+}: MetricProps<T>) {
   const chartConfig = {
     mobile: {
       label: "Mobile",
@@ -49,7 +46,10 @@ export default function Metric({
           {trend ? (
             <span
               className={
-                "text-xs " + (trend.trim().startsWith("-") ? "text-red-400" : "text-emerald-400")
+                "text-xs " +
+                (trend.trim().startsWith("-")
+                  ? "text-red-400"
+                  : "text-emerald-400")
               }
             >
               {trend}
@@ -67,7 +67,7 @@ export default function Metric({
               </linearGradient>
             </defs>
             <Area
-              dataKey="mobile"
+              dataKey={dataKey as string}
               type="natural"
               fill="url(#whiteGradient)"
               fillOpacity={0.2}
