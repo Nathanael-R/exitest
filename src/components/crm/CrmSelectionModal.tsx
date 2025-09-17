@@ -51,7 +51,7 @@ export function CrmSelectionModal({ isOpen, onClose, conversationId }: CrmSelect
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
+      navigate(`/admin-dashboard/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No conversationId provided to the CRM modal for navigation.")

@@ -2,14 +2,13 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { app } from "@/lib/firebase";
 import { zodResolver } from "@hookform/resolvers/zod";
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
 import { Key } from "lucide-react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
-import { app } from "@/lib/firebase";
-import { useLogin } from "@/hooks/useLogin";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -44,7 +43,7 @@ export default function Login() {
   });
 
   const auth = getAuth(app);
-  const { login, isLoading: authLoading, error: authError } = useLogin(auth);
+  //const { login, isLoading: authLoading, error: authError } = useLogin(auth);
 
   async function onSubmit(data: LoginForm) {
     const sanitize = (str: string) => removeControlChars(str).trim();
@@ -89,11 +88,11 @@ export default function Login() {
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              {authError && (
+              {/* {authError && (
                 <div className="text-sm text-rose-400">
                   {String((authError as Error).message || authError)}
                 </div>
-              )}
+              )} */}
               <div>
                 <Label htmlFor="email" className="text-sm text-white/90">
                   Email
@@ -136,9 +135,9 @@ export default function Login() {
                 <Button
                   type="submit"
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
-                  disabled={isSubmitting || authLoading}
+                  disabled={isSubmitting}
                 >
-                  {isSubmitting || authLoading ? "Signing in..." : "Sign in"}
+                  {isSubmitting  ? "Signing in..." : "Sign in"}
                 </Button>
               </div>
             </form>

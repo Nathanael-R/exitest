@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import PageBreadcrumb from "./components/ui/page-breadcrumb";
 
-export default function DashboardPage() {
+export default function OverviewDashboardPage() {
   const ObservationTranscription = [
     {
       id: "observation-transcription",
@@ -26,7 +26,7 @@ export default function DashboardPage() {
         { id: "1.5", text: "Screenshot based feedback tagging" },
       ],
       imageSrc: "/one.png",
-      viewLink: "/workflows/observation-transcription",
+  viewLink: "/admin-dashboard/workflows/observation-transcription",
     },
   ];
   const ConversationAnalysis = [
@@ -45,7 +45,7 @@ export default function DashboardPage() {
         },
       ],
       imageSrc: "/two.png",
-      viewLink: "/workflows/conversation-analysis",
+  viewLink: "/admin-dashboard/workflows/conversation-analysis",
     },
   ];
   const CrmIntegration = [
@@ -67,7 +67,7 @@ export default function DashboardPage() {
         },
       ],
       imageSrc: "/one.png",
-      viewLink: "/workflows/crm-integration",
+  viewLink: "/admin-dashboard/workflows/crm-integration",
     },
   ];
   const SalesObjection = [
@@ -82,7 +82,7 @@ export default function DashboardPage() {
         { id: "4.4", text: "Live avatar objection handling" },
       ],
       imageSrc: "/one.png",
-      viewLink: "/workflows/sales-objections",
+  viewLink: "/admin-dashboard/workflows/sales-objections",
     },
   ];
   const StrategicDecision = [
@@ -92,7 +92,7 @@ export default function DashboardPage() {
       subtitle: "INSIGHTS TO HELP LEADERSHIP OR TEAM-BASED DECISIONS.",
       workflows: [{ id: "5.1", text: "Mood Analysis of Participants" }],
       imageSrc: "/one.png",
-      viewLink: "/workflows/strategic-decision",
+  viewLink: "/admin-dashboard/workflows/strategic-decision",
     },
   ];
   const UxProductFeedback = [
@@ -117,7 +117,7 @@ export default function DashboardPage() {
         },
       ],
       imageSrc: "/two.png",
-      viewLink: "/workflows/ux-product-feedback",
+  viewLink: "/admin-dashboard/workflows/ux-product-feedback",
     },
   ];
   const TherapyCoaching = [
@@ -133,7 +133,7 @@ export default function DashboardPage() {
         { id: "4.5", text: "Avatar Objection Handling" },
       ],
       imageSrc: "/one.png",
-      viewLink: "/workflows/therapy-and-coaching",
+  viewLink: "/admin-dashboard/workflows/therapy-and-coaching",
     },
   ];
 
@@ -152,7 +152,7 @@ export default function DashboardPage() {
         { id: "4.5", text: "Real-Time Avatar Adaptation" },
       ],
       imageSrc: "/two.png",
-      viewLink: "/workflows/training-learning",
+  viewLink: "/admin-dashboard/workflows/training-and-learning",
     },
   ];
   const allSections = [

@@ -51,7 +51,7 @@ export function TrainingSectionModal({ isOpen, onClose, trainingId }: TrainingSe
   const handleViewSelected = () => {
     if (trainingId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/workflows/training-and-learning/session/${trainingId}?sections=${sectionsQuery}`)
+      navigate(`/admin-dashboard/workflows/training-and-learning/session/${trainingId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No session ID provided to the modal for navigation.")

@@ -53,7 +53,7 @@ export function StrategicDecisionSelectionModal({
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/workflows/strategic-decision/session/${conversationId}?sections=${sectionsQuery}`);
+      navigate(`/admin-dashboard/workflows/strategic-decision/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");
