@@ -49,8 +49,48 @@ function EmotionalTrend() {
         <CardTitle className="text-white text-xl font-orbitron">
           Avg Emotional Trend over Time
         </CardTitle>
-        <div className="space-x-4">
-          <Dialog>
+        <div className="flex gap-4">
+          <Select defaultValue="">
+            <SelectTrigger
+              className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
+              aria-label="Select a value"
+            >
+              <SelectValue placeholder="Confidence" className="text-white/90" />
+            </SelectTrigger>
+            <SelectContent className="rounded-xl bg-black text-white w-48" sideOffset={5}>
+              <SelectItem
+                value="first"
+                className="hover:bg-white/10"
+              >
+                0 - 19
+              </SelectItem>
+              <SelectItem
+                value="second"
+                className="hover:bg-white/10"
+              >
+                20 - 39
+              </SelectItem>
+              <SelectItem
+                value="third"
+                className="hover:bg-white/10"
+              >
+                40 - 59
+              </SelectItem>
+              <SelectItem
+                value="fourth"
+                className="hover:bg-white/10"
+              >
+                60 - 79
+              </SelectItem>
+              <SelectItem
+                value="fifth"
+                className="hover:bg-white/10"
+              >
+                80 - 100
+              </SelectItem>
+            </SelectContent>
+          </Select>
+          {/* <Dialog>
             <DialogTrigger asChild>
               <Button className="bg-white/5 border border-white/20 text-white rounded-md px-6">
                 Confidence
@@ -161,7 +201,7 @@ function EmotionalTrend() {
                 </div>
               </div>
             </DialogContent>
-          </Dialog>
+          </Dialog> */}
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button

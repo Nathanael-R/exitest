@@ -73,7 +73,7 @@ export default function ViewStudentsDashboard() {
               />
               <Search className="pointer-events-none absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
             </div>
-          <PopupUI />
+            <PopupUI />
           </div>
         </div>
         <Card className="mt-5 border-white/10 bg-transparent backdrop-blur-xl px-5 flex-row justify-between items-center">
