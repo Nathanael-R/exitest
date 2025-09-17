@@ -34,6 +34,7 @@ import { ChevronDown, Clock, Eye, Heart } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import Login from "@/(auth)/login";
+import { useAuthStore } from "@/lib/authStore";
 
 const focusData = [
   { month: "Jan", focus: 40 },
@@ -61,7 +62,11 @@ const chartConfig = {
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
+  const user = useAuthStore((s) => s.user);
+  const signOut = useAuthStore((s) => s.signOut);
   {/* <WelcomeScreen /> */}
+  if (!user) return <Login />;
+
   return (
     // <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
     //   <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -340,6 +345,14 @@ export default function AdminDashboard() {
     //     <ProgressEngagement />
     //   </div>
     // </div>
-    <Login />
+    <div>
+      <div className="flex justify-end p-4">
+        <div className="text-white/80 mr-4">{user.email}</div>
+        <Button onClick={() => signOut()} className="bg-white/5 text-white">
+          Sign out
+        </Button>
+      </div>
+      {/* existing dashboard UI... */}
+    </div>
   );
 }

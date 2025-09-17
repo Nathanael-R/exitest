@@ -7,7 +7,9 @@ import { Key } from "lucide-react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-//import 
+import { getAuth, signInWithEmailAndPassword } from "firebase/auth";
+import { app } from "@/lib/firebase";
+import { useLogin } from "@/hooks/useLogin";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -41,6 +43,9 @@ export default function Login() {
     defaultValues: { email: "", password: "" },
   });
 
+  const auth = getAuth(app);
+  const { login, isLoading: authLoading, error: authError } = useLogin(auth);
+
   async function onSubmit(data: LoginForm) {
     const sanitize = (str: string) => removeControlChars(str).trim();
     const payload = {
@@ -49,7 +54,17 @@ export default function Login() {
     };
 
     try {
-      await new Promise((res) => setTimeout(res, 800));
+      //await login(payload.email, payload.password);
+      signInWithEmailAndPassword(auth, payload.email, payload.password)
+        .then((userCredential) => {
+          const user = userCredential.user;
+          console.log("user", user);
+        })
+        .catch((error) => {
+          const errorCode = error.code;
+          const errorMessage = error.message;
+          console.log("error message", errorMessage, errorCode);
+        });
     } catch (err) {
       console.error("Login error", err);
       throw err;
@@ -68,12 +83,17 @@ export default function Login() {
             <div className="border p-2 rounded-full">
               <Key className="text-white" />
             </div>
-            <CardTitle className="text-white text-xl font-zendot font-medium">
+            <CardTitle className="text-white text-xl font-orbitron font-medium">
               Neural Link Login
             </CardTitle>
           </CardHeader>
           <CardContent>
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+              {authError && (
+                <div className="text-sm text-rose-400">
+                  {String((authError as Error).message || authError)}
+                </div>
+              )}
               <div>
                 <Label htmlFor="email" className="text-sm text-white/90">
                   Email
@@ -116,9 +136,9 @@ export default function Login() {
                 <Button
                   type="submit"
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
-                  disabled={isSubmitting}
+                  disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting ? "Signing in..." : "Sign in"}
+                  {isSubmitting || authLoading ? "Signing in..." : "Sign in"}
                 </Button>
               </div>
             </form>

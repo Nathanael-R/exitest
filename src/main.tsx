@@ -8,7 +8,7 @@ import './index.css';
 const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById('root')!).render(
   <React.StrictMode>
-    <div className='min-h-screen bg-zinc-950 text-white'> {/* 👈 Activates dark mode */}
+    <div className='min-h-screen bg-zinc-950 text-white'>
       <QueryClientProvider client={queryClient}>
         <BrowserRouter>
           <App />
