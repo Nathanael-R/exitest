@@ -1,17 +1,42 @@
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
+import { useWeeklyEngagement } from "@/data/hooks/admin-dashboard/useWeeklyEngagement";
+import { useEffect } from "react";
+import dayjs from "dayjs";
 
-const data = [
-  { day: "Sun", value: 45 },
-  { day: "Mon", value: 65 },
-  { day: "Tue", value: 55 },
-  { day: "Wed", value: 75 },
-  { day: "Thu", value: 60 },
-  { day: "Fri", value: 85 },
-  { day: "Sat", value: 70 },
-]
+const fallback = [
+  { day: "Sun", value: 0 },
+  { day: "Mon", value: 0 },
+  { day: "Tue", value: 0 },
+  { day: "Wed", value: 0 },
+  { day: "Thu", value: 0 },
+  { day: "Fri", value: 0 },
+  { day: "Sat", value: 0 },
+];
 
 export function WeeklyEngagement() {
+  const { data, isLoading } = useWeeklyEngagement();
+
+  useEffect(() => {
+    console.log("Weekly engagement data:", data);
+  }, [data]);
+
+  const byDay: Record<string, number> = {};
+  for (const p of data || []) {
+    const dayLabel = dayjs(p.date).format("ddd");
+    byDay[dayLabel] = p.count;
+  }
+
+  const order = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+  const chartData = order.map((d) => ({
+    day: d,
+    value: isLoading ? fallback.find((f) => f.day === d)!.value : byDay[d] ?? 0,
+  }));
+
   return (
     <ChartContainer
       config={{
@@ -23,7 +48,7 @@ export function WeeklyEngagement() {
       className="w-full min-h-[200px]"
     >
       <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data}>
+        <BarChart data={chartData}>
           <XAxis
             dataKey="day"
             axisLine={false}
@@ -32,9 +57,13 @@ export function WeeklyEngagement() {
           />
           <YAxis hide />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey="value" fill="var(--color-green-300)" radius={[4, 4, 0, 0]}/>
+          <Bar
+            dataKey="value"
+            fill="var(--color-green-300)"
+            radius={[4, 4, 0, 0]}
+          />
         </BarChart>
       </ResponsiveContainer>
     </ChartContainer>
-  )
+  );
 }

@@ -7,6 +7,8 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { Button } from "../ui/button";
+import { useNavigate } from "react-router-dom";
 
 const chartData = [
   { month: "Growth", desktop: 100 },
@@ -33,13 +35,15 @@ const secondChartConfig = {
   },
 } satisfies ChartConfig;
 export default function TopicsAndEmotions() {
+  const navigate = useNavigate();
   return (
     <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
       <Card className="border-white/20 rounded-2xl backdrop-blur-xl bg-transparent">
-        <CardHeader>
+        <CardHeader className="flex justify-between items-center">
           <CardTitle className="text-white text-2xl font-orbitron">
             Topics Discussed
           </CardTitle>
+          <Button className="bg-white/10 border-white/20" onClick={() => navigate("/admin-dashboard/topics")}>View details</Button>
         </CardHeader>
         <CardContent>
           <ChartContainer config={chartConfig} className="max-h-48 w-full px-2">
@@ -76,10 +80,11 @@ export default function TopicsAndEmotions() {
         </CardContent>
       </Card>
       <Card className="border-white/20 rounded-2xl backdrop-blur-xl bg-transparent">
-        <CardHeader>
+        <CardHeader className="flex justify-between items-center">
           <CardTitle className="text-white text-2xl font-orbitron">
             Most Common Emotional States
           </CardTitle>
+          <Button className="bg-white/10 border-white/20" onClick={() => navigate("/admin-dashboard/emotional-states")}>View details</Button>
         </CardHeader>
         <CardContent>
           <ChartContainer

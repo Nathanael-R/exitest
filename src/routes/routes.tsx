@@ -1,5 +1,6 @@
 import Login from "@/(auth)/login";
 import Signup from "@/(auth)/signup";
+import VerifyEmail from "@/(auth)/verify-email";
 import AdminDashboard from "@/(dashboard)/admin-dashboard";
 import StudentDashboard from "@/(dashboard)/student-dashboard";
 import ViewStudentsDashboard from "@/(dashboard)/view-students-dashboard";
@@ -26,6 +27,9 @@ import TrainingAndLearning from "@/workflows/training-and-learning";
 import UXProductFeedback from "@/workflows/ux-product-feedback";
 import type { RouteObject } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
+import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
+import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
+import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -158,6 +162,30 @@ export const appRoutes: RouteObject[] = [
               </ProtectedRoute>
             ),
           },
+          {
+            path: "/admin-dashboard/topics",
+            element: (
+              <ProtectedRoute>
+                <TopTopicsPage />
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "/admin-dashboard/emotional-states",
+            element: (
+              <ProtectedRoute>
+                <EmotionalStatesPage />
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "/admin-dashboard/students-progress",
+            element: (
+              <ProtectedRoute>
+                <StudentsProgressPage />
+              </ProtectedRoute>
+            ),
+          },
         ],
       },
       {
@@ -173,6 +201,10 @@ export const appRoutes: RouteObject[] = [
       {
         path: "/signup",
         element: <Signup />,
+      },
+      {
+        path: "/verify-email",
+        element: <VerifyEmail />,
       },
     ],
   },

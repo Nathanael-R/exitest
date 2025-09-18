@@ -57,7 +57,8 @@ export default function Login() {
 
     try {
       await login(payload.email, payload.password);
-      navigate("/admin-dashboard", { replace: true });
+      const verified = !!auth.currentUser?.emailVerified;
+      navigate(verified ? "/admin-dashboard" : "/verify-email", { replace: true });
     } catch (err) {
       // surfaced via authError
       console.error("Login error", err);
@@ -65,7 +66,9 @@ export default function Login() {
     return;
   }
 
-  if (!initializing && user) return <Navigate to="/admin-dashboard" replace />;
+  if (!initializing && user?.emailVerified) return <Navigate to="/admin-dashboard" replace />;
+  if (!initializing && user && !user.emailVerified)
+    return <Navigate to="/verify-email" replace />;
 
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">

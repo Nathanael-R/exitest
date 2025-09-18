@@ -1,5 +1,5 @@
 import type { Auth } from "firebase/auth";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
 
 export type LoginResult = {
   uid: string;
@@ -48,6 +48,11 @@ export async function signUpWithEmail(
       password
     );
     const user = userCredential.user;
+    try {
+      await sendEmailVerification(user);
+    } catch (err) {
+      console.warn("sendEmailVerification failed", err);
+    }
     const token = await user.getIdToken?.();
     console.log("signUpWithEmail: user", user, "token", token);
     return {

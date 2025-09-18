@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/lib/authStore";
 import { flags } from "@/lib/flags";
 
-import { useNavigate, Navigate } from "react-router-dom";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const progressPercentage = 62;
 

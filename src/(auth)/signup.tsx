@@ -57,8 +57,8 @@ export default function Signup() {
     };
 
     try {
-      await signup(payload.email, payload.password);
-      navigate("/admin-dashboard", { replace: true });
+  await signup(payload.email, payload.password);
+  navigate("/verify-email", { replace: true });
     } catch (err) {
       // surfaced via authError
       console.error("Signup error", err);
@@ -66,7 +66,9 @@ export default function Signup() {
     return;
   }
 
-  if (!initializing && user) return <Navigate to="/admin-dashboard" replace />;
+  if (!initializing && user?.emailVerified) return <Navigate to="/admin-dashboard" replace />;
+  if (!initializing && user && !user.emailVerified)
+    return <Navigate to="/verify-email" replace />;
 
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">

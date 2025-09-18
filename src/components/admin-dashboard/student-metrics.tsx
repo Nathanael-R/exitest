@@ -1,13 +1,7 @@
-import {
-  useTotalStudents,
-  TotalStudentsPoint,
-  useTotalSessions,
-  useActiveStudents,
-  TotalSessionsPoint,
-  ActiveStudentsPoint,
-} from "@/data/hooks/useAdmin";
-import Metric from "./components/student-metrics";
+
 import { computeTrend } from "@/lib/computeTrend";
+import Metric from "./components/student-metrics";
+import { ActiveStudentsPoint, TotalSessionsPoint, TotalStudentsPoint, useActiveStudents, useTotalSessions, useTotalStudents } from "@/data/hooks/admin-dashboard/useAdmin";
 
 export default function StudentMetrics() {
   const { data, isLoading } = useTotalStudents();

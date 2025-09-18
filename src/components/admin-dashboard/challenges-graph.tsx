@@ -15,27 +15,31 @@ export default function ChallengesChart() {
           <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
             <Clock className="text-white/50" size={20} />
           </div>
-          <div className="space-y-1">
-            <p>Difficulty with deadlines</p>
-            <p className="text-xs">Focus: Time Management</p>
+          <p>Difficulty with deadlines</p>
+          <div className="ml-auto">
+            <p className="text-right font-semibold">48%</p>
+            <p className="text-xs">Occurrence</p>
           </div>
         </div>
         <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
           <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
             <Heart className="text-white/50" size={20} />
           </div>
-          <div className="space-y-1">
-            <p>High stress levels</p>
-            <p className="text-xs">Focus: Stress Management</p>
+          <p>High stress levels</p>
+          <p className="text-xs">Focus: Stress Management</p>
+          <div className="ml-auto">
+            <p className="text-right font-semibold">32%</p>
+            <p className="text-xs">Occurrence</p>
           </div>
         </div>
         <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
           <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
             <Eye className="text-white/50" size={20} />
           </div>
-          <div className="space-y-1">
-            <p>Lack of Focus in Mid-call</p>
-            <p className="text-xs">Focus: Maintain conversation mid-call</p>
+          <p>Lack of Focus in Mid-call</p>
+          <div className="ml-auto">
+            <p className="text-right font-semibold">27%</p>
+            <p className="text-xs">Occurrence</p>
           </div>
         </div>
       </CardContent>

@@ -38,7 +38,7 @@ export default function Metric<T extends object>({
     <Card className="backdrop-blur-xl bg-transparent border-white/10 text-white py-0">
       <CardHeader className="flex justify-between items-center pt-4">
         <CardDescription className="text-white/60">{label}</CardDescription>
-        <Button className="bg-white/5">View</Button>
+        <Button className="bg-white/5 border border-white/20">View</Button>
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex items-baseline gap-2">
