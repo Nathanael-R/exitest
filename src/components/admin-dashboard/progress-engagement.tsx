@@ -16,6 +16,8 @@ import {
 import { ChartConfig, ChartContainer } from "../ui/chart";
 import ProposalComp from "./proposal";
 import { WeeklyEngagement } from "./weekly-engagement";
+import { Button } from "../ui/button";
+import { useNavigate } from "react-router-dom";
 
 const chartData = [
   { browser: "safari", visitors: 75, fill: "var(--color-safari)" },
@@ -47,16 +49,17 @@ const advancedChartConfig = {
 } satisfies ChartConfig;
 
 export default function ProgressEngagement() {
+  const navigate = useNavigate();
   return (
     <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-4">
       <Card className="bg-transparent border-white/10 backdrop-blur-xl lg:col-span-2">
-        <CardHeader className="text-center">
+        <CardHeader className="flex justify-between items-center md:px-15 ">
           <CardTitle className="text-white text-2xl font-medium font-orbitron">
             Student Progress Distribution
           </CardTitle>
-          <CardDescription>
-            Student progress based on completed sessions
-          </CardDescription>
+          <Button className="bg-white/10 border-white/20" onClick={() => navigate("/admin-dashboard/students-progress")}>
+            View details
+          </Button>
         </CardHeader>
         <CardContent className="grid grid-cols-3">
           <div className="text-center">
