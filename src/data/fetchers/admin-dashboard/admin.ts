@@ -7,7 +7,6 @@ export const fetchTotalStudents = async () => {
     }
   );
   const data = await response.json();
-  console.log("Fetched total students data:", data);
   if (!response.ok) {
     throw new Error("Failed to fetch total students");
   }
@@ -23,7 +22,6 @@ export const fetchTotalSessions = async () => {
     }
   );
   const data = await response.json();
-  console.log("Fetched total sessions data:", data);
   if (!response.ok) {
     throw new Error("Failed to fetch total sessions");
   }
@@ -39,9 +37,23 @@ export const fetchActiveStudents = async () => {
     }
   );
   const data = await response.json();
-  console.log("Fetched active students data:", data);
   if (!response.ok) {
     throw new Error("Failed to fetch active students");
   }
   return data;
+};
+
+export const fetchStudentsProgressDistribution = async () => {
+  const response = await fetch(
+    `https://n8n-nzgas-u27047.vm.elestio.app/webhook/9e5a99a2-8689-4dde-a1ff-75ec24ddb184`,
+    {
+      method: "GET",
+      headers: { "Content-Type": "application/json" },
+    }
+  );
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error("Failed to fetch active students");
+  }
+  return data[0];
 };

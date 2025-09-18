@@ -26,19 +26,42 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useProgressDistribution } from "@/data/hooks/admin-dashboard/useProgressDistribution";
 
 export default function StudentsProgressPage() {
   const navigate = useNavigate();
-  const chartData = [
-    { browser: "safari", visitors: 75, fill: "var(--color-safari)" },
+  const { data, isLoading } = useProgressDistribution();
+  const chartDataDefault = [
+    { browser: "beginner", visitors: 75, fill: "var(--color-safari)" },
   ];
-  const proChartData = [
+  const proChartDataDefault = [
     { browser: "pro", visitors: 10, fill: "var(--color-pro)" },
   ];
-  const advancedChartData = [
+  const advancedChartDataDefault = [
     { browser: "advanced", visitors: 28, fill: "var(--color-advanced)" },
   ];
 
+  const beginnerValue = data?.Beginner ?? 0;
+  const advancedValue = data?.Advance ?? 0;
+  const proValue = data?.Pro ?? 0;
+
+  const beginnerChart = [
+    {
+      browser: "beginner",
+      visitors: beginnerValue,
+      fill: "var(--color-safari)",
+    },
+  ];
+  const advancedChart = [
+    {
+      browser: "advanced",
+      visitors: advancedValue,
+      fill: "var(--color-advanced)",
+    },
+  ];
+  const proChart = [
+    { browser: "pro", visitors: proValue, fill: "var(--color-pro)" },
+  ];
   const chartConfig = {
     safari: {
       label: "Safari",
@@ -122,7 +145,7 @@ export default function StudentsProgressPage() {
                 className="mx-auto aspect-square w-[150px] max-h-[150px]"
               >
                 <RadialBarChart
-                  data={chartData}
+                  data={isLoading ? chartDataDefault : beginnerChart}
                   startAngle={90}
                   endAngle={-270}
                   innerRadius={52}
@@ -158,7 +181,7 @@ export default function StudentsProgressPage() {
                                 y={viewBox.cy}
                                 className="fill-yellow-500 text-3xl font-bold"
                               >
-                                75
+                                {isLoading ? "--" : String(beginnerValue)}
                               </tspan>
                             </text>
                           );
@@ -169,6 +192,7 @@ export default function StudentsProgressPage() {
                 </RadialBarChart>
               </ChartContainer>
               <p className="text-white/80">Beginners</p>
+              <p className="text-white/80">{`>10 Sessions`}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -176,7 +200,7 @@ export default function StudentsProgressPage() {
                 className="mx-auto aspect-square w-[150px] max-h-[150px]"
               >
                 <RadialBarChart
-                  data={advancedChartData}
+                  data={isLoading ? advancedChartDataDefault : advancedChart}
                   startAngle={90}
                   endAngle={-270}
                   innerRadius={52}
@@ -220,7 +244,7 @@ export default function StudentsProgressPage() {
                                 y={viewBox.cy}
                                 className="fill-purple-500 text-3xl font-bold"
                               >
-                                28
+                                {isLoading ? "--" : String(advancedValue)}
                               </tspan>
                             </text>
                           );
@@ -231,6 +255,7 @@ export default function StudentsProgressPage() {
                 </RadialBarChart>
               </ChartContainer>
               <p className="text-white/80">Advanced</p>
+              <p className="text-white/80">{`>100 Sessions`}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -238,7 +263,7 @@ export default function StudentsProgressPage() {
                 className="mx-auto aspect-square w-[150px] max-h-[180px]"
               >
                 <RadialBarChart
-                  data={proChartData}
+                  data={isLoading ? proChartDataDefault : proChart}
                   startAngle={90}
                   endAngle={-270}
                   innerRadius={52}
@@ -282,7 +307,7 @@ export default function StudentsProgressPage() {
                                 y={viewBox.cy}
                                 className="fill-blue-400 text-3xl font-bold"
                               >
-                                10
+                                {isLoading ? "--" : data ? data.Pro : 0}
                               </tspan>
                             </text>
                           );
@@ -293,6 +318,7 @@ export default function StudentsProgressPage() {
                 </RadialBarChart>
               </ChartContainer>
               <p className="text-white/80">Pro</p>
+              <p className="text-white/80">{`>500 Sessions`}</p>
             </div>
           </CardContent>
         </Card>

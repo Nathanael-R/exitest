@@ -1,5 +1,5 @@
+import { fetchActiveStudents, fetchTotalSessions, fetchTotalStudents } from "@/data/fetchers/admin-dashboard/admin";
 import { useQuery } from "@tanstack/react-query";
-import { fetchActiveStudents, fetchTotalSessions, fetchTotalStudents } from "../fetchers/admin";
 
 const fiveMinutes = 5 * 60 * 1000;
 export interface TotalStudentsPoint {
