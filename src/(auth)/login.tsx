@@ -11,6 +11,7 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { useLogin } from "@/hooks/useLogin";
 import { useAuth } from "@/lib/useAuth";
+import { useAuthStore } from "@/lib/authStore";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -36,6 +37,7 @@ function removeControlChars(s: string) {
 
 export default function Login() {
   const { user, initializing } = useAuth();
+  const role = useAuthStore((s) => s.role);
   const {
     register,
     handleSubmit,
@@ -58,7 +60,12 @@ export default function Login() {
     try {
       await login(payload.email, payload.password);
       const verified = !!auth.currentUser?.emailVerified;
-      navigate(verified ? "/admin-dashboard" : "/verify-email", { replace: true });
+      if (!verified) {
+        navigate("/verify-email", { replace: true });
+        return;
+      }
+      const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+      navigate(target, { replace: true });
     } catch (err) {
       // surfaced via authError
       console.error("Login error", err);
@@ -66,7 +73,10 @@ export default function Login() {
     return;
   }
 
-  if (!initializing && user?.emailVerified) return <Navigate to="/admin-dashboard" replace />;
+  if (!initializing && user?.emailVerified) {
+    const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+    return <Navigate to={target} replace />;
+  }
   if (!initializing && user && !user.emailVerified)
     return <Navigate to="/verify-email" replace />;
 

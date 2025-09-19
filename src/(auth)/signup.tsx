@@ -11,8 +11,13 @@ import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { useSignup } from "@/hooks/useSignup";
 import { useAuth } from "@/lib/useAuth";
+import { useAuthStore } from "@/lib/authStore";
 
 const signupSchema = z.object({
+  displayName: z.preprocess((v) => {
+    if (typeof v !== "string") return v;
+    return removeControlChars(v).trim();
+  }, z.string().min(1, { message: "Display name is required" })),
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
     const cleaned = removeControlChars(v);
@@ -37,13 +42,14 @@ function removeControlChars(s: string) {
 
 export default function Signup() {
   const { user, initializing } = useAuth();
+  const role = useAuthStore((s) => s.role);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<SignupForm>({
     resolver: zodResolver(signupSchema) as unknown as Resolver<SignupForm>,
-    defaultValues: { email: "", password: "" },
+    defaultValues: { displayName: "", email: "", password: "" },
   });
 
   const navigate = useNavigate();
@@ -52,12 +58,13 @@ export default function Signup() {
   async function onSubmit(data: SignupForm) {
     const sanitize = (str: string) => removeControlChars(str).trim();
     const payload = {
+      displayName: sanitize(data.displayName),
       email: sanitize(data.email).toLowerCase(),
       password: sanitize(data.password),
     };
 
     try {
-  await signup(payload.email, payload.password);
+  await signup(payload.email, payload.password, payload.displayName);
   navigate("/verify-email", { replace: true });
     } catch (err) {
       // surfaced via authError
@@ -66,7 +73,10 @@ export default function Signup() {
     return;
   }
 
-  if (!initializing && user?.emailVerified) return <Navigate to="/admin-dashboard" replace />;
+  if (!initializing && user?.emailVerified) {
+    const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+    return <Navigate to={target} replace />;
+  }
   if (!initializing && user && !user.emailVerified)
     return <Navigate to="/verify-email" replace />;
 
@@ -92,6 +102,24 @@ export default function Signup() {
                   {String((authError as Error).message || authError)}
                 </div>
               )}
+              <div>
+                <Label htmlFor="displayName" className="text-sm text-white/90">
+                  Display name
+                </Label>
+                <Input
+                  id="displayName"
+                  placeholder="Jane Doe"
+                  type="text"
+                  {...register("displayName")}
+                  aria-invalid={errors.displayName ? "true" : "false"}
+                  className="mt-1 text-white"
+                />
+                {errors.displayName && (
+                  <p className="text-sm text-rose-400 mt-1">
+                    {errors.displayName.message}
+                  </p>
+                )}
+              </div>
               <div>
                 <Label htmlFor="email" className="text-sm text-white/90">
                   Email

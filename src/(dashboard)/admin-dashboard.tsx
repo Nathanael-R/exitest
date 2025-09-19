@@ -34,7 +34,7 @@ export default function AdminDashboard() {
   }
   if (!user) return <Navigate to="/login" replace />;
 
-  const goToAvatar = () => window.open("https://awaken.exideus.de", "_blank");
+  const goToAvatar = () => navigate("/extended-avatar");
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">

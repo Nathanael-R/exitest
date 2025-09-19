@@ -1,9 +1,10 @@
-export const fetchTotalStudents = async () => {
+export const fetchTotalStudents = async (adminId: string) => {
   const response = await fetch(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/d8924681-8d5a-4ea9-bce0-fd6f56402384",
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ adminId }),
     }
   );
   const data = await response.json();
@@ -13,12 +14,13 @@ export const fetchTotalStudents = async () => {
   return data;
 };
 
-export const fetchTotalSessions = async () => {
+export const fetchTotalSessions = async (adminId: string) => {
   const response = await fetch(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/0c264bd1-aa50-448d-88b0-737accb7b147",
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ adminId }),
     }
   );
   const data = await response.json();
@@ -28,12 +30,13 @@ export const fetchTotalSessions = async () => {
   return data;
 };
 
-export const fetchActiveStudents = async () => {
+export const fetchActiveStudents = async (adminId: string) => {
   const response = await fetch(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/970c6eff-d109-4220-b0ed-7bc623e7b2a1",
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ adminId }),
     }
   );
   const data = await response.json();
@@ -43,12 +46,13 @@ export const fetchActiveStudents = async () => {
   return data;
 };
 
-export const fetchStudentsProgressDistribution = async () => {
+export const fetchStudentsProgressDistribution = async (adminId: string) => {
   const response = await fetch(
     `https://n8n-nzgas-u27047.vm.elestio.app/webhook/9e5a99a2-8689-4dde-a1ff-75ec24ddb184`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ adminId }),
     }
   );
   const data = await response.json();

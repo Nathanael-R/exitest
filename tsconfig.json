@@ -19,6 +19,6 @@
     "noEmit": true,
     "jsxImportSource": "react"
   },
-  "include": ["src"],
+  "include": ["src", "src/api/types.ts", "src/api/conversation.ts"],
   "exclude": ["node_modules"]
 }

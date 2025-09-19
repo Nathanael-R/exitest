@@ -30,6 +30,8 @@ import ProtectedRoute from "./ProtectedRoute";
 import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
 import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
 import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
+import ExtendedAvatarTest from "@/(dashboard)/extended-avatar";
+import LandingPage from "@/(website)/landing";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -195,6 +197,14 @@ export const appRoutes: RouteObject[] = [
         ],
       },
       {
+        path: "/extended-avatar",
+        element: (
+          <ProtectedRoute>
+            <ExtendedAvatarTest />
+          </ProtectedRoute>
+        ),
+      },
+      {
         path: "/login",
         element: <Login />,
       },
@@ -206,6 +216,10 @@ export const appRoutes: RouteObject[] = [
         path: "/verify-email",
         element: <VerifyEmail />,
       },
+      {
+        path: "/landing",
+        element: <LandingPage />,
+      }
     ],
   },
 ];

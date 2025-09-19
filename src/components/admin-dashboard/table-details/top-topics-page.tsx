@@ -23,7 +23,7 @@ export default function TopTopicsPage() {
           <div className="flex gap-3">
             <Button
               className=" border-white"
-              onClick={() => navigate("/admin-dashboard")}
+              onClick={() => navigate("/extended-avatar")}
             >
               Test Avatar
             </Button>

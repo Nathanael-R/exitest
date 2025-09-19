@@ -90,7 +90,7 @@ export default function StudentsProgressPage() {
           <div className="flex gap-3">
             <Button
               className="bg-white/10 border-white/20"
-              onClick={() => navigate("/admin-dashboard")}
+              onClick={() => navigate("/extended-avatar")}
             >
               Test Avatar
             </Button>

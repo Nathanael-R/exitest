@@ -1,5 +1,5 @@
 import type { Auth } from "firebase/auth";
-import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification } from "firebase/auth";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword, sendEmailVerification, updateProfile } from "firebase/auth";
 
 export type LoginResult = {
   uid: string;
@@ -39,7 +39,8 @@ export async function loginWithEmail(
 export async function signUpWithEmail(
   auth: Auth,
   email: string,
-  password: string
+  password: string,
+  displayName?: string
 ): Promise<LoginResult> {
   try {
     const userCredential = await createUserWithEmailAndPassword(
@@ -48,6 +49,13 @@ export async function signUpWithEmail(
       password
     );
     const user = userCredential.user;
+    if (displayName && displayName.trim()) {
+      try {
+        await updateProfile(user, { displayName: displayName.trim() });
+      } catch (e) {
+        console.warn("updateProfile (displayName) failed", e);
+      }
+    }
     try {
       await sendEmailVerification(user);
     } catch (err) {

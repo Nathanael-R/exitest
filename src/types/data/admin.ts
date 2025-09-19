@@ -23,3 +23,8 @@ export interface TopTopicsDiscussed {
   topic: string;
   count: number;
 }
+
+export interface EmotionalTrend {
+  month: string;
+  averageConfidence: number;
+}
