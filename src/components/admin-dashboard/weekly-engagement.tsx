@@ -7,6 +7,7 @@ import {
 import { useWeeklyEngagement } from "@/data/hooks/admin-dashboard/useWeeklyEngagement";
 import { useEffect } from "react";
 import dayjs from "dayjs";
+import { Skeleton } from "@/components/ui/skeleton";
 
 const fallback = [
   { day: "Sun", value: 0 },
@@ -36,6 +37,14 @@ export function WeeklyEngagement() {
     day: d,
     value: isLoading ? fallback.find((f) => f.day === d)!.value : byDay[d] ?? 0,
   }));
+
+  if (isLoading) {
+    return (
+      <div className="w-full min-h-[200px]">
+        <Skeleton className="h-[200px] w-full bg-white/10" />
+      </div>
+    );
+  }
 
   return (
     <ChartContainer

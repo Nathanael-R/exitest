@@ -8,3 +8,18 @@ export interface WeeklyEngagementItem {
   date: string;
   count: number;
 }
+export interface ExtendedTruthFlagsItem {
+  total: string;
+  matches: number;
+  mismatches: number;
+  matchPercentage: string;
+  mismatchPercentage: string;
+}
+export interface TopEmotionsShown {
+  emotion: string;
+  count: number;
+}
+export interface TopTopicsDiscussed {
+  topic: string;
+  count: number;
+}
