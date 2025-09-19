@@ -11,7 +11,7 @@ export function useWeeklyEngagement() {
   return useQuery<WeeklyEngagementItem[]>({
     queryKey: ["weekly-engagement"],
     enabled: true,
-    staleTime: 60_000,
+    staleTime: 5 * 60 * 1000,
     queryFn: () => fetchStudentsWeeklyProgress(),
   });
 }

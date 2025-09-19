@@ -11,16 +11,9 @@ import {
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { ChartConfig, ChartContainer } from "../ui/chart";
+import { Skeleton } from "../ui/skeleton";
 
-const chartDataDefault = [
-  { browser: "beginner", visitors: 75, fill: "var(--color-safari)" },
-];
-const proChartDataDefault = [
-  { browser: "pro", visitors: 10, fill: "var(--color-pro)" },
-];
-const advancedChartDataDefault = [
-  { browser: "advanced", visitors: 28, fill: "var(--color-advanced)" },
-];
+//
 
 const chartConfig = {
   safari: {
@@ -79,13 +72,33 @@ function ProgressDistribution() {
         </Button>
       </CardHeader>
       <CardContent className="grid grid-cols-3">
+        {isLoading ? (
+          <>
+            <div className="flex flex-col items-center gap-2">
+              <Skeleton className="h-[180px] w-[180px] rounded-full bg-white/10" />
+              <Skeleton className="h-4 w-24 bg-white/10" />
+              <Skeleton className="h-3 w-28 bg-white/10" />
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <Skeleton className="h-[180px] w-[180px] rounded-full bg-white/10" />
+              <Skeleton className="h-4 w-24 bg-white/10" />
+              <Skeleton className="h-3 w-28 bg-white/10" />
+            </div>
+            <div className="flex flex-col items-center gap-2">
+              <Skeleton className="h-[180px] w-[180px] rounded-full bg-white/10" />
+              <Skeleton className="h-4 w-24 bg-white/10" />
+              <Skeleton className="h-3 w-28 bg-white/10" />
+            </div>
+          </>
+        ) : (
+          <>
         <div className="text-center">
           <ChartContainer
             config={chartConfig}
             className="mx-auto aspect-square w-[150px] max-h-[150px]"
           >
             <RadialBarChart
-              data={isLoading ? chartDataDefault : beginnerChart}
+              data={beginnerChart}
               startAngle={90}
               endAngle={-270}
               innerRadius={52}
@@ -113,7 +126,7 @@ function ProgressDistribution() {
                             y={viewBox.cy}
                             className="fill-yellow-500 text-3xl font-bold"
                           >
-                            {isLoading ? "--" : String(beginnerValue)}
+                            {String(beginnerValue)}
                           </tspan>
                         </text>
                       );
@@ -132,7 +145,7 @@ function ProgressDistribution() {
             className="mx-auto aspect-square w-[150px] max-h-[150px]"
           >
             <RadialBarChart
-              data={isLoading ? advancedChartDataDefault : advancedChart}
+              data={advancedChart}
               startAngle={90}
               endAngle={-270}
               innerRadius={52}
@@ -172,7 +185,7 @@ function ProgressDistribution() {
                             y={viewBox.cy}
                             className="fill-purple-500 text-3xl font-bold"
                           >
-                            {isLoading ? "--" : String(advancedValue)}
+                            {String(advancedValue)}
                           </tspan>
                         </text>
                       );
@@ -191,7 +204,7 @@ function ProgressDistribution() {
             className="mx-auto aspect-square w-[150px] max-h-[180px]"
           >
             <RadialBarChart
-              data={isLoading ? proChartDataDefault : proChart}
+              data={proChart}
               startAngle={90}
               endAngle={-270}
               innerRadius={52}
@@ -231,7 +244,7 @@ function ProgressDistribution() {
                             y={viewBox.cy}
                             className="fill-blue-400 text-3xl font-bold"
                           >
-                            {isLoading ? "--" : data ? data.Pro : 0}
+                            {data ? data.Pro : 0}
                           </tspan>
                         </text>
                       );
@@ -244,6 +257,8 @@ function ProgressDistribution() {
           <p className="text-white/80">Pro</p>
           <p className="text-white/80">{`>500 Sessions`}</p>
         </div>
+          </>
+        )}
       </CardContent>
     </Card>
   );

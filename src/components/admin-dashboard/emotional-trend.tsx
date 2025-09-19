@@ -1,19 +1,19 @@
 import {
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
 } from "@/components/ui/chart";
 import {
-    DropdownMenu,
-    DropdownMenuContent,
-    DropdownMenuTrigger,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import { ChevronDown } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
@@ -56,35 +56,23 @@ function EmotionalTrend() {
             >
               <SelectValue placeholder="Confidence" className="text-white/90" />
             </SelectTrigger>
-            <SelectContent className="rounded-xl bg-black text-white w-48" sideOffset={5}>
-              <SelectItem
-                value="first"
-                className="hover:bg-white/10"
-              >
+            <SelectContent
+              className="rounded-xl bg-black text-white w-48"
+              sideOffset={5}
+            >
+              <SelectItem value="first" className="hover:bg-white/10">
                 0 - 19
               </SelectItem>
-              <SelectItem
-                value="second"
-                className="hover:bg-white/10"
-              >
+              <SelectItem value="second" className="hover:bg-white/10">
                 20 - 39
               </SelectItem>
-              <SelectItem
-                value="third"
-                className="hover:bg-white/10"
-              >
+              <SelectItem value="third" className="hover:bg-white/10">
                 40 - 59
               </SelectItem>
-              <SelectItem
-                value="fourth"
-                className="hover:bg-white/10"
-              >
+              <SelectItem value="fourth" className="hover:bg-white/10">
                 60 - 79
               </SelectItem>
-              <SelectItem
-                value="fifth"
-                className="hover:bg-white/10"
-              >
+              <SelectItem value="fifth" className="hover:bg-white/10">
                 80 - 100
               </SelectItem>
             </SelectContent>

@@ -1,38 +1,41 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import { useExtendedTruthFlags } from "@/data/hooks/admin-dashboard/useExtendedTruthFlag";
+import { Pie, PieChart } from "recharts";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "../ui/card";
 import {
   ChartConfig,
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "../ui/chart";
-import { Pie, PieChart } from "recharts";
-const chartData = [
-  { browser: "chrome", visitors: 775, fill: "var(--color-chrome)" },
-  { browser: "safari", visitors: 200, fill: "var(--color-safari)" },
-];
-
-const Proposal = {
-  title: "Extended Truth Flags",
-  positive: 72.56,
-  negative: 29.34,
-};
-const chartConfig = {
-  chrome: {
-    label: "Chrome",
-    color: "red",
-  },
-  safari: {
-    label: "Safari",
-    color: "var(--color-green-300)",
-  },
-} satisfies ChartConfig;
 
 export default function ProposalComp() {
+  const { data, isLoading } = useExtendedTruthFlags();
+  const chartData = [
+    { type: "matches", visitors: data?.matches ?? 0, fill: "var(--color-matches)" },
+    { type: "mismatches", visitors: data?.mismatches ?? 0, fill: "var(--color-mismatches)" },
+  ];
+
+  const chartConfig = {
+    matches: {
+      label: "Matches",
+      color: "var(--color-green-300)",
+    },
+    mismatches: {
+      label: "Mismatches",
+      color: "var(--color-red-500)",
+    },
+  } satisfies ChartConfig;
   return (
     <Card className="bg-transparent backdrop-blur-xl border-white/10">
       <CardHeader>
         <CardTitle className="text-center text-white text-2xl font-orbitron">
-          {Proposal.title}
+          Extended Truth Flags
         </CardTitle>
         <CardDescription className="text-center text-xs text-white/70">
           % Matches & mismatches across sessions
@@ -64,14 +67,14 @@ export default function ProposalComp() {
             <div className="w-3 h-4 bg-green-300 rounded-sm"></div>
             <span className="text-sm text-white/70">Matches</span>
             <span className="ml-auto text-sm text-white">
-              628 ({Proposal.positive}%)
+              {data?.matches ?? 0} ({data?.matchPercentage ?? 0}%)
             </span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-4 bg-red-500 rounded-sm"></div>
             <span className="text-sm text-white/70">Mismatches</span>
             <span className="ml-auto text-sm text-white">
-              117 ({Proposal.negative}%)
+              {data?.mismatches ?? 0} ({data?.mismatchPercentage ?? 0}%)
             </span>
           </div>
         </div>

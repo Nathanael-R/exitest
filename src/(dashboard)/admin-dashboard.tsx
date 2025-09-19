@@ -1,8 +1,9 @@
 import ChallengesChart from "@/components/admin-dashboard/challenges-graph";
 import EmotionalTrend from "@/components/admin-dashboard/emotional-trend";
+import EmotionsPage from "@/components/admin-dashboard/emotions-comp";
 import ProgressEngagement from "@/components/admin-dashboard/progress-engagement";
 import StudentMetrics from "@/components/admin-dashboard/student-metrics";
-import TopicsAndEmotions from "@/components/admin-dashboard/topics-and-emotions";
+import TopicsPage from "@/components/admin-dashboard/topics-comp";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/lib/authStore";
@@ -91,7 +92,10 @@ export default function AdminDashboard() {
           <ChallengesChart />
         </div>
         <ProgressEngagement />
-        <TopicsAndEmotions />
+        <div className="w-full grid grid-cols-1 md:grid-cols-2 gap-6 mt-5">
+          <TopicsPage />
+          <EmotionsPage />
+        </div>
       </div>
     </div>
   );
