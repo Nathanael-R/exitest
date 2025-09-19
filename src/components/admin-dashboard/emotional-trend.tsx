@@ -53,6 +53,7 @@ function EmotionalTrend() {
             <SelectTrigger
               className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
               aria-label="Select a value"
+              disabled
             >
               <SelectValue placeholder="Confidence" className="text-white/90" />
             </SelectTrigger>
@@ -194,6 +195,7 @@ function EmotionalTrend() {
               <Button
                 variant="outline"
                 className="bg-white/10 border-white/20 text-white px-3"
+                disabled
               >
                 1 yr
                 <ChevronDown />
