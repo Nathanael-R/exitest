@@ -5,9 +5,9 @@ import StudentProgressEngagement from "@/components/student-dashboard/student-pr
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
 } from "@/components/ui/chart";
 import { useNavigate } from "react-router-dom";
 
@@ -25,7 +25,6 @@ const focusData = [
   { month: "Nov", focus: 32 },
   { month: "Dec", focus: 24 },
 ];
-
 const progressPercentage = 62;
 const chartConfig = {
   focus: {
@@ -178,7 +177,7 @@ export default function StudentDashboard() {
         <div className="flex flex-wrap lg:flex-nowrap gap-5 items-center">
           <StudentProgressEngagement />
           <div className="border p-3 border-blue-500/50 rounded-3xl">
-            <img src="/Card.png"/>
+            <img src="/Card.png" />
           </div>
         </div>
       </div>

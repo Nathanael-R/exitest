@@ -2,16 +2,19 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { auth } from "@/lib/firebase";
+import { useLogin } from "@/hooks/useLogin";
+import { useAuthStore } from "@/lib/authStore";
+import { auth, db } from "@/lib/firebase";
+import { useAuth } from "@/lib/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Key } from "lucide-react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
+import type { User } from "firebase/auth";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { Eye, EyeOff, Key } from "lucide-react";
+import { useState } from "react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { useLogin } from "@/hooks/useLogin";
-import { useAuth } from "@/lib/useAuth";
-import { useAuthStore } from "@/lib/authStore";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -38,6 +41,7 @@ function removeControlChars(s: string) {
 export default function Login() {
   const { user, initializing } = useAuth();
   const role = useAuthStore((s) => s.role);
+  const [showPassword, setShowPassword] = useState(false);
   const {
     register,
     handleSubmit,
@@ -58,16 +62,36 @@ export default function Login() {
     };
 
     try {
-      await login(payload.email, payload.password);
-      const verified = !!auth.currentUser?.emailVerified;
+  const cred = await login(payload.email, payload.password);
+  const loggedInUser = (cred as unknown as { user?: User })?.user ?? auth.currentUser;
+      const verified = !!loggedInUser?.emailVerified;
       if (!verified) {
         navigate("/verify-email", { replace: true });
         return;
       }
-      const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
-      navigate(target, { replace: true });
+      const user = loggedInUser ?? auth.currentUser;
+      if (!user) {
+        console.error("No authenticated user found after login.");
+        return;
+      }
+      const userDoc = await getDoc(doc(db, "students", user.uid));
+      if (userDoc.exists()) {
+        const userData = userDoc.data();
+        console.log("userData", userData);
+        useAuthStore.setState({ role: userData.role || "student" });
+        const target =
+          role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+        navigate(target, { replace: true });
+      } else {
+        await setDoc(doc(db, "students", user.uid), {
+          displayName: user.displayName,
+          role: "student",
+          email: user.email,
+        });
+        useAuthStore.setState({ role: "student" });
+        navigate("/student-dashboard", { replace: true });
+      }
     } catch (err) {
-      // surfaced via authError
       console.error("Login error", err);
     }
     return;
@@ -125,14 +149,27 @@ export default function Login() {
                 <Label htmlFor="password" className="text-sm text-white/90">
                   Password
                 </Label>
-                <Input
-                  id="password"
-                  placeholder="••••••••"
-                  type="password"
-                  {...register("password")}
-                  aria-invalid={errors.password ? "true" : "false"}
-                  className="mt-1 text-white"
-                />
+                <div className="relative mt-1">
+                  <Input
+                    id="password"
+                    placeholder="••••••••"
+                    type={showPassword ? "text" : "password"}
+                    {...register("password")}
+                    aria-invalid={errors.password ? "true" : "false"}
+                    className="text-white pr-10"
+                  />
+                  <button
+                    type="button"
+                    aria-label={
+                      showPassword ? "Hide password" : "Show password"
+                    }
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
                 {errors.password && (
                   <p className="text-sm text-rose-400 mt-1">
                     {errors.password.message}

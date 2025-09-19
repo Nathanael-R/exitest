@@ -2,9 +2,10 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { auth } from "@/lib/firebase";
+import { auth, db } from "@/lib/firebase";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Key } from "lucide-react";
+import { Eye, EyeOff, Key } from "lucide-react";
+import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
@@ -12,8 +13,10 @@ import { z } from "zod";
 import { useSignup } from "@/hooks/useSignup";
 import { useAuth } from "@/lib/useAuth";
 import { useAuthStore } from "@/lib/authStore";
+import { doc, setDoc } from "firebase/firestore";
 
-const signupSchema = z.object({
+const signupSchema = z
+  .object({
   displayName: z.preprocess((v) => {
     if (typeof v !== "string") return v;
     return removeControlChars(v).trim();
@@ -27,7 +30,15 @@ const signupSchema = z.object({
     if (typeof v !== "string") return v;
     return removeControlChars(v).trim();
   }, z.string().min(6, { message: "Password must be at least 6 characters" })),
-});
+    confirmPassword: z.preprocess((v) => {
+      if (typeof v !== "string") return v;
+      return removeControlChars(v).trim();
+    }, z.string().min(6, { message: "Confirm your password" })),
+  })
+  .refine((data) => data.password === data.confirmPassword, {
+    path: ["confirmPassword"],
+    message: "Passwords do not match",
+  });
 
 type SignupForm = z.infer<typeof signupSchema>;
 
@@ -43,13 +54,15 @@ function removeControlChars(s: string) {
 export default function Signup() {
   const { user, initializing } = useAuth();
   const role = useAuthStore((s) => s.role);
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirm, setShowConfirm] = useState(false);
   const {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
   } = useForm<SignupForm>({
     resolver: zodResolver(signupSchema) as unknown as Resolver<SignupForm>,
-    defaultValues: { displayName: "", email: "", password: "" },
+    defaultValues: { displayName: "", email: "", password: "", confirmPassword: "" },
   });
 
   const navigate = useNavigate();
@@ -64,10 +77,14 @@ export default function Signup() {
     };
 
     try {
-  await signup(payload.email, payload.password, payload.displayName);
-  navigate("/verify-email", { replace: true });
+      await signup(payload.email, payload.password, payload.displayName);
+      await setDoc(doc(db, "students", auth.currentUser!.uid), {
+        displayName: payload.displayName,
+        role: "student",
+        email: payload.email,
+      });
+      navigate("/verify-email", { replace: true });
     } catch (err) {
-      // surfaced via authError
       console.error("Signup error", err);
     }
     return;
@@ -143,17 +160,58 @@ export default function Signup() {
                 <Label htmlFor="password" className="text-sm text-white/90">
                   Password
                 </Label>
-                <Input
-                  id="password"
-                  placeholder="••••••••"
-                  type="password"
-                  {...register("password")}
-                  aria-invalid={errors.password ? "true" : "false"}
-                  className="mt-1 text-white"
-                />
+                <div className="relative mt-1">
+                  <Input
+                    id="password"
+                    placeholder="••••••••"
+                    type={showPassword ? "text" : "password"}
+                    {...register("password")}
+                    aria-invalid={errors.password ? "true" : "false"}
+                    className="text-white pr-10"
+                  />
+                  <button
+                    type="button"
+                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-pressed={showPassword}
+                    onClick={() => setShowPassword((v) => !v)}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
+                  >
+                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
                 {errors.password && (
                   <p className="text-sm text-rose-400 mt-1">
                     {errors.password.message}
+                  </p>
+                )}
+              </div>
+
+              <div>
+                <Label htmlFor="confirmPassword" className="text-sm text-white/90">
+                  Confirm password
+                </Label>
+                <div className="relative mt-1">
+                  <Input
+                    id="confirmPassword"
+                    placeholder="••••••••"
+                    type={showConfirm ? "text" : "password"}
+                    {...register("confirmPassword")}
+                    aria-invalid={errors.confirmPassword ? "true" : "false"}
+                    className="text-white pr-10"
+                  />
+                  <button
+                    type="button"
+                    aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
+                    aria-pressed={showConfirm}
+                    onClick={() => setShowConfirm((v) => !v)}
+                    className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
+                  >
+                    {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                  </button>
+                </div>
+                {errors.confirmPassword && (
+                  <p className="text-sm text-rose-400 mt-1">
+                    {errors.confirmPassword.message}
                   </p>
                 )}
               </div>
@@ -164,7 +222,9 @@ export default function Signup() {
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
                   disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting || authLoading ? "Creating account..." : "Sign up"}
+                  {isSubmitting || authLoading
+                    ? "Creating account..."
+                    : "Sign up"}
                 </Button>
               </div>
               <p className="text-sm text-white/80 text-center">
