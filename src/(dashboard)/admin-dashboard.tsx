@@ -45,7 +45,7 @@ export default function AdminDashboard() {
     if (startingCall) return;
     try {
       setStartingCall(true);
-      const agent = portalsAgents["sales"];
+      const agent = portalsAgents["adri"];
       const displayName = getDisplayName();
       const context = `You are on voice call with: ${displayName}, never produce lists, bullet points, or special characters like ** or * - just read fluently, keep your responses very short not verbose`;
 
@@ -58,7 +58,7 @@ export default function AdminDashboard() {
 
       setConversation({ ...convo, selected_agent: agent });
       navigate(
-        `/call?portalType=sales&conversation_id=${convo.conversation_id}`
+        `/call?portalType=adri&conversation_id=${convo.conversation_id}`
       );
     } catch (e) {
       console.error("Failed to start Sales avatar call:", e);
