@@ -48,7 +48,7 @@ const TavusConversationWithTranscription = () => {
         sendAppMessage({
           message_type: "conversation",
           event_type: "conversation.respond",
-          conversation_id: conversation?.conversation_id,
+          conversation_id: conversation?.conversation_id ?? "",
           properties: {
             text: IGNORE_DELIMITER + newContext,
           },

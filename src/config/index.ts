@@ -18,7 +18,7 @@ export const portalsAgents: Record<string, IAgent> = {
   adri: {
     persona_id: "pf1a8d983400",
     custom_greeting: "Hola, ¿en qué puedo ayudarte?",
-    conversational_context: null,
+    conversational_context: undefined,
     memory_stores: ['adri'],
     // https://docs.tavus.io/api-reference/conversations/create-conversation#body-properties-language
     properties: {
