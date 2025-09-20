@@ -1,16 +1,15 @@
 import { createConversation } from "@/api";
 import adriPortal from "@/assets/adri-portal.jpg";
 import coachingPortal from "@/assets/coaching-portal.jpg";
-import heroPortal from "@/assets/hero-portal.jpg";
 import medicalPortal from "@/assets/medical-portal.jpg";
 import salesPortal from "@/assets/sales-portal.jpg";
 import { PersonaCard } from "@/components/PersonaCard";
 import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
+    Dialog,
+    DialogContent,
+    DialogDescription,
+    DialogHeader,
+    DialogTitle,
 } from "@/components/ui/dialog";
 import { portalsAgents } from "@/config";
 import { useConversation } from "@/context/ConversationContext";
@@ -27,13 +26,6 @@ import { auth, db } from "../lib/firebase";
 const ExtendedAvatarPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
-  const { elementRef: titleRef } = useBaffle<HTMLHeadingElement>({
-    characters: "█▓▒░/<>█▓▒░",
-    speed: 100,
-    duration: 2000,
-    delay: 500,
-  });
-
   const {
     conversation,
     setConversation,
@@ -70,7 +62,6 @@ const ExtendedAvatarPage = () => {
         return;
       }
 
-      // Show loading dialog
       setIsCreatingConversation(true);
 
       const { doc, getDoc, setDoc, increment } = await import(
@@ -174,39 +165,6 @@ const ExtendedAvatarPage = () => {
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section */}
-      <section className="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
-        {/* Background */}
-        <div className="absolute inset-0">
-          <img
-            src={heroPortal}
-            alt="Exideus Academy Portal"
-            className="w-full h-full object-cover"
-          />
-          <div className="absolute inset-0 bg-background/60" />
-        </div>
-
-        {/* Content */}
-        <div className="relative z-10 text-center px-4 sm:px-6 max-w-4xl mx-auto">
-          <h1
-            ref={titleRef}
-            className="text-4xl sm:text-5xl md:text-7xl font-heading font-bold hero-text mb-6"
-          >
-            {"Welcome to Exideus Academy"}
-          </h1>
-          <p className="text-lg sm:text-xl md:text-2xl text-accent mb-8 font-medium">
-            {"Unlock your potential with expert portals"}
-          </p>
-          <div className="gold-accent text-4xl mb-12">◆</div>
-          <p className="text-base sm:text-lg text-muted-foreground max-w-3xl mx-auto leading-relaxed mb-12">
-            {
-              "Explore our portals to connect with experts and accelerate your growth."
-            }
-          </p>
-        </div>
-      </section>
-
-      {/* Personas Section */}
       <section className="py-12 sm:py-24 bg-gradient-to-b from-background to-muted/20">
         <div className="container mx-auto px-4 sm:px-6">
           <div className="text-center mb-12 sm:mb-16">
@@ -235,7 +193,6 @@ const ExtendedAvatarPage = () => {
         </div>
       </section>
 
-      {/* Loading Dialog */}
       <Dialog open={isCreatingConversation}>
         <DialogContent className="sm:max-w-[425px]">
           <DialogHeader>
