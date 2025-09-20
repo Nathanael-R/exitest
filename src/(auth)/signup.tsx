@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { auth, db } from "@/lib/firebase";
+import { getTenantFromHostname } from "@/lib/tenant";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Key } from "lucide-react";
 import { useState } from "react";
@@ -78,11 +79,15 @@ export default function Signup() {
 
     try {
       await signup(payload.email, payload.password, payload.displayName);
-      await setDoc(doc(db, "students", auth.currentUser!.uid), {
+      const tenant = getTenantFromHostname(window.location.hostname);
+      const studentData: Record<string, unknown> = {
         displayName: payload.displayName,
         role: "student",
         email: payload.email,
-      });
+      };
+      if (tenant) studentData.avatar = tenant;
+      await setDoc(doc(db, "students", auth.currentUser!.uid), studentData);
+      useAuthStore.setState({ role: "student" });
       navigate("/verify-email", { replace: true });
     } catch (err) {
       console.error("Signup error", err);
