@@ -13,10 +13,10 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import StatusBadge from "@/components/ui/StatusBadge";
+import MobileSessionsList from "@/components/conversation/MobileSessionsList";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
-import { Calendar, ChevronDown, ChevronRight, Filter, X } from "lucide-react";
+import { Calendar, ChevronDown, Filter, X } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import type { RangeKeyDict } from "react-date-range";
 import { DateRangePicker } from "react-date-range";
@@ -584,84 +584,14 @@ export default function SaleObjection() {
           </div>
         )}
 
-        <div className="flex-1 overflow-y-auto pb-4 px-2 space-y-3">
-          {currentSessions.map((session) => (
-            <Card
-              key={session.id}
-              className="mb-3 mx-3 backdrop-blur-md bg-white/5 border-white/20 text-white"
-            >
-              <CardContent className="p-4">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <p className="font-medium text-sm">
-                      {session.displayName || session.id}
-                    </p>
-                    <p className="text-gray-300 text-sm mt-1">
-                      {session.summary}
-                    </p>
-                    <div className="flex items-center mt-2 space-x-2">
-                      <span className="text-xs text-gray-400">
-                        {session.duration}
-                      </span>
-                      <span className="text-xs text-gray-400">•</span>
-                      <span className="text-xs text-gray-400">
-                        {session.date}
-                      </span>
-                    </div>
-                  </div>
-                  <Button
-                    variant="ghost"
-                    size="icon"
-                    className="h-8 w-8 text-gray-400 hover:text-white hover:bg-gray-700"
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      handleRowClick(session.id);
-                    }}
-                  >
-                    <ChevronRight className="w-4 h-4" />
-                  </Button>
-                </div>
-                <div className="mt-2">
-                  <StatusBadge status={session.status} />
-                </div>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-        {/* Mobile Pagination */}
-        <div className="mt-4 px-2">
-          <div className="flex items-center justify-between p-4 rounded-lg">
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-              disabled={currentPage === 1}
-              className="bg-white text-black border-white hover:bg-gray-200 disabled:opacity-50 shadow-[0_0_2px_black]"
-            >
-              Previous
-            </Button>
-            <span className="text-sm text-gray-300">
-              Page {currentPage} of{" "}
-              {Math.ceil(filteredSessions.length / itemsPerPage) || 1}
-            </span>
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() =>
-                setCurrentPage((p) =>
-                  Math.min(
-                    Math.ceil(filteredSessions.length / itemsPerPage) || 1,
-                    p + 1
-                  )
-                )
-              }
-              disabled={currentPage * itemsPerPage >= filteredSessions.length}
-              className="bg-white text-black border-white hover:bg-gray-200 disabled:opacity-50 shadow-[0_0_2px_black]"
-            >
-              Next
-            </Button>
-          </div>
-        </div>
+        <MobileSessionsList
+          items={currentSessions}
+          totalItems={filteredSessions.length}
+          page={currentPage}
+          pageSize={itemsPerPage}
+          onPageChange={setCurrentPage}
+          onOpen={handleRowClick}
+        />
       </div>
     );
   };

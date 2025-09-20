@@ -41,11 +41,7 @@ export const appRoutes: RouteObject[] = [
     children: [
       {
         index: true,
-        element: (
-          <ProtectedRoute>
-            <AdminDashboard />
-          </ProtectedRoute>
-        ),
+        element: <LandingPage />,
       },
       {
         path: "admin-dashboard/workflows",

@@ -13,7 +13,6 @@ import {
 } from "@/components/ui/dialog";
 import { portalsAgents } from "@/config";
 import { useConversation } from "@/context/ConversationContext";
-import { useBaffle } from "@/hooks/useBaffle";
 import { useAuth } from "@/lib/useAuth";
 import { createRipple, playPortalSound } from "@/utils/portalEffects";
 import { onAuthStateChanged } from "firebase/auth";

@@ -1,5 +1,6 @@
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
+import { createConversation } from "@/api";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import StudentProgressEngagement from "@/components/student-dashboard/student-progress";
 import { Button } from "@/components/ui/button";
@@ -9,6 +10,10 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { portalsAgents } from "@/config";
+import { useConversation } from "@/context/ConversationContext";
+import { useAuthStore } from "@/lib/authStore";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 const focusData = [
@@ -36,6 +41,34 @@ const chartConfig = {
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
+  const getDisplayName = useAuthStore((s) => s.getDisplayName);
+  const { setConversation, language, greenscreenEnabled } = useConversation();
+  const [startingCall, setStartingCall] = useState(false);
+  const startSalesAvatarCall = async () => {
+    if (startingCall) return;
+    try {
+      setStartingCall(true);
+      const agent = portalsAgents["sales"];
+      const displayName = getDisplayName();
+      const context = `You are on voice call with: ${displayName}, never produce lists, bullet points, or special characters like ** or * - just read fluently, keep your responses very short not verbose`;
+
+      const convo = await createConversation({
+        context,
+        agent,
+        language,
+        greenscreenEnabled,
+      });
+
+      setConversation({ ...convo, selected_agent: agent });
+      navigate(
+        `/call?portalType=sales&conversation_id=${convo.conversation_id}`
+      );
+    } catch (e) {
+      console.error("Failed to start Sales avatar call:", e);
+    } finally {
+      setStartingCall(false);
+    }
+  };
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -47,8 +80,10 @@ export default function StudentDashboard() {
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
+              onClick={startSalesAvatarCall}
+              disabled={startingCall}
             >
-              View Sessions
+              {startingCall ? "Starting…" : "Test Avatar"}
             </Button>
             <Button
               className="bg-white text-black hover:bg-white/90 rounded-full font-semibold"

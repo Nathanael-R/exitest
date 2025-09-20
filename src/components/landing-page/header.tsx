@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   return (
@@ -7,14 +8,11 @@ const Header = () => {
         <span className="font-semibold text-xl">ADRI AI</span>
       </div>
       <div className="flex items-center space-x-4">
-        <Button
-          variant="ghost"
-          className="text-white"
-        >
-          Login
+        <Button asChild variant="ghost" className="text-white">
+          <Link to="/login">Login</Link>
         </Button>
-        <Button className="bg-blue-900/40 border border-blue-400/30 text-white hover:bg-blue-500/90 hover:scale-105 transition-transform">
-          Sign Up
+        <Button asChild className="bg-blue-900/40 border border-blue-400/30 text-white hover:bg-blue-500/90 hover:scale-105 transition-transform">
+          <Link to="/signup">Sign Up</Link>
         </Button>
       </div>
     </header>
