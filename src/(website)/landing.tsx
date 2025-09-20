@@ -8,7 +8,7 @@ import Newsletter from "@/components/landing-page/news-letter";
 
 export default function LandingPage() {
   return (
-    <main className="bg-[#030013] w-full min-h-screen p-10">
+    <main className="bg-[#030013] w-full min-h-screen md:p-10">
       <Header />
       <Hero />
       <Features />

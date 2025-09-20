@@ -13,7 +13,7 @@ const Newsletter = () => {
 
   return (
     <section className="py-6 md:py-24">
-      <div className="flex justify-between">
+      <div className="flex flex-col md:flex-row md:justify-between">
         <div className="">
           <h3 className="text-2xl font-bold mb-4">Join our newsletter</h3>
           <p className="text-muted-foreground mb-8">
