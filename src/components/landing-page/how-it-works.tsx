@@ -23,7 +23,7 @@ const HowItWorks = () => {
   ];
 
   return (
-    <section id="how-it-works" className="py-24 px-6">
+    <section id="how-it-works" className="py-10 md:py-24 md:px-6">
       <div className="container mx-auto">
         <div className="text-center mb-16 space-y-5">
           <div className="border w-fit mx-auto rounded-full px-4 py-1 text-white/90 border-white/30">
@@ -34,7 +34,7 @@ const HowItWorks = () => {
 
         <div className="max-w-4xl mx-auto">
           <Card className="bg-muted/5 border-border/10">
-            <CardContent className="px-8">
+            <CardContent className="md:px-8">
               <h3 className="text-xl font-semibold text-gray-500 mb-5">
                 3 Key Steps
               </h3>

@@ -103,7 +103,7 @@ export default function Signup() {
         <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
           EXIDEUS
         </p>
-        <Card className="w-lg bg-transparent border-white/10 backdrop-blur-md">
+        <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
             <div className="border p-2 rounded-full">
               <Key className="text-white" />
