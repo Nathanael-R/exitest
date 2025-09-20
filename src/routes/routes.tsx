@@ -32,6 +32,7 @@ import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emot
 import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
 import ExtendedAvatarTest from "@/(dashboard)/extended-avatar";
 import LandingPage from "@/(website)/landing";
+import CallScreen from "@/components/extended-avatar";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -207,6 +208,10 @@ export const appRoutes: RouteObject[] = [
       {
         path: "/login",
         element: <Login />,
+      },
+      {
+        path: "/call",
+        element: <CallScreen />
       },
       {
         path: "/signup",

@@ -1,3 +1,4 @@
+import ExtendedAvatarPage from "@/components/extended-avatar-page";
 import {
   Breadcrumb,
   BreadcrumbItem,
@@ -8,50 +9,10 @@ import {
 } from "@/components/ui/breadcrumb";
 import { Button } from "@/components/ui/button";
 import { Home } from "lucide-react";
-import { useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
-type PermState = "pending" | "granted" | "denied";
 
 export default function ExtendedAvatarTest() {
-  const videoRef = useRef<HTMLVideoElement | null>(null);
-  const streamRef = useRef<MediaStream | null>(null);
-  const [perm, setPerm] = useState<PermState>("pending");
-  const [micOn, setMicOn] = useState(true);
-  const [camOn, setCamOn] = useState(true);
-
-  // useEffect(() => {
-  //   let cancelled = false;
-  //   (async () => {
-  //     try {
-  //       const stream = await navigator.mediaDevices.getUserMedia({
-  //         video: true,
-  //         audio: true,
-  //       });
-  //       if (cancelled) {
-  //         stream.getTracks().forEach((t) => t.stop());
-  //         return;
-  //       }
-  //       streamRef.current = stream;
-  //       setPerm("granted");
-  //       if (videoRef.current) {
-  //         videoRef.current.srcObject = stream;
-  //         videoRef.current.muted = true; // avoid echo locally
-  //         await videoRef.current.play().catch(() => {});
-  //       }
-  //     } catch {
-  //       setPerm("denied");
-  //     }
-  //   })();
-
-  //   return () => {
-  //     cancelled = true;
-  //     if (streamRef.current) {
-  //       streamRef.current.getTracks().forEach((t) => t.stop());
-  //       streamRef.current = null;
-  //     }
-  //   };
-  // }, []);
 
   const navigate = useNavigate();
   return (
@@ -91,7 +52,7 @@ export default function ExtendedAvatarTest() {
             </BreadcrumbItem>
           </BreadcrumbList>
         </Breadcrumb>
-        {/* <ExtendedAvatarPage /> */}
+        <ExtendedAvatarPage />
       </div>
     </div>
   );
