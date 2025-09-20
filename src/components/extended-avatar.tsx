@@ -1,7 +1,7 @@
 import { endConversation, getConversation } from "@/api";
 import {
-    cacheMeetingEndMetadata,
-    sendMeetingEndMetadata,
+  cacheMeetingEndMetadata,
+  sendMeetingEndMetadata,
 } from "@/api/sendMeetingEndMetadata";
 import { Conversation as TavusConversation } from "@/components/cvi/components/conversation";
 import { HairCheck } from "@/components/cvi/components/hair-check";
@@ -9,23 +9,23 @@ import TavusConversationWithTranscription from "@/components/Transcription";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
-    Dialog,
-    DialogContent,
-    DialogHeader,
-    DialogTitle,
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
 } from "@/components/ui/dialog";
 import { WORKFLOW_END_CONVERSATION_ENDPOINT } from "@/config";
 import { useConversation } from "@/context/ConversationContext";
 import { useIsMobile } from "@/hooks/use-mobile";
+import { useAuth } from "@/lib/useAuth";
 import { Copy } from "lucide-react";
 import { useEffect, useState } from "react";
-import { useLocation } from "react-router-dom";
+
 import { toast } from "sonner";
 
 const CallScreen = () => {
-  const location = useLocation();
-  const { portalType } = location.state || {};
-  const [loading, setLoading] = useState(false);
+  // const location = useLocation();
+  const [loading, setLoading] = useState(false); // Loading state for join button
   const [layout, setLayout] = useState<"spotlight" | "side-by-side" | "grid">(
     "grid"
   );
@@ -34,16 +34,14 @@ const CallScreen = () => {
   const [showFailureModal, setShowFailureModal] = useState(false);
   const isMobile = useIsMobile();
 
-  const {
-    conversation,
-    isInvited,
-    setIsInvited,
-    setConversation,
-    language,
-    greenscreenEnabled,
-    user,
-  } = useConversation();
+  const { conversation, isInvited, setIsInvited, setConversation, language } =
+    useConversation();
 
+  const { user } = useAuth();
+  const name = (
+    user?.displayName?.trim() ||
+    (user?.email ? user.email.split("@")[0] : "User")
+  );
   const [screen, setScreen] = useState<"hairCheck" | "call">("hairCheck");
 
   // Check for conversation ID and portal type in URL on component mount
@@ -67,46 +65,15 @@ const CallScreen = () => {
     } else {
       setIsInvited(false);
     }
-  }, [user, setIsInvited]);
+  }, [user, setIsInvited, setConversation]);
 
   // Portal-specific information
-  const portalInfo = {
-    medical: {
-      title: "Medical Intelligence Portal",
-      color: "from-blue-500/20 to-blue-700/20",
-      accent: "blue",
-      description: "Access advanced medical insights and diagnostic support",
-    },
-    sales: {
-      title: "Sales Intelligence Portal",
-      color: "from-green-500/20 to-green-700/20",
-      accent: "green",
-      description: "Unlock sales strategies and customer insights",
-    },
-    coaching: {
-      title: "Executive Coaching Portal",
-      color: "from-purple-500/20 to-purple-700/20",
-      accent: "purple",
-      description: "Develop leadership skills and business acumen",
-    },
-    adri: {
-      title: "ADRI Portal",
-      color: "from-amber-500/20 to-amber-700/20",
-      accent: "amber",
-      description: "Advanced Data Research and Intelligence",
-    },
-  };
-
-  const currentPortal = portalType ? portalInfo[portalType] : null;
-
-  useEffect(() => {
-    if (currentPortal) {
-      console.log({ currentPortal });
-    }
-  }, [currentPortal]);
+  // Removed portalInfo UI mapping for now
 
   const handleJoin = () => {
+    setLoading(true);
     setScreen("call");
+    setTimeout(() => setLoading(false), 300);
   };
 
   // Handle page reload/close events
@@ -144,7 +111,7 @@ const CallScreen = () => {
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [conversation, isInvited, user]);
+  }, [conversation, isInvited, user, language]);
 
   const handleEndCall = async () => {
     // Check if beforeunload was already triggered
@@ -223,7 +190,7 @@ const CallScreen = () => {
 
   // Timer effect - update every second when in call screen
   useEffect(() => {
-    let interval: number | any = null;
+    let interval: ReturnType<typeof setInterval> | undefined;
 
     if (screen === "call" && conversation) {
       // Set the meeting start time if not already set
@@ -244,20 +211,50 @@ const CallScreen = () => {
     }
 
     return () => {
-      if (interval) {
-        clearInterval(interval);
-      }
+      if (interval !== undefined)
+        clearInterval(interval as ReturnType<typeof setInterval>);
     };
   }, [screen, conversation, meetingStartTime]);
 
   return (
     <>
       {screen === "hairCheck" && (
-        <HairCheck
-          isJoinBtnLoading={loading}
-          onJoin={handleJoin}
-          onCancel={handleEndCall}
-        />
+        <div className="w-full min-h-[80vh] md:min-h-[86vh] p-4 md:p-6">
+          <div className="h-full w-full rounded-3xl bg-gradient-to-br from-slate-900/40 to-slate-800/30 backdrop-blur-sm p-3 md:p-4">
+            <div className="grid gap-4 md:gap-6 md:grid-cols-[2fr_1fr] items-stretch">
+              <div className="relative rounded-2xl bg-black/70 p-2 md:p-3">
+                <div className="absolute left-1/2 -translate-x-1/2 top-3 text-white text-sm md:text-base font-semibold z-20 capitalize">
+                  Joining as {user?.displayName || name}
+                </div>
+                <HairCheck
+                  isJoinBtnLoading={loading}
+                  onJoin={handleJoin}
+                  onCancel={handleEndCall}
+                  hideSidebar
+                />
+              </div>
+              <div className="rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8 flex flex-col justify-center items-center text-center text-white">
+                <div className="space-y-2 md:space-y-3">
+                  <div className="text-2xl md:text-3xl font-extrabold tracking-widest font-zendot uppercase">
+                    WELCOME {String(user?.displayName || name)}
+                  </div>
+                  <div className="text-xs md:text-sm opacity-70 tracking-widest font-orbitron">
+                    ADRI'S EXTENDED AVATAR AWAITS
+                  </div>
+                </div>
+                <div className="mt-6 md:mt-8 text-sm md:text-base opacity-90">
+                  Ready to Join ?
+                </div>
+                <Button
+                  onClick={handleJoin}
+                  className="mt-4 md:mt-6 rounded-full bg-white text-black hover:bg-white/90 px-8 md:px-10 py-6 md:py-6 h-auto text-base md:text-lg font-semibold"
+                >
+                  Join Now
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
       )}
 
       {screen === "call" && conversation && (
@@ -280,7 +277,7 @@ const CallScreen = () => {
                     <option className="text-black" value="spotlight">
                       Spotlight
                     </option>
-                    {/* side-by-side is not available on mobile */}
+
                     {!isMobile && (
                       <option className="text-black" value="side-by-side">
                         Side by side
