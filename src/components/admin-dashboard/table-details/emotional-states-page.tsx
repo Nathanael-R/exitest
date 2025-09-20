@@ -19,7 +19,7 @@ export default function EmotionalStatesPage() {
         <div className="flex items-center justify-between px-2">
           <p className="font-semibold tracking-wider font-zendot text-center text-xl">EXIDEUS</p>
           <div className="flex gap-3">
-            <Button className="border border-white rounded-full" onClick={() => navigate("/admin-dashboard")}>
+            <Button className="border border-white rounded-full" onClick={() => navigate("/extended-avatar")}>
               Test Avatar
             </Button>
             <Button className="border border-white rounded-full" onClick={() => navigate("/admin-dashboard/workflows")}>

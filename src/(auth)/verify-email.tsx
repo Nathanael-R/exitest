@@ -12,6 +12,7 @@ import {
 import { CheckCircle2, Mail, RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
+import { useAuthStore } from "@/lib/authStore";
 
 export default function VerifyEmail() {
   const { user } = useAuth();
@@ -35,10 +36,11 @@ export default function VerifyEmail() {
           setStatus("applied");
           setMessage("Email verified. Redirecting…");
           if (auth.currentUser) await reload(auth.currentUser);
-          setTimeout(
-            () => navigate("/admin-dashboard", { replace: true }),
-            800
-          );
+          setTimeout(() => {
+            const currentRole = useAuthStore.getState().role;
+            const target = currentRole === "admin" ? "/admin-dashboard" : "/student-dashboard";
+            navigate(target, { replace: true });
+          }, 800);
         }
       } catch (e) {
         if (!cancelled) {
@@ -169,7 +171,11 @@ export default function VerifyEmail() {
                 </p>
                 <Button
                   className="rounded-xl bg-white text-black hover:bg-white/90"
-                  onClick={() => navigate("/admin-dashboard")}
+                  onClick={() => {
+                    const currentRole = useAuthStore.getState().role;
+                    const target = currentRole === "admin" ? "/admin-dashboard" : "/student-dashboard";
+                    navigate(target);
+                  }}
                 >
                   Go to dashboard
                 </Button>

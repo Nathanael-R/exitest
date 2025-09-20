@@ -1,5 +1,6 @@
 import { fetchActiveStudents, fetchTotalSessions, fetchTotalStudents } from "@/data/fetchers/admin-dashboard/admin";
 import { useQuery } from "@tanstack/react-query";
+import { useAuth } from "@/lib/useAuth";
 
 const fiveMinutes = 5 * 60 * 1000;
 export interface TotalStudentsPoint {
@@ -15,26 +16,32 @@ export interface ActiveStudentsPoint {
   totalConversationCount: number;
 }
 export function useTotalStudents() {
+  const { user } = useAuth();
+  const adminId = user?.uid || "";
   return useQuery<TotalStudentsPoint[] | null>({
-    queryKey: ["total-students"],
-    enabled: true,
+    queryKey: ["total-students", adminId],
+    enabled: !!adminId,
     staleTime: fiveMinutes,
-    queryFn: fetchTotalStudents,
+    queryFn: () => fetchTotalStudents(adminId),
   });
 }
 export function useTotalSessions() {
+  const { user } = useAuth();
+  const adminId = user?.uid || "";
   return useQuery<TotalSessionsPoint[] | null>({
-    queryKey: ["total-sessions"],
-    enabled: true,
+    queryKey: ["total-sessions", adminId],
+    enabled: !!adminId,
     staleTime: fiveMinutes,
-    queryFn: fetchTotalSessions,
+    queryFn: () => fetchTotalSessions(adminId),
   });
 }
 export function useActiveStudents() {
+  const { user } = useAuth();
+  const adminId = user?.uid || "";
   return useQuery<ActiveStudentsPoint[] | null>({
-    queryKey: ["active-students"],
-    enabled: true,
+    queryKey: ["active-students", adminId],
+    enabled: !!adminId,
     staleTime: fiveMinutes,
-    queryFn: fetchActiveStudents,
+    queryFn: () => fetchActiveStudents(adminId),
   });
 }

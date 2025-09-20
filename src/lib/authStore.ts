@@ -9,15 +9,30 @@ type AuthState = {
   setUser: (u: User | null) => void;
   setInitializing: (v: boolean) => void;
   signOut: () => Promise<void>;
+  getDisplayName: () => string;
+  role: "admin" | "student" | null;
+  setRole: (r: "admin" | "student" | null) => void;
 };
 
 export const useAuthStore = create<AuthState>((set) => ({
   user: null,
   initializing: true,
+  role: null,
   setUser: (u) => set({ user: u }),
   setInitializing: (v) => set({ initializing: v }),
+  setRole: (r) => set({ role: r }),
   signOut: async () => {
     await firebaseSignOut(getAuth(app));
-    set({ user: null });
+    set({ user: null, role: null });
+  },
+  getDisplayName: () => {
+    const auth = getAuth(app);
+    const u = auth.currentUser;
+    if (!u) return "User";
+    const dn = u.displayName?.trim();
+    if (dn) return dn;
+    const email = u.email || "";
+    const local = email.split("@")[0];
+    return local || "User";
   },
 }));

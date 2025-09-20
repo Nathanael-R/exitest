@@ -8,6 +8,10 @@ import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import { Button } from "@/components/ui/button";
 import { useAuthStore } from "@/lib/authStore";
 import { flags } from "@/lib/flags";
+import { useConversation } from "@/context/ConversationContext";
+import { createConversation } from "@/api";
+import { portalsAgents } from "@/config";
+import { useState } from "react";
 
 import { Navigate, useNavigate } from "react-router-dom";
 
@@ -17,6 +21,9 @@ export default function AdminDashboard() {
   const navigate = useNavigate();
   const user = useAuthStore((s) => s.user);
   const signOut = useAuthStore((s) => s.signOut);
+  const getDisplayName = useAuthStore((s) => s.getDisplayName);
+  const { setConversation, language, greenscreenEnabled } = useConversation();
+  const [startingCall, setStartingCall] = useState(false);
   //const signOut = useAuthStore((s) => s.signOut);
   {
     /* <WelcomeScreen /> 
@@ -34,7 +41,31 @@ export default function AdminDashboard() {
   }
   if (!user) return <Navigate to="/login" replace />;
 
-  const goToAvatar = () => window.open("https://awaken.exideus.de", "_blank");
+  const startSalesAvatarCall = async () => {
+    if (startingCall) return;
+    try {
+      setStartingCall(true);
+      const agent = portalsAgents["adri"];
+      const displayName = getDisplayName();
+      const context = `You are on voice call with: ${displayName}, never produce lists, bullet points, or special characters like ** or * - just read fluently, keep your responses very short not verbose`;
+
+      const convo = await createConversation({
+        context,
+        agent,
+        language,
+        greenscreenEnabled,
+      });
+
+      setConversation({ ...convo, selected_agent: agent });
+      navigate(
+        `/call?portalType=adri&conversation_id=${convo.conversation_id}`
+      );
+    } catch (e) {
+      console.error("Failed to start Sales avatar call:", e);
+    } finally {
+      setStartingCall(false);
+    }
+  };
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -64,9 +95,10 @@ export default function AdminDashboard() {
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
-              onClick={() => goToAvatar()}
+              onClick={startSalesAvatarCall}
+              disabled={startingCall}
             >
-              Test Avatar
+              {startingCall ? "Starting…" : "Test Avatar"}
             </Button>
             <Button
               variant="outline"

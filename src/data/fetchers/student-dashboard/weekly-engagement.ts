@@ -1,0 +1,15 @@
+export const fetchStudentWeekEngagement = async (user_id: string, adminId: string) => {
+  const response = await fetch(
+    `https://n8n-nzgas-u27047.vm.elestio.app/webhook/11bf53e3-b418-4802-919f-1818f929aebf`,
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id, adminId }),
+    }
+  );
+  const data = await response.json();
+  if (!response.ok) {
+    throw new Error("Failed to fetch emotional trend data");
+  }
+  return data;
+};

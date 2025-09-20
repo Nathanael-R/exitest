@@ -19,25 +19,23 @@ import { ChevronDown } from "lucide-react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
+import { useEmotionalTrend } from "@/data/hooks/admin-dashboard/useEmotionalTrend";
+import dayjs from "dayjs";
+import { Skeleton } from "@/components/ui/skeleton";
 function EmotionalTrend() {
-  const focusData = [
-    { month: "Jan", focus: 40 },
-    { month: "Feb", focus: 58 },
-    { month: "Mar", focus: 66 },
-    { month: "Apr", focus: 55 },
-    { month: "May", focus: 63 },
-    { month: "Jun", focus: 82 },
-    { month: "Jul", focus: 40 },
-    { month: "Aug", focus: 20 },
-    { month: "Sep", focus: 10 },
-    { month: "Oct", focus: 70 },
-    { month: "Nov", focus: 32 },
-    { month: "Dec", focus: 24 },
-  ];
+  const { data, isLoading, isError } = useEmotionalTrend();
+
+  const chartData = (data ?? [])
+    .map((d) => ({
+      month: dayjs(`${d.month}-01`).format("MMM"),
+      focus: Math.round((d.averageConfidence ?? 0) * 100),
+      _ts: dayjs(`${d.month}-01`).valueOf(),
+    }))
+    .sort((a, b) => a._ts - b._ts);
 
   const chartConfig = {
     focus: {
-      label: "Focus",
+      label: "Confidence",
       color: "hsl(var(--chart-1))",
     },
     val: { label: "Value", color: "hsl(var(--chart-2))" },
@@ -52,7 +50,7 @@ function EmotionalTrend() {
           <Select defaultValue="">
             <SelectTrigger
               className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
-              aria-label="Select a value"
+              aria-label="Select a value" 
               disabled
             >
               <SelectValue placeholder="Confidence" className="text-white/90" />
@@ -197,7 +195,7 @@ function EmotionalTrend() {
                 className="bg-white/10 border-white/20 text-white px-3"
                 disabled
               >
-                1 yr
+                All time
                 <ChevronDown />
               </Button>
             </DropdownMenuTrigger>
@@ -221,8 +219,22 @@ function EmotionalTrend() {
         </div>
       </CardHeader>
       <CardContent className="p-0 pr-10">
+        {isLoading ? (
+          <div className="px-5">
+
+          <Skeleton className="h-56 w-full bg-white/10" />
+          </div>
+        ) : isError ? (
+          <div className="h-56 flex items-center justify-center text-gray-400 text-sm">
+            Failed to load emotional trend.
+          </div>
+        ) : chartData.length === 0 ? (
+          <div className="h-56 flex items-center justify-center text-gray-400 text-sm">
+            No trend data available.
+          </div>
+        ) : (
         <ChartContainer config={chartConfig} className="h-56 w-full">
-          <AreaChart data={focusData}>
+          <AreaChart data={chartData}>
             <defs>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
                 <feGaussianBlur stdDeviation="10" result="coloredBlur" />
@@ -243,7 +255,7 @@ function EmotionalTrend() {
               axisLine={false}
               tickMargin={5}
             />
-            <YAxis dataKey="focus" axisLine={false} tickMargin={10} />
+            <YAxis dataKey="focus" axisLine={false} tickMargin={10} domain={[0, 100]} />
             <ChartTooltip
               cursor={{ stroke: "hsl(var(--border))" }}
               content={<ChartTooltipContent />}
@@ -258,6 +270,7 @@ function EmotionalTrend() {
             />
           </AreaChart>
         </ChartContainer>
+        )}
       </CardContent>
     </Card>
   );

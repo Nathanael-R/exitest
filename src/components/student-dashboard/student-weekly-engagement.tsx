@@ -1,29 +1,58 @@
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts"
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart"
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
+import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import { useStudentWeeklyEngagement } from "@/data/hooks/student-dashboard/useWeeklyEngagement";
+import type { fetchStudentWeeklyEngagementResponse } from "@/types/data/student";
+import { useAuthStore } from "@/lib/authStore";
 
-const data = [
-  { day: "Sun", value: 45 },
-  { day: "Mon", value: 65 },
-  { day: "Tue", value: 55 },
-  { day: "Wed", value: 75 },
-  { day: "Thu", value: 60 },
-  { day: "Fri", value: 85 },
-  { day: "Sat", value: 70 },
-]
+const ADMIN_ID = "demo-admin";
 
 export function StudentWeeklyEngagement() {
+  const user = useAuthStore((s) => s.user);
+  const userId = user?.uid || "";
+  const query = useStudentWeeklyEngagement(ADMIN_ID, userId);
+
+  let data: { day: string; value: number }[] = [];
+  if (query.isSuccess && query.data) {
+    const payload = query.data as fetchStudentWeeklyEngagementResponse;
+    const list = Array.isArray(payload.weeklyEngagement)
+      ? payload.weeklyEngagement[0]
+      : [];
+    if (Array.isArray(list) && list.length) {
+      data = list.map((d) => ({ day: d.date, value: d.count }));
+    }
+  }
+
+  const isBusy = query.isLoading || query.isFetching;
+
   return (
     <ChartContainer
-      config={{
-        value: {
-          label: "Activity",
-          color: "hsl(var(--chart-4))",
-        },
-      }}
+      config={{ value: { label: "Activity", color: "hsl(var(--chart-4))" } }}
       className="w-full min-h-[100px]"
     >
-      <ResponsiveContainer width="100%" height="100%">
-        <BarChart data={data}>
+      {query.isError ? (
+        <div className="p-4 text-center">
+          <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
+            Unable to load activity. Please check your connection and try again.
+          </div>
+          <div className="mt-3">
+            <button
+              type="button"
+              onClick={() => query.refetch()}
+              className="inline-flex items-center px-3 py-1.5 bg-green-600 text-white rounded hover:bg-green-500"
+            >
+              Retry
+            </button>
+          </div>
+        </div>
+      ) : isBusy ? (
+        <div className="flex items-center justify-center h-36">
+          <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
+        </div>
+      ) : data.length === 0 ? (
+        <div className="p-6 text-center text-gray-400">No data found</div>
+      ) : (
+        <ResponsiveContainer width="100%" height="100%">
+          <BarChart data={data}>
           <XAxis
             dataKey="day"
             axisLine={false}
@@ -32,9 +61,10 @@ export function StudentWeeklyEngagement() {
           />
           <YAxis hide />
           <ChartTooltip content={<ChartTooltipContent />} />
-          <Bar dataKey="value" fill="var(--color-green-300)" radius={[4, 4, 0, 0]}/>
-        </BarChart>
-      </ResponsiveContainer>
+          <Bar dataKey="value" fill="var(--color-green-300)" radius={[4, 4, 0, 0]} />
+          </BarChart>
+        </ResponsiveContainer>
+      )}
     </ChartContainer>
-  )
+  );
 }

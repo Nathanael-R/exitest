@@ -2,28 +2,27 @@ import type { EmotionResponse, ObjectRecognitionResponse } from "./types";
 import type { ApiSession } from "./types";
 
 // src/api/conversation.ts
-const BASE_URL = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook';
-
+const BASE_URL = "https://n8n-nzgas-u27047.vm.elestio.app/webhook";
 
 export const fetchAllFacialData = async () => {
-  const res = await fetch('https://n8n-nzgas-u27047.vm.elestio.app/webhook/437f935d-67bd-45dc-910b-9a51918d99c4');
-  if (!res.ok) throw new Error('Failed to fetch facial data');
+  const res = await fetch(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/437f935d-67bd-45dc-910b-9a51918d99c4"
+  );
+  if (!res.ok) throw new Error("Failed to fetch facial data");
   return res.json();
 };
 
 export const fetchConversations = async () => {
   const res = await fetch(`${BASE_URL}/c2d9bbe6-cdad-480e-b846-8bdac4c8486b`);
-  if (!res.ok) throw new Error('Failed to fetch conversations');
+  if (!res.ok) throw new Error("Failed to fetch conversations");
   return res.json();
 };
 
-// Fetch raw sessions used by StrategicDecision list (same endpoint as conversations for now)
 export const fetchSessions = async (): Promise<ApiSession[]> => {
-  const res = await fetch(`${BASE_URL}/c2d9bbe6-cdad-480e-b846-8bdac4c8486b`);
-  if (!res.ok) throw new Error('Failed to fetch sessions');
+  const res = await fetch(`${BASE_URL}/53e5bacf-5dbc-4a47-9806-7ed768499182`);
+  if (!res.ok) throw new Error("Failed to fetch sessions");
   return res.json();
 };
-
 
 export const fetchTranscriptions = async () => {
   const res = await fetch(
@@ -37,39 +36,36 @@ export const fetchTranscriptions = async () => {
   return res.json();
 };
 
-export const fetchEmotionDetection = async (conversationId: string): Promise<EmotionResponse> => {
+export const fetchEmotionDetection = async (
+  conversationId: string
+): Promise<EmotionResponse> => {
   const res = await fetch(`${BASE_URL}/28e71c6e-f812-424a-a5ee-9b353cdbc95c`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ conversationId }),
   });
-  if (!res.ok) throw new Error('Failed to fetch emotion detection');
+  if (!res.ok) throw new Error("Failed to fetch emotion detection");
   return res.json();
 };
-
 
 export const fetchObjectRecognition = async (
   conversationId: string
 ): Promise<ObjectRecognitionResponse> => {
-  const res = await fetch(
-    `${BASE_URL}/42cd3c84-73c5-4116-915f-9548b24ca757`,
-    {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ conversationId }),
-    }
-  );
-  if (!res.ok) throw new Error('Failed to fetch object recognition');
+  const res = await fetch(`${BASE_URL}/42cd3c84-73c5-4116-915f-9548b24ca757`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId }),
+  });
+  if (!res.ok) throw new Error("Failed to fetch object recognition");
   return res.json();
 };
 
-
 export const fetchConversationDetails = async (conversationId: string) => {
   const res = await fetch(`${BASE_URL}/2c8d564a-871d-4e70-8a01-1e0f3fbc5ff9`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ conversationId }),
   });
-  if (!res.ok) throw new Error('Failed to fetch conversation details');
+  if (!res.ok) throw new Error("Failed to fetch conversation details");
   return res.json();
 };
