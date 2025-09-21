@@ -15,7 +15,7 @@ const chartConfig = {
 export default function StudentEmotionalJourney() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
-  const query = useEmotionalJourney(ADMIN_ID, userId);
+  const query = useEmotionalJourney(userId);
 
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
