@@ -21,7 +21,6 @@ export async function loginWithEmail(
     );
     const user = userCredential.user;
     const token = await user.getIdToken?.();
-    console.log("loginWithEmail: user", user, "token", token);
     return {
       uid: user.uid,
       email: user.email,
@@ -62,7 +61,6 @@ export async function signUpWithEmail(
       console.warn("sendEmailVerification failed", err);
     }
     const token = await user.getIdToken?.();
-    console.log("signUpWithEmail: user", user, "token", token);
     return {
       uid: user.uid,
       email: user.email,

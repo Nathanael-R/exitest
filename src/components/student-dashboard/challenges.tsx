@@ -23,7 +23,7 @@ export default function Challenges() {
         {isError ? (
           <div className="p-4 text-center">
             <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
-              {t("student.emotionalJourneyError")}
+              {t("student.topChallengesError")}
             </div>
             <div className="mt-3">
               <button

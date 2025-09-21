@@ -10,8 +10,6 @@ import {
 } from "recharts";
 
 import { useCrmPersonaMap } from "@/data/hooks/useCrm";
-import { Button } from "../ui/button";
-import { Dialog, DialogClose, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../ui/dialog";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
 
 interface PersonaTrait {
@@ -73,7 +71,6 @@ const renderPolarRadiusAxisTick = (props: any) => {
 export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
   const { data, isLoading, isError, error } = useCrmPersonaMap(conversationId);
   const radarData = React.useMemo(() => {
-    console.log("Persona data:", data);
     return [
       { metric: "Tone", value: data?.output.tone },
       { metric: "Emotion", value: data?.output.emotion },

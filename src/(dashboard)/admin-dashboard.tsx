@@ -1,3 +1,4 @@
+import { createConversation } from "@/api";
 import ChallengesChart from "@/components/admin-dashboard/challenges-graph";
 import EmotionalTrend from "@/components/admin-dashboard/emotional-trend";
 import EmotionsPage from "@/components/admin-dashboard/emotions-comp";
@@ -6,16 +7,15 @@ import StudentMetrics from "@/components/admin-dashboard/student-metrics";
 import TopicsPage from "@/components/admin-dashboard/topics-comp";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import { Button } from "@/components/ui/button";
+import { portalsAgents } from "@/config";
+import { useConversation } from "@/context/ConversationContext";
 import { useAuthStore } from "@/lib/authStore";
 import { flags } from "@/lib/flags";
-import { useConversation } from "@/context/ConversationContext";
-import { createConversation } from "@/api";
-import { portalsAgents } from "@/config";
 import { useState } from "react";
 
-import { Navigate, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/language-switcher";
+import { useTranslation } from "react-i18next";
+import { Navigate, useNavigate } from "react-router-dom";
 
 const progressPercentage = 62;
 
@@ -42,6 +42,7 @@ export default function AdminDashboard() {
       {/* existing dashboard UI... 
       */
   }
+
   if (!user) return <Navigate to="/login" replace />;
 
   const startSalesAvatarCall = async () => {
@@ -72,9 +73,9 @@ export default function AdminDashboard() {
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="text-lg font-semibold tracking-wider font-orbitron">{t("app.brand")}</div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 flex-wrap">
             <LanguageSwitcher />
             {/**
              * Auth Controls (feature flagged)

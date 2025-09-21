@@ -121,7 +121,6 @@ export default function ConversationDetails() {
       const loadDetails = async () => {
         try {
           const data = await fetchConversationDetails(id);
-          console.log("Fetched data:", data);
           setDetails(data);
 
           // Aggregate all frames from all detail entries

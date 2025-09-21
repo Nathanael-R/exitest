@@ -8,7 +8,6 @@ export const fetchStrategicDecisions = async (conversationId: string) => {
     }
   );
   const data = await response.json();
-  console.log("Fetched strategic decisions data:", data);
   if (!response.ok) {
     throw new Error("Failed to fetch strategic decisions");
   }
