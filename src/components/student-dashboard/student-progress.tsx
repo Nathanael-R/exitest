@@ -1,32 +1,26 @@
-import { Clock, Heart } from "lucide-react";
+import { useAverageEmotions } from "@/data/hooks/student-dashboard/useAverageEmotions";
+import { useAuthStore } from "@/lib/authStore";
+import { useTranslation } from "react-i18next";
 import {
-    Label,
-    PolarAngleAxis,
-    PolarGrid,
-    PolarRadiusAxis,
-    RadialBar,
-    RadialBarChart,
+  Label,
+  PolarAngleAxis,
+  PolarGrid,
+  PolarRadiusAxis,
+  RadialBar,
+  RadialBarChart,
 } from "recharts";
 import {
-    Card,
-    CardContent,
-    CardDescription,
-    CardHeader,
-    CardTitle,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
 } from "../ui/card";
 import { ChartConfig, ChartContainer } from "../ui/chart";
 import { StudentWeeklyEngagement } from "./student-weekly-engagement";
-import { useTranslation } from "react-i18next";
+import Challenges from "./challenges";
 
-const chartData = [
-  { browser: "safari", visitors: 75, fill: "var(--color-safari)" },
-];
-const proChartData = [
-  { browser: "pro", visitors: 10, fill: "var(--color-pro)" },
-];
-const advancedChartData = [
-  { browser: "advanced", visitors: 28, fill: "var(--color-advanced)" },
-];
+// Charts will be driven by average emotions API data
 
 const chartConfig = {
   safari: {
@@ -49,35 +43,52 @@ const advancedChartConfig = {
 
 export default function StudentProgressEngagement() {
   const { t } = useTranslation();
+  const user = useAuthStore((s) => s.user);
+  const userId = user?.uid || "";
+  const { data: avgEmotions } = useAverageEmotions(userId);
+  const emotions =
+    Array.isArray(avgEmotions) && avgEmotions.length > 0
+      ? avgEmotions[0].data
+      : [];
+  const parsePct = (p?: string) => {
+    const n = parseFloat(String(p ?? "0").replace("%", ""));
+    return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0;
+  };
+  const toTitle = (s?: string) =>
+    s && s.length ? s.charAt(0).toUpperCase() + s.slice(1) : "-";
+
+  const firstEmotion = emotions[0];
+  const secondEmotion = emotions[1];
+  const thirdEmotion = emotions[2];
+
+  const firstEmotionPct = parsePct(firstEmotion?.percentage);
+  const secondEmotionPct = parsePct(secondEmotion?.percentage);
+  const thirdEmotionPct = parsePct(thirdEmotion?.percentage);
+
+  const firstEmotionLabel = toTitle(firstEmotion?.emotion);
+  const secondEmotionLabel = toTitle(secondEmotion?.emotion);
+  const thirdEmotionLabel = toTitle(thirdEmotion?.emotion);
+
+  const chartData = [
+    {
+      browser: "safari",
+      visitors: firstEmotionPct,
+      fill: "var(--color-safari)",
+    },
+  ];
+  const advancedChartData = [
+    {
+      browser: "advanced",
+      visitors: secondEmotionPct,
+      fill: "var(--color-advanced)",
+    },
+  ];
+  const proChartData = [
+    { browser: "pro", visitors: thirdEmotionPct, fill: "var(--color-pro)" },
+  ];
   return (
     <div className="mt-5 w-full">
-      <Card className="border-white/20 bg-transparent backdrop-blur-xl">
-        <CardHeader>
-          <CardTitle className="text-white text-center font-orbitron text-lg">
-            {t("student.topChallenges")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="text-white/70 flex *:flex-grow gap-5 items-center">
-          <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
-            <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
-              <Clock className="text-white/50" size={20} />
-            </div>
-            <div className="space-y-1">
-              <p>{t("student.difficultyDeadlines")}</p>
-              <p className="text-xs">{t("student.focusTimeManagement")}</p>
-            </div>
-          </div>
-          <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
-            <div className="bg-blue-900/40 p-2 rounded-lg border border-white/20">
-              <Heart className="text-white/50" size={20} />
-            </div>
-            <div className="space-y-1">
-              <p>{t("student.highStressLevels")}</p>
-              <p className="text-xs">{t("student.focusStressManagement")}</p>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <Challenges />
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
         <Card className="bg-transparent border-white/10 backdrop-blur-xl lg:col-span-2">
           <CardContent className="grid grid-cols-3">
@@ -123,7 +134,7 @@ export default function StudentProgressEngagement() {
                                 y={viewBox.cy}
                                 className="fill-yellow-500 text-3xl font-bold"
                               >
-                                65%
+                                {firstEmotionPct}%
                               </tspan>
                             </text>
                           );
@@ -133,7 +144,7 @@ export default function StudentProgressEngagement() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">{t("student.avgConfidence")}</p>
+              <p className="text-white/80">{firstEmotionLabel}</p>
               <p className="text-white/80">{t("student.moreThan10Sessions")}</p>
             </div>
             <div className="text-center">
@@ -186,7 +197,7 @@ export default function StudentProgressEngagement() {
                                 y={viewBox.cy}
                                 className="fill-purple-500 text-3xl font-bold"
                               >
-                                25%
+                                {secondEmotionPct}%
                               </tspan>
                             </text>
                           );
@@ -196,7 +207,7 @@ export default function StudentProgressEngagement() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">{t("student.avgFocus")}</p>
+              <p className="text-white/80">{secondEmotionLabel}</p>
               <p className="text-white/80">{t("student.distracted")}</p>
             </div>
             <div className="text-center">
@@ -249,7 +260,7 @@ export default function StudentProgressEngagement() {
                                 y={viewBox.cy}
                                 className="fill-blue-400 text-3xl font-bold"
                               >
-                                10%
+                                {thirdEmotionPct}%
                               </tspan>
                             </text>
                           );
@@ -259,7 +270,7 @@ export default function StudentProgressEngagement() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">Negotiation Skill</p>
+              <p className="text-white/80">{thirdEmotionLabel}</p>
               <p className="text-white/80">+3%</p>
             </div>
           </CardContent>

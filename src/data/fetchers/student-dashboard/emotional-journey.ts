@@ -8,7 +8,6 @@ export const fetchStudentEmotionalJourney = async (user_id: string) => {
     }
   );
   const data = await response.json();
-  console.log("emotional journey data", data);
   if (!response.ok) {
     throw new Error("Failed to fetch emotional journey data");
   }

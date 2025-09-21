@@ -1,10 +1,10 @@
-export const fetchStudentWeekEngagement = async (user_id: string, adminId: string) => {
+export const fetchStudentWeekEngagement = async (user_id: string) => {
   const response = await fetch(
     `https://n8n-nzgas-u27047.vm.elestio.app/webhook/11bf53e3-b418-4802-919f-1818f929aebf`,
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ user_id, adminId }),
+      body: JSON.stringify({ user_id }),
     }
   );
   const data = await response.json();

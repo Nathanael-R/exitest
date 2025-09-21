@@ -9,24 +9,19 @@ import type { fetchStudentWeeklyEngagementResponse } from "@/types/data/student"
 import { useAuthStore } from "@/lib/authStore";
 import { useTranslation } from "react-i18next";
 
-const ADMIN_ID = "demo-admin";
-
 export function StudentWeeklyEngagement() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
-  const query = useStudentWeeklyEngagement(ADMIN_ID, userId);
+  const query = useStudentWeeklyEngagement(userId);
   const { t } = useTranslation();
 
-  let data: { day: string; value: number }[] = [];
-  if (query.isSuccess && query.data) {
-    const payload = query.data as fetchStudentWeeklyEngagementResponse;
-    const list = Array.isArray(payload.weeklyEngagement)
-      ? payload.weeklyEngagement[0]
-      : [];
-    if (Array.isArray(list) && list.length) {
-      data = list.map((d) => ({ day: d.date, value: d.count }));
-    }
-  }
+  const chartData: { day: string; value: number }[] = (() => {
+    const payload = query.data as fetchStudentWeeklyEngagementResponse[] | undefined;
+    if (!Array.isArray(payload) || payload.length === 0) return [];
+    const first = payload[0];
+    const list = Array.isArray(first.weeklyEngagement) ? first.weeklyEngagement : [];
+    return list.map((d) => ({ day: d.date, value: d.count }));
+  })();
 
   const isBusy = query.isLoading || query.isFetching;
 
@@ -54,11 +49,11 @@ export function StudentWeeklyEngagement() {
         <div className="flex items-center justify-center h-36">
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
         </div>
-      ) : data.length === 0 ? (
+      ) : chartData.length === 0 ? (
         <div className="p-6 text-center text-gray-400">{t("student.noDataFound")}</div>
       ) : (
         <ResponsiveContainer width="100%" height="100%">
-          <BarChart data={data}>
+          <BarChart data={chartData}>
             <XAxis
               dataKey="day"
               axisLine={false}
