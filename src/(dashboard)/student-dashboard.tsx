@@ -58,12 +58,6 @@ export default function StudentDashboard() {
             >
               {startingCall ? "Starting…" : "Test Avatar"}
             </Button>
-            <Button
-              className="bg-white text-black hover:bg-white/90 rounded-full font-semibold"
-              onClick={() => navigate("/admin-dashboard/all-students")}
-            >
-              Export Data
-            </Button>
           </div>
         </div>
 

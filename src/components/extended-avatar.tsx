@@ -18,8 +18,10 @@ import { WORKFLOW_END_CONVERSATION_ENDPOINT } from "@/config";
 import { useConversation } from "@/context/ConversationContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useAuth } from "@/lib/useAuth";
+import { useAuthStore } from "@/lib/authStore";
 import { Copy } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
 
 import { toast } from "sonner";
 
@@ -32,16 +34,16 @@ const CallScreen = () => {
   const [meetingStartTime, setMeetingStartTime] = useState<number | null>(null);
   const [elapsedTime, setElapsedTime] = useState(0);
   const [showFailureModal, setShowFailureModal] = useState(false);
+  const [showEndDialog, setShowEndDialog] = useState(false);
   const isMobile = useIsMobile();
-
+  const navigate = useNavigate();
   const { conversation, isInvited, setIsInvited, setConversation, language } =
     useConversation();
 
   const { user } = useAuth();
-  const name = (
+  const name =
     user?.displayName?.trim() ||
-    (user?.email ? user.email.split("@")[0] : "User")
-  );
+    (user?.email ? user.email.split("@")[0] : "User");
   const [screen, setScreen] = useState<"hairCheck" | "call">("hairCheck");
 
   // Check for conversation ID and portal type in URL on component mount
@@ -67,8 +69,6 @@ const CallScreen = () => {
     }
   }, [user, setIsInvited, setConversation]);
 
-  // Portal-specific information
-  // Removed portalInfo UI mapping for now
 
   const handleJoin = () => {
     setLoading(true);
@@ -76,16 +76,10 @@ const CallScreen = () => {
     setTimeout(() => setLoading(false), 300);
   };
 
-  // Handle page reload/close events
   useEffect(() => {
-    // Create a debounced version of the end conversation function
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       if (conversation && !isInvited) {
-        // Set flag to prevent handleEnd from running
         sessionStorage.setItem("beforeUnloadTriggered", "true");
-
-        // Directly call the end conversation and webhook functions.
-        // Note: These are async fetch calls and may not complete reliably on page unload.
         endConversation(conversation.conversation_id);
         sendMeetingEndMetadata({
           conversation_id: conversation.conversation_id,
@@ -119,8 +113,7 @@ const CallScreen = () => {
       // Clear the flag and return early to prevent duplicate execution
       sessionStorage.removeItem("beforeUnloadTriggered");
       setConversation(null);
-      window.location.href = "/";
-      console.warn("handleEnd called from beforeunload");
+      navigate(-1);
       return;
     }
 
@@ -128,7 +121,7 @@ const CallScreen = () => {
       // if the user is a guest, just close his ui without actually ending the call
       if (!conversation || isInvited) {
         setConversation(null);
-        window.location.href = "/";
+        navigate(-1);
         return;
       }
 
@@ -174,8 +167,12 @@ const CallScreen = () => {
       });
     } finally {
       setConversation(null);
-
-      window.location.href = "/";
+      const role = useAuthStore.getState().role;
+      if (role === "admin") {
+        setShowEndDialog(true);
+      } else {
+        setShowEndDialog(true);
+      }
     }
   };
   const formatTime = (seconds: number): string => {
@@ -368,6 +365,51 @@ const CallScreen = () => {
                 Retry
               </Button>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* End-of-call Modal */}
+      <Dialog open={showEndDialog} onOpenChange={setShowEndDialog}>
+        <DialogContent className="sm:max-w-md bg-background border-border/30">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-foreground">
+              Conversation Ended
+            </DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col gap-4 py-4">
+            {useAuthStore.getState().role === "admin" ? (
+              <div className="flex gap-2 justify-end">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setShowEndDialog(false);
+                    navigate("/admin-dashboard/workflows/extended-truth-matrix");
+                  }}
+                >
+                  Go to Extended Truth Matrix
+                </Button>
+                <Button
+                  onClick={() => {
+                    setShowEndDialog(false);
+                    navigate("/admin-dashboard");
+                  }}
+                >
+                  Go Home
+                </Button>
+              </div>
+            ) : (
+              <div className="flex gap-2 justify-end">
+                <Button
+                  onClick={() => {
+                    setShowEndDialog(false);
+                    navigate("/student-dashboard");
+                  }}
+                >
+                  Go Home
+                </Button>
+              </div>
+            )}
           </div>
         </DialogContent>
       </Dialog>

@@ -84,15 +84,15 @@ export default function Login() {
           role === "admin" ? "/admin-dashboard" : "/student-dashboard";
         navigate(target, { replace: true });
       } else {
-        const tenant = getTenantFromHostname(window.location.hostname);
-        const studentData: Record<string, unknown> = {
-          displayName: user.displayName,
-          role: "student",
-          email: user.email,
-        };
-        if (tenant) studentData.avatar = tenant;
-        await setDoc(doc(db, "students", user.uid), studentData);
-        useAuthStore.setState({ role: "student" });
+          const tenant = getTenantFromHostname(window.location.hostname);
+          const studentData: Record<string, unknown> = {
+            displayName: user.displayName,
+            role: "student",
+            email: user.email,
+          };
+          if (tenant) studentData.avatar = tenant;
+          await setDoc(doc(db, "students", user.uid), studentData);
+          useAuthStore.setState({ role: "student" });
         navigate("/student-dashboard", { replace: true });
       }
     } catch (err) {
