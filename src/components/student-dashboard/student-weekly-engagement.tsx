@@ -12,37 +12,28 @@ import { useTranslation } from "react-i18next";
 export function StudentWeeklyEngagement() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
-  const query = useStudentWeeklyEngagement(userId);
+  const { data, isLoading, isFetching, isError } = useStudentWeeklyEngagement(userId);
   const { t } = useTranslation();
 
   const chartData: { day: string; value: number }[] = (() => {
-    const payload = query.data as fetchStudentWeeklyEngagementResponse[] | undefined;
-    if (!Array.isArray(payload) || payload.length === 0) return [];
-    const first = payload[0];
-    const list = Array.isArray(first.weeklyEngagement) ? first.weeklyEngagement : [];
+    const first = (Array.isArray(data) ? data[0] : undefined) as
+      | fetchStudentWeeklyEngagementResponse
+      | undefined;
+    const list = Array.isArray(first?.weeklyEngagement) ? first!.weeklyEngagement : [];
     return list.map((d) => ({ day: d.date, value: d.count }));
   })();
 
-  const isBusy = query.isLoading || query.isFetching;
+  const isBusy = isLoading || isFetching;
 
   return (
     <ChartContainer
       config={{ value: { label: t("admin.studentActivityWeek"), color: "hsl(var(--chart-4))" } }}
       className="w-full min-h-[100px]"
     >
-      {query.isError ? (
+      {isError ? (
         <div className="p-4 text-center">
-          <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
-            {t("student.weeklyEngagementError")}
-          </div>
-          <div className="mt-3">
-            <button
-              type="button"
-              onClick={() => query.refetch()}
-              className="inline-flex items-center px-3 py-1.5 bg-green-600 text-white rounded hover:bg-green-500"
-            >
-              {t("student.retry")}
-            </button>
+          <div className="text-sm p-3 text-white rounded-lg">
+            {t("student.couldNotLoad", "Couldn't get data")}
           </div>
         </div>
       ) : isBusy ? (
