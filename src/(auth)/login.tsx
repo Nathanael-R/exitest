@@ -15,6 +15,7 @@ import { useState } from "react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import { z } from "zod";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
@@ -40,6 +41,7 @@ function removeControlChars(s: string) {
 }
 
 export default function Login() {
+  const { t } = useTranslation();
   const { user, initializing } = useAuth();
   const role = useAuthStore((s) => s.role);
   const [showPassword, setShowPassword] = useState(false);
@@ -112,7 +114,7 @@ export default function Login() {
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">
       <div className="mx-auto size-full border border-white/30 rounded-4xl flex flex-col items-center justify-center">
         <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
-          EXIDEUS
+          {t("app.brand")}
         </p>
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
@@ -120,7 +122,7 @@ export default function Login() {
               <Key className="text-white" />
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
-              Neural Link Login
+              {t("auth.login.title")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -132,11 +134,11 @@ export default function Login() {
               )}
               <div>
                 <Label htmlFor="email" className="text-sm text-white/90">
-                  Email
+                  {t("common.email")}
                 </Label>
                 <Input
                   id="email"
-                  placeholder="you@company.com"
+                  placeholder={t("common.placeholderEmail")}
                   type="email"
                   {...register("email")}
                   aria-invalid={errors.email ? "true" : "false"}
@@ -151,7 +153,7 @@ export default function Login() {
 
               <div>
                 <Label htmlFor="password" className="text-sm text-white/90">
-                  Password
+                  {t("common.password")}
                 </Label>
                 <div className="relative mt-1">
                   <Input
@@ -164,9 +166,7 @@ export default function Login() {
                   />
                   <button
                     type="button"
-                    aria-label={
-                      showPassword ? "Hide password" : "Show password"
-                    }
+                    aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
@@ -187,13 +187,13 @@ export default function Login() {
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
                   disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting || authLoading ? "Signing in..." : "Sign in"}
+                  {isSubmitting || authLoading ? t("auth.login.signingIn") : t("auth.login.submit")}
                 </Button>
               </div>
               <p className="text-sm text-white/80 text-center">
-                Don&apos;t have an account?{" "}
+                {t("auth.login.noAccount")} {" "}
                 <Link to="/signup" className="underline hover:text-white">
-                  Sign up
+                  {t("app.signup")}
                 </Link>
               </p>
             </form>

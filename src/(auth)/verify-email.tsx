@@ -13,8 +13,10 @@ import { CheckCircle2, Mail, RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/lib/authStore";
+import { useTranslation } from "react-i18next";
 
 export default function VerifyEmail() {
+  const { t } = useTranslation();
   const { user } = useAuth();
   const navigate = useNavigate();
   const loc = useLocation();
@@ -34,7 +36,7 @@ export default function VerifyEmail() {
         await applyActionCode(auth, oobCode);
         if (!cancelled) {
           setStatus("applied");
-          setMessage("Email verified. Redirecting…");
+          setMessage(t("auth.verify.verifiedRedirecting"));
           if (auth.currentUser) await reload(auth.currentUser);
           setTimeout(() => {
             const currentRole = useAuthStore.getState().role;
@@ -48,9 +50,7 @@ export default function VerifyEmail() {
           const msg = (e as { message?: string })?.message;
           setStatus("error");
           setMessage(
-            `Invalid or expired verification link${code ? ` (${code})` : ""}. ${
-              msg ?? "Request a new one."
-            }`
+            `${t("auth.verify.invalidLink")}${code ? ` (${code})` : ""}${msg ? ` ${msg}` : ""}`
           );
         }
       }
@@ -59,23 +59,19 @@ export default function VerifyEmail() {
     return () => {
       cancelled = true;
     };
-  }, [oobCode, navigate]);
+  }, [oobCode, navigate, t]);
 
   async function resend() {
     if (!auth.currentUser) return;
     try {
       await sendEmailVerification(auth.currentUser);
       setStatus("resent");
-      setMessage("Verification email sent. Check your inbox.");
+      setMessage(t("auth.verify.resent"));
     } catch (e) {
       const code = (e as { code?: string; message?: string })?.code;
       const msg = (e as { message?: string })?.message;
       setStatus("error");
-      setMessage(
-        `Failed to send verification email${code ? ` (${code})` : ""}. ${
-          msg ?? "Try again later."
-        }`
-      );
+      setMessage(`${t("auth.verify.resendFailed")}${code ? ` (${code})` : ""}${msg ? ` ${msg}` : ""}`);
     }
   }
 
@@ -104,7 +100,7 @@ export default function VerifyEmail() {
     <div className="w-full bg-black/70 bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">
       <div className="mx-auto size-full border border-white/30 rounded-4xl flex flex-col items-center justify-center py-16">
         <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
-          EXIDEUS
+          {t("app.brand")}
         </p>
         <Card className="w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-4">
@@ -116,7 +112,7 @@ export default function VerifyEmail() {
               )}
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
-              {isVerified ? "Email Verified" : "Verify your email"}
+              {isVerified ? t("auth.verify.titleVerified") : t("auth.verify.title")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -126,9 +122,9 @@ export default function VerifyEmail() {
             {!isVerified ? (
               <div className="space-y-4">
                 <p className="text-sm text-white/80">
-                  We sent a verification link to{" "}
+                  {t("auth.verify.sentIntro")} {" "}
                   <Label className="font-semibold">{email}</Label>. Open it to
-                  activate your account.
+                  {" "}{t("auth.verify.openToActivate")}
                 </p>
                 <div className="flex gap-2">
                   <Button
@@ -136,30 +132,30 @@ export default function VerifyEmail() {
                     className="rounded-xl bg-white text-black hover:bg-white/90"
                     disabled={status === "applying"}
                   >
-                    <RefreshCw className="size-4 mr-2" /> Resend email
+                    <RefreshCw className="size-4 mr-2" /> {t("auth.verify.resend")}
                   </Button>
                   <Button
                     onClick={() => window.location.reload()}
                     variant="outline"
                     className="rounded-xl border-white/20 text-black hover:bg-white/10"
                   >
-                    I’ve verified — Refresh
+                    {t("auth.verify.refreshButton")}
                   </Button>
                 </div>
                 <p className="text-xs text-white/60">
-                  Wrong email?{" "}
+                  {t("auth.verify.wrongEmailQuestion")} {" "}
                   <button
                     className="underline hover:text-white"
                     onClick={goToSignup}
                   >
-                    Create again
+                    {t("auth.verify.createAgain")}
                   </button>{" "}
                   or{" "}
                   <button
                     className="underline hover:text-white"
                     onClick={goToLogin}
                   >
-                    Sign in
+                    {t("auth.verify.signIn")}
                   </button>
                   .
                 </p>
@@ -167,7 +163,7 @@ export default function VerifyEmail() {
             ) : (
               <div className="space-y-4">
                 <p className="text-sm text-white/80">
-                  Your email is verified. You can proceed.
+                  {t("auth.verify.verifiedDesc")}
                 </p>
                 <Button
                   className="rounded-xl bg-white text-black hover:bg-white/90"
@@ -177,7 +173,7 @@ export default function VerifyEmail() {
                     navigate(target);
                   }}
                 >
-                  Go to dashboard
+                  {t("auth.verify.goDashboard")}
                 </Button>
               </div>
             )}

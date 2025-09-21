@@ -1,21 +1,8 @@
 export interface fetchStudentEmotionalJourneyResponse {
-  milestoneBadge: {
-    _id: string;
-    averageConfidence: number;
-  };
-  emotionalJourney: [
-    {
-      conversationId: string;
-      averageConfidence: number;
-      date: string;
-    },
-    {
-      conversationId: string;
-      averageConfidence: number;
-      date: string;
-    }
-  ];
-  [key: string]: any;
+    output: {
+        session: number;
+        score: number;
+    }[];
 }
 
 export interface fetchStudentsTopChallengesResponse {

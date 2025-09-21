@@ -1,24 +1,23 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
 
 const HowItWorks = () => {
+  const { t } = useTranslation();
   const steps = [
     {
-      step: "STEP 1",
-      title: "Talk to Adri's Avatar",
-      description:
-        "Ask about strategy, sales, or personal growth anytime, 24/7",
+      step: t("landing.how.steps.1.step"),
+      title: t("landing.how.steps.1.title"),
+      description: t("landing.how.steps.1.desc"),
     },
     {
-      step: "STEP 2",
-      title: "Get Advanced Feedback",
-      description:
-        "The Avatar analyzes your confidence, focus, and financialities",
+      step: t("landing.how.steps.2.step"),
+      title: t("landing.how.steps.2.title"),
+      description: t("landing.how.steps.2.desc"),
     },
     {
-      step: "STEP 3",
-      title: "Track Your Growth",
-      description:
-        "Visual dashboards show progress, insights, and new milestones",
+      step: t("landing.how.steps.3.step"),
+      title: t("landing.how.steps.3.title"),
+      description: t("landing.how.steps.3.desc"),
     },
   ];
 
@@ -27,16 +26,16 @@ const HowItWorks = () => {
       <div className="container mx-auto">
         <div className="text-center mb-16 space-y-5">
           <div className="border w-fit mx-auto rounded-full px-4 py-1 text-white/90 border-white/30">
-            <span className="">JOURNEY</span>
+            <span className="">{t("landing.how.pill")}</span>
           </div>
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">How it works</h2>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">{t("landing.how.title")}</h2>
         </div>
 
         <div className="max-w-4xl mx-auto">
           <Card className="bg-muted/5 border-border/10">
             <CardContent className="md:px-8">
               <h3 className="text-xl font-semibold text-gray-500 mb-5">
-                3 Key Steps
+                {t("landing.how.subtitle")}
               </h3>
 
               <div className="space-y-6">

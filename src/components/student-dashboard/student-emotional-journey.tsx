@@ -22,20 +22,17 @@ export default function StudentEmotionalJourney() {
   const { t } = useTranslation();
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
-    const payload = query.data as fetchStudentEmotionalJourneyResponse;
-    const series = Array.isArray(payload?.emotionalJourney)
-      ? payload.emotionalJourney
-      : [];
+    const list = query.data as fetchStudentEmotionalJourneyResponse[];
+    const first = Array.isArray(list) && list.length > 0 ? list[0] : undefined;
+    const series = Array.isArray(first?.output) ? first.output : [];
     if (series.length === 0) return [];
     const mapped = series
       .map((d) => {
-        const dateObj = d.date ? new Date(d.date) : undefined;
-        const label = dateObj
-          ? dateObj.toLocaleString("en-US", { month: "short", day: "numeric" })
-          : undefined;
-        const avg = d.averageConfidence;
-        if (typeof avg !== "number" || !label) return null;
-        const value = avg <= 1 ? Math.round(avg * 100) : Math.round(avg);
+        const session = d.session;
+        const score = d.score;
+        if (typeof session !== "number" || typeof score !== "number") return null;
+        const label = `S${session}`;
+        const value = score <= 1 ? Math.round(score * 100) : Math.round(score);
         return { label, focus: value };
       })
       .filter(Boolean) as { label: string; focus: number }[];

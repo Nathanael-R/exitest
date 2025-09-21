@@ -9,7 +9,58 @@ export const resources = {
   en: {
     translation: {
       app: { brand: "EXIDEUS", login: "Login", signup: "Sign Up", signout: "Sign out" },
-      landing: { exportData: "Export Data" },
+      landing: {
+        exportData: "Export Data",
+        hero: {
+          badge: "Now: Extended Truth Matrix",
+          title: "Meet Extended-Adri Avatar",
+          subtitle:
+            "An AI-powered avatar of Adri that coaches you in marketing, sales, and performance with extensive insights that make learning feel alive.",
+          altInterface: "Adri AI Avatar Interface",
+        },
+        features: {
+          title: "Why choose Adri Avatar",
+          subtitle:
+            "Students across Adri’s academy are already using the avatar to boost confidence, close more sales, and stay motivated. Here’s what they’re saying about their experience.",
+          loveTitle: "Why Students Love It",
+          testimonial1: "'The confidence and insights helped me land a client.'",
+          testimonial2: "'I never thought I could achieve this level of success.'",
+          items: {
+            personalized: { title: "Personalized Sales Coaching", desc: "Negotiate, role-play, and practice closing deals." },
+            emotional: { title: "Emotional Awareness", desc: "Detects confidence dips, hesitation, and growth patterns" },
+            dashboard: { title: "Growth Dashboard", desc: "Waveforms, progress rings, badges, and performance insights." },
+            always: { title: "Always Available", desc: "A 24/7 coach that never misses your questions." },
+            gamified: { title: "Gamified Learning", desc: "Earn badges, track levels, and stay motivated." },
+          },
+        },
+        how: {
+          pill: "JOURNEY",
+          title: "How it works",
+          subtitle: "3 Key Steps",
+          steps: {
+            1: { step: "STEP 1", title: "Talk to Adri's Avatar", desc: "Ask about strategy, sales, or personal growth anytime, 24/7" },
+            2: { step: "STEP 2", title: "Get Advanced Feedback", desc: "The Avatar analyzes your confidence, focus, and financialities" },
+            3: { step: "STEP 3", title: "Track Your Growth", desc: "Visual dashboards show progress, insights, and new milestones" },
+          },
+        },
+        newsletter: {
+          title: "Join our newsletter",
+          subtitle: "Keep up to date with everything from Adri",
+          placeholder: "Enter your email",
+          subscribe: "Subscribe",
+        },
+        footer: {
+          privacy: "Privacy Policy",
+          terms: "Terms and Conditions",
+          copyright: "© {{year}} Exideus • All rights reserved",
+        },
+        academy: {
+          pill: "Academy",
+          title: "Learn how to make great sales at our academy",
+          subtitle: "Join the pioneers of personalized relationship & AI-driven academy",
+          cta: "JOIN ADRI'S ACADEMY",
+        },
+      },
       header: { welcome: "WELCOME {{name}}", ahi: "Academy Health Index: {{val}}%" },
   admin: {
         testAvatar: "Test Avatar",
@@ -156,7 +207,47 @@ export const resources = {
         noDataFound: "No data found",
         focus: "Focus",
       },
-      auth: { creating: "Creating account...", signup: "Sign up", starting: "Starting…" },
+      auth: {
+        creating: "Creating account...",
+        signup: "Sign up",
+        starting: "Starting…",
+        login: {
+          title: "Neural Link Login",
+          signingIn: "Signing in...",
+          submit: "Sign in",
+          noAccount: "Don't have an account?",
+        },
+        signupPage: {
+          title: "Create Neural Link",
+          haveAccount: "Already have an account?",
+        },
+        verify: {
+          title: "Verify your email",
+          titleVerified: "Email Verified",
+          verifiedRedirecting: "Email verified. Redirecting…",
+          invalidLink: "Invalid or expired verification link. Request a new one.",
+          resent: "Verification email sent. Check your inbox.",
+          resendFailed: "Failed to send verification email. Try again later.",
+          sentIntro: "We sent a verification link to",
+          openToActivate: "Open it to activate your account.",
+          resend: "Resend email",
+          refreshButton: "I've verified — Refresh",
+          wrongEmailQuestion: "Wrong email?",
+          createAgain: "Create again",
+          signIn: "Sign in",
+          verifiedDesc: "Your email is verified. You can proceed.",
+          goDashboard: "Go to dashboard",
+        },
+      },
+      common: {
+        email: "Email",
+        password: "Password",
+        displayName: "Display name",
+        confirmPassword: "Confirm password",
+        showPassword: "Show password",
+        hidePassword: "Hide password",
+        placeholderEmail: "you@company.com",
+      },
       call: {
         meetingFailed: "Meeting Failed to Load",
         goHome: "Go Home",
@@ -181,7 +272,58 @@ export const resources = {
   es: {
     translation: {
       app: { brand: "EXIDEUS", login: "Iniciar sesión", signup: "Registrarse", signout: "Cerrar sesión" },
-      landing: { exportData: "Exportar datos" },
+      landing: {
+        exportData: "Exportar datos",
+        hero: {
+          badge: "Ahora: Matriz de Verdad Extendida",
+          title: "Conoce el Avatar Extendido de Adri",
+          subtitle:
+            "Un avatar impulsado por IA de Adri que te entrena en marketing, ventas y rendimiento con ideas que hacen que el aprendizaje se sienta vivo.",
+          altInterface: "Interfaz del Avatar de IA de Adri",
+        },
+        features: {
+          title: "¿Por qué elegir el Avatar de Adri?",
+          subtitle:
+            "Los estudiantes de la academia de Adri ya están usando el avatar para aumentar la confianza, cerrar más ventas y mantenerse motivados. Esto es lo que dicen.",
+          loveTitle: "Por qué les encanta a los estudiantes",
+          testimonial1: "'La confianza y las ideas me ayudaron a conseguir un cliente.'",
+          testimonial2: "'Nunca pensé que podría lograr este nivel de éxito.'",
+          items: {
+            personalized: { title: "Coaching de ventas personalizado", desc: "Negocia, haz role-play y practica el cierre de acuerdos." },
+            emotional: { title: "Conciencia emocional", desc: "Detecta caídas de confianza, dudas y patrones de crecimiento" },
+            dashboard: { title: "Panel de crecimiento", desc: "Formas de onda, anillos de progreso, insignias y perspectivas de rendimiento." },
+            always: { title: "Siempre disponible", desc: "Un entrenador 24/7 que nunca pierde tus preguntas." },
+            gamified: { title: "Aprendizaje gamificado", desc: "Gana insignias, sigue niveles y mantente motivado." },
+          },
+        },
+        how: {
+          pill: "TRAYECTORIA",
+          title: "Cómo funciona",
+          subtitle: "3 pasos clave",
+          steps: {
+            1: { step: "PASO 1", title: "Habla con el Avatar de Adri", desc: "Pregunta sobre estrategia, ventas o crecimiento personal en cualquier momento, 24/7" },
+            2: { step: "PASO 2", title: "Obtén retroalimentación avanzada", desc: "El avatar analiza tu confianza, enfoque y aspectos financieros" },
+            3: { step: "PASO 3", title: "Sigue tu crecimiento", desc: "Los paneles visuales muestran progreso, perspectivas y nuevos hitos" },
+          },
+        },
+        newsletter: {
+          title: "Únete a nuestro boletín",
+          subtitle: "Mantente al día con todo de Adri",
+          placeholder: "Ingresa tu correo electrónico",
+          subscribe: "Suscribirse",
+        },
+        footer: {
+          privacy: "Política de privacidad",
+          terms: "Términos y condiciones",
+          copyright: "© {{year}} Exideus • Todos los derechos reservados",
+        },
+        academy: {
+          pill: "Academia",
+          title: "Aprende a realizar grandes ventas en nuestra academia",
+          subtitle: "Únete a los pioneros de la relación personalizada y la academia impulsada por IA",
+          cta: "ÚNETE A LA ACADEMIA DE ADRI",
+        },
+      },
       header: { welcome: "BIENVENIDO {{name}}", ahi: "Índice de salud de la academia: {{val}}%" },
   admin: {
         testAvatar: "Probar Avatar",
@@ -328,7 +470,47 @@ export const resources = {
         noDataFound: "No se encontraron datos",
         focus: "Enfoque",
       },
-      auth: { creating: "Creando cuenta...", signup: "Registrarse", starting: "Iniciando…" },
+      auth: {
+        creating: "Creando cuenta...",
+        signup: "Registrarse",
+        starting: "Iniciando…",
+        login: {
+          title: "Inicio de sesión de Neural Link",
+          signingIn: "Iniciando sesión...",
+          submit: "Iniciar sesión",
+          noAccount: "¿No tienes una cuenta?",
+        },
+        signupPage: {
+          title: "Crear Neural Link",
+          haveAccount: "¿Ya tienes una cuenta?",
+        },
+        verify: {
+          title: "Verifica tu correo",
+          titleVerified: "Correo verificado",
+          verifiedRedirecting: "Correo verificado. Redireccionando…",
+          invalidLink: "Enlace de verificación inválido o vencido. Solicita uno nuevo.",
+          resent: "Correo de verificación enviado. Revisa tu bandeja de entrada.",
+          resendFailed: "No se pudo enviar el correo de verificación. Inténtalo de nuevo más tarde.",
+          sentIntro: "Enviamos un enlace de verificación a",
+          openToActivate: "Ábrelo para activar tu cuenta.",
+          resend: "Reenviar correo",
+          refreshButton: "Ya verifiqué — Actualizar",
+          wrongEmailQuestion: "¿Correo incorrecto?",
+          createAgain: "Crear de nuevo",
+          signIn: "Iniciar sesión",
+          verifiedDesc: "Tu correo está verificado. Puedes continuar.",
+          goDashboard: "Ir al panel",
+        },
+      },
+      common: {
+        email: "Correo electrónico",
+        password: "Contraseña",
+        displayName: "Nombre para mostrar",
+        confirmPassword: "Confirmar contraseña",
+        showPassword: "Mostrar contraseña",
+        hidePassword: "Ocultar contraseña",
+        placeholderEmail: "tu@empresa.com",
+      },
       call: {
         meetingFailed: "Error al cargar la reunión",
         goHome: "Ir al inicio",
