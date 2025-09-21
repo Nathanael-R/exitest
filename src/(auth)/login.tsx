@@ -80,7 +80,6 @@ export default function Login() {
       const userDoc = await getDoc(doc(db, "students", user.uid));
       if (userDoc.exists()) {
         const userData = userDoc.data();
-        console.log("userData", userData);
         useAuthStore.setState({ role: userData.role || "student" });
         const target =
           role === "admin" ? "/admin-dashboard" : "/student-dashboard";

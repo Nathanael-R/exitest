@@ -19,7 +19,7 @@ function WelcomeHeader({progressPercentage}: {progressPercentage: number}) {
         </CardDescription>
       </CardHeader>
       <CardContent className="max-w-5xl mx-auto">
-        <div className="flex items-center gap-1 w-full">
+        <div className="hidden md:flex items-center gap-1 w-full">
           <div className="h-7 w-2 bg-white shrink-0" />
           <FuturisticProgressBar
             progress={progressPercentage}

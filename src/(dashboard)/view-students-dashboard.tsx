@@ -13,11 +13,91 @@ import { useAllStudents } from "@/data/hooks/admin-dashboard/useAllStudents";
 import { CirclePlus, Crown, Search } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import LanguageSwitcher from "@/components/language-switcher";
+import { useMemo, useState } from "react";
 
 export default function ViewStudentsDashboard() {
   const { t } = useTranslation();
   const { data } = useAllStudents();
-  const rows = (data ?? []).map((s) => ({
+  const [searchTerm, setSearchTerm] = useState("");
+  const [level, setLevel] = useState<"all" | "pro" | "free">("all");
+  const [lastSeen, setLastSeen] = useState<
+    | "any"
+    | "24h"
+    | "7d"
+    | "30d"
+    | "90d"
+    | "12m"
+    | ">12m"
+  >("any");
+
+  function parseLastCall(val?: string): Date | null {
+    if (!val) return null;
+    const trimmed = val.trim();
+    if (!trimmed || trimmed === "—" || trimmed.toLowerCase() === "n/a") return null;
+    // Try native parse, then a loose fallback
+    const first = new Date(trimmed);
+    if (!Number.isNaN(first.getTime())) return first;
+    const fallback = new Date(trimmed.replace(" - ", " "));
+    return Number.isNaN(fallback.getTime()) ? null : fallback;
+  }
+
+  const filtered = useMemo(() => {
+    const list = data ?? [];
+    const now = new Date();
+    let threshold: Date | null = null;
+    switch (lastSeen) {
+      case "24h":
+        threshold = new Date(now.getTime() - 24 * 60 * 60 * 1000);
+        break;
+      case "7d":
+        threshold = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+        break;
+      case "30d":
+        threshold = new Date(now.getTime() - 30 * 24 * 60 * 60 * 1000);
+        break;
+      case "90d":
+        threshold = new Date(now.getTime() - 90 * 24 * 60 * 60 * 1000);
+        break;
+      case "12m":
+        threshold = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+        break;
+      case ">12m":
+        threshold = new Date(now.getTime() - 365 * 24 * 60 * 60 * 1000);
+        break;
+      default:
+        threshold = null;
+    }
+
+    return list.filter((s) => {
+      if (searchTerm) {
+        const q = searchTerm.toLowerCase();
+        const name = (s.displayName || "").toLowerCase();
+        if (!name.includes(q)) return false;
+      }
+
+      if (level !== "all") {
+        const isPro = (s.userType || "").toLowerCase() === "pro";
+        if (level === "pro" && !isPro) return false;
+        if (level === "free" && isPro) return false;
+      }
+
+      if (lastSeen !== "any") {
+        const d = parseLastCall(s.lastCall);
+        if (!d) return false; // if we can't parse, exclude when a lastSeen filter is active
+        if (lastSeen === ">12m") {
+          // Include only if older than 12 months
+          if (d >= (threshold as Date)) return false;
+        } else {
+          // Include only if within the threshold
+          if (threshold && d < threshold) return false;
+        }
+      }
+
+      return true;
+    });
+  }, [data, searchTerm, level, lastSeen]);
+
+  const rows = filtered.map((s) => ({
     displayName: s.displayName,
     userType: s.userType,
     sessionCount: s.sessionCount,
@@ -37,6 +117,8 @@ export default function ViewStudentsDashboard() {
                 type="text"
                 placeholder={t("admin.search")}
                 className="peer block w-full rounded-full border py-[9px] pr-5 text-sm"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
               />
               <Search className="pointer-events-none absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
             </div>
@@ -46,8 +128,12 @@ export default function ViewStudentsDashboard() {
         </div>
         <Card className="mt-5 border-white/10 bg-transparent backdrop-blur-xl px-5 flex-row justify-between items-center">
           <div className="">
-            <p className="text-white text-3xl font-zendot">{t("admin.totalStudents")}</p>
-            <p className="text-white">{t("admin.studentsFound", { count: data?.length ?? 0 })}</p>
+            <p className="text-white text-3xl font-zendot">
+              {t("admin.totalStudents")}
+            </p>
+            <p className="text-white">
+              {t("admin.studentsFound", { count: data?.length ?? 0 })}
+            </p>
           </div>
           <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
             <DropdownMenu>
@@ -62,20 +148,26 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  {t("admin.filters.growthLevel")}
+                  {t("admin.filters.level")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
-                <Button className="rounded-none w-full flex justify-start px-0">
-                  {t("admin.filters.level")}
+                <Button
+                  className="rounded-none w-full flex justify-start px-0"
+                  onClick={() => setLevel("all")}
+                >
+                  {t("admin.table.filters.all")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
-                  {t("admin.filters.confidence")}
+                <Button
+                  className="rounded-none w-full flex justify-start px-0"
+                  onClick={() => setLevel("pro")}
+                >
+                  Pro
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
-                  {t("admin.filters.dateJoined")}
-                </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
-                  {t("admin.filters.lastSeen")}
+                <Button
+                  className="rounded-none w-full flex justify-start px-0"
+                  onClick={() => setLevel("free")}
+                >
+                  Free
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -94,19 +186,19 @@ export default function ViewStudentsDashboard() {
                   {t("admin.filters.confidence")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.range0_19")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.range20_39")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.range40_59")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.range60_79")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.range80_100")}
                 </Button>
               </DropdownMenuContent>
@@ -126,26 +218,26 @@ export default function ViewStudentsDashboard() {
                   {t("admin.filters.dateJoined")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.today")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.yesterday")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.last7")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.last30")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.last90")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.last12mo")}
                 </Button>
                 <Separator className="h-1 w-full !bg-white/30 my-3" />
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" disabled>
                   {t("admin.filters.custom")}
                 </Button>
               </DropdownMenuContent>
@@ -165,25 +257,25 @@ export default function ViewStudentsDashboard() {
                   {t("admin.filters.lastSeen")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" onClick={() => setLastSeen("any")}>
                   {t("admin.filters.anyTime")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" onClick={() => setLastSeen("24h")}>
                   {t("admin.filters.last24Hours")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" onClick={() => setLastSeen("7d")}>
                   {t("admin.filters.last7")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" onClick={() => setLastSeen("30d")}>
                   {t("admin.filters.last30")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" onClick={() => setLastSeen("90d")}>
                   {t("admin.filters.last90")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" onClick={() => setLastSeen("12m")}>
                   {t("admin.filters.last12mo")}
                 </Button>
-                <Button className="rounded-none w-full flex justify-start px-0">
+                <Button className="rounded-none w-full flex justify-start px-0" onClick={() => setLastSeen(">12m")}>
                   {t("admin.filters.moreThan12")}
                 </Button>
               </DropdownMenuContent>
@@ -192,8 +284,8 @@ export default function ViewStudentsDashboard() {
         </Card>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 mt-6">
-          {data ? (
-            data?.map((student, index) => (
+          {filtered.length ? (
+            filtered.map((student, index) => (
               <Card
                 key={index}
                 className="border-white/10 bg-white/5 backdrop-blur-md rounded-xl"
@@ -223,7 +315,9 @@ export default function ViewStudentsDashboard() {
                     type="button"
                     className="btn-chamfer btn-theme-cyan w-full"
                   >
-                    <span className="btn-chamfer-inner">{t("admin.viewInsight")}</span>
+                    <span className="btn-chamfer-inner">
+                      {t("admin.viewInsight")}
+                    </span>
                   </button>
                 </div>
               </Card>
