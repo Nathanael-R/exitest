@@ -23,6 +23,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import { useNavigate } from "react-router-dom";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -56,7 +57,7 @@ export default function DashboardPage() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const itemsPerPage = 10;
-
+  const navigate = useNavigate();
   // Filter sessions based on current filters and search query
   const filteredSessions = useMemo(() => {
     const searchLower = searchQuery.toLowerCase();
@@ -194,7 +195,10 @@ export default function DashboardPage() {
   if (error) {
     return (
       <div className="p-4 text-red-500">
-        Error loading sessions: {error.message}
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
+        <p>Error loading sessions: {error.message}</p>
       </div>
     );
   }
@@ -601,6 +605,9 @@ export default function DashboardPage() {
           pageName="Observation & Transcription"
           pageHref="/workflows/observation-transcription"
         />
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
         {renderDesktopView()}
         {renderMobileView()}
 

@@ -14,71 +14,82 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
-import { Progress } from "../ui/progress";
-import { Switch } from "../ui/switch";
+import React from "react";
 import { Button } from "../ui/button";
 
-export type ExportFormat = "pdf" | "csv";
-export type ExportRow = {
-  name: string;
-  email: string;
-  progress: number; // 0..100
+export type StudentRow = {
+  displayName: string;
+  userType?: string;
+  sessionCount?: number;
+  lastCall?: string;
+  user_id?: string;
+  email?: string;
 };
 
 type PopupUIProps = {
-  rows?: ExportRow[];
+  rows?: StudentRow[];
   className?: string;
+  filename?: string;
 };
 
-const fallbackRows: ExportRow[] = [
-  { name: "Sophia Carter", email: "sophia.carter@email.com", progress: 75 },
-  { name: "Ethan Bennett", email: "ethan.bennett@email.com", progress: 25 },
-  { name: "Liam Foster", email: "liam.foster@email.com", progress: 50 },
+const fallbackRows: StudentRow[] = [
+  {
+    displayName: "John Doe",
+    userType: "Free",
+    sessionCount: 2,
+    lastCall: "—",
+    user_id: "uid_xxx",
+  },
 ];
 
-export default function PopupUI({
-  rows = fallbackRows,
-  //defaultFormat = "pdf",
-  //onExport,
-  className,
-}: PopupUIProps) {
-  //const [isExporting, setIsExporting] = React.useState(false);
+export default function PopupUI({ rows = fallbackRows, className, filename = "students.csv" }: PopupUIProps) {
+  const [open, setOpen] = React.useState(false);
+  const [isExporting, setIsExporting] = React.useState(false);
 
-  //   const handleExport = async () => {
-  //     try {
-  //       setIsExporting(true);
-  //       if (onExport) {
-  //         await onExport(format, rows);
-  //       } else if (format === "csv") {
-  //         // Minimal CSV download fallback
-  //         const header = ["Member Name", "Member Email", "Member Progress"];
-  //         const csv = [
-  //           header.join(","),
-  //           ...rows.map((r) => [r.name, r.email, r.progress].join(",")),
-  //         ].join("\n");
-  //         const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
-  //         const url = URL.createObjectURL(blob);
-  //         const a = document.createElement("a");
-  //         a.href = url;
-  //         a.download = "export.csv";
-  //         document.body.appendChild(a);
-  //         a.click();
-  //         a.remove();
-  //         URL.revokeObjectURL(url);
-  //       } else {
-  //         // Simple print-to-PDF hint: opens print dialog for now
-  //         window.print();
-  //       }
-  //       onOpenChange?.(false);
-  //     } finally {
-  //       setIsExporting(false);
-  //     }
-  //   };
+  const escapeCsv = (val: unknown) => {
+    const s = val == null ? "" : String(val);
+    if (/[",\n]/.test(s)) {
+      return '"' + s.replace(/"/g, '""') + '"';
+    }
+    return s;
+  };
+
+  const handleExport = async () => {
+    try {
+      setIsExporting(true);
+      const header = ["Name", "User Type", "Sessions", "Last Call", "User ID", "Email"];
+      const csv = [
+        header.join(","),
+        ...rows.map((r) =>
+          [
+            escapeCsv(r.displayName),
+            escapeCsv(r.userType ?? ""),
+            escapeCsv(r.sessionCount ?? ""),
+            escapeCsv(r.lastCall ?? ""),
+            escapeCsv(r.user_id ?? ""),
+            escapeCsv(r.email ?? ""),
+          ].join(",")
+        ),
+      ].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      setOpen(false);
+    } finally {
+      setIsExporting(false);
+    }
+  };
 
   return (
-    <Dialog>
+    <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>
-        <Button className="bg-white text-black hover:bg-white/90 rounded-full font-semibold">
+        <Button className="bg-white text-black hover:bg-white/90 rounded-full font-semibold" disabled={isExporting || rows.length === 0}>
           Export Data
         </Button>
       </DialogTrigger>
@@ -101,20 +112,10 @@ export default function PopupUI({
           </div>
 
           <div className="px-6 py-5 grid gap-6">
-            <section className="grid gap-3">
+            <section className="grid gap-1">
               <h3 className="text-sm font-semibold tracking-wide uppercase text-white/80 font-orbitron">
-                Export Format
+                CSV Preview
               </h3>
-
-              <div className="flex items-center gap-3">
-                <Switch id="export" className="rounded-sm " />
-                <label
-                  htmlFor="export"
-                  className="text-white/80 font-orbitron text-sm"
-                >
-                  Export as CSV
-                </label>
-              </div>
             </section>
 
             <section className="grid gap-3">
@@ -126,39 +127,21 @@ export default function PopupUI({
                 <Table className="border border-blue-500/20">
                   <TableHeader className="">
                     <TableRow className="bg-white/10">
-                      <TableHead className="text-white/70 font-orbitron">
-                        Member Name
-                      </TableHead>
-                      <TableHead className="text-white/70 font-orbitron">
-                        Member Email
-                      </TableHead>
-                      <TableHead className="text-white/70 font-orbitron">
-                        Member Progress
-                      </TableHead>
+                      <TableHead className="text-white/70 font-orbitron">Name</TableHead>
+                      <TableHead className="text-white/70 font-orbitron">User Type</TableHead>
+                      <TableHead className="text-white/70 font-orbitron">Sessions</TableHead>
+                      <TableHead className="text-white/70 font-orbitron">Last Call</TableHead>
+                      <TableHead className="text-white/70 font-orbitron">User ID</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {rows.map((r, idx) => (
                       <TableRow key={idx} className="border border-blue-500/10">
-                        <TableCell className="font-orbitron text-xs">
-                          {r.name}
-                        </TableCell>
-                        <TableCell className="text-white/80 font-orbitron text-xs">
-                          {r.email}
-                        </TableCell>
-                        <TableCell>
-                          <div className="flex items-center gap-4">
-                            <div className="flex-1">
-                              <Progress
-                                value={Math.max(0, Math.min(100, r.progress))}
-                                className="h-1"
-                              />
-                            </div>
-                            <p className="w-10 text-right tabular-nums text-white/80 font-orbitron">
-                              {Math.round(r.progress)}
-                            </p>
-                          </div>
-                        </TableCell>
+                        <TableCell className="font-orbitron text-xs">{r.displayName}</TableCell>
+                        <TableCell className="text-white/80 font-orbitron text-xs">{r.userType ?? ""}</TableCell>
+                        <TableCell className="text-white/80 font-orbitron text-xs">{r.sessionCount ?? ""}</TableCell>
+                        <TableCell className="text-white/80 font-orbitron text-xs">{r.lastCall ?? ""}</TableCell>
+                        <TableCell className="text-white/80 font-orbitron text-xs">{r.user_id ?? ""}</TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
@@ -168,12 +151,12 @@ export default function PopupUI({
           </div>
 
           <div className="px-10 pb-7 pt-4 flex items-center justify-between gap-3">
-            <button type="button" className="btn-chamfer btn-theme-white">
+            <button type="button" className="btn-chamfer btn-theme-white" onClick={() => setOpen(false)}>
               <span className="btn-chamfer-inner text-white/90">Cancel</span>
             </button>
-            <button type="button" className="btn-chamfer">
+            <button type="button" className="btn-chamfer" onClick={handleExport} disabled={isExporting}>
               <span className="btn-chamfer-inner text-cyan-300">
-                Export Data
+                {isExporting ? "Exporting..." : "Export CSV"}
               </span>
             </button>
           </div>

@@ -2,7 +2,7 @@ import { fetchStudentEmotionalJourney } from "@/data/fetchers/student-dashboard/
 import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
 import { useQuery } from "@tanstack/react-query";
 export function useEmotionalJourney(userId: string) {
-  return useQuery<fetchStudentEmotionalJourneyResponse | undefined>({
+  return useQuery<fetchStudentEmotionalJourneyResponse[] | undefined>({
     queryKey: ["emotional-journey", userId],
     enabled: !!userId,
     staleTime: 60_000,

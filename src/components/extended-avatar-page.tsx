@@ -26,10 +26,7 @@ const ExtendedAvatarPage = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const {
-    conversation,
     setConversation,
-    isInvited: isGuest,
-    setIsInvited: setIsGuest,
     language,
     greenscreenEnabled,
     selectedAgents,

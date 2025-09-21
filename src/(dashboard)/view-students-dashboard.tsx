@@ -9,105 +9,73 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
+import { useAllStudents } from "@/data/hooks/admin-dashboard/useAllStudents";
 import { CirclePlus, Crown, Search } from "lucide-react";
-
-interface StudentProps {
-  name: string;
-  pro: boolean;
-  sessions: number;
-  lastActive: string;
-}
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/language-switcher";
 
 export default function ViewStudentsDashboard() {
-  const studentData: StudentProps[] = [
-    {
-      name: "John Doe",
-      pro: true,
-      sessions: 15,
-      lastActive: "2024-10-01",
-    },
-    {
-      name: "Kate Winston",
-      pro: true,
-      sessions: 10,
-      lastActive: "2024-7-11",
-    },
-    {
-      name: "Malik Townsend",
-      pro: false,
-      sessions: 12,
-      lastActive: "2024-10-01",
-    },
-    {
-      name: "Mary Sue",
-      pro: false,
-      sessions: 20,
-      lastActive: "2024-10-01",
-    },
-    {
-      name: "Troy Sivan",
-      pro: true,
-      sessions: 12,
-      lastActive: "2024-10-01",
-    },
-    {
-      name: "Kane Townsend",
-      pro: false,
-      sessions: 12,
-      lastActive: "2024-10-01",
-    },
-  ];
+  const { t } = useTranslation();
+  const { data } = useAllStudents();
+  const rows = (data ?? []).map((s) => ({
+    displayName: s.displayName,
+    userType: s.userType,
+    sessionCount: s.sessionCount,
+    lastCall: s.lastCall,
+    user_id: s.user_id,
+  }));
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <div className="text-lg font-semibold tracking-wider font-orbitron">
-            EXIDEUS
+            {t("app.brand")}
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 items-center">
             <div className="relative">
               <Input
                 type="text"
-                placeholder="Search"
+                placeholder={t("admin.search")}
                 className="peer block w-full rounded-full border py-[9px] pr-5 text-sm"
               />
               <Search className="pointer-events-none absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
             </div>
-            <PopupUI />
+            <LanguageSwitcher />
+            <PopupUI rows={rows} filename="students.csv" />
           </div>
         </div>
         <Card className="mt-5 border-white/10 bg-transparent backdrop-blur-xl px-5 flex-row justify-between items-center">
           <div className="">
-            <p className="text-white text-3xl font-zendot">Total Students</p>
-            <p className="text-white">120 Students found</p>
+            <p className="text-white text-3xl font-zendot">{t("admin.totalStudents")}</p>
+            <p className="text-white">{t("admin.studentsFound", { count: data?.length ?? 0 })}</p>
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Level
+                  {t("admin.filters.level")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
-                className="py-2 px-4 bg-black border-0 rounded-xl w-56 flex flex-col *:bg-black"
+                className="py-2 px-4 bg-black border-0 rounded-xl max-w-56 flex flex-col *:bg-black"
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Growth Level
+                  {t("admin.filters.growthLevel")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Level
+                  {t("admin.filters.level")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Confidence
+                  {t("admin.filters.confidence")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Date Joined
+                  {t("admin.filters.dateJoined")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last Seen
+                  {t("admin.filters.lastSeen")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -115,7 +83,7 @@ export default function ViewStudentsDashboard() {
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Confidence
+                  {t("admin.filters.confidence")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -123,23 +91,23 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Confidence
+                  {t("admin.filters.confidence")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  0 - 19
+                  {t("admin.filters.range0_19")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  20 - 39
+                  {t("admin.filters.range20_39")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  40 - 59
+                  {t("admin.filters.range40_59")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  60 - 79
+                  {t("admin.filters.range60_79")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  80 - 100
+                  {t("admin.filters.range80_100")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -147,7 +115,7 @@ export default function ViewStudentsDashboard() {
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Date Joined
+                  {t("admin.filters.dateJoined")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -155,30 +123,30 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Date Joined
+                  {t("admin.filters.dateJoined")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Today
+                  {t("admin.filters.today")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Yesterday
+                  {t("admin.filters.yesterday")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 7 days
+                  {t("admin.filters.last7")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 30 days
+                  {t("admin.filters.last30")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 90 days
+                  {t("admin.filters.last90")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 12 months
+                  {t("admin.filters.last12mo")}
                 </Button>
                 <Separator className="h-1 w-full !bg-white/30 my-3" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Custom
+                  {t("admin.filters.custom")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -186,7 +154,7 @@ export default function ViewStudentsDashboard() {
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Last Seen
+                  {t("admin.filters.lastSeen")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -194,29 +162,29 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Last seen active
+                  {t("admin.filters.lastSeen")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Any time
+                  {t("admin.filters.anyTime")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 24 hours
+                  {t("admin.filters.last24Hours")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 7 days
+                  {t("admin.filters.last7")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 30 days
+                  {t("admin.filters.last30")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 90 days
+                  {t("admin.filters.last90")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 12 months
+                  {t("admin.filters.last12mo")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  More than 12 months ago
+                  {t("admin.filters.moreThan12")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -224,41 +192,45 @@ export default function ViewStudentsDashboard() {
         </Card>
 
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-10 mt-6">
-          {studentData.map((student, index) => (
-            <Card
-              key={index}
-              className="border-white/10 bg-white/5 backdrop-blur-md rounded-xl"
-            >
-              <div className="w-full bg-blue-400 min-h-60" />
-              <div className="w-full space-y-3 px-4">
-                <div className="flex items-center justify-between">
-                  <div className="text-xl font-semibold text-white">
-                    {student.name}
-                  </div>
-                  {student.pro && (
-                    <div className="text-xs text-amber-500 p-2 rounded-md font-medium flex items-center gap-2 border bg-black/30 border-amber-500">
-                      <Crown size={17} />
-                      <p>Pro User</p>
+          {data ? (
+            data?.map((student, index) => (
+              <Card
+                key={index}
+                className="border-white/10 bg-white/5 backdrop-blur-md rounded-xl"
+              >
+                <div className="w-full bg-blue-400 min-h-60" />
+                <div className="w-full space-y-3 px-4">
+                  <div className="flex items-center justify-between">
+                    <div className="text-xl font-semibold text-white">
+                      {student.displayName}
                     </div>
-                  )}
+                    {student.userType === "Pro" && (
+                      <div className="text-xs text-amber-500 p-2 rounded-md font-medium flex items-center gap-2 border bg-black/30 border-amber-500">
+                        <Crown size={17} />
+                        <p>{t("admin.proUser")}</p>
+                      </div>
+                    )}
+                  </div>
+                  <div className="text-sm text-white flex justify-between">
+                    <p>{t("admin.sessionsLabel")}</p>
+                    <p>{student.sessionCount}</p>
+                  </div>
+                  <div className="text-sm text-white flex justify-between">
+                    <p>{t("admin.lastCallLabel")}</p>
+                    <p>{student.lastCall}</p>
+                  </div>
+                  <button
+                    type="button"
+                    className="btn-chamfer btn-theme-cyan w-full"
+                  >
+                    <span className="btn-chamfer-inner">{t("admin.viewInsight")}</span>
+                  </button>
                 </div>
-                <div className="text-sm text-white flex justify-between">
-                  <p>Sessions:</p>
-                  <p>{student.sessions}</p>
-                </div>
-                <div className="text-sm text-white flex justify-between">
-                  <p>Last Active: </p>
-                  <p>{student.lastActive}</p>
-                </div>
-                <button
-                  type="button"
-                  className="btn-chamfer btn-theme-cyan w-full"
-                >
-                  <span className="btn-chamfer-inner">View Insight</span>
-                </button>
-              </div>
-            </Card>
-          ))}
+              </Card>
+            ))
+          ) : (
+            <div className="text-white">{t("student.noDataFound")}</div>
+          )}
         </div>
       </div>
     </div>

@@ -3,10 +3,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { auth, db } from "@/lib/firebase";
+import { getTenantFromHostname } from "@/lib/tenant";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Eye, EyeOff, Key } from "lucide-react";
 import { useState } from "react";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -52,6 +54,7 @@ function removeControlChars(s: string) {
 }
 
 export default function Signup() {
+  const { t } = useTranslation();
   const { user, initializing } = useAuth();
   const role = useAuthStore((s) => s.role);
   const [showPassword, setShowPassword] = useState(false);
@@ -78,11 +81,15 @@ export default function Signup() {
 
     try {
       await signup(payload.email, payload.password, payload.displayName);
-      await setDoc(doc(db, "students", auth.currentUser!.uid), {
+      const tenant = getTenantFromHostname(window.location.hostname);
+      const studentData: Record<string, unknown> = {
         displayName: payload.displayName,
         role: "student",
         email: payload.email,
-      });
+      };
+      if (tenant) studentData.avatar = tenant;
+      await setDoc(doc(db, "students", auth.currentUser!.uid), studentData);
+      useAuthStore.setState({ role: "student" });
       navigate("/verify-email", { replace: true });
     } catch (err) {
       console.error("Signup error", err);
@@ -101,7 +108,7 @@ export default function Signup() {
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">
       <div className="mx-auto size-full border border-white/30 rounded-4xl flex flex-col items-center justify-center">
         <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
-          EXIDEUS
+          {t("app.brand")}
         </p>
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
@@ -109,7 +116,7 @@ export default function Signup() {
               <Key className="text-white" />
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
-              Create Neural Link
+              {t("auth.signupPage.title")}
             </CardTitle>
           </CardHeader>
           <CardContent>
@@ -121,7 +128,7 @@ export default function Signup() {
               )}
               <div>
                 <Label htmlFor="displayName" className="text-sm text-white/90">
-                  Display name
+                  {t("common.displayName")}
                 </Label>
                 <Input
                   id="displayName"
@@ -139,11 +146,11 @@ export default function Signup() {
               </div>
               <div>
                 <Label htmlFor="email" className="text-sm text-white/90">
-                  Email
+                  {t("common.email")}
                 </Label>
                 <Input
                   id="email"
-                  placeholder="you@company.com"
+                  placeholder={t("common.placeholderEmail")}
                   type="email"
                   {...register("email")}
                   aria-invalid={errors.email ? "true" : "false"}
@@ -158,7 +165,7 @@ export default function Signup() {
 
               <div>
                 <Label htmlFor="password" className="text-sm text-white/90">
-                  Password
+                  {t("common.password")}
                 </Label>
                 <div className="relative mt-1">
                   <Input
@@ -171,7 +178,7 @@ export default function Signup() {
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? "Hide password" : "Show password"}
+                    aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
@@ -188,7 +195,7 @@ export default function Signup() {
 
               <div>
                 <Label htmlFor="confirmPassword" className="text-sm text-white/90">
-                  Confirm password
+                  {t("common.confirmPassword")}
                 </Label>
                 <div className="relative mt-1">
                   <Input
@@ -201,7 +208,7 @@ export default function Signup() {
                   />
                   <button
                     type="button"
-                    aria-label={showConfirm ? "Hide confirm password" : "Show confirm password"}
+                    aria-label={showConfirm ? t("common.hidePassword") : t("common.showPassword")}
                     aria-pressed={showConfirm}
                     onClick={() => setShowConfirm((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
@@ -222,15 +229,13 @@ export default function Signup() {
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
                   disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting || authLoading
-                    ? "Creating account..."
-                    : "Sign up"}
+                  {isSubmitting || authLoading ? t("auth.creating") : t("auth.signup")}
                 </Button>
               </div>
               <p className="text-sm text-white/80 text-center">
-                Already have an account?{" "}
+                {t("auth.signupPage.haveAccount")} {" "}
                 <Link to="/login" className="underline hover:text-white">
-                  Sign in
+                  {t("app.login")}
                 </Link>
               </p>
             </form>

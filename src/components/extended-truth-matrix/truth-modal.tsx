@@ -1,25 +1,26 @@
 import GenericSectionsModal, {
-    SectionItem,
+  SectionItem,
 } from "@/components/ui/generic-sections-modal";
 import { ModalProps } from "@/types/modal-props";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 const sectionsData: SectionItem[] = [
    {
         id: "8.1",
-        title: "Deception Probability",
-        description: "Identifies signs of stress, anxiety, or defensive reactions during a session using posture, expression, vocal tone, and speech cues.",
+        title: "admin.xtm.sections.deceptionProbability",
+        description: "admin.xtm.sections.deceptionProbabilityDesc",
       },
       {
         id: "8.2",
-        title: "Hidden Emotions",
-        description: "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
+        title: "admin.xtm.sections.hiddenEmotions",
+        description: "admin.xtm.sections.hiddenEmotionsDesc",
       },
       {
         id: "8.3",
-        title: "Stress/Confidence Dynamics",
-        description: "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity. ",
+        title: "admin.xtm.sections.stressConfidence",
+        description: "admin.xtm.sections.stressConfidenceDesc",
       },
 ];
 
@@ -28,6 +29,7 @@ export function ExtendedTruthModal({
   onClose,
   conversationId,
 }: ModalProps) {
+  const { t } = useTranslation();
   const [selectedSections, setSelectedSections] = useState<string[]>([
     "8.1",
     "8.2",
@@ -55,14 +57,14 @@ export function ExtendedTruthModal({
     <GenericSectionsModal
       open={isOpen}
       onOpenChange={onClose}
-      sections={sectionsData}
+      sections={sectionsData.map(s => ({ ...s, title: t(String(s.title)), description: t(String(s.description)) }))}
       selected={selectedSections}
       onToggle={handleCheckboxChange}
       onCancel={onClose}
       onConfirm={handleViewSelected}
-      confirmLabel={`View Selected Sections(${selectedSections.length})`}
-      title="Extended Truth Matrix"
-      subtitle="Select sections to display, You can add more later"
+      confirmLabel={t("admin.xtm.viewSelected", { count: selectedSections.length })}
+      title={t("admin.xtm.title")}
+      subtitle={t("admin.xtm.selectSections")}
     />
   );
 }

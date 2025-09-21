@@ -14,11 +14,14 @@ import { portalsAgents } from "@/config";
 import { useState } from "react";
 
 import { Navigate, useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/language-switcher";
 
 const progressPercentage = 62;
 
 export default function AdminDashboard() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const signOut = useAuthStore((s) => s.signOut);
   const getDisplayName = useAuthStore((s) => s.getDisplayName);
@@ -70,10 +73,9 @@ export default function AdminDashboard() {
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <div className="text-lg font-semibold tracking-wider font-orbitron">
-            EXIDEUS
-          </div>
+          <div className="text-lg font-semibold tracking-wider font-orbitron">{t("app.brand")}</div>
           <div className="flex gap-3">
+            <LanguageSwitcher />
             {/**
              * Auth Controls (feature flagged)
              * Set VITE_SHOW_SIGN_OUT=true to show this in non-prod.
@@ -88,7 +90,7 @@ export default function AdminDashboard() {
                   className="bg-white/5 border-white/20 text-white rounded-full px-6"
                   onClick={() => signOut()}
                 >
-                  Sign out
+                  {t("app.signout")}
                 </Button>
               </>
             ) : null}
@@ -98,20 +100,20 @@ export default function AdminDashboard() {
               onClick={startSalesAvatarCall}
               disabled={startingCall}
             >
-              {startingCall ? "Starting…" : "Test Avatar"}
+              {startingCall ? t("auth.starting") : t("admin.testAvatar")}
             </Button>
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
               onClick={() => navigate("/admin-dashboard/workflows")}
             >
-              View Sessions
+              {t("admin.viewSessions")}
             </Button>
             <Button
               className="bg-white text-black hover:bg-white/90 rounded-full font-semibold"
               onClick={() => navigate("/admin-dashboard/all-students")}
             >
-              View Students
+              {t("admin.viewStudents")}
             </Button>
           </div>
         </div>

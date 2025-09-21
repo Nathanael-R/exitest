@@ -9,11 +9,14 @@ import { useConversation } from "@/context/ConversationContext";
 import { useAuthStore } from "@/lib/authStore";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/language-switcher";
 
 const progressPercentage = 62;
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const getDisplayName = useAuthStore((s) => s.getDisplayName);
   const { setConversation, language, greenscreenEnabled } = useConversation();
   const [startingCall, setStartingCall] = useState(false);
@@ -46,23 +49,16 @@ export default function StudentDashboard() {
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <div className="text-lg font-semibold tracking-wider font-orbitron">
-            EXIDEUS
-          </div>
+          <div className="text-lg font-semibold tracking-wider font-orbitron">{t("app.brand")}</div>
           <div className="flex gap-3">
+            <LanguageSwitcher />
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
               onClick={startSalesAvatarCall}
               disabled={startingCall}
             >
-              {startingCall ? "Starting…" : "Test Avatar"}
-            </Button>
-            <Button
-              className="bg-white text-black hover:bg-white/90 rounded-full font-semibold"
-              onClick={() => navigate("/admin-dashboard/all-students")}
-            >
-              Export Data
+              {startingCall ? t("auth.starting") : t("student.testAvatar")}
             </Button>
           </div>
         </div>

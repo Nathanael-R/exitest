@@ -8,12 +8,14 @@ import customParseFormat from "dayjs/plugin/customParseFormat";
 import type { InfoTableColumn } from "@/components/ui/info-table";
 import { Progress } from "@/components/ui/progress";
 import StudentSummaryDialog from "@/components/admin-dashboard/student-summary-dialog";
+import { useTranslation } from "react-i18next";
 
 export default function EmotionalStatesId() {
   dayjs.extend(customParseFormat);
-  const [emotion, setEmotion] = React.useState<string>("All");
-  const [level, setLevel] = React.useState<string>("All");
-  const [range, setRange] = React.useState<string>("Last 30 days");
+  const { t } = useTranslation();
+  const [emotion, setEmotion] = React.useState<string>(t("admin.table.filters.all"));
+  const [level, setLevel] = React.useState<string>(t("admin.table.filters.all"));
+  const [range, setRange] = React.useState<string>(t("admin.filters.last30"));
   const rows: EmotionalStateRow[] = [
     {
       studentName: "Sophia Carter",
@@ -55,11 +57,11 @@ export default function EmotionalStatesId() {
   const filters: FilterConfig[] = [
     {
       id: "type",
-      label: "Emotion",
+      label: t("admin.table.filters.emotion"),
       value: emotion,
       options: [
-        "All",
-        "Confidence",
+        t("admin.table.filters.all"),
+        t("admin.metrics.confidence"),
         "Distraction",
         "Motivated",
         "Overwhelmed",
@@ -69,16 +71,21 @@ export default function EmotionalStatesId() {
     },
     {
       id: "level",
-      label: "Level",
+      label: t("admin.table.filters.level"),
       value: level,
-      options: ["All", "High", "Medium", "Low"],
+      options: [
+        t("admin.table.filters.all"),
+        t("admin.table.filters.high"),
+        t("admin.table.filters.medium"),
+        t("admin.table.filters.low"),
+      ],
       onChange: (v) => setLevel(v),
     },
     {
       id: "range",
-      label: "Date Range",
+      label: t("admin.table.filters.dateRange"),
       value: range,
-      options: ["Last 7 days", "Last 30 days", "Last 90 days"],
+  options: [t("admin.filters.last7"), t("admin.filters.last30"), t("admin.filters.last90")],
       onChange: (v) => setRange(v),
     },
   ];
@@ -100,18 +107,16 @@ export default function EmotionalStatesId() {
   };
 
   const filteredRows = rows.filter((r) => {
-    const emotionOk =
-      !emotion || emotion === "All" ? true : r.dominantEmotion === emotion;
+    const emotionOk = !emotion || emotion === t("admin.table.filters.all") ? true : r.dominantEmotion === emotion;
     const levelOk = (() => {
-      if (level === "All") return true;
+  if (level === t("admin.table.filters.all")) return true;
       const val = r.frequency ?? 0;
       if (level === "High") return val >= 70;
       if (level === "Medium") return val >= 30 && val < 70;
       if (level === "Low") return val < 30;
       return true;
     })();
-    const days =
-      range === "Last 7 days" ? 7 : range === "Last 30 days" ? 30 : 90;
+    const days = range === t("admin.filters.last7") ? 7 : range === t("admin.filters.last30") ? 30 : 90;
     const cutoff = dayjs().subtract(days, "day");
     const d = parseDate(r.lastSession);
     const rangeOk = d ? d.isAfter(cutoff) || d.isSame(cutoff) : false;
@@ -119,19 +124,19 @@ export default function EmotionalStatesId() {
   });
 
   const columns: InfoTableColumn<EmotionalStateRow>[] = [
-    { header: "Student Name", accessor: "studentName" },
+    { header: t("admin.table.studentName"), accessor: "studentName" },
     {
-      header: "Student Email",
+      header: t("admin.table.studentEmail"),
       accessor: "studentEmail",
       cellClassName: "max-w-24 truncate",
     },
     {
-      header: "Dominant Emotion",
+      header: t("admin.table.dominantEmotion"),
       accessor: "dominantEmotion",
       cellClassName: "max-w-24 truncate",
     },
     {
-      header: "Frequency",
+      header: t("admin.table.frequency"),
       accessor: "frequency",
       cellClassName: "max-w-24 truncate",
       render: (value) => (
@@ -149,12 +154,12 @@ export default function EmotionalStatesId() {
       ),
     },
     {
-      header: "Last Session",
+      header: t("admin.table.lastSession"),
       accessor: "lastSession",
       cellClassName: "max-w-24 truncate",
     },
     {
-      header: "View Student",
+      header: t("admin.table.viewStudent"),
       accessor: "studentName",
       className: "text-right max-w-12",
       cellClassName: "text-right max-w-10",
@@ -167,7 +172,7 @@ export default function EmotionalStatesId() {
   return (
     <div className="p-4">
       <EmotionalStatesTable
-        title="Most Common Emotional States In Students"
+        title={t("admin.emotionalStatesTableTitle")}
         rows={filteredRows}
         filters={filters}
         columns={columns}

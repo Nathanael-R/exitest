@@ -13,9 +13,11 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "../ui/chart";
+import { useTranslation } from "react-i18next";
 
 export default function ProposalComp() {
-  const { data, isLoading } = useExtendedTruthFlags();
+  const { t } = useTranslation();
+  const { data } = useExtendedTruthFlags();
   const chartData = [
     { type: "matches", visitors: data?.matches ?? 0, fill: "var(--color-matches)" },
     { type: "mismatches", visitors: data?.mismatches ?? 0, fill: "var(--color-mismatches)" },
@@ -23,11 +25,11 @@ export default function ProposalComp() {
 
   const chartConfig = {
     matches: {
-      label: "Matches",
+      label: t("admin.xtm.matches", "Matches"),
       color: "var(--color-green-300)",
     },
     mismatches: {
-      label: "Mismatches",
+      label: t("admin.xtm.mismatches", "Mismatches"),
       color: "var(--color-red-500)",
     },
   } satisfies ChartConfig;
@@ -35,10 +37,10 @@ export default function ProposalComp() {
     <Card className="bg-transparent backdrop-blur-xl border-white/10">
       <CardHeader>
         <CardTitle className="text-center text-white text-2xl font-orbitron">
-          Extended Truth Flags
+          {t("admin.xtm.flagsTitle", "Extended Truth Flags")}
         </CardTitle>
         <CardDescription className="text-center text-xs text-white/70">
-          % Matches & mismatches across sessions
+          {t("admin.xtm.flagsDescription", "% Matches & mismatches across sessions")}
         </CardDescription>
       </CardHeader>
 
@@ -65,14 +67,14 @@ export default function ProposalComp() {
         <div className="space-y-2 text-xs mt-2">
           <div className="flex items-center gap-2">
             <div className="w-3 h-4 bg-green-300 rounded-sm"></div>
-            <span className="text-sm text-white/70">Matches</span>
+            <span className="text-sm text-white/70">{t("admin.xtm.matches", "Matches")}</span>
             <span className="ml-auto text-sm text-white">
               {data?.matches ?? 0} ({data?.matchPercentage ?? 0}%)
             </span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-4 bg-red-500 rounded-sm"></div>
-            <span className="text-sm text-white/70">Mismatches</span>
+            <span className="text-sm text-white/70">{t("admin.xtm.mismatches", "Mismatches")}</span>
             <span className="ml-auto text-sm text-white">
               {data?.mismatches ?? 0} ({data?.mismatchPercentage ?? 0}%)
             </span>

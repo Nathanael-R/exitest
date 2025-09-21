@@ -1,36 +1,71 @@
 import Login from "@/(auth)/login";
 import Signup from "@/(auth)/signup";
 import VerifyEmail from "@/(auth)/verify-email";
-import AdminDashboard from "@/(dashboard)/admin-dashboard";
-import StudentDashboard from "@/(dashboard)/student-dashboard";
-import ViewStudentsDashboard from "@/(dashboard)/view-students-dashboard";
+import { Suspense, lazy } from "react";
+const AdminDashboard = lazy(() => import("@/(dashboard)/admin-dashboard"));
+const StudentDashboard = lazy(() => import("@/(dashboard)/student-dashboard"));
+const ViewStudentsDashboard = lazy(
+  () => import("@/(dashboard)/view-students-dashboard")
+);
 import OverviewDashboardPage from "@/Home";
 import RootLayout from "@/layout/RootLayout";
 import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
-import SaleObjectionDetailsPage from "@/workflow-details/[id]/SaleObjectionDetailsPage";
-import TrainingAndLearningDetailsPage from "@/workflow-details/[id]/TrainingAndLearningDetailsPage";
-import ConversationAnalysisDetailsPage from "@/workflow-details/[id]/conversationAnaylsisDetailsPage";
-import CrmDetailsPage from "@/workflow-details/[id]/crmDetailsPage";
-import ExtendedTruthMatrixDetails from "@/workflow-details/[id]/extended-truth-matrix-details";
-import ObservationDetailPage from "@/workflow-details/[id]/observationDetailPage";
-import StrategicDecisionsDetails from "@/workflow-details/[id]/strategic-decisions-details";
-import TherapyDetailPage from "@/workflow-details/[id]/therapy-details";
-import UXProductFeedbackDetails from "@/workflow-details/[id]/ux-product-feedback-details";
-import CRMIntegration from "@/workflows/CRMIntegration";
-import ConversationAnalysisAndSummary from "@/workflows/ConversationAnalysis&Summarization";
-import ObservationTranscription from "@/workflows/ObservationTranscription";
-import SalesObjection from "@/workflows/Sales&Objection";
-import ExtendedTruthMatrix from "@/workflows/extended-truth-matrix";
-import StrategicDecision from "@/workflows/strategic-decision";
-import TherapyAndCoaching from "@/workflows/therapy-and-coaching";
-import TrainingAndLearning from "@/workflows/training-and-learning";
-import UXProductFeedback from "@/workflows/ux-product-feedback";
+const SaleObjectionDetailsPage = lazy(
+  () => import("@/workflow-details/[id]/SaleObjectionDetailsPage")
+);
+const TrainingAndLearningDetailsPage = lazy(
+  () => import("@/workflow-details/[id]/TrainingAndLearningDetailsPage")
+);
+const ConversationAnalysisDetailsPage = lazy(
+  () => import("@/workflow-details/[id]/conversationAnaylsisDetailsPage")
+);
+const CrmDetailsPage = lazy(
+  () => import("@/workflow-details/[id]/crmDetailsPage")
+);
+const ExtendedTruthMatrixDetails = lazy(
+  () => import("@/workflow-details/[id]/extended-truth-matrix-details")
+);
+const ObservationDetailPage = lazy(
+  () => import("@/workflow-details/[id]/observationDetailPage")
+);
+const StrategicDecisionsDetails = lazy(
+  () => import("@/workflow-details/[id]/strategic-decisions-details")
+);
+const TherapyDetailPage = lazy(
+  () => import("@/workflow-details/[id]/therapy-details")
+);
+const UXProductFeedbackDetails = lazy(
+  () => import("@/workflow-details/[id]/ux-product-feedback-details")
+);
+const CRMIntegration = lazy(() => import("@/workflows/CRMIntegration"));
+const ConversationAnalysisAndSummary = lazy(
+  () => import("@/workflows/ConversationAnalysis&Summarization")
+);
+const ObservationTranscription = lazy(
+  () => import("@/workflows/ObservationTranscription")
+);
+const SalesObjection = lazy(() => import("@/workflows/Sales&Objection"));
+const ExtendedTruthMatrix = lazy(
+  () => import("@/workflows/extended-truth-matrix")
+);
+const StrategicDecision = lazy(
+  () => import("@/workflows/strategic-decision")
+);
+const TherapyAndCoaching = lazy(
+  () => import("@/workflows/therapy-and-coaching")
+);
+const TrainingAndLearning = lazy(
+  () => import("@/workflows/training-and-learning")
+);
+const UXProductFeedback = lazy(
+  () => import("@/workflows/ux-product-feedback")
+);
 import type { RouteObject } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
 import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
 import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
-import ExtendedAvatarTest from "@/(dashboard)/extended-avatar";
+const ExtendedAvatarTest = lazy(() => import("@/(dashboard)/extended-avatar"));
 import LandingPage from "@/(website)/landing";
 import CallScreen from "@/components/extended-avatar";
 
@@ -56,87 +91,189 @@ export const appRoutes: RouteObject[] = [
           {
             path: "observation-transcription",
             children: [
-              { index: true, element: <ObservationTranscription /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <ObservationTranscription />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <ObservationDetailPage />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <ObservationDetailPage />
+                  </Suspense>
+                ),
               },
             ],
           },
           {
             path: "conversation-analysis",
             children: [
-              { index: true, element: <ConversationAnalysisAndSummary /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <ConversationAnalysisAndSummary />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <ConversationAnalysisDetailsPage />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <ConversationAnalysisDetailsPage />
+                  </Suspense>
+                ),
               },
             ],
           },
           {
             path: "crm-integration",
             children: [
-              { index: true, element: <CRMIntegration /> },
-              { path: "session/:conversationId", element: <CrmDetailsPage /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <CRMIntegration />
+                  </Suspense>
+                ),
+              },
+              {
+                path: "session/:conversationId",
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <CrmDetailsPage />
+                  </Suspense>
+                ),
+              },
             ],
           },
           {
             path: "sales-objections",
             children: [
-              { index: true, element: <SalesObjection /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <SalesObjection />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <SaleObjectionDetailsPage />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <SaleObjectionDetailsPage />
+                  </Suspense>
+                ),
               },
             ],
           },
           {
             path: "strategic-decision",
             children: [
-              { index: true, element: <StrategicDecision /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <StrategicDecision />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <StrategicDecisionsDetails />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <StrategicDecisionsDetails />
+                  </Suspense>
+                ),
               },
             ],
           },
           {
             path: "ux-product-feedback",
             children: [
-              { index: true, element: <UXProductFeedback /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <UXProductFeedback />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <UXProductFeedbackDetails />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <UXProductFeedbackDetails />
+                  </Suspense>
+                ),
               },
             ],
           },
           {
             path: "therapy-and-coaching",
             children: [
-              { index: true, element: <TherapyAndCoaching /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <TherapyAndCoaching />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <TherapyDetailPage />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <TherapyDetailPage />
+                  </Suspense>
+                ),
               },
             ],
           },
           {
             path: "training-and-learning",
             children: [
-              { index: true, element: <TrainingAndLearning /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <TrainingAndLearning />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <TrainingAndLearningDetailsPage />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <TrainingAndLearningDetailsPage />
+                  </Suspense>
+                ),
               },
             ],
           },
           {
             path: "extended-truth-matrix",
             children: [
-              { index: true, element: <ExtendedTruthMatrix /> },
+              {
+                index: true,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <ExtendedTruthMatrix />
+                  </Suspense>
+                ),
+              },
               {
                 path: "session/:conversationId",
-                element: <ExtendedTruthMatrixDetails />,
+                element: (
+                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                    <ExtendedTruthMatrixDetails />
+                  </Suspense>
+                ),
               },
             ],
           },
@@ -149,7 +286,9 @@ export const appRoutes: RouteObject[] = [
             index: true,
             element: (
               <ProtectedRoute>
-                <AdminDashboard />
+                <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
+                  <AdminDashboard />
+                </Suspense>
               </ProtectedRoute>
             ),
           },
@@ -157,7 +296,9 @@ export const appRoutes: RouteObject[] = [
             path: "/admin-dashboard/all-students",
             element: (
               <ProtectedRoute>
-                <ViewStudentsDashboard />
+                <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
+                  <ViewStudentsDashboard />
+                </Suspense>
               </ProtectedRoute>
             ),
           },
@@ -190,14 +331,23 @@ export const appRoutes: RouteObject[] = [
       {
         path: "/student-dashboard",
         children: [
-          { index: true, element: <StudentDashboard /> },
+          {
+            index: true,
+            element: (
+              <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
+                <StudentDashboard />
+              </Suspense>
+            ),
+          },
         ],
       },
       {
         path: "/extended-avatar",
         element: (
           <ProtectedRoute>
-            <ExtendedAvatarTest />
+            <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
+              <ExtendedAvatarTest />
+            </Suspense>
           </ProtectedRoute>
         ),
       },

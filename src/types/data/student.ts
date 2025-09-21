@@ -1,21 +1,8 @@
 export interface fetchStudentEmotionalJourneyResponse {
-  milestoneBadge: {
-    _id: string;
-    averageConfidence: number;
-  };
-  emotionalJourney: [
-    {
-      conversationId: string;
-      averageConfidence: number;
-      date: string;
-    },
-    {
-      conversationId: string;
-      averageConfidence: number;
-      date: string;
-    }
-  ];
-  [key: string]: any;
+  output: {
+    session: number;
+    score: number;
+  }[];
 }
 
 export interface fetchStudentsTopChallengesResponse {
@@ -34,13 +21,11 @@ export interface fetchStudentsTopChallengesResponse {
 export interface fetchStudentWeeklyEngagementResponse {
   type: string;
   noOfStudentSession: number;
-  weeklyEngagement: [
-    {
-      date: string;
-      count: number;
-      totalMinutes: number;
-    }[]
-  ];
+  weeklyEngagement: {
+    date: string;
+    count: number;
+    totalMinutes: number;
+  }[];
 }
 
 export interface fetchStudentSummaryResponse {
@@ -50,11 +35,16 @@ export interface fetchStudentSummaryResponse {
 }
 
 export interface StudentAverageEmotionsDisplayed {
-  data: [
-    {
-      emotion: string;
-      count: number;
-      percentage: string;
-    }[]
-  ];
+  data: {
+    emotion: string;
+    count: number;
+    percentage: string;
+  }[];
+}
+
+export interface StudentMilestoneBadges {
+  _id: string;
+  badge: string;
+  desc: string;
+  user_id: string;
 }

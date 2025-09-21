@@ -28,3 +28,11 @@ export interface EmotionalTrend {
   month: string;
   averageConfidence: number;
 }
+
+export interface AllStudentsProps {
+  displayName: string;
+  sessionCount: number;
+  lastCall: string;
+  userType: string;
+  user_id: string;
+}

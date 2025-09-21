@@ -1,31 +1,33 @@
 import { Card, CardContent } from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
 
 const Features = () => {
+  const { t } = useTranslation();
   const features = [
     {
       icon: "/SVG.png",
-      title: "Personalized Sales Coaching",
-      description: "Negotiate, role-play, and practice closing deals.",
+      title: t("landing.features.items.personalized.title"),
+      description: t("landing.features.items.personalized.desc"),
     },
     {
       icon: "/SVG-2.png",
-      title: "Emotional Awareness",
-      description: "Detects confidence dips, hesitation, and growth patterns",
+      title: t("landing.features.items.emotional.title"),
+      description: t("landing.features.items.emotional.desc"),
     },
     {
       icon: "/SVG-3.png",
-      title: "Growth Dashboard",
-      description: "Waveforms, progress rings, badges, and performance insights.",
+      title: t("landing.features.items.dashboard.title"),
+      description: t("landing.features.items.dashboard.desc"),
     },
     {
       icon: "/SVG-4.png",
-      title: "Always Available",
-      description: "A 24/7 coach that never misses your questions.",
+      title: t("landing.features.items.always.title"),
+      description: t("landing.features.items.always.desc"),
     },
     {
       icon: "/SVG-5.png",
-      title: "Gamified Learning",
-      description: "Earn badges, track levels, and stay motivated.",
+      title: t("landing.features.items.gamified.title"),
+      description: t("landing.features.items.gamified.desc"),
     },
   ];
 
@@ -36,29 +38,27 @@ const Features = () => {
     >
       <div className="text-center">
         <h2 className="text-4xl md:text-5xl font-bold mb-6">
-          Why choose Adri Avatar
+          {t("landing.features.title")}
         </h2>
         <p className="text-xl text-muted-foreground max-w-5xl mx-auto">
-          Students across Adri’s academy are already using the avatar to boost
-          confidence, close more sales, and stay motivated. Here’s what they’re
-          saying about their experience.
+          {t("landing.features.subtitle")}
         </p>
       </div>
       <div className="p-2 bg-white/5 backdrop-blur-2xl mx-auto max-w-3xl rounded-2xl">
         <div className="rounded-2xl space-y-3 bg-black/50 py-6 px-8 w-full">
           <h3 className="text-lg font-bold gradient-text">
-            Why Students Love It
+            {t("landing.features.loveTitle")}
           </h3>
           <div className="flex items-center gap-3">
             <div className="bg-gray-700 w-1 min-h-10" />
             <p className="text-sm">
-              &apos;The confidence and insights helped me land a client.&apos;
+              {t("landing.features.testimonial1")}
             </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="bg-gray-700 w-1 min-h-10" />
             <p className="text-sm">
-              &apos;I never thought I could achieve this level of success.&apos;
+              {t("landing.features.testimonial2")}
             </p>
           </div>
         </div>

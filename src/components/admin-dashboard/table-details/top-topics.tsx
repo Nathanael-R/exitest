@@ -5,6 +5,7 @@ import EmotionalStatesTable from "./EmotionalStatesTable";
 import type { InfoTableColumn } from "@/components/ui/info-table";
 import { Progress } from "@/components/ui/progress";
 import { ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 type TopicRow = {
   topic: string;
@@ -53,44 +54,44 @@ const rows: TopicRow[] = [
   },
 ];
 
-const columns: InfoTableColumn<TopicRow>[] = [
-  { header: "Topic", accessor: "topic" },
-  { header: "Frequency", accessor: "frequencyText" },
-  {
-    header: "% Students",
-    accessor: "percentStudents",
-    render: (value) => (
-      <div className="flex items-center md:mr-16">
-        <div className="flex-1">
-          <Progress value={Math.max(0, Math.min(100, Number(value) || 0))} className="bg-white/10 h-1" />
-        </div>
-        <div className="w-10 text-right">{Math.round(Number(value) || 0)}</div>
-      </div>
-    ),
-  },
-  { header: "Related Emotion", accessor: "relatedEmotion" },
-  { header: "Last Detected", accessor: "lastDetected" },
-  {
-    header: "View Student",
-    accessor: "topic",
-    className: "text-right max-w-10",
-    cellClassName: "text-right max-w-10",
-    render: (_, row) => (
-      <button
-        type="button"
-        aria-label={`View ${row.topic}`}
-        onClick={row.onView}
-        className=""
-      >
-        <ArrowRight className="w-5 h-5" />
-      </button>
-    ),
-  },
-];
-
 export default function TopTopicsTable() {
   dayjs.extend(customParseFormat);
-  const [range, setRange] = React.useState<string>("Last 90 days");
+  const { t } = useTranslation();
+  const [range, setRange] = React.useState<string>(t("admin.filters.last90"));
+  const columns: InfoTableColumn<TopicRow>[] = [
+    { header: t("admin.table.topic"), accessor: "topic" },
+    { header: t("admin.table.frequency"), accessor: "frequencyText" },
+    {
+      header: t("admin.table.percentStudents"),
+      accessor: "percentStudents",
+      render: (value) => (
+        <div className="flex items-center md:mr-16">
+          <div className="flex-1">
+            <Progress value={Math.max(0, Math.min(100, Number(value) || 0))} className="bg-white/10 h-1" />
+          </div>
+          <div className="w-10 text-right">{Math.round(Number(value) || 0)}</div>
+        </div>
+      ),
+    },
+    { header: t("admin.table.relatedEmotion"), accessor: "relatedEmotion" },
+    { header: t("admin.table.lastDetected"), accessor: "lastDetected" },
+    {
+      header: t("admin.table.viewStudent"),
+      accessor: "topic",
+      className: "text-right max-w-10",
+      cellClassName: "text-right max-w-10",
+      render: (_, row) => (
+        <button
+          type="button"
+          aria-label={`View ${row.topic}`}
+          onClick={row.onView}
+          className=""
+        >
+          <ArrowRight className="w-5 h-5" />
+        </button>
+      ),
+    },
+  ];
 
   const parseDate = (s: string): dayjs.Dayjs | null => {
     if (!s) return null;
@@ -111,27 +112,27 @@ export default function TopTopicsTable() {
   const filters = [
     {
       id: "range",
-      label: "Date Range",
+      label: t("admin.table.filters.dateRange"),
       value: range,
-      options: ["Last 7 days", "Last 30 days", "Last 90 days"],
+      options: [t("admin.filters.last7"), t("admin.filters.last30"), t("admin.filters.last90")],
       onChange: (v: string) => setRange(v),
     },
   ];
 
   const filteredRows = React.useMemo(() => {
-    const days = range === "Last 7 days" ? 7 : range === "Last 30 days" ? 30 : 90;
+    const days = range === t("admin.filters.last7") ? 7 : range === t("admin.filters.last30") ? 30 : 90;
     const cutoff = dayjs().subtract(days, "day");
     return rows.filter((r) => {
       const d = parseDate(r.lastDetected);
       if (!d) return false;
       return d.isAfter(cutoff) || d.isSame(cutoff);
     });
-  }, [range]);
+  }, [range, t]);
 
   return (
     <div className="w-full">
       <EmotionalStatesTable<TopicRow>
-        title="Top Topics Discussed"
+        title={t("admin.topicsDiscussed")}
         rows={filteredRows}
         columns={columns}
         filters={filters}

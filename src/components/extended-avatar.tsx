@@ -18,8 +18,11 @@ import { WORKFLOW_END_CONVERSATION_ENDPOINT } from "@/config";
 import { useConversation } from "@/context/ConversationContext";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useAuth } from "@/lib/useAuth";
+import { useAuthStore } from "@/lib/authStore";
 import { Copy } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 import { toast } from "sonner";
 
@@ -32,16 +35,17 @@ const CallScreen = () => {
   const [meetingStartTime, setMeetingStartTime] = useState<number | null>(null);
   const [elapsedTime, setElapsedTime] = useState(0);
   const [showFailureModal, setShowFailureModal] = useState(false);
+  const [showEndDialog, setShowEndDialog] = useState(false);
   const isMobile = useIsMobile();
-
+  const navigate = useNavigate();
   const { conversation, isInvited, setIsInvited, setConversation, language } =
     useConversation();
 
+  const { t } = useTranslation();
   const { user } = useAuth();
-  const name = (
+  const name =
     user?.displayName?.trim() ||
-    (user?.email ? user.email.split("@")[0] : "User")
-  );
+    (user?.email ? user.email.split("@")[0] : "User");
   const [screen, setScreen] = useState<"hairCheck" | "call">("hairCheck");
 
   // Check for conversation ID and portal type in URL on component mount
@@ -67,8 +71,6 @@ const CallScreen = () => {
     }
   }, [user, setIsInvited, setConversation]);
 
-  // Portal-specific information
-  // Removed portalInfo UI mapping for now
 
   const handleJoin = () => {
     setLoading(true);
@@ -76,16 +78,10 @@ const CallScreen = () => {
     setTimeout(() => setLoading(false), 300);
   };
 
-  // Handle page reload/close events
   useEffect(() => {
-    // Create a debounced version of the end conversation function
     const handleBeforeUnload = (e: BeforeUnloadEvent) => {
       if (conversation && !isInvited) {
-        // Set flag to prevent handleEnd from running
         sessionStorage.setItem("beforeUnloadTriggered", "true");
-
-        // Directly call the end conversation and webhook functions.
-        // Note: These are async fetch calls and may not complete reliably on page unload.
         endConversation(conversation.conversation_id);
         sendMeetingEndMetadata({
           conversation_id: conversation.conversation_id,
@@ -99,8 +95,7 @@ const CallScreen = () => {
         // Set flag to show banner when user returns to page
         sessionStorage.setItem("showEndBanner", "true");
 
-        const confirmationMessage =
-          "You have an active meeting. Are you sure you want to leave? The meeting will end.";
+        const confirmationMessage = t("call.leaveConfirm", "You have an active meeting. Are you sure you want to leave? The meeting will end.");
         e.preventDefault();
         e.returnValue = confirmationMessage; // For older browsers
         return confirmationMessage;
@@ -111,7 +106,7 @@ const CallScreen = () => {
     return () => {
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
-  }, [conversation, isInvited, user, language]);
+  }, [conversation, isInvited, user, language, t]);
 
   const handleEndCall = async () => {
     // Check if beforeunload was already triggered
@@ -119,8 +114,7 @@ const CallScreen = () => {
       // Clear the flag and return early to prevent duplicate execution
       sessionStorage.removeItem("beforeUnloadTriggered");
       setConversation(null);
-      window.location.href = "/";
-      console.warn("handleEnd called from beforeunload");
+      navigate(-1);
       return;
     }
 
@@ -128,7 +122,7 @@ const CallScreen = () => {
       // if the user is a guest, just close his ui without actually ending the call
       if (!conversation || isInvited) {
         setConversation(null);
-        window.location.href = "/";
+        navigate(-1);
         return;
       }
 
@@ -168,14 +162,17 @@ const CallScreen = () => {
       }
     } catch (error) {
       console.error("Error ending conversation:", error);
-      toast("Error ending conversation", {
-        description:
-          "There was an issue ending the conversation. Please try again.",
+      toast(t("call.endErrorTitle", "Error ending conversation"), {
+        description: t("call.endErrorDesc", "There was an issue ending the conversation. Please try again."),
       });
     } finally {
       setConversation(null);
-
-      window.location.href = "/";
+      const role = useAuthStore.getState().role;
+      if (role === "admin") {
+        setShowEndDialog(true);
+      } else {
+        setShowEndDialog(true);
+      }
     }
   };
   const formatTime = (seconds: number): string => {
@@ -224,7 +221,7 @@ const CallScreen = () => {
             <div className="grid gap-4 md:gap-6 md:grid-cols-[2fr_1fr] items-stretch">
               <div className="relative rounded-2xl bg-black/70 p-2 md:p-3">
                 <div className="absolute left-1/2 -translate-x-1/2 top-3 text-white text-sm md:text-base font-semibold z-20 capitalize">
-                  Joining as {user?.displayName || name}
+                  {t("call.joiningAs", { name: String(user?.displayName || name) })}
                 </div>
                 <HairCheck
                   isJoinBtnLoading={loading}
@@ -236,20 +233,20 @@ const CallScreen = () => {
               <div className="rounded-2xl bg-white/5 border border-white/10 p-6 md:p-8 flex flex-col justify-center items-center text-center text-white">
                 <div className="space-y-2 md:space-y-3">
                   <div className="text-2xl md:text-3xl font-extrabold tracking-widest font-zendot uppercase">
-                    WELCOME {String(user?.displayName || name)}
+                    {t("header.welcome", { name: String(user?.displayName || name) })}
                   </div>
                   <div className="text-xs md:text-sm opacity-70 tracking-widest font-orbitron">
-                    ADRI'S EXTENDED AVATAR AWAITS
+                    {t("call.extendedAvatarAwaits", "ADRI'S EXTENDED AVATAR AWAITS")}
                   </div>
                 </div>
                 <div className="mt-6 md:mt-8 text-sm md:text-base opacity-90">
-                  Ready to Join ?
+                  {t("call.readyToJoin", "Ready to join?")}
                 </div>
                 <Button
                   onClick={handleJoin}
                   className="mt-4 md:mt-6 rounded-full bg-white text-black hover:bg-white/90 px-8 md:px-10 py-6 md:py-6 h-auto text-base md:text-lg font-semibold"
                 >
-                  Join Now
+                  {t("call.joinNow", "Join Now")}
                 </Button>
               </div>
             </div>
@@ -265,7 +262,7 @@ const CallScreen = () => {
                 <Badge className="text-lg">{formatTime(elapsedTime)}</Badge>
                 <div className="flex gap-2">
                   <select
-                    aria-label="Change layout"
+                    aria-label={t("call.changeLayout", "Change layout")}
                     value={layout}
                     onChange={(e) =>
                       setLayout(
@@ -275,25 +272,24 @@ const CallScreen = () => {
                     className="h-8 px-2 rounded border border-white/20 bg-transparent text-white text-sm focus:outline-none"
                   >
                     <option className="text-black" value="spotlight">
-                      Spotlight
+                      {t("call.layout.spotlight", "Spotlight")}
                     </option>
 
                     {!isMobile && (
                       <option className="text-black" value="side-by-side">
-                        Side by side
+                        {t("call.layout.sideBySide", "Side by side")}
                       </option>
                     )}
                     <option className="text-black" value="grid">
-                      Grid
+                      {t("call.layout.grid", "Grid")}
                     </option>
                   </select>
                   <Button
                     onClick={() => {
                       const shareUrl = `${window.location.origin}/call?conversation_id=${conversation.conversation_id}&sharing=true`;
                       navigator.clipboard.writeText(shareUrl);
-                      toast("Link Copied!", {
-                        description:
-                          "The conversation link has been copied to your clipboard.",
+                      toast(t("call.linkCopiedTitle", "Link Copied!"), {
+                        description: t("call.linkCopiedDesc", "The conversation link has been copied to your clipboard."),
                       });
                     }}
                     variant="outline"
@@ -301,7 +297,7 @@ const CallScreen = () => {
                     className="gap-2"
                   >
                     <Copy className="size-4" />
-                    Share Link
+                    {t("call.shareLink", "Share Link")}
                   </Button>
                 </div>
               </div>
@@ -328,13 +324,12 @@ const CallScreen = () => {
         <DialogContent className="sm:max-w-md bg-background border-border/30">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-foreground">
-              Meeting Failed to Load
+              {t("call.meetingFailed")}
             </DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-4 py-4">
             <p className="text-muted-foreground">
-              Failed to load the conversation. Please check the link and try
-              again.
+              {t("call.failedToLoadDesc", "Failed to load the conversation. Please check the link and try again.")}
             </p>
             <div className="flex gap-2 justify-end">
               <Button
@@ -344,7 +339,7 @@ const CallScreen = () => {
                   window.location.href = "/";
                 }}
               >
-                Go to Homepage
+                {t("call.goHome")}
               </Button>
               <Button
                 onClick={() => {
@@ -364,10 +359,54 @@ const CallScreen = () => {
                       });
                   }
                 }}
-              >
-                Retry
+                >
+                  {t("call.retry")}
               </Button>
             </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={showEndDialog} onOpenChange={setShowEndDialog}>
+        <DialogContent className="sm:max-w-md bg-background border-border/30">
+          <DialogHeader>
+            <DialogTitle className="text-xl font-bold text-foreground">
+              {t("call.ended")}
+            </DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col gap-4 py-4">
+            {useAuthStore.getState().role === "admin" ? (
+              <div className="flex gap-2 justify-end">
+                <Button
+                  variant="outline"
+                  onClick={() => {
+                    setShowEndDialog(false);
+                    navigate("/admin-dashboard/workflows/extended-truth-matrix");
+                  }}
+                >
+                  {t("call.goXTM")}
+                </Button>
+                <Button
+                  onClick={() => {
+                    setShowEndDialog(false);
+                    navigate("/admin-dashboard");
+                  }}
+                >
+                  {t("call.goHome")}
+                </Button>
+              </div>
+            ) : (
+              <div className="flex gap-2 justify-end">
+                <Button
+                  onClick={() => {
+                    setShowEndDialog(false);
+                    navigate("/student-dashboard");
+                  }}
+                >
+                  {t("call.goHome")}
+                </Button>
+              </div>
+            )}
           </div>
         </DialogContent>
       </Dialog>
