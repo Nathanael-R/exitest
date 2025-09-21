@@ -1,6 +1,7 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { useTopChallenges } from "@/data/hooks/student-dashboard/useTopChallenges";
+import type { fetchStudentsTopChallengesResponse } from "@/types/data/student";
 import { useAuthStore } from "@/lib/authStore";
 import { useTranslation } from "react-i18next";
 
@@ -8,10 +9,14 @@ export default function Challenges() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { t } = useTranslation();
-  const { data, isLoading, isFetching, isError, refetch } = useTopChallenges(userId);
-  const payload = Array.isArray(data) && data.length > 0 ? data[0] : undefined;
-  const challenges = payload?.output?.topChallenges ?? [];
-  const topics = payload?.output?.topTopics ?? [];
+  const { data, isLoading, isFetching, isError } = useTopChallenges(userId);
+  const first = (Array.isArray(data) ? data[0] : undefined) as
+    | fetchStudentsTopChallengesResponse
+    | undefined;
+  const challenges: fetchStudentsTopChallengesResponse["output"]["topChallenges"] =
+    first?.output?.topChallenges ?? [];
+  const topics: fetchStudentsTopChallengesResponse["output"]["topTopics"] =
+    first?.output?.topTopics ?? [];
   return (
     <Card className="border-white/20 bg-transparent backdrop-blur-xl">
       <CardHeader>
@@ -23,16 +28,7 @@ export default function Challenges() {
         {isError ? (
           <div className="p-4 text-center">
             <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
-              {t("student.topChallengesError")}
-            </div>
-            <div className="mt-3">
-              <button
-                type="button"
-                onClick={() => refetch()}
-                className="inline-flex items-center px-3 py-1.5 bg-green-600 text-white rounded hover:bg-green-500"
-              >
-                {t("student.retry")}
-              </button>
+              {t("student.couldNotLoad", "Couldn't get data")}
             </div>
           </div>
         ) : isLoading || isFetching ? (

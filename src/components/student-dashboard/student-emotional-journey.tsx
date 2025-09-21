@@ -54,17 +54,8 @@ export default function StudentEmotionalJourney() {
         )}
         {query.isError && (
           <div className="p-4 text-center">
-            <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
+            <div className="text-sm p-3 text-white rounded-lg ">
               {t("student.emotionalJourneyError")}
-            </div>
-            <div className="mt-3">
-              <button
-                type="button"
-                onClick={() => query.refetch()}
-                className="inline-flex items-center px-3 py-1.5 bg-green-600 text-white rounded hover:bg-green-500"
-              >
-                {t("student.retry")}
-              </button>
             </div>
           </div>
         )}
