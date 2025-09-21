@@ -14,6 +14,13 @@ import { CirclePlus, Crown, Search } from "lucide-react";
 
 export default function ViewStudentsDashboard() {
   const { data } = useAllStudents();
+  const rows = (data ?? []).map((s) => ({
+    displayName: s.displayName,
+    userType: s.userType,
+    sessionCount: s.sessionCount,
+    lastCall: s.lastCall,
+    user_id: s.user_id,
+  }));
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -30,7 +37,7 @@ export default function ViewStudentsDashboard() {
               />
               <Search className="pointer-events-none absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
             </div>
-            <PopupUI />
+            <PopupUI rows={rows} filename="students.csv" />
           </div>
         </div>
         <Card className="mt-5 border-white/10 bg-transparent backdrop-blur-xl px-5 flex-row justify-between items-center">
