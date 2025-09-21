@@ -51,7 +51,6 @@ const VideoPreview = React.memo(({ id }: { id: string }) => {
     widthVideo && heightVideo ? widthVideo < heightVideo : false;
 
   const isMobile = useIsMobile();
-  console.log("isReplica", isReplica);
   return (
     <div
       className={`${styles.previewVideoContainer} ${
