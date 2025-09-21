@@ -22,10 +22,6 @@ const fallback = [
 export function WeeklyEngagement() {
   const { data, isLoading } = useWeeklyEngagement();
 
-  useEffect(() => {
-    console.log("Weekly engagement data:", data);
-  }, [data]);
-
   const byDay: Record<string, number> = {};
   for (const p of data || []) {
     const dayLabel = dayjs(p.date).format("ddd");

@@ -59,7 +59,6 @@ export const fetchDeceptionProbability = async (
     );
   }
   const data = await res.json();
-  console.log("Deception Probability Data (raw):", data);
   if (!data)
     throw new Error("Empty response from deception probability endpoint");
   const normalized: DeceptionProbabilityData[] = Array.isArray(data)
@@ -86,7 +85,6 @@ export const fetchHiddenEmotions = async (
     );
   }
   const data = await res.json();
-  console.log("Hidden Emotions Data (raw):", data);
   if (!data) throw new Error("Empty response from hidden emotions endpoint");
   const normalized: HiddenEmotionsData[] = Array.isArray(data) ? data : [data];
   if (!normalized.length)
@@ -110,7 +108,6 @@ export const fetchStressDynamics = async (
     );
   }
   const data = await res.json();
-  console.log("Stress Analysis Data (raw):", data);
   if (!data) throw new Error("Empty response from Stress analysis endpoint");
   const normalized: StressAnalysisData[] = Array.isArray(data) ? data : [data];
   if (normalized.length === 0) {
