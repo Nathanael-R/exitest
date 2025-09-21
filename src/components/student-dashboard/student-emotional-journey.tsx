@@ -1,7 +1,11 @@
 import React, { useMemo } from "react";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/ui/chart";
+import {
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
+} from "@/components/ui/chart";
 import { useEmotionalJourney } from "@/data/hooks/student-dashboard/useEmotionalTrend";
 import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
 import { useAuthStore } from "@/lib/authStore";
@@ -16,7 +20,6 @@ export default function StudentEmotionalJourney() {
   const userId = user?.uid || "";
   const query = useEmotionalJourney(userId);
   const { t } = useTranslation();
-
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
     const payload = query.data as fetchStudentEmotionalJourneyResponse;
@@ -69,24 +72,53 @@ export default function StudentEmotionalJourney() {
           </div>
         )}
         {!query.isLoading && !query.isFetching && data.length === 0 ? (
-          <div className="p-6 text-center text-gray-400">{t("student.noDataFound")}</div>
+          <div className="p-6 text-center text-gray-400">
+            {t("student.noDataFound")}
+          </div>
         ) : (
-          <ChartContainer config={{ focus: { label: t("student.focus"), color: "hsl(var(--chart-1))" } }} className="h-56 w-full">
+          <ChartContainer
+            config={{
+              focus: {
+                label: t("student.focus"),
+                color: "hsl(var(--chart-1))",
+              },
+            }}
+            className="h-56 w-full"
+          >
             <AreaChart data={data}>
-            <defs>
-              <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-                <feGaussianBlur stdDeviation="10" result="coloredBlur" />
-                <feMerge>
-                  <feMergeNode in="coloredBlur" />
-                  <feMergeNode in="SourceGraphic" />
-                </feMerge>
-              </filter>
-            </defs>
-            <CartesianGrid stroke="hsl(var(--border))" opacity={0.2} vertical={false} />
-            <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={5} />
-            <YAxis dataKey="focus" axisLine={false} tickMargin={10} />
-            <ChartTooltip cursor={{ stroke: "hsl(var(--border))" }} content={<ChartTooltipContent />} />
-            <Area type="bump" dataKey="focus" stroke="white" strokeWidth={3} fill="transparent" style={{ filter: "url(#glow)" }} />
+              <defs>
+                <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+                  <feGaussianBlur stdDeviation="10" result="coloredBlur" />
+                  <feMerge>
+                    <feMergeNode in="coloredBlur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+              </defs>
+              <CartesianGrid
+                stroke="hsl(var(--border))"
+                opacity={0.2}
+                vertical={false}
+              />
+              <XAxis
+                dataKey="label"
+                tickLine={false}
+                axisLine={false}
+                tickMargin={5}
+              />
+              <YAxis dataKey="focus" axisLine={false} tickMargin={10} />
+              <ChartTooltip
+                cursor={{ stroke: "hsl(var(--border))" }}
+                content={<ChartTooltipContent />}
+              />
+              <Area
+                type="bump"
+                dataKey="focus"
+                stroke="white"
+                strokeWidth={3}
+                fill="transparent"
+                style={{ filter: "url(#glow)" }}
+              />
             </AreaChart>
           </ChartContainer>
         )}

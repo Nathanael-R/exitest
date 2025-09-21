@@ -367,7 +367,6 @@ const CallScreen = () => {
         </DialogContent>
       </Dialog>
 
-      {/* End-of-call Modal */}
       <Dialog open={showEndDialog} onOpenChange={setShowEndDialog}>
         <DialogContent className="sm:max-w-md bg-background border-border/30">
           <DialogHeader>

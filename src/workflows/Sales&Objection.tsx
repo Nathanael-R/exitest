@@ -23,6 +23,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import { useNavigate } from "react-router-dom";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -56,7 +57,7 @@ export default function SaleObjection() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const itemsPerPage = 10;
-
+  const navigate = useNavigate();
   // Filter sessions based on current filters and search query
   const filteredSessions = useMemo(() => {
     const searchLower = searchQuery.toLowerCase();
@@ -603,6 +604,9 @@ export default function SaleObjection() {
           pageName="Sales and Objection Handling"
           pageHref="/workflows/sales-objections"
         />
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
         {renderDesktopView()}
         {renderMobileView()}
 

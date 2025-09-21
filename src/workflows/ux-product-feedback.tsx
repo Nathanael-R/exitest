@@ -5,10 +5,14 @@ import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import {
   DropdownMenu,
   DropdownMenuContent,
-  DropdownMenuTrigger
+  DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { UXProductFeedbackModal } from "@/components/ux-product-feedback/ux-product-feedback-modal";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
@@ -19,6 +23,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import { useNavigate } from "react-router-dom";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -34,9 +39,8 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function UXProductFeedback() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
-    string | null
-  >(null);
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
+    useState<string | null>(null);
   const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
@@ -53,7 +57,7 @@ export default function UXProductFeedback() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const itemsPerPage = 10;
-
+  const navigate = useNavigate();
   // Filter sessions based on current filters and search query
   const filteredSessions = useMemo(() => {
     const searchLower = searchQuery.toLowerCase();
@@ -190,7 +194,12 @@ export default function UXProductFeedback() {
 
   if (error) {
     return (
-      <div className="p-4 text-red-500">Error loading sessions: {error.message}</div>
+      <div className="p-4 text-red-500">
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
+        Error loading sessions: {error.message}
+      </div>
     );
   }
 
@@ -211,12 +220,12 @@ export default function UXProductFeedback() {
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                      dateRange[0].startDate,
-                      "MMM d, yyyy"
-                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                        dateRange[0].startDate,
+                        "MMM d, yyyy"
+                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                      ? format(dateRange[0].startDate, "MMM d, yyyy")
-                      : "Date"}
+                    ? format(dateRange[0].startDate, "MMM d, yyyy")
+                    : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -294,8 +303,9 @@ export default function UXProductFeedback() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
-                      }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${
+                      isFilterOpen ? "transform rotate-180" : ""
+                    }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -598,6 +608,9 @@ export default function UXProductFeedback() {
           pageHref="/ux-product-feedback"
           sessionLabel="Session"
         />
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
         {renderDesktopView()}
         {renderMobileView()}
 

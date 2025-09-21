@@ -23,6 +23,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
+import { useNavigate } from "react-router-dom";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -38,9 +39,8 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function TherapyAndCoaching() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [selectedConversationIdForModal, setSelectedConversationIdForModal] = useState<
-    string | null
-  >(null);
+  const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
+    useState<string | null>(null);
   const { data: sessions = [], isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
@@ -55,7 +55,7 @@ export default function TherapyAndCoaching() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
-
+  const navigate = useNavigate();
   const itemsPerPage = 10;
 
   // Filter sessions based on current filters and search query
@@ -195,6 +195,9 @@ export default function TherapyAndCoaching() {
   if (error) {
     return (
       <div className="p-4 text-red-500">
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
         Error loading sessions: {error.message}
       </div>
     );
@@ -217,12 +220,12 @@ export default function TherapyAndCoaching() {
                   <Calendar className="mr-2 h-4 w-4" />
                   {dateRange[0].startDate && dateRange[0].endDate
                     ? `${format(
-                      dateRange[0].startDate,
-                      "MMM d, yyyy"
-                    )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
+                        dateRange[0].startDate,
+                        "MMM d, yyyy"
+                      )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
-                      ? format(dateRange[0].startDate, "MMM d, yyyy")
-                      : "Date"}
+                    ? format(dateRange[0].startDate, "MMM d, yyyy")
+                    : "Date"}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -300,8 +303,9 @@ export default function TherapyAndCoaching() {
                     </span>
                   )}
                   <ChevronDown
-                    className={`ml-2 h-4 w-4 transition-transform ${isFilterOpen ? "transform rotate-180" : ""
-                      }`}
+                    className={`ml-2 h-4 w-4 transition-transform ${
+                      isFilterOpen ? "transform rotate-180" : ""
+                    }`}
                   />
                 </button>
               </DropdownMenuTrigger>
@@ -603,6 +607,9 @@ export default function TherapyAndCoaching() {
           pageName="Therapy & Coaching"
           pageHref="/workflows/therapy-and-coaching"
         />
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
         {renderDesktopView()}
         {renderMobileView()}
 

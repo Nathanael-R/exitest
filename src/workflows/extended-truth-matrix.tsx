@@ -194,7 +194,10 @@ export default function ExtendedTruthMatrix() {
   if (error) {
     return (
       <div className="p-4 text-red-500">
-        Error loading sessions: {error.message}
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
+        <p>Error loading sessions: {error.message}</p>
       </div>
     );
   }
@@ -230,7 +233,7 @@ export default function ExtendedTruthMatrix() {
                       )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
                     ? format(dateRange[0].startDate, "MMM d, yyyy")
-                      : t("admin.xtm.date")}
+                    : t("admin.xtm.date")}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -319,7 +322,9 @@ export default function ExtendedTruthMatrix() {
               <DropdownMenuContent className="w-72 p-4 backdrop-blur-md bg-white/10 border border-white/10 text-white">
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="font-medium">{t("admin.xtm.filters")}</span>
+                    <span className="font-medium">
+                      {t("admin.xtm.filters")}
+                    </span>
                     {isAnyFilterActive && (
                       <button
                         onClick={(e) => {
@@ -508,7 +513,9 @@ export default function ExtendedTruthMatrix() {
           <div className="fixed inset-0 z-50 bg-gray-900/80 flex justify-end">
             <div className="w-4/5 max-w-sm bg-gray-800 h-full overflow-y-auto">
               <div className="p-4 border-b border-gray-700 flex justify-between items-center">
-                <h3 className="text-lg font-medium text-white">{t("admin.xtm.filters")}</h3>
+                <h3 className="text-lg font-medium text-white">
+                  {t("admin.xtm.filters")}
+                </h3>
                 <div className="flex items-center space-x-2">
                   {isAnyFilterActive && (
                     <button
@@ -572,7 +579,9 @@ export default function ExtendedTruthMatrix() {
                           }
                           className="h-4 w-4 border-gray-600 text-blue-600 focus:ring-blue-500"
                         />
-                        <span className="text-sm text-gray-300">{option.label}</span>
+                        <span className="text-sm text-gray-300">
+                          {option.label}
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -611,6 +620,9 @@ export default function ExtendedTruthMatrix() {
           pageHref="/extended-truth-matrix"
           sessionLabel={t("admin.xtm.sessionLabel")}
         />
+        <Button onClick={() => navigate("/admin-dashboard")}>
+          Back to Dashboard
+        </Button>
         {renderDesktopView()}
         {renderMobileView()}
       </div>
