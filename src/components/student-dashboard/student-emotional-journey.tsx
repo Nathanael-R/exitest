@@ -5,17 +5,17 @@ import { ChartContainer, ChartTooltip, ChartTooltipContent } from "@/components/
 import { useEmotionalJourney } from "@/data/hooks/student-dashboard/useEmotionalTrend";
 import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
 import { useAuthStore } from "@/lib/authStore";
+import { useTranslation } from "react-i18next";
 
-const ADMIN_ID = "demo-admin";
+//
 
-const chartConfig = {
-  focus: { label: "Focus", color: "hsl(var(--chart-1))" },
-};
+// chart config label is localized inline in the ChartContainer
 
 export default function StudentEmotionalJourney() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
-  const query = useEmotionalJourney(ADMIN_ID, userId);
+  const query = useEmotionalJourney(userId);
+  const { t } = useTranslation();
 
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
@@ -43,7 +43,7 @@ export default function StudentEmotionalJourney() {
     <Card className="border-white/10 bg-transparent backdrop-blur-xl">
       <CardHeader>
         <CardTitle className="text-white text-center text-xl font-orbitron">
-          Emotional Journey Over Sessions
+          {t("student.emotionalJourneyTitle")}
         </CardTitle>
       </CardHeader>
       <CardContent className="p-0 pr-10">
@@ -55,7 +55,7 @@ export default function StudentEmotionalJourney() {
         {query.isError && (
           <div className="p-4 text-center">
             <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
-              We couldn't load the emotional journey. Please check your connection and try again.
+              {t("student.emotionalJourneyError")}
             </div>
             <div className="mt-3">
               <button
@@ -63,15 +63,15 @@ export default function StudentEmotionalJourney() {
                 onClick={() => query.refetch()}
                 className="inline-flex items-center px-3 py-1.5 bg-green-600 text-white rounded hover:bg-green-500"
               >
-                Retry
+                {t("student.retry")}
               </button>
             </div>
           </div>
         )}
         {!query.isLoading && !query.isFetching && data.length === 0 ? (
-          <div className="p-6 text-center text-gray-400">No data found</div>
+          <div className="p-6 text-center text-gray-400">{t("student.noDataFound")}</div>
         ) : (
-          <ChartContainer config={chartConfig} className="h-56 w-full">
+          <ChartContainer config={{ focus: { label: t("student.focus"), color: "hsl(var(--chart-1))" } }} className="h-56 w-full">
             <AreaChart data={data}>
             <defs>
               <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">

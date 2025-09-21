@@ -16,6 +16,7 @@ import {
 } from "../ui/card";
 import { ChartConfig, ChartContainer } from "../ui/chart";
 import { StudentWeeklyEngagement } from "./student-weekly-engagement";
+import { useTranslation } from "react-i18next";
 
 const chartData = [
   { browser: "safari", visitors: 75, fill: "var(--color-safari)" },
@@ -47,12 +48,13 @@ const advancedChartConfig = {
 } satisfies ChartConfig;
 
 export default function StudentProgressEngagement() {
+  const { t } = useTranslation();
   return (
     <div className="mt-5 w-full">
       <Card className="border-white/20 bg-transparent backdrop-blur-xl">
         <CardHeader>
           <CardTitle className="text-white text-center font-orbitron text-lg">
-            Top Challenges and Suggestions
+            {t("student.topChallenges")}
           </CardTitle>
         </CardHeader>
         <CardContent className="text-white/70 flex *:flex-grow gap-5 items-center">
@@ -61,8 +63,8 @@ export default function StudentProgressEngagement() {
               <Clock className="text-white/50" size={20} />
             </div>
             <div className="space-y-1">
-              <p>Difficulty with deadlines</p>
-              <p className="text-xs">Focus: Time Management</p>
+              <p>{t("student.difficultyDeadlines")}</p>
+              <p className="text-xs">{t("student.focusTimeManagement")}</p>
             </div>
           </div>
           <div className="flex items-center gap-4 bg-white/5 px-4 py-3 rounded-lg">
@@ -70,8 +72,8 @@ export default function StudentProgressEngagement() {
               <Heart className="text-white/50" size={20} />
             </div>
             <div className="space-y-1">
-              <p>High stress levels</p>
-              <p className="text-xs">Focus: Stress Management</p>
+              <p>{t("student.highStressLevels")}</p>
+              <p className="text-xs">{t("student.focusStressManagement")}</p>
             </div>
           </div>
         </CardContent>
@@ -131,8 +133,8 @@ export default function StudentProgressEngagement() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">Avg Confidence</p>
-              <p className="text-white/80">{`>10 Sessions`}</p>
+              <p className="text-white/80">{t("student.avgConfidence")}</p>
+              <p className="text-white/80">{t("student.moreThan10Sessions")}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -194,8 +196,8 @@ export default function StudentProgressEngagement() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">Avg Focus</p>
-              <p className="text-white/80">Distracted</p>
+              <p className="text-white/80">{t("student.avgFocus")}</p>
+              <p className="text-white/80">{t("student.distracted")}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -266,7 +268,7 @@ export default function StudentProgressEngagement() {
         <Card className="bg-transparent border-white/10 backdrop-blur-xl pb-0 gap-0">
           <CardHeader className="text-center">
             <CardTitle className="text-white text-2xl font-medium font-orbitron">
-              Weekly Engagement
+              {t("admin.weeklyEngagement")}
             </CardTitle>
             <CardDescription>You're on a 7 day streak</CardDescription>
           </CardHeader>

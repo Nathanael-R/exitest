@@ -27,9 +27,12 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useProgressDistribution } from "@/data/hooks/admin-dashboard/useProgressDistribution";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/language-switcher";
 
 export default function StudentsProgressPage() {
   const navigate = useNavigate();
+  const { t } = useTranslation();
   const { data, isLoading } = useProgressDistribution();
   const chartDataDefault = [
     { browser: "beginner", visitors: 75, fill: "var(--color-safari)" },
@@ -85,26 +88,27 @@ export default function StudentsProgressPage() {
       <div className="mx-auto size-full border border-white/30 rounded-4xl p-5 md:py-10 space-y-5">
         <div className="flex items-center justify-between px-2">
           <p className="font-semibold tracking-wider font-zendot text-center text-xl">
-            EXIDEUS
+            {t("app.brand")}
           </p>
-          <div className="flex gap-3">
+          <div className="flex gap-3 items-center">
+            <LanguageSwitcher />
             <Button
               className="bg-white/10 border-white/20"
               onClick={() => navigate("/extended-avatar")}
             >
-              Test Avatar
+              {t("admin.testAvatar")}
             </Button>
             <Button
               className="bg-white/10 border-white/20"
               onClick={() => navigate("/admin-dashboard/workflows")}
             >
-              View Sessions
+              {t("admin.viewSessions")}
             </Button>
             <Button
               className="bg-white/10 border-white/20"
               onClick={() => navigate("/admin-dashboard/all-students")}
             >
-              View Students
+              {t("admin.viewStudents")}
             </Button>
           </div>
         </div>
@@ -118,13 +122,13 @@ export default function StudentsProgressPage() {
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbLink href="/admin-dashboard/students-progress">
-                Dashboard
+                {t("admin.breadcrumbs.dashboard")}
               </BreadcrumbLink>
             </BreadcrumbItem>
             <BreadcrumbSeparator />
             <BreadcrumbItem>
               <BreadcrumbPage className="text-white">
-                Students Progress
+                {t("admin.progressDistribution")}
               </BreadcrumbPage>
             </BreadcrumbItem>
           </BreadcrumbList>
@@ -132,10 +136,10 @@ export default function StudentsProgressPage() {
         <Card className="bg-transparent border-white/10 backdrop-blur-xl lg:col-span-2">
           <CardHeader className="text-center">
             <CardTitle className="text-white text-2xl font-medium font-orbitron">
-              Student Progress Distribution
+              {t("admin.progressDistribution")}
             </CardTitle>
             <CardDescription>
-              Student progress based on completed sessions
+              {t("admin.progressBasedOnSessions")}
             </CardDescription>
           </CardHeader>
           <CardContent className="flex flex-wrap md:flex-nowrap items-center justify-center md:gap-10">
@@ -191,8 +195,8 @@ export default function StudentsProgressPage() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">Beginners</p>
-              <p className="text-white/80">{`>10 Sessions`}</p>
+              <p className="text-white/80">{t("admin.levels.beginnerPlural")}</p>
+              <p className="text-white/80">{t("admin.sessionsGt10")}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -254,8 +258,8 @@ export default function StudentsProgressPage() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">Advanced</p>
-              <p className="text-white/80">{`>100 Sessions`}</p>
+              <p className="text-white/80">{t("admin.levels.advanced")}</p>
+              <p className="text-white/80">{t("admin.sessionsGt100")}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -317,8 +321,8 @@ export default function StudentsProgressPage() {
                   </PolarRadiusAxis>
                 </RadialBarChart>
               </ChartContainer>
-              <p className="text-white/80">Pro</p>
-              <p className="text-white/80">{`>500 Sessions`}</p>
+              <p className="text-white/80">{t("admin.levels.pro")}</p>
+              <p className="text-white/80">{t("admin.sessionsGt500")}</p>
             </div>
           </CardContent>
         </Card>

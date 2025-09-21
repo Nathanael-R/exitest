@@ -12,6 +12,7 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { ChartConfig, ChartContainer } from "../ui/chart";
 import { Skeleton } from "../ui/skeleton";
+import { useTranslation } from "react-i18next";
 
 //
 
@@ -36,6 +37,7 @@ const advancedChartConfig = {
 function ProgressDistribution() {
   const navigate = useNavigate();
   const { data, isLoading } = useProgressDistribution();
+  const { t } = useTranslation();
 
   const beginnerValue = data?.Beginner ?? 0;
   const advancedValue = data?.Advance ?? 0;
@@ -62,13 +64,13 @@ function ProgressDistribution() {
     <Card className="bg-transparent border-white/10 backdrop-blur-xl lg:col-span-2">
       <CardHeader className="flex justify-between items-center md:px-15 ">
         <CardTitle className="text-white text-2xl font-medium font-orbitron">
-          Student Progress Distribution
+          {t("admin.progressDistribution", "Student Progress Distribution")}
         </CardTitle>
         <Button
           className="bg-white/10 border-white/20"
           onClick={() => navigate("/admin-dashboard/students-progress")}
         >
-          View details
+          {t("admin.viewDetails")}
         </Button>
       </CardHeader>
       <CardContent className="grid grid-cols-3">
@@ -136,8 +138,8 @@ function ProgressDistribution() {
               </PolarRadiusAxis>
             </RadialBarChart>
           </ChartContainer>
-          <p className="text-white/80">Beginners</p>
-          <p className="text-white/80">{`>10 Sessions`}</p>
+          <p className="text-white/80">{t("admin.beginner", "Beginners")}</p>
+          <p className="text-white/80">{t("student.moreThan10Sessions")}</p>
         </div>
         <div className="text-center">
           <ChartContainer
@@ -195,8 +197,8 @@ function ProgressDistribution() {
               </PolarRadiusAxis>
             </RadialBarChart>
           </ChartContainer>
-          <p className="text-white/80">Advanced</p>
-          <p className="text-white/80">{`>100 Sessions`}</p>
+          <p className="text-white/80">{t("admin.advanced", "Advanced")}</p>
+          <p className="text-white/80">{t("admin.moreThan100Sessions", ">100 Sessions")}</p>
         </div>
         <div className="text-center">
           <ChartContainer
@@ -254,8 +256,8 @@ function ProgressDistribution() {
               </PolarRadiusAxis>
             </RadialBarChart>
           </ChartContainer>
-          <p className="text-white/80">Pro</p>
-          <p className="text-white/80">{`>500 Sessions`}</p>
+          <p className="text-white/80">{t("admin.pro", "Pro")}</p>
+          <p className="text-white/80">{t("admin.moreThan500Sessions", ">500 Sessions")}</p>
         </div>
           </>
         )}

@@ -7,6 +7,7 @@ import {
 import { useStudentWeeklyEngagement } from "@/data/hooks/student-dashboard/useWeeklyEngagement";
 import type { fetchStudentWeeklyEngagementResponse } from "@/types/data/student";
 import { useAuthStore } from "@/lib/authStore";
+import { useTranslation } from "react-i18next";
 
 const ADMIN_ID = "demo-admin";
 
@@ -14,6 +15,7 @@ export function StudentWeeklyEngagement() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const query = useStudentWeeklyEngagement(ADMIN_ID, userId);
+  const { t } = useTranslation();
 
   let data: { day: string; value: number }[] = [];
   if (query.isSuccess && query.data) {
@@ -30,13 +32,13 @@ export function StudentWeeklyEngagement() {
 
   return (
     <ChartContainer
-      config={{ value: { label: "Activity", color: "hsl(var(--chart-4))" } }}
+      config={{ value: { label: t("admin.studentActivityWeek"), color: "hsl(var(--chart-4))" } }}
       className="w-full min-h-[100px]"
     >
       {query.isError ? (
         <div className="p-4 text-center">
           <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
-            Unable to load activity. Please check your connection and try again.
+            {t("student.emotionalJourneyError")}
           </div>
           <div className="mt-3">
             <button
@@ -44,7 +46,7 @@ export function StudentWeeklyEngagement() {
               onClick={() => query.refetch()}
               className="inline-flex items-center px-3 py-1.5 bg-green-600 text-white rounded hover:bg-green-500"
             >
-              Retry
+              {t("student.retry")}
             </button>
           </div>
         </div>
@@ -53,7 +55,7 @@ export function StudentWeeklyEngagement() {
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
         </div>
       ) : data.length === 0 ? (
-        <div className="p-6 text-center text-gray-400">No data found</div>
+        <div className="p-6 text-center text-gray-400">{t("student.noDataFound")}</div>
       ) : (
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={data}>

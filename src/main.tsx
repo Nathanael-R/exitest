@@ -8,6 +8,9 @@ import "./index.css";
 import { CVIProvider } from "./components/cvi/components/cvi-provider";
 import { ConversationProvider } from "./context/ConversationContext";
 import { TooltipProvider } from "./components/ui/tooltip";
+import { setupI18n } from "@/lib/i18n";
+
+setupI18n();
 
 const queryClient = new QueryClient();
 ReactDOM.createRoot(document.getElementById("root")!).render(

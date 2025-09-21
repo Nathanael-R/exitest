@@ -2,6 +2,7 @@ import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { ArrowRight, BookOpenText } from "lucide-react";
 import { Link } from "react-router-dom";
+import { useTranslation } from "react-i18next";
 
 type Props = {
   name: string;
@@ -12,6 +13,7 @@ export default function StudentSummaryDialog({
   name,
   triggerClassName,
 }: Props) {
+  const { t } = useTranslation();
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -26,7 +28,7 @@ export default function StudentSummaryDialog({
       <DialogContent className="max-w-3xl bg-black/90 text-white border-white/20 rounded-3xl p-5 md:p-7">
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl md:text-2xl font-semibold font-orbitron">
-            {name} - Summary
+            {name} - {t("admin.viewDetails")}
           </h2>
         </div>
         <div className="flex gap-3">
@@ -62,9 +64,7 @@ export default function StudentSummaryDialog({
                 </ul>
               </div>
               <div>
-                <p className="font-semibold text-sm">
-                  Core Metrics (Current Averages):
-                </p>
+                <p className="font-semibold text-sm">Core Metrics (Current Averages):</p>
                 <ul className="list-disc pl-5 space-y-1 text-white/85 text-sm">
                   <li>Confidence: 65% (status: Uncertain)</li>
                   <li>Focus: 65% (status: Distracted)</li>
@@ -72,7 +72,7 @@ export default function StudentSummaryDialog({
                 </ul>
               </div>
               <div>
-                <p className="font-semibold text-sm">Weekly Engagement:</p>
+                <p className="font-semibold text-sm">{t("admin.weeklyEngagement")}</p>
                 <p className="text-white/85 text-sm">
                   {name.split(" ")[0]} completed 4 sessions this week,
                   maintaining consistent practice. Engagement is steady, showing
@@ -87,14 +87,14 @@ export default function StudentSummaryDialog({
             asChild
             className="rounded-full text-white hover:bg-white/90 bg-black border"
           >
-            <Link to="/admin-dashboard/workflows">View Sessions</Link>
+            <Link to="/admin-dashboard/workflows">{t("admin.viewSessions")}</Link>
           </Button>
           <Button
             asChild
             variant="outline"
             className="rounded-full hover:bg-white/10 text-black"
           >
-            <Link to="/admin-dashboard">View Dashboard</Link>
+            <Link to="/admin-dashboard">{t("admin.viewStudents", "View Dashboard")}</Link>
           </Button>
         </div>
       </DialogContent>

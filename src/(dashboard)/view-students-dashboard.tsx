@@ -11,8 +11,11 @@ import { Input } from "@/components/ui/input";
 import { Separator } from "@/components/ui/separator";
 import { useAllStudents } from "@/data/hooks/admin-dashboard/useAllStudents";
 import { CirclePlus, Crown, Search } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import LanguageSwitcher from "@/components/language-switcher";
 
 export default function ViewStudentsDashboard() {
+  const { t } = useTranslation();
   const { data } = useAllStudents();
   const rows = (data ?? []).map((s) => ({
     displayName: s.displayName,
@@ -26,31 +29,32 @@ export default function ViewStudentsDashboard() {
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
           <div className="text-lg font-semibold tracking-wider font-orbitron">
-            EXIDEUS
+            {t("app.brand")}
           </div>
-          <div className="flex gap-3">
+          <div className="flex gap-3 items-center">
             <div className="relative">
               <Input
                 type="text"
-                placeholder="Search"
+                placeholder={t("admin.search")}
                 className="peer block w-full rounded-full border py-[9px] pr-5 text-sm"
               />
               <Search className="pointer-events-none absolute right-3 top-1/2 h-[18px] w-[18px] -translate-y-1/2" />
             </div>
+            <LanguageSwitcher />
             <PopupUI rows={rows} filename="students.csv" />
           </div>
         </div>
         <Card className="mt-5 border-white/10 bg-transparent backdrop-blur-xl px-5 flex-row justify-between items-center">
           <div className="">
-            <p className="text-white text-3xl font-zendot">Total Students</p>
-            <p className="text-white">{data?.length ?? 0} Students found</p>
+            <p className="text-white text-3xl font-zendot">{t("admin.totalStudents")}</p>
+            <p className="text-white">{t("admin.studentsFound", { count: data?.length ?? 0 })}</p>
           </div>
           <div className="flex flex-wrap md:flex-nowrap items-center gap-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Level
+                  {t("admin.filters.level")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -58,20 +62,20 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Growth Level
+                  {t("admin.filters.growthLevel")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Level
+                  {t("admin.filters.level")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Confidence
+                  {t("admin.filters.confidence")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Date Joined
+                  {t("admin.filters.dateJoined")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last Seen
+                  {t("admin.filters.lastSeen")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -79,7 +83,7 @@ export default function ViewStudentsDashboard() {
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Confidence
+                  {t("admin.filters.confidence")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -87,23 +91,23 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Confidence
+                  {t("admin.filters.confidence")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  0 - 19
+                  {t("admin.filters.range0_19")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  20 - 39
+                  {t("admin.filters.range20_39")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  40 - 59
+                  {t("admin.filters.range40_59")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  60 - 79
+                  {t("admin.filters.range60_79")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  80 - 100
+                  {t("admin.filters.range80_100")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -111,7 +115,7 @@ export default function ViewStudentsDashboard() {
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Date Joined
+                  {t("admin.filters.dateJoined")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -119,30 +123,30 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Date Joined
+                  {t("admin.filters.dateJoined")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Today
+                  {t("admin.filters.today")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Yesterday
+                  {t("admin.filters.yesterday")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 7 days
+                  {t("admin.filters.last7")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 30 days
+                  {t("admin.filters.last30")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 90 days
+                  {t("admin.filters.last90")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 12 months
+                  {t("admin.filters.last12mo")}
                 </Button>
                 <Separator className="h-1 w-full !bg-white/30 my-3" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Custom
+                  {t("admin.filters.custom")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -150,7 +154,7 @@ export default function ViewStudentsDashboard() {
               <DropdownMenuTrigger asChild>
                 <Button className="bg-white/5 border border-white/20 text-white rounded-full px-6">
                   <CirclePlus />
-                  Last Seen
+                  {t("admin.filters.lastSeen")}
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent
@@ -158,29 +162,29 @@ export default function ViewStudentsDashboard() {
                 align="end"
               >
                 <DropdownMenuLabel className="text-white px-0 py-3">
-                  Last seen active
+                  {t("admin.filters.lastSeen")}
                 </DropdownMenuLabel>
                 <Separator className="h-1 w-full !bg-white/30" />
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Any time
+                  {t("admin.filters.anyTime")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 24 hours
+                  {t("admin.filters.last24Hours")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 7 days
+                  {t("admin.filters.last7")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 30 days
+                  {t("admin.filters.last30")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 90 days
+                  {t("admin.filters.last90")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  Last 12 months
+                  {t("admin.filters.last12mo")}
                 </Button>
                 <Button className="rounded-none w-full flex justify-start px-0">
-                  More than 12 months ago
+                  {t("admin.filters.moreThan12")}
                 </Button>
               </DropdownMenuContent>
             </DropdownMenu>
@@ -203,29 +207,29 @@ export default function ViewStudentsDashboard() {
                     {student.userType === "Pro" && (
                       <div className="text-xs text-amber-500 p-2 rounded-md font-medium flex items-center gap-2 border bg-black/30 border-amber-500">
                         <Crown size={17} />
-                        <p>Pro User</p>
+                        <p>{t("admin.proUser")}</p>
                       </div>
                     )}
                   </div>
                   <div className="text-sm text-white flex justify-between">
-                    <p>Sessions:</p>
+                    <p>{t("admin.sessionsLabel")}</p>
                     <p>{student.sessionCount}</p>
                   </div>
                   <div className="text-sm text-white flex justify-between">
-                    <p>Last Call: </p>
+                    <p>{t("admin.lastCallLabel")}</p>
                     <p>{student.lastCall}</p>
                   </div>
                   <button
                     type="button"
                     className="btn-chamfer btn-theme-cyan w-full"
                   >
-                    <span className="btn-chamfer-inner">View Insight</span>
+                    <span className="btn-chamfer-inner">{t("admin.viewInsight")}</span>
                   </button>
                 </div>
               </Card>
             ))
           ) : (
-            <div className="text-white">No students found</div>
+            <div className="text-white">{t("student.noDataFound")}</div>
           )}
         </div>
       </div>

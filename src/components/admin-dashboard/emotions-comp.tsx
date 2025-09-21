@@ -11,6 +11,7 @@ import { useTopEmotions } from "@/data/hooks/admin-dashboard/useTopTopics";
 import { useNavigate } from "react-router-dom";
 import { Button } from "../ui/button";
 import { Skeleton } from "../ui/skeleton";
+import { useTranslation } from "react-i18next";
 
 const secondChartConfig = {
   count: {
@@ -21,6 +22,7 @@ const secondChartConfig = {
 export default function EmotionsPage() {
   const navigate = useNavigate();
   const { data, isLoading } = useTopEmotions();
+  const { t } = useTranslation();
 
   type EmotionItem = { emotion: string; count: number };
   type UnknownRecord = Record<string, unknown>;
@@ -73,14 +75,12 @@ export default function EmotionsPage() {
   return (
     <Card className="border-white/20 rounded-2xl backdrop-blur-xl bg-transparent">
       <CardHeader className="flex justify-between items-center">
-        <CardTitle className="text-white text-2xl font-orbitron">
-          Most Common Emotional States
-        </CardTitle>
+        <CardTitle className="text-white text-2xl font-orbitron">{t("admin.emotionalStatesPageTitle")}</CardTitle>
         <Button
           className="bg-white/10 border-white/20"
           onClick={() => navigate("/admin-dashboard/emotional-states")}
         >
-          View details
+          {t("admin.viewDetails")}
         </Button>
       </CardHeader>
       <CardContent>
@@ -97,7 +97,7 @@ export default function EmotionsPage() {
           </div>
         ) : emotions.length === 0 ? (
           <div className="h-48 flex items-center justify-center text-gray-400 text-sm">
-            No emotion data found.
+            {t("admin.noEmotionData")}
           </div>
         ) : (
           <ChartContainer
@@ -137,9 +137,7 @@ export default function EmotionsPage() {
             </BarChart>
           </ChartContainer>
         )}
-        <p className="text-white/90 text-sm font-orbitron text-center mt-2">
-          Frequency
-        </p>
+        <p className="text-white/90 text-sm font-orbitron text-center mt-2">{t("admin.frequency")}</p>
       </CardContent>
     </Card>
   );

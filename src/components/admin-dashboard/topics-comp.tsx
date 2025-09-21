@@ -11,10 +11,12 @@ import { useTopEmotions } from "@/data/hooks/admin-dashboard/useTopTopics";
 import { Button } from "../ui/button";
 import { useNavigate } from "react-router-dom";
 import { Skeleton } from "../ui/skeleton";
+import { useTranslation } from "react-i18next";
 
 export default function TopicsPage() {
   const navigate = useNavigate();
   const { data, isLoading } = useTopEmotions();
+  const { t } = useTranslation();
 
   type EmotionItem = { emotion: string; count: number };
   type UnknownRecord = Record<string, unknown>;
@@ -77,13 +79,13 @@ export default function TopicsPage() {
     <Card className="border-white/20 rounded-2xl backdrop-blur-xl bg-transparent">
       <CardHeader className="flex justify-between items-center">
         <CardTitle className="text-white text-2xl font-orbitron">
-          Topics Discussed
+          {t("admin.topicsDiscussed")}
         </CardTitle>
         <Button
           className="bg-white/10 border-white/20"
           onClick={() => navigate("/admin-dashboard/topics")}
         >
-          View details
+          {t("admin.viewDetails")}
         </Button>
       </CardHeader>
       <CardContent>
@@ -100,7 +102,7 @@ export default function TopicsPage() {
           </div>
         ) : chartData.length === 0 ? (
           <div className="h-48 flex items-center justify-center text-gray-400 text-sm">
-            No emotion data found.
+            {t("admin.noEmotionData")}
           </div>
         ) : (
           <ChartContainer config={chartConfig} className="max-h-48 w-full px-2">
@@ -132,9 +134,7 @@ export default function TopicsPage() {
             </BarChart>
           </ChartContainer>
         )}
-        <p className="text-white/90 text-sm font-orbitron text-center mt-2">
-          Frequency
-        </p>
+        <p className="text-white/90 text-sm font-orbitron text-center mt-2">{t("admin.frequency")}</p>
       </CardContent>
     </Card>
   );

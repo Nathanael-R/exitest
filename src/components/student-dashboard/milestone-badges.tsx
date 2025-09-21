@@ -1,12 +1,14 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useTranslation } from "react-i18next";
 
 export default function MilestoneBadges() {
+  const { t } = useTranslation();
   return (
     <Card className="border-white/10 bg-transparent backdrop-blur-xl">
       <CardHeader>
         <CardTitle className="text-white text-center font-orbitron text-lg">
-          Milestone Badges
+          {t("student.milestoneBadges")}
         </CardTitle>
       </CardHeader>
       <CardContent className="text-white/70 space-y-4 flex justify-between">
@@ -28,11 +30,11 @@ export default function MilestoneBadges() {
                 }}
               />
             ))}
-            <span className=" text-white font-orbitron text-center">
-              Strong <br /> Opener
+            <span className=" text-white font-orbitron text-center whitespace-pre-line">
+              {t("student.strongOpener")}
             </span>
           </div>
-          <p>{`>70% Confidence`}</p>
+          <p>{t("student.confidenceThreshold")}</p>
         </div>
         <div className="space-y-3">
           <div className="relative size-36 flex items-center justify-center">
@@ -52,11 +54,11 @@ export default function MilestoneBadges() {
                 }}
               />
             ))}
-            <span className=" text-white font-orbitron text-center">
-              Effective <br /> Negotiator
+            <span className=" text-white font-orbitron text-center whitespace-pre-line">
+              {t("student.effectiveNegotiator")}
             </span>
           </div>
-          <p>{`>70% Negotiation Skill`}</p>
+          <p>{t("student.negotiationThreshold")}</p>
         </div>
       </CardContent>
     </Card>

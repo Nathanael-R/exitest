@@ -8,9 +8,11 @@ import {
 import ProgressDistribution from "./progress-distribution";
 import ProposalComp from "./proposal";
 import { WeeklyEngagement } from "./weekly-engagement";
+import { useTranslation } from "react-i18next";
 
 
 export default function ProgressEngagement() {
+  const { t } = useTranslation();
   return (
     <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-4">
       <ProgressDistribution />
@@ -18,9 +20,9 @@ export default function ProgressEngagement() {
       <Card className="bg-transparent border-white/10 backdrop-blur-xl">
         <CardHeader className="text-center">
           <CardTitle className="text-white text-2xl font-medium font-orbitron">
-            Weekly Engagement
+            {t("admin.weeklyEngagement")}
           </CardTitle>
-          <CardDescription>Student activity over the week</CardDescription>
+          <CardDescription>{t("admin.studentActivityWeek")}</CardDescription>
         </CardHeader>
         <CardContent className="">
           <WeeklyEngagement />

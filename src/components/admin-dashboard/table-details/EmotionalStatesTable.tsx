@@ -19,6 +19,8 @@ import { cn } from "@/lib/utils";
 import { Progress } from "@/components/ui/progress";
 import { ArrowRight } from "lucide-react";
 import React from "react";
+import i18n from "@/lib/i18n";
+import { useTranslation } from "react-i18next";
 
 export type EmotionalStateRow = {
   studentName: string;
@@ -58,6 +60,7 @@ export function EmotionalStatesTable<
   filters,
   columns,
 }: EmotionalStatesTableProps<Row>) {
+  const { t } = useTranslation();
   const [filterValues, setFilterValues] = React.useState<
     Record<string, string>
   >(() => Object.fromEntries((filters ?? []).map((f) => [f.id, f.value])));
@@ -140,7 +143,7 @@ export function EmotionalStatesTable<
                           colSpan={Math.max(1, finalColumns.length)}
                           className="py-10 text-center text-white/70"
                         >
-                          No results found for selected filters.
+                          {t("admin.table.noResults")}
                         </TableCell>
                       </TableRow>
                     ) : (
@@ -241,13 +244,13 @@ function inferColumns<Row extends Record<string, unknown>>(
   for (const key of keys) {
     if (key === "onView") {
       cols.push({
-        header: "Actions",
+  header: i18n.t("admin.table.actions"),
         accessor: key as unknown as InfoTableColumn<Row>["accessor"],
         cellClassName: "text-right",
         render: (_, row) => (
           <button
             type="button"
-            aria-label="View row"
+            aria-label={i18n.t("admin.table.viewRow")}
             onClick={(row as unknown as { onView?: () => void }).onView}
             className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 transition"
           >
@@ -259,7 +262,7 @@ function inferColumns<Row extends Record<string, unknown>>(
     }
     if (key.toLowerCase() === "frequency") {
       cols.push({
-        header: startCase(key),
+        header: i18n.t("admin.table.frequency"),
         accessor: key as unknown as InfoTableColumn<Row>["accessor"],
         render: (value) => (
           <div className="flex items-center gap-3">
@@ -276,7 +279,7 @@ function inferColumns<Row extends Record<string, unknown>>(
       continue;
     }
     cols.push({
-      header: startCase(key),
+      header: i18n.t(`admin.table.${key}`, { defaultValue: startCase(key) }),
       accessor: key as unknown as InfoTableColumn<Row>["accessor"],
     });
   }

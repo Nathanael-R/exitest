@@ -2,8 +2,10 @@
 import { computeTrend } from "@/lib/computeTrend";
 import Metric from "./components/student-metrics";
 import { ActiveStudentsPoint, TotalSessionsPoint, TotalStudentsPoint, useActiveStudents, useTotalSessions, useTotalStudents } from "@/data/hooks/admin-dashboard/useAdmin";
+import { useTranslation } from "react-i18next";
 
 export default function StudentMetrics() {
+  const { t } = useTranslation();
   const { data, isLoading } = useTotalStudents();
   const { data: totalSessionsData, isLoading: isLoadingTotalSessions } =
     useTotalSessions();
@@ -42,14 +44,14 @@ export default function StudentMetrics() {
   return (
     <div className="mt-5 grid grid-cols-1 gap-4 md:grid-cols-4">
       <Metric
-        label="Total Students"
+        label={t("admin.totalStudents")}
         value={String(latest)}
         trend={trend}
         chartData={totalStudents}
         dataKey="userCount"
       />
       <Metric
-        label="Total Number of Sessions"
+        label={t("admin.totalSessions")}
         value={String(latestTotalSessions)}
         trend={trendTotalSessions}
         dataKey="conversationCount"
@@ -57,7 +59,7 @@ export default function StudentMetrics() {
       />
       <div className="" />
       <Metric
-        label="Active Students"
+        label={t("admin.activeStudents")}
         value={String(latestActiveStudents)}
         trend={trendActiveStudents}
         dataKey="totalConversationCount"

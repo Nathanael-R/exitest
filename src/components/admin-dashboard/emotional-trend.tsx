@@ -21,9 +21,11 @@ import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { useEmotionalTrend } from "@/data/hooks/admin-dashboard/useEmotionalTrend";
 import dayjs from "dayjs";
+import { useTranslation } from "react-i18next";
 import { Skeleton } from "@/components/ui/skeleton";
 function EmotionalTrend() {
   const { data, isLoading, isError } = useEmotionalTrend();
+  const { t } = useTranslation();
 
   const chartData = (data ?? [])
     .map((d) => ({
@@ -35,7 +37,7 @@ function EmotionalTrend() {
 
   const chartConfig = {
     focus: {
-      label: "Confidence",
+      label: t("admin.metrics.confidence"),
       color: "hsl(var(--chart-1))",
     },
     val: { label: "Value", color: "hsl(var(--chart-2))" },
@@ -44,7 +46,7 @@ function EmotionalTrend() {
     <Card className="border-white/10 bg-transparent lg:col-span-2 backdrop-blur-xl">
       <CardHeader className="flex items-center justify-between">
         <CardTitle className="text-white text-xl font-orbitron">
-          Avg Emotional Trend over Time
+          {t("admin.avgEmotionalTrend")}
         </CardTitle>
         <div className="flex gap-4">
           <Select defaultValue="">
@@ -53,7 +55,7 @@ function EmotionalTrend() {
               aria-label="Select a value" 
               disabled
             >
-              <SelectValue placeholder="Confidence" className="text-white/90" />
+              <SelectValue placeholder={t("admin.metrics.confidence")!} className="text-white/90" />
             </SelectTrigger>
             <SelectContent
               className="rounded-xl bg-black text-white w-48"
@@ -195,7 +197,7 @@ function EmotionalTrend() {
                 className="bg-white/10 border-white/20 text-white px-3"
                 disabled
               >
-                All time
+                {t("admin.allTime")}
                 <ChevronDown />
               </Button>
             </DropdownMenuTrigger>
@@ -203,15 +205,15 @@ function EmotionalTrend() {
               <div className="p-4">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-3 h-3 bg-green-400 rounded-sm" />
-                  <div className="text-sm">Confidence</div>
+                  <div className="text-sm">{t("admin.metrics.confidence")}</div>
                 </div>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-3 h-3 bg-yellow-400 rounded-sm" />
-                  <div className="text-sm">Focus</div>
+                  <div className="text-sm">{t("admin.metrics.focus")}</div>
                 </div>
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-3 h-3 bg-red-400 rounded-sm" />
-                  <div className="text-sm">Stress</div>
+                  <div className="text-sm">{t("admin.metrics.stress")}</div>
                 </div>
               </div>
             </DropdownMenuContent>
@@ -226,11 +228,11 @@ function EmotionalTrend() {
           </div>
         ) : isError ? (
           <div className="h-56 flex items-center justify-center text-gray-400 text-sm">
-            Failed to load emotional trend.
+            {t("admin.trendLoadError")}
           </div>
         ) : chartData.length === 0 ? (
           <div className="h-56 flex items-center justify-center text-gray-400 text-sm">
-            No trend data available.
+            {t("admin.noTrendData")}
           </div>
         ) : (
         <ChartContainer config={chartConfig} className="h-56 w-full">
