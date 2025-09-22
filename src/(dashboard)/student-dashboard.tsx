@@ -16,6 +16,7 @@ import { useConversation } from "@/context/ConversationContext";
 import { useAuthStore } from "@/lib/authStore";
 import { User } from "lucide-react";
 import { useState } from "react";
+import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -27,6 +28,7 @@ export default function StudentDashboard() {
   const getDisplayName = useAuthStore((s) => s.getDisplayName);
   const { setConversation, language, greenscreenEnabled } = useConversation();
   const [startingCall, setStartingCall] = useState(false);
+  useEnforceDashboardRole("student");
   const signOut = useAuthStore((s) => s.signOut);
   const signUserOut = async () => {
     await signOut();
@@ -73,6 +75,13 @@ export default function StudentDashboard() {
               disabled={startingCall}
             >
               {startingCall ? t("auth.starting") : t("student.testAvatar")}
+            </Button>
+            <Button
+              variant="outline"
+              className="bg-white/5 border-white/20 text-white rounded-full px-6"
+              onClick={() => navigate("/student-dashboard/workflows")}
+            >
+              {t("admin.viewSessions")}
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

@@ -17,6 +17,7 @@ import { useForm } from "react-hook-form";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
+import { clearUserRoleCache } from "@/lib/authRole";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -81,6 +82,7 @@ export default function Login() {
       if (userDoc.exists()) {
         const userData = userDoc.data();
         useAuthStore.setState({ role: userData.role || "student" });
+        try { clearUserRoleCache(user.uid); } catch (e) { console.warn("role cache clear failed", e); }
         const target =
           role === "admin" ? "/admin-dashboard" : "/student-dashboard";
         navigate(target, { replace: true });
@@ -93,6 +95,7 @@ export default function Login() {
           };
           if (tenant) studentData.avatar = tenant;
           await setDoc(doc(db, "students", user.uid), studentData);
+          try { clearUserRoleCache(user.uid); } catch (e) { console.warn("role cache clear failed", e); }
           useAuthStore.setState({ role: "student" });
         navigate("/student-dashboard", { replace: true });
       }

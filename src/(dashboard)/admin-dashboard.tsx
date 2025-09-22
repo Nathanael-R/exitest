@@ -12,6 +12,7 @@ import { useConversation } from "@/context/ConversationContext";
 import { useAuthStore } from "@/lib/authStore";
 import { flags } from "@/lib/flags";
 import { useState } from "react";
+import { useEnforceDashboardRole } from "@/lib/authRole";
 
 import LanguageSwitcher from "@/components/language-switcher";
 import { useTranslation } from "react-i18next";
@@ -34,6 +35,7 @@ export default function AdminDashboard() {
   const getDisplayName = useAuthStore((s) => s.getDisplayName);
   const { setConversation, language, greenscreenEnabled } = useConversation();
   const [startingCall, setStartingCall] = useState(false);
+  useEnforceDashboardRole("admin");
   const signUserOut = async () => {
     await signOut();
     navigate("/login");

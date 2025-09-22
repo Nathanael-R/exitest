@@ -16,6 +16,7 @@ import { useSignup } from "@/hooks/useSignup";
 import { useAuth } from "@/lib/useAuth";
 import { useAuthStore } from "@/lib/authStore";
 import { doc, setDoc } from "firebase/firestore";
+import { clearUserRoleCache } from "@/lib/authRole";
 
 const signupSchema = z
   .object({
@@ -88,7 +89,8 @@ export default function Signup() {
         email: payload.email,
       };
       if (tenant) studentData.avatar = tenant;
-      await setDoc(doc(db, "students", auth.currentUser!.uid), studentData);
+  await setDoc(doc(db, "students", auth.currentUser!.uid), studentData);
+  try { clearUserRoleCache(auth.currentUser!.uid); } catch (e) { console.warn("role cache clear failed", e); }
       useAuthStore.setState({ role: "student" });
       navigate("/verify-email", { replace: true });
     } catch (err) {

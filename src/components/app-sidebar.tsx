@@ -22,69 +22,35 @@ import {
   SidebarRail,
 } from "@/components/ui/sidebar";
 import { Button } from "./ui/button";
+import { useLocation, useNavigate } from "react-router-dom";
+import { useAuthStore } from "@/lib/authStore";
 
-const data = {
-  user: {
-    name: "Nathanael",
-    email: "exideus@gmail.com",
-    avatar: "/avatars/shadcn.jpg",
-  },
-  navMain: [
-    {
-      title: "Overview",
-      url: "/admin-dashboard/workflows/overview",
-      icon: SquareTerminal,
-      isActive: true,
-    },
-    {
-      title: "Observation & Transcription",
-      url: "/admin-dashboard/workflows/observation-transcription",
-      icon: Eye,
-    },
-    {
-      title: "Conversation Analysis",
-      url: "/admin-dashboard/workflows/conversation-analysis",
-      icon: MessageSquareText,
-    },
-    {
-      title: "CRM Integration & Qualification",
-      url: "/admin-dashboard/workflows/crm-integration",
-      icon: Workflow,
-    },
-    {
-      title: "Sales & Objection Handling",
-      url: "/admin-dashboard/workflows/sales-objections",
-      icon: Handshake,
-    },
-    {
-      title: "Strategic Decision Support",
-      url: "/admin-dashboard/workflows/strategic-decision",
-      icon: ShieldCheck,
-    },
-    {
-      title: "UX & Product Feedback",
-      url: "/admin-dashboard/workflows/ux-product-feedback",
-      icon: BarChart3,
-    },
-    {
-      title: "Therapy & Coaching",
-      url: "/admin-dashboard/workflows/therapy-and-coaching",
-      icon: HeartHandshake,
-    },
-    {
-      title: "Training & Learning",
-      url: "/admin-dashboard/workflows/training-and-learning",
-      icon: GraduationCap,
-    },
-    {
-      title: "Extended Truth Matrix",
-      url: "/admin-dashboard/workflows/extended-truth-matrix",
-      icon: Workflow,
-    },
-  ],
-};
+function buildNav(base: string) {
+  return [
+    { title: "Overview", url: `${base}/overview`, icon: SquareTerminal, isActive: true },
+    { title: "Observation & Transcription", url: `${base}/observation-transcription`, icon: Eye },
+    { title: "Conversation Analysis", url: `${base}/conversation-analysis`, icon: MessageSquareText },
+    { title: "CRM Integration & Qualification", url: `${base}/crm-integration`, icon: Workflow },
+    { title: "Sales & Objection Handling", url: `${base}/sales-objections`, icon: Handshake },
+    { title: "Strategic Decision Support", url: `${base}/strategic-decision`, icon: ShieldCheck },
+    { title: "UX & Product Feedback", url: `${base}/ux-product-feedback`, icon: BarChart3 },
+    { title: "Therapy & Coaching", url: `${base}/therapy-and-coaching`, icon: HeartHandshake },
+    { title: "Training & Learning", url: `${base}/training-and-learning`, icon: GraduationCap },
+    { title: "Extended Truth Matrix", url: `${base}/extended-truth-matrix`, icon: Workflow },
+  ];
+}
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const location = useLocation();
+  const navigate = useNavigate();
+  const signOut = useAuthStore((s) => s.signOut);
+  const base = location.pathname.startsWith("/student-dashboard")
+    ? "/student-dashboard/workflows"
+    : "/admin-dashboard/workflows";
+  const items = React.useMemo(() => buildNav(base), [base]);
+  async function onLogout() {
+    try { await signOut(); } finally { navigate("/login", { replace: true }); }
+  }
   return (
     <Sidebar collapsible="icon" {...props} className="">
       <SidebarHeader className="flex flex-row space-x-2 bg-[#09090b] text-white border">
@@ -96,13 +62,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
         </div>
       </SidebarHeader>
       <SidebarContent className="bg-black text-white">
-        <NavMain items={data.navMain} />
+        <NavMain items={items} />
       </SidebarContent>
       <SidebarFooter className="bg-black text-white border border-brand-border">
-        {/* <NavUser user={data.user} /> */}
-        <Button className="bg-white text-black">
-          <LogOut />
-          Logout
+        <Button className="bg-white text-black" onClick={onLogout}>
+          <LogOut /> Logout
         </Button>
       </SidebarFooter>
       <SidebarRail />

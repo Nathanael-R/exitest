@@ -2,6 +2,7 @@ import { create } from "zustand";
 import type { User } from "firebase/auth";
 import { getAuth, signOut as firebaseSignOut } from "firebase/auth";
 import { app } from "@/lib/firebase";
+import { clearUserRoleCache } from "@/lib/authRole";
 
 type AuthState = {
   user: User | null;
@@ -23,6 +24,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setRole: (r) => set({ role: r }),
   signOut: async () => {
     await firebaseSignOut(getAuth(app));
+    try { clearUserRoleCache(); } catch (e) { console.warn("role cache clear failed", e); }
     set({ user: null, role: null });
   },
   getDisplayName: () => {
