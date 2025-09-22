@@ -23,6 +23,16 @@ export const fetchSessions = async (): Promise<ApiSession[]> => {
   if (!res.ok) throw new Error("Failed to fetch sessions");
   return res.json();
 };
+export const fetchStudentSessions = async (user_id: string): Promise<ApiSession[]> => {
+  const res = await fetch(`${BASE_URL}/get-all-conversation`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ user_id }),
+  });
+  const data = await res.json();
+  if (!res.ok) throw new Error("Failed to fetch sessions");
+  return data;
+};
 
 export const fetchTranscriptions = async () => {
   const res = await fetch(

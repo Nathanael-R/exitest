@@ -1,0 +1,16 @@
+import { ApiSession } from "@/api/types";
+
+export const fetchStudentSessions = async (
+  user_id: string
+): Promise<ApiSession[]> => {
+  const res = await fetch(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-all-conversation",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ user_id }),
+    }
+  );
+  if (!res.ok) throw new Error("Failed to fetch sessions");
+  return res.json();
+};

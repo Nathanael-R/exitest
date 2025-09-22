@@ -42,7 +42,7 @@ export default function ExtendedTruthMatrix() {
   const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
     useState<string | null>(null);
   const navigate = useNavigate();
-  const { data: sessions = [], isLoading, error } = useSessions();
+  const { data: sessions = [], isLoading, error, isError } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
     {
@@ -191,7 +191,7 @@ export default function ExtendedTruthMatrix() {
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <div className="p-4 text-red-500">
         <Button onClick={() => navigate("/admin-dashboard")}>

@@ -1,7 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
 import { differenceInMinutes, differenceInSeconds, format, parseISO } from "date-fns";
-import { fetchSessions } from "@/api/conversation";
+import { fetchSessions, fetchStudentSessions } from "@/api/conversation";
 import type { ApiSession, Session } from "@/api/types";
+import { getUserRoleCached } from "@/lib/authRole";
+import { useAuthStore } from "@/lib/authStore";
+import { auth } from "@/lib/firebase";
 
 const mapToSession = (session: ApiSession): Session => {
   let duration = "00:00";
@@ -40,10 +43,19 @@ const mapToSession = (session: ApiSession): Session => {
 };
 
 export const useSessions = () => {
+  const user = useAuthStore((s) => s.user);
+
   return useQuery<Session[], Error>({
-    queryKey: ["sessions"],
+    queryKey: ["sessions", user?.uid ?? null],
+    enabled: !!user?.uid,
     queryFn: async () => {
-      const data = await fetchSessions();
+      const role = await getUserRoleCached();
+      const uid = user?.uid ?? auth.currentUser?.uid ?? "";
+
+      const data = role === "admin"
+        ? await fetchSessions()
+        : await fetchStudentSessions(uid);
+
       return data.map(mapToSession);
     },
     staleTime: 60_000,
