@@ -145,7 +145,6 @@ export default function StudentProgressEngagement() {
                 </RadialBarChart>
               </ChartContainer>
               <p className="text-white/80">{firstEmotionLabel}</p>
-              <p className="text-white/80">{t("student.moreThan10Sessions")}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -208,7 +207,6 @@ export default function StudentProgressEngagement() {
                 </RadialBarChart>
               </ChartContainer>
               <p className="text-white/80">{secondEmotionLabel}</p>
-              <p className="text-white/80">{t("student.distracted")}</p>
             </div>
             <div className="text-center">
               <ChartContainer
@@ -271,7 +269,6 @@ export default function StudentProgressEngagement() {
                 </RadialBarChart>
               </ChartContainer>
               <p className="text-white/80">{thirdEmotionLabel}</p>
-              <p className="text-white/80">+3%</p>
             </div>
           </CardContent>
         </Card>

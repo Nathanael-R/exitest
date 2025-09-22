@@ -16,6 +16,13 @@ import { useState } from "react";
 import LanguageSwitcher from "@/components/language-switcher";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate } from "react-router-dom";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { User } from "lucide-react";
 
 const progressPercentage = 62;
 
@@ -27,6 +34,10 @@ export default function AdminDashboard() {
   const getDisplayName = useAuthStore((s) => s.getDisplayName);
   const { setConversation, language, greenscreenEnabled } = useConversation();
   const [startingCall, setStartingCall] = useState(false);
+  const signUserOut = async () => {
+    await signOut();
+    navigate("/login");
+  };
   //const signOut = useAuthStore((s) => s.signOut);
   {
     /* <WelcomeScreen /> 
@@ -74,7 +85,9 @@ export default function AdminDashboard() {
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex flex-col md:flex-row items-center justify-between">
-          <div className="text-lg font-semibold tracking-wider font-orbitron">{t("app.brand")}</div>
+          <div className="text-lg font-semibold tracking-wider font-orbitron">
+            {t("app.brand")}
+          </div>
           <div className="flex gap-3 flex-wrap">
             <LanguageSwitcher />
             {/**
@@ -116,6 +129,26 @@ export default function AdminDashboard() {
             >
               {t("admin.viewStudents")}
             </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="bg-white/5 border-white/20 text-white rounded-full p-2"
+                >
+                  <User />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                className="bg-black/80 border border-white/20"
+              >
+                <DropdownMenuItem asChild className="w-full">
+                  <Button variant="destructive" onClick={signUserOut}>
+                    {t("app.signout")}
+                  </Button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 

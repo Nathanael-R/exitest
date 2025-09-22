@@ -1,16 +1,23 @@
 import { createConversation } from "@/api";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
-import StudentProgressEngagement from "@/components/student-dashboard/student-progress";
+import LanguageSwitcher from "@/components/language-switcher";
 import MilestoneBadges from "@/components/student-dashboard/milestone-badges";
 import StudentEmotionalJourney from "@/components/student-dashboard/student-emotional-journey";
+import StudentProgressEngagement from "@/components/student-dashboard/student-progress";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { portalsAgents } from "@/config";
 import { useConversation } from "@/context/ConversationContext";
 import { useAuthStore } from "@/lib/authStore";
+import { User } from "lucide-react";
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import LanguageSwitcher from "@/components/language-switcher";
+import { useNavigate } from "react-router-dom";
 
 const progressPercentage = 62;
 
@@ -20,6 +27,11 @@ export default function StudentDashboard() {
   const getDisplayName = useAuthStore((s) => s.getDisplayName);
   const { setConversation, language, greenscreenEnabled } = useConversation();
   const [startingCall, setStartingCall] = useState(false);
+  const signOut = useAuthStore((s) => s.signOut);
+  const signUserOut = async () => {
+    await signOut();
+    navigate("/login");
+  };
   const startSalesAvatarCall = async () => {
     if (startingCall) return;
     try {
@@ -49,7 +61,9 @@ export default function StudentDashboard() {
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <div className="text-lg font-semibold tracking-wider font-orbitron">{t("app.brand")}</div>
+          <div className="text-lg font-semibold tracking-wider font-orbitron">
+            {t("app.brand")}
+          </div>
           <div className="flex gap-3">
             <LanguageSwitcher />
             <Button
@@ -60,6 +74,26 @@ export default function StudentDashboard() {
             >
               {startingCall ? t("auth.starting") : t("student.testAvatar")}
             </Button>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="bg-white/5 border-white/20 text-white rounded-full p-2"
+                >
+                  <User />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent
+                align="end"
+                className="bg-black/80 border border-white/20"
+              >
+                <DropdownMenuItem asChild className="w-full">
+                  <Button variant="destructive" onClick={signUserOut}>
+                    {t("app.signout")}
+                  </Button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
         </div>
 

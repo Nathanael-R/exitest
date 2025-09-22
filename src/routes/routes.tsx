@@ -48,18 +48,14 @@ const SalesObjection = lazy(() => import("@/workflows/Sales&Objection"));
 const ExtendedTruthMatrix = lazy(
   () => import("@/workflows/extended-truth-matrix")
 );
-const StrategicDecision = lazy(
-  () => import("@/workflows/strategic-decision")
-);
+const StrategicDecision = lazy(() => import("@/workflows/strategic-decision"));
 const TherapyAndCoaching = lazy(
   () => import("@/workflows/therapy-and-coaching")
 );
 const TrainingAndLearning = lazy(
   () => import("@/workflows/training-and-learning")
 );
-const UXProductFeedback = lazy(
-  () => import("@/workflows/ux-product-feedback")
-);
+const UXProductFeedback = lazy(() => import("@/workflows/ux-product-feedback"));
 import type { RouteObject } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
@@ -86,15 +82,35 @@ export const appRoutes: RouteObject[] = [
           </ProtectedRoute>
         ),
         children: [
-          { index: true, element: <OverviewDashboardPage /> },
-          { path: "overview", element: <OverviewDashboardPage /> },
+          {
+            index: true,
+            element: (
+              <ProtectedRoute>
+                <OverviewDashboardPage />
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "overview",
+            element: (
+              <ProtectedRoute>
+                <OverviewDashboardPage />
+              </ProtectedRoute>
+            ),
+          },
           {
             path: "observation-transcription",
             children: [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <ObservationTranscription />
                   </Suspense>
                 ),
@@ -102,7 +118,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <ObservationDetailPage />
                   </Suspense>
                 ),
@@ -115,7 +137,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <ConversationAnalysisAndSummary />
                   </Suspense>
                 ),
@@ -123,7 +151,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <ConversationAnalysisDetailsPage />
                   </Suspense>
                 ),
@@ -136,7 +170,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <CRMIntegration />
                   </Suspense>
                 ),
@@ -144,7 +184,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <CrmDetailsPage />
                   </Suspense>
                 ),
@@ -157,7 +203,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <SalesObjection />
                   </Suspense>
                 ),
@@ -165,7 +217,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <SaleObjectionDetailsPage />
                   </Suspense>
                 ),
@@ -178,7 +236,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <StrategicDecision />
                   </Suspense>
                 ),
@@ -186,7 +250,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <StrategicDecisionsDetails />
                   </Suspense>
                 ),
@@ -199,7 +269,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <UXProductFeedback />
                   </Suspense>
                 ),
@@ -207,7 +283,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <UXProductFeedbackDetails />
                   </Suspense>
                 ),
@@ -220,7 +302,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <TherapyAndCoaching />
                   </Suspense>
                 ),
@@ -228,7 +316,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <TherapyDetailPage />
                   </Suspense>
                 ),
@@ -241,7 +335,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <TrainingAndLearning />
                   </Suspense>
                 ),
@@ -249,7 +349,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <TrainingAndLearningDetailsPage />
                   </Suspense>
                 ),
@@ -262,7 +368,13 @@ export const appRoutes: RouteObject[] = [
               {
                 index: true,
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <ExtendedTruthMatrix />
                   </Suspense>
                 ),
@@ -270,7 +382,13 @@ export const appRoutes: RouteObject[] = [
               {
                 path: "session/:conversationId",
                 element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
+                  <Suspense
+                    fallback={
+                      <div className="p-6 text-center text-white/70">
+                        Loading…
+                      </div>
+                    }
+                  >
                     <ExtendedTruthMatrixDetails />
                   </Suspense>
                 ),
@@ -286,7 +404,13 @@ export const appRoutes: RouteObject[] = [
             index: true,
             element: (
               <ProtectedRoute>
-                <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
+                <Suspense
+                  fallback={
+                    <div className="p-6 text-center text-white/70">
+                      Loading dashboard…
+                    </div>
+                  }
+                >
                   <AdminDashboard />
                 </Suspense>
               </ProtectedRoute>
@@ -296,7 +420,13 @@ export const appRoutes: RouteObject[] = [
             path: "/admin-dashboard/all-students",
             element: (
               <ProtectedRoute>
-                <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
+                <Suspense
+                  fallback={
+                    <div className="p-6 text-center text-white/70">
+                      Loading dashboard…
+                    </div>
+                  }
+                >
                   <ViewStudentsDashboard />
                 </Suspense>
               </ProtectedRoute>
@@ -334,9 +464,17 @@ export const appRoutes: RouteObject[] = [
           {
             index: true,
             element: (
-              <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
-                <StudentDashboard />
-              </Suspense>
+              <ProtectedRoute>
+                <Suspense
+                  fallback={
+                    <div className="p-6 text-center text-white/70">
+                      Loading dashboard…
+                    </div>
+                  }
+                >
+                  <StudentDashboard />
+                </Suspense>
+              </ProtectedRoute>
             ),
           },
         ],
@@ -345,7 +483,13 @@ export const appRoutes: RouteObject[] = [
         path: "/extended-avatar",
         element: (
           <ProtectedRoute>
-            <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
+            <Suspense
+              fallback={
+                <div className="p-6 text-center text-white/70">
+                  Loading dashboard…
+                </div>
+              }
+            >
               <ExtendedAvatarTest />
             </Suspense>
           </ProtectedRoute>
@@ -357,7 +501,11 @@ export const appRoutes: RouteObject[] = [
       },
       {
         path: "/call",
-        element: <CallScreen />
+        element: (
+          <ProtectedRoute>
+            <CallScreen />
+          </ProtectedRoute>
+        ),
       },
       {
         path: "/signup",
@@ -370,7 +518,7 @@ export const appRoutes: RouteObject[] = [
       {
         path: "/landing",
         element: <LandingPage />,
-      }
+      },
     ],
   },
 ];
