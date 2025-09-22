@@ -62,11 +62,11 @@ export default function StudentDashboard() {
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col md:flex-row items-center justify-between">
           <div className="text-lg font-semibold tracking-wider font-orbitron">
             {t("app.brand")}
           </div>
-          <div className="flex gap-3">
+          <div className="flex flex-wrap gap-3">
             <LanguageSwitcher />
             <Button
               variant="outline"
