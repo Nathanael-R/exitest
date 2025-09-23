@@ -1,4 +1,3 @@
-import { createConversation } from "@/api";
 import ChallengesChart from "@/components/admin-dashboard/challenges-graph";
 import EmotionalTrend from "@/components/admin-dashboard/emotional-trend";
 import EmotionsPage from "@/components/admin-dashboard/emotions-comp";
@@ -7,16 +6,10 @@ import StudentMetrics from "@/components/admin-dashboard/student-metrics";
 import TopicsPage from "@/components/admin-dashboard/topics-comp";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import { Button } from "@/components/ui/button";
-import { portalsAgents } from "@/config";
-import { useConversation } from "@/context/ConversationContext";
-import { useAuthStore } from "@/lib/authStore";
-import { flags } from "@/lib/flags";
-import { useState } from "react";
 import { useEnforceDashboardRole } from "@/lib/authRole";
+import { useAuthStore } from "@/lib/authStore";
 
 import LanguageSwitcher from "@/components/language-switcher";
-import { useTranslation } from "react-i18next";
-import { Navigate, useNavigate } from "react-router-dom";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -24,6 +17,9 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { User } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Navigate, useNavigate } from "react-router-dom";
+import AccountDialog from "@/components/account-dialog";
 
 const progressPercentage = 62;
 
@@ -32,9 +28,6 @@ export default function AdminDashboard() {
   const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const signOut = useAuthStore((s) => s.signOut);
-  const getDisplayName = useAuthStore((s) => s.getDisplayName);
-  const { setConversation, language, greenscreenEnabled } = useConversation();
-  const [startingCall, setStartingCall] = useState(false);
   useEnforceDashboardRole("admin");
   const signUserOut = async () => {
     await signOut();
@@ -58,33 +51,8 @@ export default function AdminDashboard() {
 
   if (!user) return <Navigate to="/login" replace />;
 
-  const startCall = () => window.location.href = "/call/new";
+  const startCall = () => (window.location.href = "/call/new");
 
-  const startSalesAvatarCall = async () => {
-    if (startingCall) return;
-    try {
-      setStartingCall(true);
-      const agent = portalsAgents["adri"];
-      const displayName = getDisplayName();
-      const context = `You are on voice call with: ${displayName}, never produce lists, bullet points, or special characters like ** or * - just read fluently, keep your responses very short not verbose`;
-
-      const convo = await createConversation({
-        context,
-        agent,
-        language,
-        greenscreenEnabled,
-      });
-
-      setConversation({ ...convo, selected_agent: agent });
-      navigate(
-        `/call?portalType=adri&conversation_id=${convo.conversation_id}`
-      );
-    } catch (e) {
-      console.error("Failed to start Sales avatar call:", e);
-    } finally {
-      setStartingCall(false);
-    }
-  };
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -98,9 +66,8 @@ export default function AdminDashboard() {
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
               onClick={startCall}
-              disabled={startingCall}
             >
-              {startingCall ? t("auth.starting") : t("admin.testAvatar")}
+              {t("admin.testAvatar")}
             </Button>
             <Button
               variant="outline"
@@ -115,26 +82,17 @@ export default function AdminDashboard() {
             >
               {t("admin.viewStudents")}
             </Button>
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
+            <AccountDialog
+              onLogout={signUserOut}
+              trigger={
                 <Button
                   variant="outline"
                   className="bg-white/5 border-white/20 text-white rounded-full p-2"
                 >
                   <User />
                 </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent
-                align="end"
-                className="bg-black/80 border border-white/20"
-              >
-                <DropdownMenuItem asChild className="w-full">
-                  <Button variant="destructive" onClick={signUserOut}>
-                    {t("app.signout")}
-                  </Button>
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
+              }
+            />
           </div>
         </div>
 

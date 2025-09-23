@@ -1,16 +1,23 @@
-import React, { useMemo } from "react";
-import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { useEmotionalJourney } from "@/data/hooks/student-dashboard/useEmotionalTrend";
-import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
 import { useAuthStore } from "@/lib/authStore";
+import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
 //
 
@@ -31,7 +38,8 @@ export default function StudentEmotionalJourney() {
       .map((d) => {
         const session = d.session;
         const score = d.score;
-        if (typeof session !== "number" || typeof score !== "number") return null;
+        if (typeof session !== "number" || typeof score !== "number")
+          return null;
         const label = `S${session}`;
         const value = score <= 1 ? Math.round(score * 100) : Math.round(score);
         return { label, focus: value };
@@ -60,11 +68,30 @@ export default function StudentEmotionalJourney() {
             </feMerge>
           </filter>
         </defs>
-        <CartesianGrid stroke="hsl(var(--border))" opacity={0.2} vertical={false} />
-        <XAxis dataKey="label" tickLine={false} axisLine={false} tickMargin={5} />
+        <CartesianGrid
+          stroke="hsl(var(--border))"
+          opacity={0.2}
+          vertical={false}
+        />
+        <XAxis
+          dataKey="label"
+          tickLine={false}
+          axisLine={false}
+          tickMargin={5}
+        />
         <YAxis dataKey="focus" axisLine={false} tickMargin={10} />
-        <ChartTooltip cursor={{ stroke: "hsl(var(--border))" }} content={<ChartTooltipContent />} />
-        <Area type="bump" dataKey="focus" stroke="white" strokeWidth={3} fill="transparent" style={{ filter: "url(#glow)" }} />
+        <ChartTooltip
+          cursor={{ stroke: "hsl(var(--border))" }}
+          content={<ChartTooltipContent />}
+        />
+        <Area
+          type="bump"
+          dataKey="focus"
+          stroke="white"
+          strokeWidth={3}
+          fill="transparent"
+          style={{ filter: "url(#glow)" }}
+        />
       </AreaChart>
     </ChartContainer>
   );
@@ -84,7 +111,9 @@ export default function StudentEmotionalJourney() {
         </div>
       )}
       {!query.isLoading && !query.isFetching && data.length === 0 ? (
-        <div className="p-6 text-center text-gray-400">{t("student.noDataFound")}</div>
+        <div className="p-6 text-center text-gray-400">
+          {t("student.noDataFound")}
+        </div>
       ) : (
         <ChartBody height={height} />
       )}
@@ -105,9 +134,11 @@ export default function StudentEmotionalJourney() {
           </CardContent>
         </Card>
       </DialogTrigger>
-  <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
+      <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
         <DialogHeader>
-          <DialogTitle className="text-white text-lg">{t("student.emotionalJourneyTitle")}</DialogTitle>
+          <DialogTitle className="text-white text-lg">
+            {t("student.emotionalJourneyTitle")}
+          </DialogTitle>
         </DialogHeader>
         <div className="mt-2">
           <Content height="h-72" />

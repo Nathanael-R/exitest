@@ -1,13 +1,12 @@
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { useWeeklyEngagement } from "@/data/hooks/admin-dashboard/useWeeklyEngagement";
-import { useEffect } from "react";
-import dayjs from "dayjs";
 import { Skeleton } from "@/components/ui/skeleton";
+import { useWeeklyEngagement } from "@/data/hooks/admin-dashboard/useWeeklyEngagement";
+import dayjs from "dayjs";
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 
 const fallback = [
   { day: "Sun", value: 0 },

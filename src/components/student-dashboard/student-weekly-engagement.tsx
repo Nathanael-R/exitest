@@ -12,15 +12,19 @@ import { useTranslation } from "react-i18next";
 export function StudentWeeklyEngagement() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
-  const { data, isLoading, isFetching, isError } = useStudentWeeklyEngagement(userId);
+  const { data, isLoading, isError } = useStudentWeeklyEngagement(userId);
   const { t, i18n } = useTranslation();
 
   const chartData: { day: string; value: number }[] = (() => {
     const first = (Array.isArray(data) ? data[0] : undefined) as
       | fetchStudentWeeklyEngagementResponse
       | undefined;
-    const list = Array.isArray(first?.weeklyEngagement) ? first!.weeklyEngagement : [];
-    const formatter = new Intl.DateTimeFormat(i18n.language || undefined, { weekday: "long" });
+    const list = Array.isArray(first?.weeklyEngagement)
+      ? first!.weeklyEngagement
+      : [];
+    const formatter = new Intl.DateTimeFormat(i18n.language || undefined, {
+      weekday: "long",
+    });
     const enriched = list.map((d) => {
       const date = new Date(`${d.date}T00:00:00`);
       const dayIndex = date.getDay(); // 0=Sun ... 6=Sat
@@ -31,11 +35,14 @@ export function StudentWeeklyEngagement() {
     return enriched.map(({ day, value }) => ({ day, value }));
   })();
 
-  const isBusy = isLoading || isFetching;
-
   return (
     <ChartContainer
-      config={{ value: { label: t("admin.studentActivityWeek"), color: "hsl(var(--chart-4))" } }}
+      config={{
+        value: {
+          label: t("admin.studentActivityWeek"),
+          color: "hsl(var(--chart-4))",
+        },
+      }}
       className="w-full min-h-[100px]"
     >
       {isError ? (
@@ -44,12 +51,14 @@ export function StudentWeeklyEngagement() {
             {t("student.couldNotLoad", "Couldn't get data")}
           </div>
         </div>
-      ) : isBusy ? (
+      ) : isLoading ? (
         <div className="flex items-center justify-center h-36">
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
         </div>
       ) : chartData.length === 0 ? (
-        <div className="p-6 text-center text-gray-400">{t("student.noDataFound")}</div>
+        <div className="p-6 text-center text-gray-400">
+          {t("student.noDataFound")}
+        </div>
       ) : (
         <ResponsiveContainer width="100%" height="100%">
           <BarChart data={chartData}>
