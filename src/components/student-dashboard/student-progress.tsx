@@ -22,8 +22,6 @@ import { ChartConfig, ChartContainer } from "../ui/chart";
 import Challenges from "./challenges";
 import { StudentWeeklyEngagement } from "./student-weekly-engagement";
 
-// Charts will be driven by average emotions API data
-
 const chartConfig = {
   safari: {
     label: "Safari",
