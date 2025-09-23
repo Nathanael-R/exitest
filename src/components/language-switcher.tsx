@@ -2,7 +2,12 @@ import { setLanguage } from "@/lib/i18n";
 import { useTranslation } from "react-i18next";
 import { useQueryClient } from "@tanstack/react-query";
 
-export function LanguageSwitcher({ className }: { className?: string }) {
+interface IProps {
+  className?: string;
+  forceReload?: boolean;
+  onChange?: (code: string) => void;
+}
+export function LanguageSwitcher({ className, forceReload = true, onChange }: IProps) {
   const { i18n } = useTranslation();
   const lng = i18n.language || "en";
   const qc = useQueryClient();
@@ -17,7 +22,10 @@ export function LanguageSwitcher({ className }: { className?: string }) {
       await qc.invalidateQueries({ predicate: () => true });
     } catch { /* ignore invalidate errors */ }
     // Force reload so that all SSR/static parts pick up new lang
-    window.location.reload();
+    if (forceReload) {
+      window.location.reload();
+    }
+    onChange?.(next);
   };
 
   return (

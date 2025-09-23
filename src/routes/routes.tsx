@@ -64,6 +64,7 @@ import StudentsProgressPage from "@/components/admin-dashboard/table-details/stu
 const ExtendedAvatarTest = lazy(() => import("@/(dashboard)/extended-avatar"));
 import LandingPage from "@/(website)/landing";
 import CallScreen from "@/components/extended-avatar";
+import NewCallPage from "@/(dashboard)/call-page";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -822,11 +823,22 @@ export const appRoutes: RouteObject[] = [
         path: "/login",
         element: <Login />,
       },
+      /**
+       * @deprecated 
+       */
       {
         path: "/call",
         element: (
           <ProtectedRoute>
             <CallScreen />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/call/new",
+        element: (
+          <ProtectedRoute>
+            <NewCallPage />
           </ProtectedRoute>
         ),
       },

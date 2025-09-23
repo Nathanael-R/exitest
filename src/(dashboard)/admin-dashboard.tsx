@@ -58,6 +58,8 @@ export default function AdminDashboard() {
 
   if (!user) return <Navigate to="/login" replace />;
 
+  const startCall = () => window.location.href = "/call/new";
+
   const startSalesAvatarCall = async () => {
     if (startingCall) return;
     try {
@@ -113,7 +115,7 @@ export default function AdminDashboard() {
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
-              onClick={startSalesAvatarCall}
+              onClick={startCall}
               disabled={startingCall}
             >
               {startingCall ? t("auth.starting") : t("admin.testAvatar")}
