@@ -60,6 +60,10 @@ export default function StudentDashboard() {
       setStartingCall(false);
     }
   };
+
+  // full page reload is needed to register post-message events
+  const startCall = () => window.location.href = "/call/new";
+
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -72,7 +76,7 @@ export default function StudentDashboard() {
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
-              onClick={startSalesAvatarCall}
+              onClick={startCall}
               disabled={startingCall}
             >
               {startingCall ? t("auth.starting") : t("student.testAvatar")}
