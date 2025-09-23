@@ -94,24 +94,6 @@ export default function AdminDashboard() {
           </div>
           <div className="flex gap-3 flex-wrap">
             <LanguageSwitcher />
-            {/**
-             * Auth Controls (feature flagged)
-             * Set VITE_SHOW_SIGN_OUT=true to show this in non-prod.
-             */}
-            {flags.showSignOut ? (
-              <>
-                <div className="hidden md:flex items-center mr-2 text-white/80">
-                  {user?.email}
-                </div>
-                <Button
-                  variant="outline"
-                  className="bg-white/5 border-white/20 text-white rounded-full px-6"
-                  onClick={() => signOut()}
-                >
-                  {t("app.signout")}
-                </Button>
-              </>
-            ) : null}
             <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"

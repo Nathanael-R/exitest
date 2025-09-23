@@ -28,7 +28,6 @@ function NewCallPage() {
   const { t } = useTranslation();
   const [user, setUser] = useState<User | null>(null);
 
-  // Adris portal language must be spanish by default
   const [language, setLanguage] = useState("spanish");
   const [showEndDialog, setShowEndDialog] = useState(false);
 
@@ -46,7 +45,6 @@ function NewCallPage() {
 
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {
-      console.debug("Received message:", event.data);
       if (event.data?.type === "conversation_ended") {
         if (role === "admin") {
           setShowEndDialog(true);
@@ -61,10 +59,8 @@ function NewCallPage() {
   }, [navigate]);
 
   const handleLanguageChange = useCallback((code: string) => {
-    // tavus needs the full language code for this to work, so we map the code to the language
     const language = CODE_TO_LANGUAGE[code];
     setLanguage(language);
-    console.debug(`Language changed to ${language}`);
   }, []);
 
   if (!user) {
@@ -95,7 +91,6 @@ function NewCallPage() {
         allow="camera; microphone; display-capture;"
       ></iframe>
 
-      {/* End dialog */}
       <Dialog open={showEndDialog}>
         <DialogContent
           className="sm:max-w-md bg-background border-border/30"
