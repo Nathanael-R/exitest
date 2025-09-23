@@ -1,6 +1,3 @@
-import { setLanguage } from "@/lib/i18n";
-import { useTranslation } from "react-i18next";
-import { useQueryClient } from "@tanstack/react-query";
 import {
   Select,
   SelectContent,
@@ -8,7 +5,10 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { setLanguage } from "@/lib/i18n";
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import { Separator } from "./ui/separator";
 
 interface IProps {
@@ -20,7 +20,6 @@ interface IProps {
 const LANGS = [
   { code: "en", label: "English", flag: "🇬🇧" },
   { code: "es", label: "Español", flag: "🇪🇸" },
-  // Add more languages here if needed
 ];
 
 export function LanguageSwitcher({

@@ -144,7 +144,7 @@ export default function StudentEmotionalJourney() {
           <Content height="h-72" />
         </div>
         <DialogFooter className="mt-3 text-sm text-white/80">
-          {t("student.emotionalJourneySummary")}
+          {query?.data?.[0]?.summary ?? t("student.emotionalJourneySummary")}
         </DialogFooter>
       </DialogContent>
     </Dialog>

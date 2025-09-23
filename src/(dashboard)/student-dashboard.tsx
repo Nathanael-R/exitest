@@ -12,7 +12,7 @@ import { User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-const progressPercentage = 62;
+const progressPercentage = 1;
 
 export default function StudentDashboard() {
   const navigate = useNavigate();

@@ -3,6 +3,7 @@ export interface fetchStudentEmotionalJourneyResponse {
     session: number;
     score: number;
   }[];
+  summary: string;
 }
 
 export interface fetchStudentsTopChallengesResponse {
@@ -26,6 +27,7 @@ export interface fetchStudentWeeklyEngagementResponse {
     count: number;
     totalMinutes: number;
   }[];
+  summary: string;
 }
 
 export interface fetchStudentSummaryResponse {
@@ -40,6 +42,7 @@ export interface StudentAverageEmotionsDisplayed {
     count: number;
     percentage: string;
   }[];
+  summary: string;
 }
 
 export interface StudentMilestoneBadges {

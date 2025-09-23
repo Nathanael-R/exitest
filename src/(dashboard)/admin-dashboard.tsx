@@ -9,17 +9,11 @@ import { Button } from "@/components/ui/button";
 import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
 
+import AccountDialog from "@/components/account-dialog";
 import LanguageSwitcher from "@/components/language-switcher";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
 import { User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate } from "react-router-dom";
-import AccountDialog from "@/components/account-dialog";
 
 const progressPercentage = 62;
 

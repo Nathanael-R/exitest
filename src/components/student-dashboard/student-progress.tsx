@@ -17,12 +17,7 @@ import {
   RadialBar,
   RadialBarChart,
 } from "recharts";
-import {
-  Card,
-  CardContent,
-  CardHeader,
-  CardTitle
-} from "../ui/card";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { ChartConfig, ChartContainer } from "../ui/chart";
 import Challenges from "./challenges";
 import { StudentWeeklyEngagement } from "./student-weekly-engagement";
@@ -278,7 +273,7 @@ export default function StudentProgressEngagement() {
             </DialogHeader>
             <EmotionCharts />
             <DialogFooter className="mt-3 text-sm text-white/80">
-              {t("student.averageEmotionsSummary")}
+              { t("student.averageEmotionsSummary")}
             </DialogFooter>
           </DialogContent>
         </Dialog>
@@ -304,7 +299,8 @@ export default function StudentProgressEngagement() {
             </DialogHeader>
             <StudentWeeklyEngagement />
             <DialogFooter className="mt-3 text-sm text-white/80">
-              {t("student.weeklyEngagementSummary")}
+              {avgEmotions?.[0]?.summary ??
+                t("student.weeklyEngagementSummary")}
             </DialogFooter>
           </DialogContent>
         </Dialog>
