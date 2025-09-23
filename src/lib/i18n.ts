@@ -203,12 +203,19 @@ export const resources = {
         negotiationThreshold: ">70% Negotiation Skill",
         emotionalJourneyTitle: "Emotional Journey Over Sessions",
         emotionalJourneyError: "We couldn't load the emotional journey. Please check your connection and try again.",
+    emotionalJourneySummary: "This chart shows how your focus or engagement has evolved across sessions.",
   topChallengesError: "We couldn't load top challenges and topics. Please try again.",
   weeklyEngagementError: "We couldn't load weekly engagement. Please try again.",
   milestonesError: "We couldn't load milestone badges. Please try again.",
         retry: "Retry",
         noDataFound: "No data found",
         focus: "Focus",
+    milestonesSummary: "Badges highlight milestones earned through consistent progress and performance.",
+    weeklyEngagementSummary: "Your weekly engagement summarizes session activity and streaks to keep you motivated.",
+    weeklyStreak: "You're on a 7 day streak",
+        topChallengesSummary: "Your most common challenges and topics help personalize coaching suggestions.",
+        averageEmotionsTitle: "Top Emotions",
+        averageEmotionsSummary: "These charts highlight your three most frequent emotions across sessions.",
       },
       auth: {
         creating: "Creating account...",
@@ -475,6 +482,13 @@ export const resources = {
         retry: "Reintentar",
         noDataFound: "No se encontraron datos",
         focus: "Enfoque",
+  emotionalJourneySummary: "Este gráfico muestra cómo han evolucionado tu enfoque o participación a lo largo de las sesiones.",
+        milestonesSummary: "Las insignias destacan hitos logrados gracias al progreso y el desempeño constantes.",
+        weeklyEngagementSummary: "Tu participación semanal resume la actividad de sesiones y rachas para mantenerte motivado.",
+        weeklyStreak: "Llevas 7 días seguidos",
+  topChallengesSummary: "Tus desafíos y temas más comunes ayudan a personalizar las sugerencias de coaching.",
+  averageEmotionsTitle: "Emociones principales",
+  averageEmotionsSummary: "Estos gráficos resaltan tus tres emociones más frecuentes a lo largo de las sesiones.",
       },
       auth: {
         creating: "Creando cuenta...",
@@ -554,9 +568,9 @@ export function setupI18n() {
   return i18n;
 }
 
-export function setLanguage(lng: string) {
-  i18n.changeLanguage(lng);
-  try { localStorage.setItem(storageKey, lng); } catch { void 0; }
+export async function setLanguage(lng: string): Promise<void> {
+  await i18n.changeLanguage(lng);
+  try { localStorage.setItem(storageKey, lng); } catch { /* ignore */ }
 }
 
 export default i18n;

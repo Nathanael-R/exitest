@@ -1,6 +1,7 @@
 import GenericSectionsModal, { SectionItem } from "@/components/ui/generic-sections-modal"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { useAuthStore } from "@/lib/authStore"
 
 interface TrainingSectionModalProps {
   isOpen: boolean
@@ -51,7 +52,9 @@ export function TrainingSectionModal({ isOpen, onClose, trainingId }: TrainingSe
   const handleViewSelected = () => {
     if (trainingId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/admin-dashboard/workflows/training-and-learning/session/${trainingId}?sections=${sectionsQuery}`)
+      const role = useAuthStore.getState().role
+      const base = role === "admin" ? "/admin-dashboard" : "/student-dashboard"
+      navigate(`${base}/workflows/training-and-learning/session/${trainingId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No session ID provided to the modal for navigation.")

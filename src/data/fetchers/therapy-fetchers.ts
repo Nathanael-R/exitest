@@ -73,11 +73,14 @@ async function parseJsonSafe(response: Response) {
   }
 }
 
+import { withLang } from "@/lib/withLang";
+
 export const fetchStressAnxiety = async (
   conversationId: string
 ): Promise<StressAnxietyData> => {
-  const url =
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/408247a3-4593-48a5-9a02-4ad730648f86";
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/408247a3-4593-48a5-9a02-4ad730648f86"
+  );
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -95,8 +98,9 @@ export const fetchStressAnxiety = async (
 export const fetchEmotionalPatterns = async (
   conversationId: string
 ): Promise<EmotionalPatternsData> => {
-  const url =
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/9364d713-8c1f-40c1-a4f6-b337b627044b";
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/9364d713-8c1f-40c1-a4f6-b337b627044b"
+  );
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -115,8 +119,9 @@ export const fetchLongTermProgress = async (
   conversationId: string,
   sessionNumber: number
 ): Promise<LongTermProgressApiResponse> => {
-  const url =
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/276e2383-212f-4cdc-b236-7f200c49461e";
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/276e2383-212f-4cdc-b236-7f200c49461e"
+  );
   const res = await fetch(url, {
     method: "POST",
     headers: {
@@ -136,8 +141,9 @@ export const fetchLongTermProgress = async (
 export const fetchPromptSuggestions = async (
   conversationId: string
 ): Promise<PromptSuggestion[]> => {
-  const url =
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/a3087b29-df67-4c70-a1d3-db8bb0cd59c6";
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/a3087b29-df67-4c70-a1d3-db8bb0cd59c6"
+  );
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

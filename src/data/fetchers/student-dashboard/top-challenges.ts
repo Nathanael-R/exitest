@@ -1,6 +1,8 @@
+import { withLang } from "@/lib/withLang";
+
 export const fetchStudentsTopChallenges = async (user_id: string) => {
   const response = await fetch(
-    `https://n8n-nzgas-u27047.vm.elestio.app/webhook/e2d7e746-cbb5-4ac2-87f4-939340c04685`,
+    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/e2d7e746-cbb5-4ac2-87f4-939340c04685`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

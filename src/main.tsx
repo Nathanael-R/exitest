@@ -13,6 +13,16 @@ import { setupI18n } from "@/lib/i18n";
 setupI18n();
 
 const queryClient = new QueryClient();
+// Restore scroll position if saved (e.g., after language switch reload)
+try {
+  const savedY = sessionStorage.getItem("__scrollY__");
+  if (savedY) {
+    window.scrollTo(0, Number(savedY));
+    sessionStorage.removeItem("__scrollY__");
+  }
+} catch {
+  // ignore
+}
 ReactDOM.createRoot(document.getElementById("root")!).render(
   <React.StrictMode>
     <div className="min-h-screen bg-zinc-950 text-white">

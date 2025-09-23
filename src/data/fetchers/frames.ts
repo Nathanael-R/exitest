@@ -15,7 +15,9 @@ interface FramesApiOptions {
   timeoutMs?: number;
 }
 
-const DEFAULT_API_URL = "https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-frames";
+import { withLang } from "@/lib/withLang";
+
+const DEFAULT_API_URL = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-frames");
 
 export async function fetchConversationFrames(
   conversationId: string,

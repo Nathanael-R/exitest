@@ -42,11 +42,13 @@ export interface HiddenEmotionsData {
   analysis: HiddenEmotions[];
 }
 
+import { withLang } from "@/lib/withLang";
+
 export const fetchDeceptionProbability = async (
   conversationId: string,
   type: string = "deception"
 ): Promise<DeceptionProbabilityData> => {
-  const url = "https://n8n-nzgas-u27047.vm.elestio.app/webhook/42b1b7cc-c317-4106-9604-09183b865bab";
+  const url = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/42b1b7cc-c317-4106-9604-09183b865bab");
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -72,7 +74,7 @@ export const fetchHiddenEmotions = async (
   conversationId: string,
   type: string = "emotions"
 ): Promise<HiddenEmotionsData> => {
-  const url = "https://n8n-nzgas-u27047.vm.elestio.app/webhook/04102857-0ec7-40eb-ab56-d97e220b52f3";
+  const url = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/04102857-0ec7-40eb-ab56-d97e220b52f3");
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -95,7 +97,7 @@ export const fetchStressDynamics = async (
   conversationId: string,
   type: string = "stress"
 ): Promise<StressAnalysisData> => {
-  const url = "https://n8n-nzgas-u27047.vm.elestio.app/webhook/26e67c83-6d3e-4ea2-b863-ab0c7984d019";
+  const url = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/26e67c83-6d3e-4ea2-b863-ab0c7984d019");
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

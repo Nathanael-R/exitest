@@ -76,13 +76,13 @@ export default function StudentDashboard() {
             >
               {startingCall ? t("auth.starting") : t("student.testAvatar")}
             </Button>
-            <Button
+            {/* <Button
               variant="outline"
               className="bg-white/5 border-white/20 text-white rounded-full px-6"
               onClick={() => navigate("/student-dashboard/workflows")}
             >
               {t("admin.viewSessions")}
-            </Button>
+            </Button> */}
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button

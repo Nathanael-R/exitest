@@ -19,6 +19,7 @@ import {
 import { ChartConfig, ChartContainer } from "../ui/chart";
 import { StudentWeeklyEngagement } from "./student-weekly-engagement";
 import Challenges from "./challenges";
+import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
 // Charts will be driven by average emotions API data
 
@@ -86,204 +87,126 @@ export default function StudentProgressEngagement() {
   const proChartData = [
     { browser: "pro", visitors: thirdEmotionPct, fill: "var(--color-pro)" },
   ];
+  const EmotionCharts = () => (
+    <CardContent className="grid grid-cols-3">
+      <div className="text-center">
+        <ChartContainer config={chartConfig} className="mx-auto aspect-square w-[150px] max-h-[150px] ">
+          <RadialBarChart data={chartData} startAngle={90} endAngle={-270} innerRadius={52} outerRadius={70}>
+            <PolarAngleAxis type="number" domain={[30, 100]} tick={false} />
+            <RadialBar dataKey="visitors" cornerRadius={10} background={{ fill: "var(--color-safari)", opacity: 0.2 }} />
+            <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+              <Label
+                content={({ viewBox }) => {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                    return (
+                      <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                        <tspan x={viewBox.cx} y={viewBox.cy} className="fill-yellow-500 text-3xl font-bold">
+                          {firstEmotionPct}%
+                        </tspan>
+                      </text>
+                    );
+                  }
+                }}
+              />
+            </PolarRadiusAxis>
+          </RadialBarChart>
+        </ChartContainer>
+        <p className="text-white/80">{firstEmotionLabel}</p>
+      </div>
+      <div className="text-center">
+        <ChartContainer config={advancedChartConfig} className="mx-auto aspect-square w-[150px] max-h-[150px]">
+          <RadialBarChart data={advancedChartData} startAngle={90} endAngle={-270} innerRadius={52} outerRadius={70}>
+            <PolarAngleAxis angleAxisId={0} type="number" domain={[0, 100]} tick={false} />
+            <PolarGrid gridType="circle" radialLines={false} stroke="none" polarRadius={[76, 64]} />
+            <RadialBar angleAxisId={0} dataKey="visitors" cornerRadius={10} background={{ fill: "var(--color-advanced)", opacity: 0.2 }} />
+            <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+              <Label
+                content={({ viewBox }) => {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                    return (
+                      <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                        <tspan x={viewBox.cx} y={viewBox.cy} className="fill-purple-500 text-3xl font-bold">
+                          {secondEmotionPct}%
+                        </tspan>
+                      </text>
+                    );
+                  }
+                }}
+              />
+            </PolarRadiusAxis>
+          </RadialBarChart>
+        </ChartContainer>
+        <p className="text-white/80">{secondEmotionLabel}</p>
+      </div>
+      <div className="text-center">
+        <ChartContainer config={proChartConfig} className="mx-auto aspect-square w-[150px] max-h-[180px]">
+          <RadialBarChart data={proChartData} startAngle={90} endAngle={-270} innerRadius={52} outerRadius={70}>
+            <PolarAngleAxis angleAxisId={0} type="number" domain={[0, 100]} tick={false} />
+            <PolarGrid gridType="circle" radialLines={false} stroke="none" polarRadius={[76, 64]} />
+            <RadialBar angleAxisId={0} dataKey="visitors" cornerRadius={10} background={{ fill: "var(--color-pro)", opacity: 0.2 }} />
+            <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
+              <Label
+                content={({ viewBox }) => {
+                  if (viewBox && "cx" in viewBox && "cy" in viewBox) {
+                    return (
+                      <text x={viewBox.cx} y={viewBox.cy} textAnchor="middle" dominantBaseline="middle">
+                        <tspan x={viewBox.cx} y={viewBox.cy} className="fill-blue-400 text-3xl font-bold">
+                          {thirdEmotionPct}%
+                        </tspan>
+                      </text>
+                    );
+                  }
+                }}
+              />
+            </PolarRadiusAxis>
+          </RadialBarChart>
+        </ChartContainer>
+        <p className="text-white/80">{thirdEmotionLabel}</p>
+      </div>
+    </CardContent>
+  );
+
   return (
     <div className="mt-5 w-full">
       <Challenges />
       <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <Card className="bg-transparent border-white/10 backdrop-blur-xl lg:col-span-2">
-          <CardContent className="grid grid-cols-3">
-            <div className="text-center">
-              <ChartContainer
-                config={chartConfig}
-                className="mx-auto aspect-square w-[150px] max-h-[150px] "
-              >
-                <RadialBarChart
-                  data={chartData}
-                  startAngle={90}
-                  endAngle={-270}
-                  innerRadius={52}
-                  outerRadius={70}
-                >
-                  <PolarAngleAxis
-                    type="number"
-                    domain={[30, 100]}
-                    tick={false}
-                  />
-                  <RadialBar
-                    dataKey="visitors"
-                    cornerRadius={10}
-                    background={{ fill: "var(--color-safari)", opacity: 0.2 }}
-                  />
-                  <PolarRadiusAxis
-                    tick={false}
-                    tickLine={false}
-                    axisLine={false}
-                  >
-                    <Label
-                      content={({ viewBox }) => {
-                        if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                          return (
-                            <text
-                              x={viewBox.cx}
-                              y={viewBox.cy}
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                            >
-                              <tspan
-                                x={viewBox.cx}
-                                y={viewBox.cy}
-                                className="fill-yellow-500 text-3xl font-bold"
-                              >
-                                {firstEmotionPct}%
-                              </tspan>
-                            </text>
-                          );
-                        }
-                      }}
-                    />
-                  </PolarRadiusAxis>
-                </RadialBarChart>
-              </ChartContainer>
-              <p className="text-white/80">{firstEmotionLabel}</p>
-            </div>
-            <div className="text-center">
-              <ChartContainer
-                config={advancedChartConfig}
-                className="mx-auto aspect-square w-[150px] max-h-[150px]"
-              >
-                <RadialBarChart
-                  data={advancedChartData}
-                  startAngle={90}
-                  endAngle={-270}
-                  innerRadius={52}
-                  outerRadius={70}
-                >
-                  <PolarAngleAxis
-                    angleAxisId={0}
-                    type="number"
-                    domain={[0, 100]}
-                    tick={false}
-                  />
-                  <PolarGrid
-                    gridType="circle"
-                    radialLines={false}
-                    stroke="none"
-                    polarRadius={[76, 64]}
-                  />
-                  <RadialBar
-                    angleAxisId={0}
-                    dataKey="visitors"
-                    cornerRadius={10}
-                    background={{ fill: "var(--color-advanced)", opacity: 0.2 }}
-                  />
-                  <PolarRadiusAxis
-                    tick={false}
-                    tickLine={false}
-                    axisLine={false}
-                  >
-                    <Label
-                      content={({ viewBox }) => {
-                        if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                          return (
-                            <text
-                              x={viewBox.cx}
-                              y={viewBox.cy}
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                            >
-                              <tspan
-                                x={viewBox.cx}
-                                y={viewBox.cy}
-                                className="fill-purple-500 text-3xl font-bold"
-                              >
-                                {secondEmotionPct}%
-                              </tspan>
-                            </text>
-                          );
-                        }
-                      }}
-                    />
-                  </PolarRadiusAxis>
-                </RadialBarChart>
-              </ChartContainer>
-              <p className="text-white/80">{secondEmotionLabel}</p>
-            </div>
-            <div className="text-center">
-              <ChartContainer
-                config={proChartConfig}
-                className="mx-auto aspect-square w-[150px] max-h-[180px]"
-              >
-                <RadialBarChart
-                  data={proChartData}
-                  startAngle={90}
-                  endAngle={-270}
-                  innerRadius={52}
-                  outerRadius={70}
-                >
-                  <PolarAngleAxis
-                    angleAxisId={0}
-                    type="number"
-                    domain={[0, 100]}
-                    tick={false}
-                  />
-                  <PolarGrid
-                    gridType="circle"
-                    radialLines={false}
-                    stroke="none"
-                    polarRadius={[76, 64]}
-                  />
-                  <RadialBar
-                    angleAxisId={0}
-                    dataKey="visitors"
-                    cornerRadius={10}
-                    background={{ fill: "var(--color-pro)", opacity: 0.2 }}
-                  />
-                  <PolarRadiusAxis
-                    tick={false}
-                    tickLine={false}
-                    axisLine={false}
-                  >
-                    <Label
-                      content={({ viewBox }) => {
-                        if (viewBox && "cx" in viewBox && "cy" in viewBox) {
-                          return (
-                            <text
-                              x={viewBox.cx}
-                              y={viewBox.cy}
-                              textAnchor="middle"
-                              dominantBaseline="middle"
-                            >
-                              <tspan
-                                x={viewBox.cx}
-                                y={viewBox.cy}
-                                className="fill-blue-400 text-3xl font-bold"
-                              >
-                                {thirdEmotionPct}%
-                              </tspan>
-                            </text>
-                          );
-                        }
-                      }}
-                    />
-                  </PolarRadiusAxis>
-                </RadialBarChart>
-              </ChartContainer>
-              <p className="text-white/80">{thirdEmotionLabel}</p>
-            </div>
-          </CardContent>
-        </Card>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Card className="bg-transparent border-white/10 backdrop-blur-xl lg:col-span-2 cursor-pointer">
+              <EmotionCharts />
+            </Card>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
+            <DialogHeader>
+              <DialogTitle className="text-white text-lg">{t("student.averageEmotionsTitle", "Top Emotions")}</DialogTitle>
+            </DialogHeader>
+            <EmotionCharts />
+            <DialogFooter className="mt-3 text-sm text-white/80">{t("student.averageEmotionsSummary")}</DialogFooter>
+          </DialogContent>
+        </Dialog>
 
-        <Card className="bg-transparent border-white/10 backdrop-blur-xl pb-0 gap-0">
-          <CardHeader className="text-center">
-            <CardTitle className="text-white text-2xl font-medium font-orbitron">
-              {t("admin.weeklyEngagement")}
-            </CardTitle>
-            <CardDescription>You're on a 7 day streak</CardDescription>
-          </CardHeader>
-          <CardContent className="">
+        <Dialog>
+          <DialogTrigger asChild>
+            <Card className="bg-transparent border-white/10 backdrop-blur-xl pb-0 gap-0 cursor-pointer">
+              <CardHeader className="text-center">
+                <CardTitle className="text-white text-2xl font-medium font-orbitron">
+                  {t("admin.weeklyEngagement")}
+                </CardTitle>
+                <CardDescription>{t("student.weeklyStreak", "You're on a 7 day streak")}</CardDescription>
+              </CardHeader>
+              <CardContent className="">
+                <StudentWeeklyEngagement />
+              </CardContent>
+            </Card>
+          </DialogTrigger>
+          <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
+            <DialogHeader>
+              <DialogTitle className="text-white text-lg">{t("admin.weeklyEngagement")}</DialogTitle>
+            </DialogHeader>
             <StudentWeeklyEngagement />
-          </CardContent>
-        </Card>
+            <DialogFooter className="mt-3 text-sm text-white/80">{t("student.weeklyEngagementSummary")}</DialogFooter>
+          </DialogContent>
+        </Dialog>
       </div>
     </div>
   );

@@ -1,6 +1,8 @@
+import { withLang } from "@/lib/withLang";
+
 export const fetchStudentSummary = async (user_id: string) => {
   const response = await fetch(
-    `https://n8n-nzgas-u27047.vm.elestio.app/webhook/student-data`,
+  withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/student-data`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

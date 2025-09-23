@@ -7,6 +7,9 @@ import {
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
 import { Home } from "lucide-react";
+import { Button } from "./button";
+import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "@/lib/authStore";
 
 type PageBreadcrumbProps = {
   pageName: string;
@@ -29,41 +32,48 @@ export function PageBreadcrumb({
       ? formatId(conversationId)
       : conversationId.replace(/_/g, " ")
     : undefined;
-
+  const navigate = useNavigate();
+  const role = useAuthStore((s) => s.role);
+  const dashboardPath = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
   return (
-    <Breadcrumb>
-      <BreadcrumbList className="flex items-center">
-        <BreadcrumbItem>
-          <BreadcrumbLink href="/" className="hover:text-yellow-400">
-            <Home size={17} />
-          </BreadcrumbLink>
-        </BreadcrumbItem>
-        <BreadcrumbSeparator />
+    <div className="">
+      <Breadcrumb>
+        <BreadcrumbList className="flex items-center">
+          <BreadcrumbItem>
+            <BreadcrumbLink href={dashboardPath} className="hover:text-yellow-400">
+              <Home size={17} />
+            </BreadcrumbLink>
+          </BreadcrumbItem>
+          <BreadcrumbSeparator />
 
-        <BreadcrumbItem>
-          <BreadcrumbLink href={pageHref} className="hover:text-yellow-400">
-            {pageName}
-          </BreadcrumbLink>
-        </BreadcrumbItem>
+          <BreadcrumbItem>
+            <BreadcrumbLink href={pageHref} className="hover:text-yellow-400">
+              {pageName}
+            </BreadcrumbLink>
+          </BreadcrumbItem>
 
-        {conversationId && (
-          <>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbLink className="hover:text-yellow-400" aria-disabled>
-                {sessionLabel}
-              </BreadcrumbLink>
-            </BreadcrumbItem>
-            <BreadcrumbSeparator />
-            <BreadcrumbItem>
-              <BreadcrumbPage className="text-white">
-                {idDisplay}
-              </BreadcrumbPage>
-            </BreadcrumbItem>
-          </>
-        )}
-      </BreadcrumbList>
-    </Breadcrumb>
+          {conversationId && (
+            <>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbLink className="hover:text-yellow-400" aria-disabled>
+                  {sessionLabel}
+                </BreadcrumbLink>
+              </BreadcrumbItem>
+              <BreadcrumbSeparator />
+              <BreadcrumbItem>
+                <BreadcrumbPage className="text-white">
+                  {idDisplay}
+                </BreadcrumbPage>
+              </BreadcrumbItem>
+            </>
+          )}
+        </BreadcrumbList>
+      </Breadcrumb>
+      <Button className="mt-2 bg-white text-black" onClick={() => navigate(dashboardPath)}>
+        Back to Dashboard
+      </Button>
+    </div>
   );
 }
 

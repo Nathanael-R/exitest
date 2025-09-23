@@ -5,6 +5,7 @@ import { ModalProps } from "@/types/modal-props";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { useAuthStore } from "@/lib/authStore";
 
 const sectionsData: SectionItem[] = [
    {
@@ -46,7 +47,9 @@ export function ExtendedTruthModal({
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/admin-dashboard/workflows/extended-truth-matrix/session/${conversationId}?sections=${sectionsQuery}`);
+      const role = useAuthStore.getState().role;
+      const base = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+      navigate(`${base}/workflows/extended-truth-matrix/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");

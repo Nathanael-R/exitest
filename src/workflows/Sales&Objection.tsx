@@ -1,3 +1,4 @@
+import MobileSessionsList from "@/components/conversation/MobileSessionsList";
 import SessionsTable from "@/components/conversation/SessionsTable";
 import { SaleObjectionSelectionModal } from "@/components/Sales&Objection/SaleObjectionSelectionModal";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import MobileSessionsList from "@/components/conversation/MobileSessionsList";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
 import { Calendar, ChevronDown, Filter, X } from "lucide-react";
@@ -23,7 +23,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import { useNavigate } from "react-router-dom";
+import BackToDashboardButton from "@/components/BackToDashboardButton";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -57,8 +57,6 @@ export default function SaleObjection() {
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
   const itemsPerPage = 10;
-  const navigate = useNavigate();
-  // Filter sessions based on current filters and search query
   const filteredSessions = useMemo(() => {
     const searchLower = searchQuery.toLowerCase();
     return sessions.filter((session) => {
@@ -195,6 +193,7 @@ export default function SaleObjection() {
   if (error) {
     return (
       <div className="p-4 text-red-500">
+        <BackToDashboardButton className="mb-2" />
         Error loading sessions: {error.message}
       </div>
     );
@@ -604,9 +603,6 @@ export default function SaleObjection() {
           pageName="Sales and Objection Handling"
           pageHref="/workflows/sales-objections"
         />
-        <Button onClick={() => navigate("/admin-dashboard")}>
-          Back to Dashboard
-        </Button>
         {renderDesktopView()}
         {renderMobileView()}
 

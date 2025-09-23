@@ -54,10 +54,12 @@ async function parseJsonSafe(res: Response) {
   }
 }
 
+import { withLang } from "@/lib/withLang";
+
 const baseHeaders = { "Content-Type": "application/json" };
 
 export async function fetchBodyLanguage(conversationId: string): Promise<BodyLanguageData> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/cb815552-cacb-44fe-9a16-9b70b3ecd555", {
+  const res = await fetch(withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/cb815552-cacb-44fe-9a16-9b70b3ecd555"), {
     method: "POST",
     headers: baseHeaders,
     body: JSON.stringify({ conversationId }),
@@ -69,7 +71,7 @@ export async function fetchBodyLanguage(conversationId: string): Promise<BodyLan
 }
 
 export async function fetchDetectionUncertainty(conversationId: string): Promise<DetectionUncertaintyResponse> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/8df97896-0b37-4a64-af3e-6dda97bfcd03", {
+  const res = await fetch(withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/8df97896-0b37-4a64-af3e-6dda97bfcd03"), {
     method: "POST",
     headers: baseHeaders,
     body: JSON.stringify({ conversationId }),
@@ -81,7 +83,7 @@ export async function fetchDetectionUncertainty(conversationId: string): Promise
 }
 
 export async function fetchLearningFlow(conversationId: string): Promise<LearningFlowData[]> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/fff6f1ee-884f-4e8b-96f2-813a417d51a6", {
+  const res = await fetch(withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/fff6f1ee-884f-4e8b-96f2-813a417d51a6"), {
     method: "POST",
     headers: baseHeaders,
     body: JSON.stringify({ conversationId }),
@@ -93,7 +95,7 @@ export async function fetchLearningFlow(conversationId: string): Promise<Learnin
 }
 
 export async function fetchSalesEmotional(conversationId: string): Promise<SalesEmotionalResponse> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/6eb7a33e-26c6-4e42-ba50-96cc32448188", {
+  const res = await fetch(withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/6eb7a33e-26c6-4e42-ba50-96cc32448188"), {
     method: "POST",
     headers: baseHeaders,
     body: JSON.stringify({ conversationId }),

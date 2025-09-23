@@ -1,6 +1,7 @@
 import GenericSectionsModal, { SectionItem } from "@/components/ui/generic-sections-modal"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { useAuthStore } from "@/lib/authStore"
 
 interface SaleObjectionSelectionModalProps {
   isOpen: boolean
@@ -39,7 +40,9 @@ export function SaleObjectionSelectionModal({ isOpen, onClose, saleId }: SaleObj
   const handleViewSelected = () => {
     if (saleId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/admin-dashboard/workflows/sales-objections/session/${saleId}?sections=${sectionsQuery}`)
+      const role = useAuthStore.getState().role
+      const base = role === "admin" ? "/admin-dashboard" : "/student-dashboard"
+      navigate(`${base}/workflows/sales-objections/session/${saleId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       // Handle case where conversationId is null (e.g., show an error or prevent navigation)

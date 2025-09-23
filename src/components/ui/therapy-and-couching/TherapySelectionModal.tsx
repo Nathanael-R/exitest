@@ -1,6 +1,7 @@
 import GenericSectionsModal, { SectionItem } from "@/components/ui/generic-sections-modal"
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { useAuthStore } from "@/lib/authStore"
 
 interface TherapySelectionModalProps {
   isOpen: boolean
@@ -55,7 +56,9 @@ export function TherapySelectionModal({ isOpen, onClose, conversationId }: Thera
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/admin-dashboard/workflows/therapy/session/${conversationId}?sections=${sectionsQuery}`)
+      const role = useAuthStore.getState().role
+      const base = role === "admin" ? "/admin-dashboard" : "/student-dashboard"
+      navigate(`${base}/workflows/therapy/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No session ID provided to the modal for navigation.")

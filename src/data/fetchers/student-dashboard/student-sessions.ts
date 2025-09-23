@@ -1,10 +1,11 @@
 import { ApiSession } from "@/api/types";
+import { withLang } from "@/lib/withLang";
 
 export const fetchStudentSessions = async (
   user_id: string
 ): Promise<ApiSession[]> => {
   const res = await fetch(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-all-conversation",
+  withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-all-conversation"),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

@@ -23,7 +23,7 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
-import { useNavigate } from "react-router-dom";
+import BackToDashboardButton from "@/components/BackToDashboardButton";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -39,7 +39,6 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function ConversationAnalysisAndSummary() {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const navigate = useNavigate();
   const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
     useState<string | null>(null);
   const { data: sessions = [], isLoading, error } = useSessions();
@@ -196,9 +195,7 @@ export default function ConversationAnalysisAndSummary() {
   if (error) {
     return (
       <div className="p-4 text-red-500">
-        <Button onClick={() => navigate("/admin-dashboard")}>
-          Back to Dashboard
-        </Button>
+        <BackToDashboardButton className="mb-2" />
         <p>Error loading sessions: {error.message}</p>
       </div>
     );
@@ -418,9 +415,6 @@ export default function ConversationAnalysisAndSummary() {
 
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 text-white">
         <CardContent className="p-0">
-          <Button onClick={() => navigate("/admin-dashboard")}>
-            Back to Dashboard
-          </Button>
           <SessionsTable
             items={currentItems}
             totalItems={filteredSessions.length}

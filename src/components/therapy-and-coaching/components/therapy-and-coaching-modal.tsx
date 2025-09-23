@@ -4,6 +4,7 @@ import GenericSectionsModal, {
 import { ModalProps } from "@/types/modal-props";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "@/lib/authStore";
 
 const sectionsData: SectionItem[] = [
    {
@@ -63,7 +64,9 @@ export function TherapyAndCoachingModal({
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
-      navigate(`/admin-dashboard/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`);
+      const role = useAuthStore.getState().role;
+      const base = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+      navigate(`${base}/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`);
       onClose();
     } else {
       console.warn("No session ID provided to the modal for navigation.");

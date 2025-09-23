@@ -7,8 +7,10 @@ export interface WaveformItem {
   contextNote: string;
 }
 
+import { withLang } from "@/lib/withLang";
+
 export async function fetchWaveform(conversationId: string): Promise<WaveformItem[]> {
-  const url = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook/4e9fbddb-f351-4587-a31c-538be044311f';
+  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/4e9fbddb-f351-4587-a31c-538be044311f');
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -69,7 +71,7 @@ export interface FollowUpDataNorm {
 }
 
 export async function fetchFollowUp(conversationId: string): Promise<FollowUpDataNorm | null> {
-  const url = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook/dc4c07cb-1cbc-4cee-9d92-7d65b2830fe3';
+  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/dc4c07cb-1cbc-4cee-9d92-7d65b2830fe3');
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
@@ -111,7 +113,7 @@ export interface ObjectionAnalysisData {
 }
 
 export async function fetchObjectionAnalysis(conversationId: string): Promise<ObjectionAnalysisData[]> {
-  const url = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook/7cf96b29-de25-4e20-9fbf-204062138125';
+  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/7cf96b29-de25-4e20-9fbf-204062138125');
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

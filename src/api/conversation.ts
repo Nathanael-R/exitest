@@ -1,13 +1,12 @@
 import type { EmotionResponse, ObjectRecognitionResponse } from "./types";
 import type { ApiSession } from "./types";
+import { withLang } from "@/lib/withLang";
 
 // src/api/conversation.ts
-const BASE_URL = "https://n8n-nzgas-u27047.vm.elestio.app/webhook";
+const BASE_URL = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook");
 
 export const fetchAllFacialData = async () => {
-  const res = await fetch(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/437f935d-67bd-45dc-910b-9a51918d99c4"
-  );
+  const res = await fetch(withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/437f935d-67bd-45dc-910b-9a51918d99c4"));
   if (!res.ok) throw new Error("Failed to fetch facial data");
   return res.json();
 };
@@ -35,9 +34,7 @@ export const fetchStudentSessions = async (user_id: string): Promise<ApiSession[
 };
 
 export const fetchTranscriptions = async () => {
-  const res = await fetch(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/437f935d-67bd-45dc-910b-9a51918d99c4"
-  );
+  const res = await fetch(withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/437f935d-67bd-45dc-910b-9a51918d99c4"));
 
   if (!res.ok) {
     throw new Error("Failed to fetch transcriptions");

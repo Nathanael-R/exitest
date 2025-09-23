@@ -24,6 +24,8 @@ import "react-date-range/dist/theme/default.css";
 import { useNavigate } from "react-router-dom";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 import { useTranslation } from "react-i18next";
+import { useAuthStore } from "@/lib/authStore";
+import BackToDashboardButton from "@/components/BackToDashboardButton";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -42,6 +44,9 @@ export default function ExtendedTruthMatrix() {
   const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
     useState<string | null>(null);
   const navigate = useNavigate();
+  const role = useAuthStore((s) => s.role);
+  const dashboardBase = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+  const workflowBase = `${dashboardBase}/workflows/extended-truth-matrix`;
   const { data: sessions = [], isLoading, error, isError } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
@@ -167,9 +172,7 @@ export default function ExtendedTruthMatrix() {
 
   const handleRowClick = (conversationId: string) => {
     setSelectedConversationIdForModal(conversationId);
-    navigate(
-      `/admin-dashboard/workflows/extended-truth-matrix/session/${conversationId}`
-    );
+    navigate(`${workflowBase}/session/${conversationId}`);
   };
 
   // Mobile scroll prevention
@@ -194,18 +197,14 @@ export default function ExtendedTruthMatrix() {
   if (isError) {
     return (
       <div className="p-4 text-red-500">
-        <Button onClick={() => navigate("/admin-dashboard")}>
-          Back to Dashboard
-        </Button>
+        <BackToDashboardButton className="mb-2" />
         <p>Error loading sessions: {error.message}</p>
       </div>
     );
   }
   const handleViewSelected = () => {
     if (selectedConversationIdForModal) {
-      navigate(
-        `/admin-dashboard/workflows/extended-truth-matrix/session/${selectedConversationIdForModal}`
-      );
+      navigate(`${workflowBase}/session/${selectedConversationIdForModal}`);
     } else {
       console.warn("No session ID provided to the modal for navigation.");
     }
@@ -620,9 +619,6 @@ export default function ExtendedTruthMatrix() {
           pageHref="/extended-truth-matrix"
           sessionLabel={t("admin.xtm.sessionLabel")}
         />
-        <Button onClick={() => navigate("/admin-dashboard")}>
-          Back to Dashboard
-        </Button>
         {renderDesktopView()}
         {renderMobileView()}
       </div>
