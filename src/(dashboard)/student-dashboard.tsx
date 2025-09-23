@@ -19,6 +19,7 @@ import { useState } from "react";
 import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import StudentCard from "@/components/student-dashboard/student-card";
 
 const progressPercentage = 62;
 
@@ -118,9 +119,7 @@ export default function StudentDashboard() {
         </div>
         <div className="flex flex-wrap lg:flex-nowrap gap-5 items-center">
           <StudentProgressEngagement />
-          <div className="border p-3 border-blue-500/50 rounded-3xl">
-            <img src="/Card.png" />
-          </div>
+          <StudentCard />
         </div>
       </div>
     </div>

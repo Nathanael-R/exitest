@@ -8,6 +8,14 @@ const fallbackLng = "en";
 export const resources = {
   en: {
     translation: {
+      studentCard: {
+        sessionSingular: "Session",
+        sessionPlural: "Sessions",
+        completed: "completed",
+        beginner: "Beginner",
+        advanced: "Advanced",
+        pro: "Pro",
+      },
       app: { brand: "EXIDEUS", login: "Login", signup: "Sign Up", signout: "Sign out" },
       landing: {
         exportData: "Export Data",
@@ -281,6 +289,14 @@ export const resources = {
   },
   es: {
     translation: {
+      studentCard: {
+        sessionSingular: "Sesión",
+        sessionPlural: "Sesiones",
+        completed: "completado",
+        beginner: "Principiante",
+        advanced: "Avanzado",
+        pro: "Pro",
+      },
       app: { brand: "EXIDEUS", login: "Iniciar sesión", signup: "Registrarse", signout: "Cerrar sesión" },
       landing: {
         exportData: "Exportar datos",
