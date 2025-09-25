@@ -1,0 +1,52 @@
+{
+  "sidebar": {
+    "overview": "Resumen",
+    "observation_and_transcription": "Observación y Transcripción",
+    "conversation_analysis": "Análisis de Conversación",
+    "crm_integration": "Integración de CRM y Calificación",
+    "sales_objection_handling": "Ventas y Manejo de Objeciones",
+    "training_and_learning": "Formación y Aprendizaje",
+    "extended_truth_matrix": "Matriz de Verdad Extendida"
+  },
+  "admin": {
+    "observation": {
+      "manageSections": {
+        "title": "Gestionar secciones de contenido",
+        "subtitle": "Selecciona qué secciones mostrar en esta página.",
+        "apply": "Aplicar cambios"
+      },
+      "sessionDetails": {
+        "noConversation": "No se ha seleccionado ninguna conversación. Por favor, selecciona una conversación para ver los detalles."
+      },
+      "sections": {
+        "1.1": {
+          "title": "Transcripción en vivo del lenguaje corporal y expresiones faciales",
+          "description": "Identifica las principales preocupaciones y sugerencias del usuario a partir de las transcripciones."
+        },
+        "1.1.1": {
+          "title": "Tabla de lenguaje corporal y expresiones faciales",
+          "description": "Analiza postura, gestos y patrones de movimiento para inferir niveles de compromiso, tensión o apertura."
+        },
+        "1.2": {
+          "title": "Destacados y cambios emocionales",
+          "description": "Rastrea cambios emocionales para identificar momentos clave de compromiso."
+        },
+        "1.3": {
+          "title": "Reconocimiento de objetos para enriquecer el contexto",
+          "description": "Destaca momentos en los que se detectan objetos."
+        },
+        "1.4": {
+          "title": "Resúmenes visuales",
+          "description": "Crea un resumen corto y legible a partir de las señales visuales."
+        },
+        "1.5": {
+          "title": "Etiquetado de capturas de pantalla",
+          "description": "Guarda capturas de pantalla etiquetadas según disparadores de emoción o comportamiento."
+        }
+      }
+    }
+  },
+  "common": {
+    "cancel": "Cancelar"
+  }
+}

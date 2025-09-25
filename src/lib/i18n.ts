@@ -71,6 +71,8 @@ export const resources = {
       },
       header: { welcome: "WELCOME {{name}}", ahi: "Academy Health Index: {{val}}%" },
   admin: {
+    reviewSubmittedTitle: "Review submitted",
+    reviewSubmittedDesc: "Thanks for submitting your review. We appreciate your feedback.",
         testAvatar: "Test Avatar",
         viewSessions: "View Sessions",
         viewStudents: "View Students",
@@ -194,6 +196,14 @@ export const resources = {
         },
       },
       student: {
+        endCall: {
+          title: "Your call has ended",
+          subtitle: "Please rate the quality of the call and provide any feedback you may have",
+          backToDashboard: "Back to dashboard",
+          placeholder: "Tell us about your experience...",
+          maxChars: "Max 500 characters.",
+          submit: "Submit",
+        },
         testAvatar: "Test Avatar",
         topChallenges: "Top Challenges and Suggestions",
         difficultyDeadlines: "Difficulty with deadlines",
@@ -352,6 +362,8 @@ export const resources = {
       },
       header: { welcome: "BIENVENIDO {{name}}", ahi: "Índice de salud de la academia: {{val}}%" },
   admin: {
+    reviewSubmittedTitle: "Reseña enviada",
+    reviewSubmittedDesc: "Gracias por enviar tu reseña. Apreciamos tus comentarios.",
         testAvatar: "Probar Avatar",
         viewSessions: "Ver sesiones",
         viewStudents: "Ver estudiantes",
@@ -475,6 +487,14 @@ export const resources = {
         },
       },
       student: {
+        endCall: {
+          title: "Tu llamada ha terminado",
+          subtitle: "Por favor, califica la calidad de la llamada y proporciona cualquier comentario que puedas tener",
+          backToDashboard: "Volver al panel",
+          placeholder: "Cuéntanos sobre tu experiencia...",
+          maxChars: "Máx. 500 caracteres.",
+          submit: "Enviar",
+        },
         testAvatar: "Probar Avatar",
         topChallenges: "Principales desafíos y sugerencias",
         difficultyDeadlines: "Dificultad con los plazos",

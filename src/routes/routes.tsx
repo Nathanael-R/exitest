@@ -65,6 +65,7 @@ const ExtendedAvatarTest = lazy(() => import("@/(dashboard)/extended-avatar"));
 import LandingPage from "@/(website)/landing";
 import CallScreen from "@/components/extended-avatar";
 import NewCallPage from "@/(dashboard)/call-page";
+import EndCallScreen from "@/components/student-dashboard/end-call-screen";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -839,6 +840,14 @@ export const appRoutes: RouteObject[] = [
         element: (
           <ProtectedRoute>
             <NewCallPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/call/end",
+        element: (
+          <ProtectedRoute>
+            <EndCallScreen />
           </ProtectedRoute>
         ),
       },

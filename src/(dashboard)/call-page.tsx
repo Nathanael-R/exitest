@@ -46,17 +46,13 @@ function NewCallPage() {
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {
       if (event.data?.type === "conversation_ended") {
-        if (role === "admin") {
-          setShowEndDialog(true);
-        } else {
-          navigate("/student-dashboard");
-        }
+          navigate("/call/end");
       }
     };
 
     window.addEventListener("message", handlePostMessage);
     return () => window.removeEventListener("message", handlePostMessage);
-  }, [navigate]);
+  }, []);
 
   const handleLanguageChange = useCallback((code: string) => {
     const language = CODE_TO_LANGUAGE[code];
@@ -100,7 +96,7 @@ function NewCallPage() {
         >
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-foreground">
-              {t("call.ended")}
+              Your
             </DialogTitle>
           </DialogHeader>
           <div className="flex flex-col gap-4 py-4">
