@@ -3,8 +3,7 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardFooter,
-  CardHeader,
+  CardHeader
 } from "@/components/ui/card";
 import {
   ChartConfig,
@@ -12,7 +11,6 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { useTranslation } from "react-i18next";
 import { Area, AreaChart } from "recharts";
 
 type MetricProps<T extends object> = {
@@ -36,8 +34,6 @@ export default function Metric<T extends object>({
       color: "var(--chart-2)",
     },
   } satisfies ChartConfig;
-  const { t } = useTranslation();
-  const navigate = useNavigate();
   return (
     <Card className="backdrop-blur-xl bg-transparent border-white/10 text-white py-0">
       <CardHeader className="flex justify-between items-center pt-4">
