@@ -2,7 +2,8 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 
 const storageKey = "app.lang";
-const saved = typeof window !== "undefined" ? localStorage.getItem(storageKey) : null;
+const saved =
+  typeof window !== "undefined" ? localStorage.getItem(storageKey) : null;
 const fallbackLng = "en";
 
 export const resources = {
@@ -16,7 +17,12 @@ export const resources = {
         advanced: "Advanced",
         pro: "Pro",
       },
-      app: { brand: "EXIDEUS", login: "Login", signup: "Sign Up", signout: "Sign out" },
+      app: {
+        brand: "EXTENDED K.A",
+        login: "Login",
+        signup: "Sign Up",
+        signout: "Sign out",
+      },
       landing: {
         exportData: "Export Data",
         hero: {
@@ -31,14 +37,31 @@ export const resources = {
           subtitle:
             "Students across Adri’s academy are already using the avatar to boost confidence, close more sales, and stay motivated. Here’s what they’re saying about their experience.",
           loveTitle: "Why Students Love It",
-          testimonial1: "'The confidence and insights helped me land a client.'",
-          testimonial2: "'I never thought I could achieve this level of success.'",
+          testimonial1:
+            "'The confidence and insights helped me land a client.'",
+          testimonial2:
+            "'I never thought I could achieve this level of success.'",
           items: {
-            personalized: { title: "Personalized Sales Coaching", desc: "Negotiate, role-play, and practice closing deals." },
-            emotional: { title: "Emotional Awareness", desc: "Detects confidence dips, hesitation, and growth patterns" },
-            dashboard: { title: "Growth Dashboard", desc: "Waveforms, progress rings, badges, and performance insights." },
-            always: { title: "Always Available", desc: "A 24/7 coach that never misses your questions." },
-            gamified: { title: "Gamified Learning", desc: "Earn badges, track levels, and stay motivated." },
+            personalized: {
+              title: "Personalized Sales Coaching",
+              desc: "Negotiate, role-play, and practice closing deals.",
+            },
+            emotional: {
+              title: "Emotional Awareness",
+              desc: "Detects confidence dips, hesitation, and growth patterns",
+            },
+            dashboard: {
+              title: "Growth Dashboard",
+              desc: "Waveforms, progress rings, badges, and performance insights.",
+            },
+            always: {
+              title: "Always Available",
+              desc: "A 24/7 coach that never misses your questions.",
+            },
+            gamified: {
+              title: "Gamified Learning",
+              desc: "Earn badges, track levels, and stay motivated.",
+            },
           },
         },
         how: {
@@ -46,9 +69,21 @@ export const resources = {
           title: "How it works",
           subtitle: "3 Key Steps",
           steps: {
-            1: { step: "STEP 1", title: "Talk to Adri's Avatar", desc: "Ask about strategy, sales, or personal growth anytime, 24/7" },
-            2: { step: "STEP 2", title: "Get Advanced Feedback", desc: "The Avatar analyzes your confidence, focus, and financialities" },
-            3: { step: "STEP 3", title: "Track Your Growth", desc: "Visual dashboards show progress, insights, and new milestones" },
+            1: {
+              step: "STEP 1",
+              title: "Talk to Adri's Avatar",
+              desc: "Ask about strategy, sales, or personal growth anytime, 24/7",
+            },
+            2: {
+              step: "STEP 2",
+              title: "Get Advanced Feedback",
+              desc: "The Avatar analyzes your confidence, focus, and financialities",
+            },
+            3: {
+              step: "STEP 3",
+              title: "Track Your Growth",
+              desc: "Visual dashboards show progress, insights, and new milestones",
+            },
           },
         },
         newsletter: {
@@ -65,14 +100,19 @@ export const resources = {
         academy: {
           pill: "Academy",
           title: "Learn how to make great sales at our academy",
-          subtitle: "Join the pioneers of personalized relationship & AI-driven academy",
+          subtitle:
+            "Join the pioneers of personalized relationship & AI-driven academy",
           cta: "JOIN ADRI'S ACADEMY",
         },
       },
-      header: { welcome: "WELCOME {{name}}", ahi: "Academy Health Index: {{val}}%" },
-  admin: {
-    reviewSubmittedTitle: "Review submitted",
-    reviewSubmittedDesc: "Thanks for submitting your review. We appreciate your feedback.",
+      header: {
+        welcome: "WELCOME {{name}}",
+        ahi: "Academy Health Index: {{val}}%",
+      },
+      admin: {
+        reviewSubmittedTitle: "Review submitted",
+        reviewSubmittedDesc:
+          "Thanks for submitting your review. We appreciate your feedback.",
         testAvatar: "Test Avatar",
         viewSessions: "View Sessions",
         viewStudents: "View Students",
@@ -83,8 +123,8 @@ export const resources = {
         studentsFound_other: "{{count}} Students found",
         weeklyEngagement: "Weekly Engagement",
         studentActivityWeek: "Student activity over the week",
-  occurrence: "Occurrence",
-  midCallLackFocus: "Lack of Focus in Mid-call",
+        occurrence: "Occurrence",
+        midCallLackFocus: "Lack of Focus in Mid-call",
         topicsDiscussed: "Topics Discussed",
         viewDetails: "View details",
         noEmotionData: "No emotion data found.",
@@ -155,7 +195,12 @@ export const resources = {
             all: "All",
           },
         },
-        levels: { beginner: "Beginner", advanced: "Advanced", pro: "Pro", beginnerPlural: "Beginners" },
+        levels: {
+          beginner: "Beginner",
+          advanced: "Advanced",
+          pro: "Pro",
+          beginnerPlural: "Beginners",
+        },
         progressDistribution: "Student Progress Distribution",
         progressBasedOnSessions: "Student progress based on completed sessions",
         sessionsGt10: ">10 Sessions",
@@ -175,8 +220,18 @@ export const resources = {
           clearAll: "Clear all",
           status: "Status",
           duration: "Duration",
-          statusOptions: { all: "All", completed: "Completed", inProgress: "In progress" },
-          durationOptions: { all: "All", lt1: "< 1 min", m1_5: "1-5 min", m5_15: "5-15 min", gt15: "> 15 min" },
+          statusOptions: {
+            all: "All",
+            completed: "Completed",
+            inProgress: "In progress",
+          },
+          durationOptions: {
+            all: "All",
+            lt1: "< 1 min",
+            m1_5: "1-5 min",
+            m5_15: "5-15 min",
+            gt15: "> 15 min",
+          },
           searchPlaceholder: "Search conversations...",
           applyFilters: "Apply Filters",
           errorLoading: "Error loading sessions",
@@ -185,20 +240,25 @@ export const resources = {
           viewSelected: "View Selected Sections({{count}})",
           sections: {
             deceptionProbability: "Deception Probability",
-            deceptionProbabilityDesc: "Identifies signs of stress, anxiety, or defensive reactions during a session using posture, expression, vocal tone, and speech cues.",
+            deceptionProbabilityDesc:
+              "Identifies signs of stress, anxiety, or defensive reactions during a session using posture, expression, vocal tone, and speech cues.",
             hiddenEmotions: "Hidden Emotions",
-            hiddenEmotionsDesc: "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
+            hiddenEmotionsDesc:
+              "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
             stressConfidence: "Stress/Confidence Dynamics",
-            stressConfidenceDesc: "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity.",
+            stressConfidenceDesc:
+              "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity.",
             objectionAuthenticity: "Objection Authenticity",
-            objectionAuthenticityDesc: "Assesses the authenticity of objections by analyzing verbal and non-verbal cues across the conversation.",
+            objectionAuthenticityDesc:
+              "Assesses the authenticity of objections by analyzing verbal and non-verbal cues across the conversation.",
           },
         },
       },
       student: {
         endCall: {
           title: "Your call has ended",
-          subtitle: "Please rate the quality of the call and provide any feedback you may have",
+          subtitle:
+            "Please rate the quality of the call and provide any feedback you may have",
           backToDashboard: "Back to dashboard",
           placeholder: "Tell us about your experience...",
           maxChars: "Max 500 characters.",
@@ -220,20 +280,28 @@ export const resources = {
         effectiveNegotiator: "Effective\nNegotiator",
         negotiationThreshold: ">70% Negotiation Skill",
         emotionalJourneyTitle: "Emotional Journey Over Sessions",
-        emotionalJourneyError: "We couldn't load the emotional journey. Please check your connection and try again.",
-    emotionalJourneySummary: "This chart shows how your focus or engagement has evolved across sessions.",
-  topChallengesError: "We couldn't load top challenges and topics. Please try again.",
-  weeklyEngagementError: "We couldn't load weekly engagement. Please try again.",
-  milestonesError: "We couldn't load milestone badges. Please try again.",
+        emotionalJourneyError:
+          "We couldn't load the emotional journey. Please check your connection and try again.",
+        emotionalJourneySummary:
+          "This chart shows how your focus or engagement has evolved across sessions.",
+        topChallengesError:
+          "We couldn't load top challenges and topics. Please try again.",
+        weeklyEngagementError:
+          "We couldn't load weekly engagement. Please try again.",
+        milestonesError: "We couldn't load milestone badges. Please try again.",
         retry: "Retry",
         noDataFound: "No data found",
         focus: "Focus",
-    milestonesSummary: "Badges highlight milestones earned through consistent progress and performance.",
-    weeklyEngagementSummary: "Your weekly engagement summarizes session activity and streaks to keep you motivated.",
-    weeklyStreak: "You're on a 7 day streak",
-        topChallengesSummary: "Your most common challenges and topics help personalize coaching suggestions.",
+        milestonesSummary:
+          "Badges highlight milestones earned through consistent progress and performance.",
+        weeklyEngagementSummary:
+          "Your weekly engagement summarizes session activity and streaks to keep you motivated.",
+        weeklyStreak: "You're on a 7 day streak",
+        topChallengesSummary:
+          "Your most common challenges and topics help personalize coaching suggestions.",
         averageEmotionsTitle: "Top Emotions",
-        averageEmotionsSummary: "These charts highlight your three most frequent emotions across sessions.",
+        averageEmotionsSummary:
+          "These charts highlight your three most frequent emotions across sessions.",
       },
       auth: {
         creating: "Creating account...",
@@ -253,7 +321,8 @@ export const resources = {
           title: "Verify your email",
           titleVerified: "Email Verified",
           verifiedRedirecting: "Email verified. Redirecting…",
-          invalidLink: "Invalid or expired verification link. Request a new one.",
+          invalidLink:
+            "Invalid or expired verification link. Request a new one.",
           resent: "Verification email sent. Check your inbox.",
           resendFailed: "Failed to send verification email. Try again later.",
           sentIntro: "We sent a verification link to",
@@ -282,18 +351,26 @@ export const resources = {
         retry: "Retry",
         ended: "Conversation Ended",
         goXTM: "Go to Extended Truth Matrix",
-        leaveConfirm: "You have an active meeting. Are you sure you want to leave? The meeting will end.",
+        leaveConfirm:
+          "You have an active meeting. Are you sure you want to leave? The meeting will end.",
         endErrorTitle: "Error ending conversation",
-        endErrorDesc: "There was an issue ending the conversation. Please try again.",
+        endErrorDesc:
+          "There was an issue ending the conversation. Please try again.",
         joiningAs: "Joining as {{name}}",
         extendedAvatarAwaits: "ADRI'S EXTENDED AVATAR AWAITS",
         readyToJoin: "Ready to join?",
         joinNow: "Join Now",
         changeLayout: "Change layout",
-        layout: { spotlight: "Spotlight", sideBySide: "Side by side", grid: "Grid" },
+        layout: {
+          spotlight: "Spotlight",
+          sideBySide: "Side by side",
+          grid: "Grid",
+        },
         linkCopiedTitle: "Link Copied!",
-        linkCopiedDesc: "The conversation link has been copied to your clipboard.",
-        failedToLoadDesc: "Failed to load the conversation. Please check the link and try again.",
+        linkCopiedDesc:
+          "The conversation link has been copied to your clipboard.",
+        failedToLoadDesc:
+          "Failed to load the conversation. Please check the link and try again.",
       },
     },
   },
@@ -307,7 +384,12 @@ export const resources = {
         advanced: "Avanzado",
         pro: "Pro",
       },
-      app: { brand: "EXIDEUS", login: "Iniciar sesión", signup: "Registrarse", signout: "Cerrar sesión" },
+      app: {
+        brand: "EXIDEUS",
+        login: "Iniciar sesión",
+        signup: "Registrarse",
+        signout: "Cerrar sesión",
+      },
       landing: {
         exportData: "Exportar datos",
         hero: {
@@ -322,14 +404,30 @@ export const resources = {
           subtitle:
             "Los estudiantes de la academia de Adri ya están usando el avatar para aumentar la confianza, cerrar más ventas y mantenerse motivados. Esto es lo que dicen.",
           loveTitle: "Por qué les encanta a los estudiantes",
-          testimonial1: "'La confianza y las ideas me ayudaron a conseguir un cliente.'",
+          testimonial1:
+            "'La confianza y las ideas me ayudaron a conseguir un cliente.'",
           testimonial2: "'Nunca pensé que podría lograr este nivel de éxito.'",
           items: {
-            personalized: { title: "Coaching de ventas personalizado", desc: "Negocia, haz role-play y practica el cierre de acuerdos." },
-            emotional: { title: "Conciencia emocional", desc: "Detecta caídas de confianza, dudas y patrones de crecimiento" },
-            dashboard: { title: "Panel de crecimiento", desc: "Formas de onda, anillos de progreso, insignias y perspectivas de rendimiento." },
-            always: { title: "Siempre disponible", desc: "Un entrenador 24/7 que nunca pierde tus preguntas." },
-            gamified: { title: "Aprendizaje gamificado", desc: "Gana insignias, sigue niveles y mantente motivado." },
+            personalized: {
+              title: "Coaching de ventas personalizado",
+              desc: "Negocia, haz role-play y practica el cierre de acuerdos.",
+            },
+            emotional: {
+              title: "Conciencia emocional",
+              desc: "Detecta caídas de confianza, dudas y patrones de crecimiento",
+            },
+            dashboard: {
+              title: "Panel de crecimiento",
+              desc: "Formas de onda, anillos de progreso, insignias y perspectivas de rendimiento.",
+            },
+            always: {
+              title: "Siempre disponible",
+              desc: "Un entrenador 24/7 que nunca pierde tus preguntas.",
+            },
+            gamified: {
+              title: "Aprendizaje gamificado",
+              desc: "Gana insignias, sigue niveles y mantente motivado.",
+            },
           },
         },
         how: {
@@ -337,9 +435,21 @@ export const resources = {
           title: "Cómo funciona",
           subtitle: "3 pasos clave",
           steps: {
-            1: { step: "PASO 1", title: "Habla con el Avatar de Adri", desc: "Pregunta sobre estrategia, ventas o crecimiento personal en cualquier momento, 24/7" },
-            2: { step: "PASO 2", title: "Obtén retroalimentación avanzada", desc: "El avatar analiza tu confianza, enfoque y aspectos financieros" },
-            3: { step: "PASO 3", title: "Sigue tu crecimiento", desc: "Los paneles visuales muestran progreso, perspectivas y nuevos hitos" },
+            1: {
+              step: "PASO 1",
+              title: "Habla con el Avatar de Adri",
+              desc: "Pregunta sobre estrategia, ventas o crecimiento personal en cualquier momento, 24/7",
+            },
+            2: {
+              step: "PASO 2",
+              title: "Obtén retroalimentación avanzada",
+              desc: "El avatar analiza tu confianza, enfoque y aspectos financieros",
+            },
+            3: {
+              step: "PASO 3",
+              title: "Sigue tu crecimiento",
+              desc: "Los paneles visuales muestran progreso, perspectivas y nuevos hitos",
+            },
           },
         },
         newsletter: {
@@ -356,14 +466,19 @@ export const resources = {
         academy: {
           pill: "Academia",
           title: "Aprende a realizar grandes ventas en nuestra academia",
-          subtitle: "Únete a los pioneros de la relación personalizada y la academia impulsada por IA",
+          subtitle:
+            "Únete a los pioneros de la relación personalizada y la academia impulsada por IA",
           cta: "ÚNETE A LA ACADEMIA DE ADRI",
         },
       },
-      header: { welcome: "BIENVENIDO {{name}}", ahi: "Índice de salud de la academia: {{val}}%" },
-  admin: {
-    reviewSubmittedTitle: "Reseña enviada",
-    reviewSubmittedDesc: "Gracias por enviar tu reseña. Apreciamos tus comentarios.",
+      header: {
+        welcome: "BIENVENIDO {{name}}",
+        ahi: "Índice de salud de la academia: {{val}}%",
+      },
+      admin: {
+        reviewSubmittedTitle: "Reseña enviada",
+        reviewSubmittedDesc:
+          "Gracias por enviar tu reseña. Apreciamos tus comentarios.",
         testAvatar: "Probar Avatar",
         viewSessions: "Ver sesiones",
         viewStudents: "Ver estudiantes",
@@ -374,8 +489,8 @@ export const resources = {
         studentsFound_other: "{{count}} estudiantes encontrados",
         weeklyEngagement: "Participación semanal",
         studentActivityWeek: "Actividad de los estudiantes durante la semana",
-  occurrence: "Ocurrencia",
-  midCallLackFocus: "Falta de enfoque a mitad de llamada",
+        occurrence: "Ocurrencia",
+        midCallLackFocus: "Falta de enfoque a mitad de llamada",
         topicsDiscussed: "Temas discutidos",
         viewDetails: "Ver detalles",
         noEmotionData: "No se encontraron datos de emociones.",
@@ -409,19 +524,25 @@ export const resources = {
         viewInsight: "Ver información",
         breadcrumbs: { dashboard: "Panel" },
         emotionalStatesPageTitle: "Estados emocionales más comunes",
-        emotionalStatesTableTitle: "Estados emocionales más comunes en estudiantes",
+        emotionalStatesTableTitle:
+          "Estados emocionales más comunes en estudiantes",
         avgEmotionalTrend: "Tendencia emocional promedio a lo largo del tiempo",
         allTime: "Todo el tiempo",
         trendLoadError: "No se pudo cargar la tendencia emocional.",
         noTrendData: "No hay datos de tendencia disponibles.",
-        metrics: { confidence: "Confianza", focus: "Enfoque", stress: "Estrés" },
+        metrics: {
+          confidence: "Confianza",
+          focus: "Enfoque",
+          stress: "Estrés",
+        },
         trendSuggestions: {
           studentsBreak: "20 estudiantes en descanso",
           peakConfidence: "Confianza máxima desbloqueada",
           topEmotion: "Emoción principal: Ansiedad",
         },
         table: {
-          noResults: "No se encontraron resultados para los filtros seleccionados.",
+          noResults:
+            "No se encontraron resultados para los filtros seleccionados.",
           actions: "Acciones",
           viewRow: "Ver fila",
           studentName: "Nombre del estudiante",
@@ -446,9 +567,15 @@ export const resources = {
             all: "Todos",
           },
         },
-        levels: { beginner: "Principiante", advanced: "Avanzado", pro: "Pro", beginnerPlural: "Principiantes" },
+        levels: {
+          beginner: "Principiante",
+          advanced: "Avanzado",
+          pro: "Pro",
+          beginnerPlural: "Principiantes",
+        },
         progressDistribution: "Distribución del progreso del estudiante",
-        progressBasedOnSessions: "Progreso del estudiante según sesiones completadas",
+        progressBasedOnSessions:
+          "Progreso del estudiante según sesiones completadas",
         sessionsGt10: ">10 sesiones",
         sessionsGt100: ">100 sesiones",
         sessionsGt500: ">500 sesiones",
@@ -466,30 +593,46 @@ export const resources = {
           clearAll: "Borrar todo",
           status: "Estado",
           duration: "Duración",
-          statusOptions: { all: "Todos", completed: "Completado", inProgress: "En progreso" },
-          durationOptions: { all: "Todos", lt1: "< 1 min", m1_5: "1-5 min", m5_15: "5-15 min", gt15: "> 15 min" },
+          statusOptions: {
+            all: "Todos",
+            completed: "Completado",
+            inProgress: "En progreso",
+          },
+          durationOptions: {
+            all: "Todos",
+            lt1: "< 1 min",
+            m1_5: "1-5 min",
+            m5_15: "5-15 min",
+            gt15: "> 15 min",
+          },
           searchPlaceholder: "Buscar conversaciones...",
           applyFilters: "Aplicar filtros",
           errorLoading: "Error al cargar sesiones",
           sessionLabel: "Sesión",
-          selectSections: "Seleccione secciones para mostrar. Puede agregar más después",
+          selectSections:
+            "Seleccione secciones para mostrar. Puede agregar más después",
           viewSelected: "Ver secciones seleccionadas({{count}})",
           sections: {
             deceptionProbability: "Probabilidad de engaño",
-            deceptionProbabilityDesc: "Identifica signos de estrés, ansiedad o reacciones defensivas durante una sesión usando postura, expresión, tono de voz y señales del habla.",
+            deceptionProbabilityDesc:
+              "Identifica signos de estrés, ansiedad o reacciones defensivas durante una sesión usando postura, expresión, tono de voz y señales del habla.",
             hiddenEmotions: "Emociones ocultas",
-            hiddenEmotionsDesc: "Rastrea la intensidad y el tipo de emoción a lo largo del tiempo para revelar patrones recurrentes, puntos de escalada y momentos de alivio.",
+            hiddenEmotionsDesc:
+              "Rastrea la intensidad y el tipo de emoción a lo largo del tiempo para revelar patrones recurrentes, puntos de escalada y momentos de alivio.",
             stressConfidence: "Dinámicas de estrés/confianza",
-            stressConfidenceDesc: "Analiza tendencias a través de múltiples sesiones para medir cambios en la estabilidad emocional, la expresividad y la intensidad relacionada con los temas.",
+            stressConfidenceDesc:
+              "Analiza tendencias a través de múltiples sesiones para medir cambios en la estabilidad emocional, la expresividad y la intensidad relacionada con los temas.",
             objectionAuthenticity: "Autenticidad de objeciones",
-            objectionAuthenticityDesc: "Evalúa la autenticidad de objeciones analizando pistas verbales y no verbales a lo largo de la conversación.",
+            objectionAuthenticityDesc:
+              "Evalúa la autenticidad de objeciones analizando pistas verbales y no verbales a lo largo de la conversación.",
           },
         },
       },
       student: {
         endCall: {
           title: "Tu llamada ha terminado",
-          subtitle: "Por favor, califica la calidad de la llamada y proporciona cualquier comentario que puedas tener",
+          subtitle:
+            "Por favor, califica la calidad de la llamada y proporciona cualquier comentario que puedas tener",
           backToDashboard: "Volver al panel",
           placeholder: "Cuéntanos sobre tu experiencia...",
           maxChars: "Máx. 500 caracteres.",
@@ -511,20 +654,29 @@ export const resources = {
         effectiveNegotiator: "Negociador\neficaz",
         negotiationThreshold: ">70% habilidad de negociación",
         emotionalJourneyTitle: "Viaje emocional a lo largo de las sesiones",
-        emotionalJourneyError: "No pudimos cargar el viaje emocional. Verifique su conexión e inténtelo de nuevo.",
-  topChallengesError: "No pudimos cargar los desafíos y temas principales. Inténtelo de nuevo.",
-  weeklyEngagementError: "No pudimos cargar la participación semanal. Inténtelo de nuevo.",
-  milestonesError: "No pudimos cargar las insignias de logros. Inténtelo de nuevo.",
+        emotionalJourneyError:
+          "No pudimos cargar el viaje emocional. Verifique su conexión e inténtelo de nuevo.",
+        topChallengesError:
+          "No pudimos cargar los desafíos y temas principales. Inténtelo de nuevo.",
+        weeklyEngagementError:
+          "No pudimos cargar la participación semanal. Inténtelo de nuevo.",
+        milestonesError:
+          "No pudimos cargar las insignias de logros. Inténtelo de nuevo.",
         retry: "Reintentar",
         noDataFound: "No se encontraron datos",
         focus: "Enfoque",
-  emotionalJourneySummary: "Este gráfico muestra cómo han evolucionado tu enfoque o participación a lo largo de las sesiones.",
-        milestonesSummary: "Las insignias destacan hitos logrados gracias al progreso y el desempeño constantes.",
-        weeklyEngagementSummary: "Tu participación semanal resume la actividad de sesiones y rachas para mantenerte motivado.",
+        emotionalJourneySummary:
+          "Este gráfico muestra cómo han evolucionado tu enfoque o participación a lo largo de las sesiones.",
+        milestonesSummary:
+          "Las insignias destacan hitos logrados gracias al progreso y el desempeño constantes.",
+        weeklyEngagementSummary:
+          "Tu participación semanal resume la actividad de sesiones y rachas para mantenerte motivado.",
         weeklyStreak: "Llevas 7 días seguidos",
-  topChallengesSummary: "Tus desafíos y temas más comunes ayudan a personalizar las sugerencias de coaching.",
-  averageEmotionsTitle: "Emociones principales",
-  averageEmotionsSummary: "Estos gráficos resaltan tus tres emociones más frecuentes a lo largo de las sesiones.",
+        topChallengesSummary:
+          "Tus desafíos y temas más comunes ayudan a personalizar las sugerencias de coaching.",
+        averageEmotionsTitle: "Emociones principales",
+        averageEmotionsSummary:
+          "Estos gráficos resaltan tus tres emociones más frecuentes a lo largo de las sesiones.",
       },
       auth: {
         creating: "Creando cuenta...",
@@ -544,9 +696,12 @@ export const resources = {
           title: "Verifica tu correo",
           titleVerified: "Correo verificado",
           verifiedRedirecting: "Correo verificado. Redireccionando…",
-          invalidLink: "Enlace de verificación inválido o vencido. Solicita uno nuevo.",
-          resent: "Correo de verificación enviado. Revisa tu bandeja de entrada.",
-          resendFailed: "No se pudo enviar el correo de verificación. Inténtalo de nuevo más tarde.",
+          invalidLink:
+            "Enlace de verificación inválido o vencido. Solicita uno nuevo.",
+          resent:
+            "Correo de verificación enviado. Revisa tu bandeja de entrada.",
+          resendFailed:
+            "No se pudo enviar el correo de verificación. Inténtalo de nuevo más tarde.",
           sentIntro: "Enviamos un enlace de verificación a",
           openToActivate: "Ábrelo para activar tu cuenta.",
           resend: "Reenviar correo",
@@ -573,18 +728,26 @@ export const resources = {
         retry: "Reintentar",
         ended: "Conversación terminada",
         goXTM: "Ir a Matriz de Verdad Extendida",
-        leaveConfirm: "Tiene una reunión activa. ¿Seguro que desea salir? La reunión terminará.",
+        leaveConfirm:
+          "Tiene una reunión activa. ¿Seguro que desea salir? La reunión terminará.",
         endErrorTitle: "Error al finalizar la conversación",
-        endErrorDesc: "Hubo un problema al finalizar la conversación. Inténtalo de nuevo.",
+        endErrorDesc:
+          "Hubo un problema al finalizar la conversación. Inténtalo de nuevo.",
         joiningAs: "Uniéndose como {{name}}",
         extendedAvatarAwaits: "EL AVATAR EXTENDIDO DE ADRI ESPERA",
         readyToJoin: "¿Listo para unirse?",
         joinNow: "Unirse ahora",
         changeLayout: "Cambiar diseño",
-        layout: { spotlight: "Destacado", sideBySide: "Lado a lado", grid: "Cuadrícula" },
+        layout: {
+          spotlight: "Destacado",
+          sideBySide: "Lado a lado",
+          grid: "Cuadrícula",
+        },
         linkCopiedTitle: "¡Enlace copiado!",
-        linkCopiedDesc: "El enlace de la conversación se ha copiado en su portapapeles.",
-        failedToLoadDesc: "No se pudo cargar la conversación. Verifique el enlace e inténtelo de nuevo.",
+        linkCopiedDesc:
+          "El enlace de la conversación se ha copiado en su portapapeles.",
+        failedToLoadDesc:
+          "No se pudo cargar la conversación. Verifique el enlace e inténtelo de nuevo.",
       },
     },
   },
@@ -592,21 +755,23 @@ export const resources = {
 
 export function setupI18n() {
   if (!i18n.isInitialized) {
-    i18n
-      .use(initReactI18next)
-      .init({
-        resources,
-        lng: saved || fallbackLng,
-        fallbackLng,
-        interpolation: { escapeValue: false },
-      });
+    i18n.use(initReactI18next).init({
+      resources,
+      lng: saved || fallbackLng,
+      fallbackLng,
+      interpolation: { escapeValue: false },
+    });
   }
   return i18n;
 }
 
 export async function setLanguage(lng: string): Promise<void> {
   await i18n.changeLanguage(lng);
-  try { localStorage.setItem(storageKey, lng); } catch { /* ignore */ }
+  try {
+    localStorage.setItem(storageKey, lng);
+  } catch {
+    /* ignore */
+  }
 }
 
 export default i18n;
