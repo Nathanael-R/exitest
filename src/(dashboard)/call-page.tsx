@@ -1,5 +1,3 @@
-import { endConversation } from "@/api";
-import { cacheMeetingEndMetadata } from "@/api/sendMeetingEndMetadata";
 import LanguageSwitcher from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
 import {
@@ -8,14 +6,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "@/components/ui/dialog";
-import { WORKFLOW_END_CONVERSATION_ENDPOINT } from "@/config";
-import { useConversation } from "@/context/ConversationContext";
 import { useAuthStore } from "@/lib/authStore";
 import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, User } from "firebase/auth";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 
 const CALL_DOMAIN = "https://awaken.exideus.de/portal";
 const CODE_TO_LANGUAGE: Record<string, string> = {
@@ -36,15 +31,6 @@ function NewCallPage() {
 
   const role = useAuthStore.getState()?.role || "unknown";
 
-    const {
-    conversation,
-    isInvited,
-    setIsInvited,
-    setConversation,
-    language,
-    greenscreenEnabled,
-    user,
-  } = useConversation();
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, (user) => {
       setUser({
@@ -59,50 +45,6 @@ function NewCallPage() {
     const handlePostMessage = (event: MessageEvent) => {
       if (event.data?.type === "conversation_ended") {
           navigate("/call/end");
-              try {
-
-      // Call both Tavus API and webhook endpoint together
-
-      // Prepare metadata for webhook
-      const metadata = {
-        conversation_id: conversation?.conversation_id,
-        end_time: new Date().toISOString(),
-        end_strategy: "button_clicked" as const,
-        user_id: user?.uid,
-        user_agent: navigator.userAgent,
-        language: language, // Add language code to the metadata
-      };
-
-      try {
-        await endConversation(conversation.conversation_id);
-      } catch (error) {
-        console.error("Error ending conversation with Tavus API:", error);
-      }
-
-      // Call webhook endpoint
-      try {
-        await fetch(WORKFLOW_END_CONVERSATION_ENDPOINT, {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify(metadata),
-        });
-      } catch (error) {
-        console.error("Error calling webhook endpoint:", error);
-        // If sending metadata fails, cache it for later
-        await cacheMeetingEndMetadata(metadata);
-        console.warn("Failed to send meeting end metadata, cached for later");
-      }
-    } catch (error) {
-      console.error("Error ending conversation:", error);
-      toast({
-        variant: "destructive",
-        title: "Error ending conversation",
-        description:
-          "There was an issue ending the conversation. Please try again.",
-      });
-    }
       }
     };
 
