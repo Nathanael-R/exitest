@@ -18,7 +18,7 @@ export const resources = {
         pro: "Pro",
       },
       app: {
-        brand: "EXTENDED K.A",
+        brand: "KASTEL - XA",
         login: "Login",
         signup: "Sign Up",
         signout: "Sign out",
@@ -438,7 +438,7 @@ export const resources = {
         pro: "Pro",
       },
       app: {
-        brand: "EXTENDED K.A",
+        brand: "KASTEL - XA",
         login: "Iniciar sesión",
         signup: "Registrarse",
         signout: "Cerrar sesión",
