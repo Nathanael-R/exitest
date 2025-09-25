@@ -13,7 +13,6 @@ export function BodyLanguageCoaching({
   const result = useMemo(() => data?.result ?? [], [data]);
 
   const formatTime = (timestamp: string) => {
-    // Return the timestamp as-is since it's already in HH:MM:SS format
     return timestamp;
   };
 
