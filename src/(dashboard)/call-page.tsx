@@ -78,7 +78,7 @@ function NewCallPage() {
 
       <iframe
         id="portal-iframe"
-        src={`${CALL_DOMAIN}?domain=${window.location.origin}&user_id=${user.uid}&user_email=${user.email}&language=${language}&portalType=adri&role=${role}`}
+        src={`${CALL_DOMAIN}?domain=${window.location.origin}&user_id=${user.uid}&user_email=${user.email}&user_name=${user.displayName}&language=${language}&portalType=adri&role=${role}`}
         title="Adri Portal Iframe"
         className="min-h-screen"
         style={{ width: "100%", height: "100%", border: "none" }}
