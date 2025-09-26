@@ -23,7 +23,7 @@ export function StudentWeeklyEngagement() {
       ? first!.weeklyEngagement
       : [];
     const formatter = new Intl.DateTimeFormat(i18n.language || undefined, {
-      weekday: "long",
+      weekday: "short",
     });
     const enriched = list.map((d) => {
       const date = new Date(`${d.date}T00:00:00`);
@@ -65,8 +65,11 @@ export function StudentWeeklyEngagement() {
             <XAxis
               dataKey="day"
               axisLine={false}
+              className="text-white capitalize"
               tickLine={false}
-              tick={{ fontSize: 12, fill: "hsl(var(--muted-foreground))" }}
+              // Use inline style to ensure the SVG text fill isn't overridden by the
+              // global chart CSS selector applied in ChartContainer.
+              tick={{ fontSize: 12, fill: "white", style: { fill: "white" } }}
             />
             <YAxis hide />
             <ChartTooltip content={<ChartTooltipContent />} />
