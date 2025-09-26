@@ -87,7 +87,7 @@ export default function StudentProgressEngagement() {
     { browser: "pro", visitors: thirdEmotionPct, fill: "var(--color-pro)" },
   ];
   const EmotionCharts = () => (
-    <CardContent className="grid grid-cols-3">
+    <CardContent className="grid grid-cols-1 sm:grid-cols-3">
       <div className="text-center">
         <ChartContainer
           config={chartConfig}
@@ -289,7 +289,7 @@ export default function StudentProgressEngagement() {
               </CardContent>
             </Card>
           </DialogTrigger>
-          <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
+          <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20 text-white">
             <DialogHeader>
               <DialogTitle className="text-white text-lg">
                 {t("admin.weeklyEngagement")}

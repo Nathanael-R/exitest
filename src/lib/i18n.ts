@@ -292,6 +292,14 @@ export const resources = {
         retry: "Retry",
         noDataFound: "No data found",
         focus: "Focus",
+        topChallengesData: {
+          title: "Top Challenges",
+          subtitle: "Occurrence"
+        },
+        topTopicsData: {
+          title: "Top Topics",
+          subtitle: "Frequency"
+        },
         milestonesSummary:
           "Badges highlight milestones earned through consistent progress and performance.",
         weeklyEngagementSummary:
@@ -718,6 +726,14 @@ export const resources = {
         retry: "Reintentar",
         noDataFound: "No se encontraron datos",
         focus: "Enfoque",
+        topChallengesData: {
+          title: "Principales desafíos",
+          subtitle: "Ocurrencia"
+        },
+        topTopicsData: {
+          title: "Principales temas",
+          subtitle: "Frecuencia"
+        },
         emotionalJourneySummary:
           "Este gráfico muestra cómo han evolucionado tu enfoque o participación a lo largo de las sesiones.",
         milestonesSummary:

@@ -4,7 +4,14 @@ import { useTopChallenges } from "@/data/hooks/student-dashboard/useTopChallenge
 import type { fetchStudentsTopChallengesResponse } from "@/types/data/student";
 import { useAuthStore } from "@/lib/authStore";
 import { useTranslation } from "react-i18next";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 export default function Challenges() {
   const user = useAuthStore((s) => s.user);
@@ -31,27 +38,41 @@ export default function Challenges() {
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
         </div>
       ) : challenges.length === 0 && topics.length === 0 ? (
-        <div className="p-4 text-center text-gray-400">{t("student.noDataFound")}</div>
+        <div className="p-4 text-center text-gray-400">
+          {t("student.noDataFound")}
+        </div>
       ) : (
         <div className="grid gap-6 lg:grid-cols-2">
           <div>
-            <h3 className="text-white/90 font-medium mb-2">Top Challenges</h3>
+            <h3 className="text-white/90 font-medium mb-2">
+              {t("student.topChallengesData.title")}
+            </h3>
             <ul className="space-y-3">
               {challenges.slice(0, 3).map((c, idx) => (
-                <li key={idx} className="bg-white/5 rounded-md p-3 border border-white/10">
+                <li
+                  key={idx}
+                  className="bg-white/5 rounded-md p-3 border border-white/10"
+                >
                   <p className="text-sm leading-snug">{c.challenge}</p>
-                  <p className="text-xs text-white/60 mt-1">Occurrence: {c.occurrence}</p>
+                  <p className="text-xs text-white/60 mt-1">
+                    {t("student.topChallengesData.subtitle")}: {c.occurrence}
+                  </p>
                 </li>
               ))}
             </ul>
           </div>
           <div>
-            <h3 className="text-white/90 font-medium mb-2">Top Topics</h3>
+            <h3 className="text-white/90 font-medium mb-2">{t("student.topTopicsData.title")}</h3>
             <ul className="space-y-3">
               {topics.slice(0, 3).map((tpc, idx) => (
-                <li key={idx} className="bg-white/5 rounded-md p-3 border border-white/10">
+                <li
+                  key={idx}
+                  className="bg-white/5 rounded-md p-3 border border-white/10"
+                >
                   <p className="text-sm leading-snug">{tpc.topic}</p>
-                  <p className="text-xs text-white/60 mt-1">Frequency: {tpc.frequency}</p>
+                  <p className="text-xs text-white/60 mt-1">
+                    {t("student.topTopicsData.subtitle")}: {tpc.frequency}
+                  </p>
                 </li>
               ))}
             </ul>
@@ -73,12 +94,16 @@ export default function Challenges() {
           <Body />
         </Card>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
+      <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20 text-white">
         <DialogHeader>
-          <DialogTitle className="text-white text-lg">{t("student.topChallenges")}</DialogTitle>
+          <DialogTitle className="text-white text-lg">
+            {t("student.topChallenges")}
+          </DialogTitle>
         </DialogHeader>
         <Body />
-        <DialogFooter className="mt-3 text-sm text-white/80">{t("student.topChallengesSummary")}</DialogFooter>
+        <DialogFooter className="mt-3 text-sm text-white/80">
+          {t("student.topChallengesSummary")}
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
