@@ -26,10 +26,10 @@ const FormSchema = z.object({
   review: z
     .string()
     .min(10, {
-      message: "Bio must be at least 10 characters.",
+      message: "Review must be at least 10 characters.",
     })
     .max(500, {
-      message: "Bio must not be longer than 500 characters.",
+      message: "Review must not be longer than 500 characters.",
     }),
 });
 
@@ -55,12 +55,13 @@ export default function EndCallScreen() {
       };
       await setDoc(doc(db, "reviews", auth.currentUser!.uid), studentData);
       toast(t("admin.reviewSubmittedTitle"), {
-        description: (
-          <pre className="mt-2 rounded-md bg-neutral-950 p-4">
-            <code className="text-white">{t("admin.reviewSubmittedDesc")}</code>
-          </pre>
-        ),
+        description: t("admin.reviewSubmittedDesc"),
+        position: "top-center",
+        duration: 2000,
       });
+      setTimeout(() => {
+        navigate("/student-dashboard");
+      }, 1000);
     } catch (err) {
       console.error("Signup error", err);
     }
@@ -129,7 +130,8 @@ export default function EndCallScreen() {
                         />
                       </FormControl>
                       <FormDescription>
-                        {t("student.endCall.maxChars")} {form.getValues("review")?.length}/500
+                        {t("student.endCall.maxChars")}{" "}
+                        {form.getValues("review")?.length}/500
                       </FormDescription>
                       <FormMessage />
                     </FormItem>
