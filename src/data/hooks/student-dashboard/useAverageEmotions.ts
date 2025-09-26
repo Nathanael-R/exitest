@@ -5,7 +5,7 @@ export function useAverageEmotions(userId: string) {
   return useQuery<StudentAverageEmotionsDisplayed[] | undefined>({
     queryKey: ["average-emotions", userId],
     enabled: !!userId,
-    staleTime: 60_000,
+    staleTime: 5 * 60 * 1000,
     queryFn: () => fetchStudentsAverageEmotions(userId),
   });
 }

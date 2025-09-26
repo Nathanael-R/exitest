@@ -122,7 +122,7 @@ export default function StudentProgressEngagement() {
                           y={viewBox.cy}
                           className="fill-yellow-500 text-3xl font-bold"
                         >
-                          {firstEmotionPct}%
+                          {firstEmotionPct.toFixed(0)}%
                         </tspan>
                       </text>
                     );
@@ -180,7 +180,7 @@ export default function StudentProgressEngagement() {
                           y={viewBox.cy}
                           className="fill-purple-500 text-3xl font-bold"
                         >
-                          {secondEmotionPct}%
+                          {secondEmotionPct.toFixed(0)}%
                         </tspan>
                       </text>
                     );
@@ -238,7 +238,7 @@ export default function StudentProgressEngagement() {
                           y={viewBox.cy}
                           className="fill-blue-400 text-3xl font-bold"
                         >
-                          {thirdEmotionPct}%
+                          {thirdEmotionPct.toFixed(0)}%
                         </tspan>
                       </text>
                     );
