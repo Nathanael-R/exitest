@@ -18,6 +18,7 @@ import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { z } from "zod";
 import { clearUserRoleCache } from "@/lib/authRole";
+import { toast } from "sonner";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -66,8 +67,9 @@ export default function Login() {
     };
 
     try {
-  const cred = await login(payload.email, payload.password);
-  const loggedInUser = (cred as unknown as { user?: User })?.user ?? auth.currentUser;
+      const cred = await login(payload.email, payload.password);
+      const loggedInUser =
+        (cred as unknown as { user?: User })?.user ?? auth.currentUser;
       const verified = !!loggedInUser?.emailVerified;
       if (!verified) {
         navigate("/verify-email", { replace: true });
@@ -81,22 +83,35 @@ export default function Login() {
       const userDoc = await getDoc(doc(db, "students", user.uid));
       if (userDoc.exists()) {
         const userData = userDoc.data();
+        if (userData.deactivated) {
+          toast("Your account has been deactivated. Please contact support.");
+          await auth.signOut();
+          return;
+        }
         useAuthStore.setState({ role: userData.role || "student" });
-        try { clearUserRoleCache(user.uid); } catch (e) { console.warn("role cache clear failed", e); }
+        try {
+          clearUserRoleCache(user.uid);
+        } catch (e) {
+          console.warn("role cache clear failed", e);
+        }
         const target =
           role === "admin" ? "/admin-dashboard" : "/student-dashboard";
         navigate(target, { replace: true });
       } else {
-          const tenant = getTenantFromHostname(window.location.hostname);
-          const studentData: Record<string, unknown> = {
-            displayName: user.displayName,
-            role: "student",
-            email: user.email,
-          };
-          if (tenant) studentData.avatar = tenant;
-          await setDoc(doc(db, "students", user.uid), studentData);
-          try { clearUserRoleCache(user.uid); } catch (e) { console.warn("role cache clear failed", e); }
-          useAuthStore.setState({ role: "student" });
+        const tenant = getTenantFromHostname(window.location.hostname);
+        const studentData: Record<string, unknown> = {
+          displayName: user.displayName,
+          role: "student",
+          email: user.email,
+        };
+        if (tenant) studentData.avatar = tenant;
+        await setDoc(doc(db, "students", user.uid), studentData);
+        try {
+          clearUserRoleCache(user.uid);
+        } catch (e) {
+          console.warn("role cache clear failed", e);
+        }
+        useAuthStore.setState({ role: "student" });
         navigate("/student-dashboard", { replace: true });
       }
     } catch (err) {
@@ -168,7 +183,11 @@ export default function Login() {
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
+                    aria-label={
+                      showPassword
+                        ? t("common.hidePassword")
+                        : t("common.showPassword")
+                    }
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
@@ -189,11 +208,13 @@ export default function Login() {
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
                   disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting || authLoading ? t("auth.login.signingIn") : t("auth.login.submit")}
+                  {isSubmitting || authLoading
+                    ? t("auth.login.signingIn")
+                    : t("auth.login.submit")}
                 </Button>
               </div>
               <p className="text-sm text-white/80 text-center">
-                {t("auth.login.noAccount")} {" "}
+                {t("auth.login.noAccount")}{" "}
                 <Link to="/signup" className="underline hover:text-white">
                   {t("app.signup")}
                 </Link>
