@@ -15,7 +15,7 @@ import {
 import { useEmotionalJourney } from "@/data/hooks/student-dashboard/useEmotionalTrend";
 import { useAuthStore } from "@/lib/authStore";
 import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
@@ -28,6 +28,9 @@ export default function StudentEmotionalJourney() {
   const userId = user?.uid || "";
   const query = useEmotionalJourney(userId);
   const { t } = useTranslation();
+  useEffect(() => {
+    console.log("emotional journey", query.data);
+  }, [query.data]);
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
     const list = query.data as fetchStudentEmotionalJourneyResponse[];

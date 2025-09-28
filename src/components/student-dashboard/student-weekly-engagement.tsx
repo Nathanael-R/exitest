@@ -1,20 +1,19 @@
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { useStudentWeeklyEngagement } from "@/data/hooks/student-dashboard/useWeeklyEngagement";
-import type { fetchStudentWeeklyEngagementResponse } from "@/types/data/student";
 import { useAuthStore } from "@/lib/authStore";
+import type { fetchStudentWeeklyEngagementResponse } from "@/types/data/student";
 import { useTranslation } from "react-i18next";
+import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 
 export function StudentWeeklyEngagement() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { data, isLoading, isError } = useStudentWeeklyEngagement(userId);
   const { t, i18n } = useTranslation();
-
   const chartData: { day: string; value: number }[] = (() => {
     const first = (Array.isArray(data) ? data[0] : undefined) as
       | fetchStudentWeeklyEngagementResponse
@@ -25,14 +24,27 @@ export function StudentWeeklyEngagement() {
     const formatter = new Intl.DateTimeFormat(i18n.language || undefined, {
       weekday: "short",
     });
-    const enriched = list.map((d) => {
+
+    // Aggregate counts by weekday index (0=Sun..6=Sat)
+    const countsByDay: number[] = new Array(7).fill(0);
+    for (const d of list) {
       const date = new Date(`${d.date}T00:00:00`);
-      const dayIndex = date.getDay(); // 0=Sun ... 6=Sat
-      const dayLabel = formatter.format(date);
-      return { dayIndex, day: dayLabel, value: d.count };
-    });
-    enriched.sort((a, b) => a.dayIndex - b.dayIndex);
-    return enriched.map(({ day, value }) => ({ day, value }));
+      const dayIndex = date.getDay();
+      countsByDay[dayIndex] += d.count || 0;
+    }
+    const now = new Date();
+    const sunday = new Date(now);
+    sunday.setDate(now.getDate() - now.getDay());
+
+    const weekData: { day: string; value: number }[] = [];
+    for (let i = 0; i < 7; i++) {
+      const dayDate = new Date(sunday);
+      dayDate.setDate(sunday.getDate() + i);
+      const label = formatter.format(dayDate);
+      weekData.push({ day: label, value: countsByDay[i] || 0 });
+    }
+
+    return weekData;
   })();
 
   return (
