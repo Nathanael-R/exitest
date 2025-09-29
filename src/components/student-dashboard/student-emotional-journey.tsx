@@ -89,12 +89,16 @@ export default function StudentEmotionalJourney() {
           content={<ChartTooltipContent />}
         />
         <Area
-          type="monotone"
+          type="natural"
           dataKey="focus"
-          stroke="white"
-          strokeWidth={3}
-          fill="url(#colorFocus)"
-          fillOpacity={0.9}
+          connectNulls
+          stroke="#ffffff"
+          strokeOpacity={1}
+          strokeWidth={2.5}
+          strokeLinejoin="round"
+          strokeLinecap="round"
+          isAnimationActive={false}
+          fill="transparent"
           dot={false}
           activeDot={{ r: 4 }}
           style={{ filter: "url(#glow)" }}

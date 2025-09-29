@@ -3,10 +3,11 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLogin } from "@/hooks/useLogin";
+import { clearUserRoleCache } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
 import { auth, db } from "@/lib/firebase";
-import { useAuth } from "@/lib/useAuth";
 import { getTenantFromHostname } from "@/lib/tenant";
+import { useAuth } from "@/lib/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { User } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
@@ -14,11 +15,9 @@ import { Eye, EyeOff, Key } from "lucide-react";
 import { useState } from "react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
-import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { clearUserRoleCache } from "@/lib/authRole";
-import { toast } from "sonner";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
     if (typeof v !== "string") return v;
@@ -84,7 +83,6 @@ export default function Login() {
       if (userDoc.exists()) {
         const userData = userDoc.data();
         if (userData.deactivated) {
-          toast("Your account has been deactivated. Please contact support.");
           <Navigate to="/deactivated" replace />;
           await auth.signOut();
           return;

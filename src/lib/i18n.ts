@@ -280,7 +280,7 @@ export const resources = {
           },
         },
         testAvatar: "Test Avatar",
-        topChallenges: "Top Challenges and Suggestions",
+        topChallenges: "Top Challenges",
         difficultyDeadlines: "Difficulty with deadlines",
         focusTimeManagement: "Focus: Time Management",
         highStressLevels: "High stress levels",
@@ -733,7 +733,7 @@ export const resources = {
         },
 
         testAvatar: "Probar Avatar",
-        topChallenges: "Principales desafíos y sugerencias",
+        topChallenges: "Principales desafíos",
         difficultyDeadlines: "Dificultad con los plazos",
         focusTimeManagement: "Enfoque: Gestión del tiempo",
         highStressLevels: "Altos niveles de estrés",
