@@ -264,6 +264,21 @@ export const resources = {
           maxChars: "Max 500 characters.",
           submit: "Submit",
         },
+        deactivated: {
+          title: "Your account has been deactivated",
+          subtitle: "This ction was taken by your academy administrator",
+          list: {
+            list: {
+              title: "What you can do:",
+              contact:
+                "Contact your academy administrator for more information",
+              appeal:
+                "If you believe this is a mistake, you can appeal to your academy administrator",
+            },
+            button: "Contact Admin",
+            login: "Go to Login",
+          },
+        },
         testAvatar: "Test Avatar",
         topChallenges: "Top Challenges and Suggestions",
         difficultyDeadlines: "Difficulty with deadlines",
@@ -294,11 +309,11 @@ export const resources = {
         focus: "Focus",
         topChallengesData: {
           title: "Top Challenges",
-          subtitle: "Occurrence"
+          subtitle: "Occurrence",
         },
         topTopicsData: {
           title: "Top Topics",
-          subtitle: "Frequency"
+          subtitle: "Frequency",
         },
         milestonesSummary:
           "Badges highlight milestones earned through consistent progress and performance.",
@@ -355,57 +370,58 @@ export const resources = {
       },
       account: {
         tabs: {
-          account: "Cuenta",
-          security: "Seguridad",
+          account: "Account",
+          security: "Security",
         },
-        logout: "Cerrar sesión",
-        dialogTitle: "Cuenta",
+        logout: "Log out",
+        dialogTitle: "Account",
         firstName: {
-          label: "Nombre",
-          placeholder: "Tu nombre",
+          label: "First name",
+          placeholder: "Your name",
         },
         email: {
-          label: "Correo electrónico",
-          placeholder: "juan@ejemplo.com",
+          label: "Email",
+          placeholder: "john@example.com",
         },
         profilePicture: {
-          title: "Foto de perfil",
-          maxSize: "máx 5mb",
-          acceptedTypes: "Tipos aceptados: jpg, png, jpeg.",
-          uploading: "Subiendo...",
+          title: "Profile picture",
+          maxSize: "Max 5MB",
+          acceptedTypes: "Accepted types: JPG, PNG, JPEG.",
+          uploading: "Uploading...",
           uploadProgress: "{{progress}}%",
-          uploadSuccess: "Foto de perfil actualizada",
-          uploadFailed: "Error al subir la imagen",
-          unsupportedTypeTitle: "Tipo de archivo no soportado",
-          unsupportedTypeDesc: "Por favor sube una imagen JPG o PNG.",
-          fileTooLargeTitle: "Archivo demasiado grande",
-          fileTooLargeDesc: "El tamaño máximo es 5MB.",
+          uploadSuccess: "Profile picture updated",
+          uploadFailed: "Failed to upload image",
+          unsupportedTypeTitle: "Unsupported file type",
+          unsupportedTypeDesc: "Please upload a JPG or PNG image.",
+          fileTooLargeTitle: "File too large",
+          fileTooLargeDesc: "The maximum size allowed is 5MB.",
         },
         save: {
-          saving: "Guardando...",
-          uploading: "Subiendo {{progress}}%...",
-          saveChanges: "Guardar cambios",
-          accountUpdated: "Cuenta actualizada",
-          saveFailed: "No se pudieron guardar los cambios",
+          saving: "Saving...",
+          uploading: "Uploading {{progress}}%...",
+          saveChanges: "Save changes",
+          accountUpdated: "Account updated",
+          saveFailed: "Could not save changes",
         },
         security: {
-          title: "Seguridad",
-          prevPasswordLabel: "Ingresa la contraseña anterior",
-          newPasswordLabel: "Ingresa la nueva contraseña",
-          confirmPasswordLabel: "Confirma la nueva contraseña",
-          showPassword: "Mostrar contraseña",
-          hidePassword: "Ocultar contraseña",
-          passwordsMismatch: "Las contraseñas no coinciden.",
-          enterPrevPasswordToast: "Ingresa tu contraseña anterior",
-          fillNewConfirmToast: "Completa la nueva y la confirmación",
-          mismatchToast: "La nueva contraseña y la confirmación no coinciden",
-          noEmailToast: "No hay correo en la cuenta",
-          resetEmailSent: "Correo de restablecimiento enviado",
-          resetEmailDesc: "Revisa tu bandeja para confirmar el cambio.",
-          resetFailed: "Error al enviar el correo",
-          confirmButton: "Confirmar cambio de contraseña",
+          title: "Security",
+          prevPasswordLabel: "Enter your previous password",
+          newPasswordLabel: "Enter your new password",
+          confirmPasswordLabel: "Confirm your new password",
+          showPassword: "Show password",
+          hidePassword: "Hide password",
+          passwordsMismatch: "Passwords do not match.",
+          enterPrevPasswordToast: "Enter your previous password",
+          fillNewConfirmToast: "Fill in the new password and confirmation",
+          mismatchToast: "The new password and confirmation do not match",
+          noEmailToast: "No email associated with the account",
+          resetEmailSent: "Reset email sent",
+          resetEmailDesc: "Check your inbox to confirm the change.",
+          resetFailed: "Failed to send email",
+          confirmButton: "Confirm password change",
         },
       },
+
       call: {
         meetingFailed: "Meeting Failed to Load",
         goHome: "Go Home",
@@ -699,6 +715,23 @@ export const resources = {
           maxChars: "Máx. 500 caracteres.",
           submit: "Enviar",
         },
+        deactivated: {
+          title: "Tu cuenta ha sido desactivada",
+          subtitle:
+            "Esta acción fue tomada por el administrador de tu academia",
+          list: {
+            list: {
+              title: "Lo que puedes hacer:",
+              contact:
+                "Contacta al administrador de tu academia para más información",
+              appeal:
+                "Si crees que esto es un error, puedes apelar ante el administrador de tu academia",
+            },
+          },
+          button: "Contactar al administrador",
+          login: "Ir al inicio de sesión",
+        },
+
         testAvatar: "Probar Avatar",
         topChallenges: "Principales desafíos y sugerencias",
         difficultyDeadlines: "Dificultad con los plazos",
@@ -728,11 +761,11 @@ export const resources = {
         focus: "Enfoque",
         topChallengesData: {
           title: "Principales desafíos",
-          subtitle: "Ocurrencia"
+          subtitle: "Ocurrencia",
         },
         topTopicsData: {
           title: "Principales temas",
-          subtitle: "Frecuencia"
+          subtitle: "Frecuencia",
         },
         emotionalJourneySummary:
           "Este gráfico muestra cómo han evolucionado tu enfoque o participación a lo largo de las sesiones.",

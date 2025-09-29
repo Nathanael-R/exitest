@@ -71,6 +71,7 @@ export default function StudentEmotionalJourney() {
             </feMerge>
           </filter>
         </defs>
+
         <CartesianGrid
           stroke="hsl(var(--border))"
           opacity={0.2}
@@ -88,11 +89,14 @@ export default function StudentEmotionalJourney() {
           content={<ChartTooltipContent />}
         />
         <Area
-          type="bump"
+          type="monotone"
           dataKey="focus"
           stroke="white"
           strokeWidth={3}
-          fill="transparent"
+          fill="url(#colorFocus)"
+          fillOpacity={0.9}
+          dot={false}
+          activeDot={{ r: 4 }}
           style={{ filter: "url(#glow)" }}
         />
       </AreaChart>

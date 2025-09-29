@@ -66,6 +66,7 @@ import LandingPage from "@/(website)/landing";
 import CallScreen from "@/components/extended-avatar";
 import NewCallPage from "@/(dashboard)/call-page";
 import EndCallScreen from "@/components/student-dashboard/end-call-screen";
+import Deactivated from "@/components/deactivated";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -858,6 +859,10 @@ export const appRoutes: RouteObject[] = [
       {
         path: "/verify-email",
         element: <VerifyEmail />,
+      },
+      {
+        path: "/deactivated",
+        element: <Deactivated />,
       },
       {
         path: "/landing",

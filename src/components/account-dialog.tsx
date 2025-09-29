@@ -94,12 +94,16 @@ export default function AccountDialog({
       return;
     }
     if (file.size > MAX_FILE_SIZE) {
-      toast.error(t("account.profilePicture.fileTooLargeTitle"), { description: t("account.profilePicture.fileTooLargeDesc") });
+      toast.error(t("account.profilePicture.fileTooLargeTitle"), {
+        description: t("account.profilePicture.fileTooLargeDesc"),
+      });
       return;
     }
     setUploading(true);
     setUploadProgress(0);
-  const toastId = toast.loading(t("account.profilePicture.uploading") + " 0% ");
+    const toastId = toast.loading(
+      t("account.profilePicture.uploading") + " 0% "
+    );
     try {
       const formData = new FormData();
       formData.append("file", file);
@@ -154,7 +158,7 @@ export default function AccountDialog({
       <DialogContent className="sm:max-w-2xl bg-black text-white border-border/30 p-0">
         <Tabs defaultValue="account" orientation="vertical" className="flex">
           <div className="w-48 border-r border-white/10 p-4 flex flex-col">
-              <TabsList className="flex flex-col bg-transparent gap-2 min-h-32">
+            <TabsList className="flex flex-col bg-transparent gap-2 min-h-32">
               <TabsTrigger
                 value="account"
                 className="justify-start w-full data-[state=active]:bg-white/10 data-[state=active]:text-white p-2"
@@ -168,7 +172,7 @@ export default function AccountDialog({
                 {t("account.tabs.security")}
               </TabsTrigger>
             </TabsList>
-              <Button
+            <Button
               onClick={() => onLogout()}
               variant="ghost"
               className="text-red-400 hover:text-red-300"
@@ -187,7 +191,9 @@ export default function AccountDialog({
               </DialogHeader>
               <div className="mt-6">
                 <div>
-                  <Label htmlFor="firstName">{t("account.firstName.label")}</Label>
+                  <Label htmlFor="firstName">
+                    {t("account.firstName.label")}
+                  </Label>
                   <Input
                     id="firstName"
                     value={values.firstName}
@@ -218,7 +224,9 @@ export default function AccountDialog({
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">
                   {/* Profile picture */}
                   <div>
-                    <div className="text-sm font-medium">{t("account.profilePicture.title")}</div>
+                    <div className="text-sm font-medium">
+                      {t("account.profilePicture.title")}
+                    </div>
                     <div className="mt-3 size-28 rounded-lg border border-dashed border-white/20 grid place-items-center relative overflow-hidden">
                       {previewURL || photoURL ? (
                         <img
@@ -232,9 +240,9 @@ export default function AccountDialog({
                       {uploading && (
                         <div className="absolute inset-0 bg-black/40 grid place-items-center">
                           <div className="text-xs text-white">
-                              {uploadProgress !== null
-                                ? `${uploadProgress}%`
-                                : t("account.profilePicture.uploading")}
+                            {uploadProgress !== null
+                              ? `${uploadProgress}%`
+                              : t("account.profilePicture.uploading")}
                           </div>
                         </div>
                       )}
@@ -273,8 +281,12 @@ export default function AccountDialog({
                         <Pencil className="h-3 w-3" />
                       </Button>
                     </div>
-                    <p className="mt-2 text-xs text-white/60">{t("account.profilePicture.maxSize")}</p>
-                    <p className="text-xs text-white/60">{t("account.profilePicture.acceptedTypes")}</p>
+                    <p className="mt-2 text-xs text-white/60">
+                      {t("account.profilePicture.maxSize")}
+                    </p>
+                    <p className="text-xs text-white/60">
+                      {t("account.profilePicture.acceptedTypes")}
+                    </p>
                     {uploadProgress !== null && (
                       <div className="mt-2 h-1 w-full bg-white/10 rounded">
                         <div
@@ -324,7 +336,9 @@ export default function AccountDialog({
                     {saving
                       ? t("account.save.saving")
                       : uploading && uploadProgress !== null
-                      ? t("account.save.uploading", { progress: uploadProgress })
+                      ? t("account.save.uploading", {
+                          progress: uploadProgress,
+                        })
                       : t("account.save.saveChanges")}
                   </Button>
                 </div>
@@ -339,7 +353,9 @@ export default function AccountDialog({
               <div className="mt-6">
                 <div className="space-y-6">
                   <div>
-                    <Label htmlFor="prevPassword">{t("account.security.prevPasswordLabel")}</Label>
+                    <Label htmlFor="prevPassword">
+                      {t("account.security.prevPasswordLabel")}
+                    </Label>
                     <Input
                       id="prevPassword"
                       type="password"
@@ -349,7 +365,9 @@ export default function AccountDialog({
                     />
                   </div>
                   <div>
-                    <Label htmlFor="newPassword">{t("account.security.newPasswordLabel")}</Label>
+                    <Label htmlFor="newPassword">
+                      {t("account.security.newPasswordLabel")}
+                    </Label>
                     <div className="relative">
                       <Input
                         id="newPassword"
@@ -362,7 +380,11 @@ export default function AccountDialog({
                         type="button"
                         onClick={() => setShowNew((s) => !s)}
                         className="absolute right-2 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
-                        aria-label={showNew ? t("account.security.hidePassword") : t("account.security.showPassword")}
+                        aria-label={
+                          showNew
+                            ? t("account.security.hidePassword")
+                            : t("account.security.showPassword")
+                        }
                       >
                         {showNew ? (
                           <EyeOff className="h-4 w-4" />
@@ -373,7 +395,9 @@ export default function AccountDialog({
                     </div>
                   </div>
                   <div>
-                    <Label htmlFor="confirmPassword">{t("account.security.confirmPasswordLabel")}</Label>
+                    <Label htmlFor="confirmPassword">
+                      {t("account.security.confirmPasswordLabel")}
+                    </Label>
                     <div className="relative">
                       <Input
                         id="confirmPassword"
@@ -391,7 +415,9 @@ export default function AccountDialog({
                         onClick={() => setShowConfirm((s) => !s)}
                         className="absolute right-2 top-1/2 -translate-y-1/2 text-white/70 hover:text-white"
                         aria-label={
-                          showConfirm ? t("account.security.hidePassword") : t("account.security.showPassword")
+                          showConfirm
+                            ? t("account.security.hidePassword")
+                            : t("account.security.showPassword")
                         }
                       >
                         {showConfirm ? (

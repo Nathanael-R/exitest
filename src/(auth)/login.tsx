@@ -85,6 +85,7 @@ export default function Login() {
         const userData = userDoc.data();
         if (userData.deactivated) {
           toast("Your account has been deactivated. Please contact support.");
+          <Navigate to="/deactivated" replace />;
           await auth.signOut();
           return;
         }
