@@ -418,7 +418,10 @@ export const resources = {
           confirmButton: "Confirm password change",
         },
       },
-
+      card: {
+        title: "Growth Level",
+        session: "Start new session",
+      },
       call: {
         meetingFailed: "Meeting Failed to Load",
         goHome: "Go Home",
@@ -818,6 +821,10 @@ export const resources = {
         showPassword: "Mostrar contraseña",
         hidePassword: "Ocultar contraseña",
         placeholderEmail: "tu@empresa.com",
+      },
+      card: {
+        title: "Nivel de crecimiento",
+        session: "Iniciar nueva sesión",
       },
       call: {
         meetingFailed: "Error al cargar la reunión",

@@ -29,7 +29,6 @@ export interface fetchStudentWeeklyEngagementResponse {
   }[];
   summary: string;
 }
-
 export interface fetchStudentSummaryResponse {
   output: {
     emotionalJourney: string;
@@ -44,10 +43,16 @@ export interface StudentAverageEmotionsDisplayed {
   }[];
   summary: string;
 }
-
 export interface StudentMilestoneBadges {
   _id: string;
   badge: string;
   desc: string;
   user_id: string;
+}
+
+export interface StudentCardData {
+  level: string;
+  count: number;
+  nextLevel: string;
+  conversationsToNext: number;
 }
