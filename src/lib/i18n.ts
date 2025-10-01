@@ -266,18 +266,15 @@ export const resources = {
         },
         deactivated: {
           title: "Your account has been deactivated",
-          subtitle: "This ction was taken by your academy administrator",
+          subtitle: "This action was taken by your academy administrator",
           list: {
-            list: {
-              title: "What you can do:",
-              contact:
-                "Contact your academy administrator for more information",
-              appeal:
-                "If you believe this is a mistake, you can appeal to your academy administrator",
-            },
-            button: "Contact Admin",
-            login: "Go to Login",
+            title: "What you can do:",
+            contact: "Contact your academy administrator for more information",
+            appeal:
+              "If you believe this is a mistake, you can appeal to your academy administrator",
           },
+          button: "Contact Admin",
+          login: "Go to Login",
         },
         testAvatar: "Test Avatar",
         topChallenges: "Top Challenges",
@@ -720,13 +717,11 @@ export const resources = {
           subtitle:
             "Esta acción fue tomada por el administrador de tu academia",
           list: {
-            list: {
-              title: "Lo que puedes hacer:",
-              contact:
-                "Contacta al administrador de tu academia para más información",
-              appeal:
-                "Si crees que esto es un error, puedes apelar ante el administrador de tu academia",
-            },
+            title: "Lo que puedes hacer:",
+            contact:
+              "Contacta al administrador de tu academia para más información",
+            appeal:
+              "Si crees que esto es un error, puedes apelar ante el administrador de tu academia",
           },
           button: "Contactar al administrador",
           login: "Ir al inicio de sesión",
