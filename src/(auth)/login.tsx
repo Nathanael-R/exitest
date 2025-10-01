@@ -83,8 +83,8 @@ export default function Login() {
       if (userDoc.exists()) {
         const userData = userDoc.data();
         if (userData.deactivated) {
-          <Navigate to="/deactivated" replace />;
           await auth.signOut();
+          navigate("/deactivated", { replace: true });
           return;
         }
         useAuthStore.setState({ role: userData.role || "student" });
