@@ -355,6 +355,14 @@ export const resources = {
           verifiedDesc: "Your email is verified. You can proceed.",
           goDashboard: "Go to dashboard",
         },
+        redirect: {
+          admin:
+            "Hi there, looks like you're trying to login using a mail registered as an admin. You're currently on the site meant for students. Please use the admin dashboard to access admin features.",
+          student:
+            "Hi there, looks like you're trying to login using a mail registered as a student. You're currently on the site meant for admins. Please use the student portal to access student features.",
+          studentButton: "Go to Student Portal",
+          adminButton: "Go to Admin Dashboard",
+        },
       },
       common: {
         email: "Email",
@@ -811,6 +819,16 @@ export const resources = {
           signIn: "Iniciar sesión",
           verifiedDesc: "Tu correo está verificado. Puedes continuar.",
           goDashboard: "Ir al panel",
+        },
+        redirect: {
+          admin:
+            "Hola, parece que estás intentando iniciar sesión con un correo registrado como administrador. Actualmente te encuentras en el sitio destinado a estudiantes. Por favor, utiliza el panel de administración para acceder a las funciones de administrador.",
+
+          student:
+            "Hola, parece que estás intentando iniciar sesión con un correo registrado como estudiante. Actualmente te encuentras en el sitio destinado a administradores. Por favor, utiliza el portal de estudiantes para acceder a las funciones de estudiante.",
+
+          studentButton: "Ir al Portal de Estudiantes",
+          adminButton: "Ir al Panel de Administración",
         },
       },
       common: {

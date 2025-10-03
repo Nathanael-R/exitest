@@ -76,7 +76,6 @@ export default function Login() {
       }
       const user = loggedInUser ?? auth.currentUser;
       if (!user) {
-        console.error("No authenticated user found after login.");
         return;
       }
       const userDoc = await getDoc(doc(db, "students", user.uid));
@@ -94,7 +93,7 @@ export default function Login() {
           console.warn("role cache clear failed", e);
         }
         const target =
-          role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+          role === "student" ? "/student-dashboard" : "/user-redirect";
         navigate(target, { replace: true });
       } else {
         const tenant = getTenantFromHostname(window.location.hostname);
@@ -120,7 +119,7 @@ export default function Login() {
   }
 
   if (!initializing && user?.emailVerified) {
-    const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+    const target = role === "student" ? "/student-dashboard" : "/user-redirect";
     return <Navigate to={target} replace />;
   }
   if (!initializing && user && !user.emailVerified)

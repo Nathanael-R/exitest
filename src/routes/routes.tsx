@@ -1,15 +1,26 @@
 import Login from "@/(auth)/login";
 import Signup from "@/(auth)/signup";
 import VerifyEmail from "@/(auth)/verify-email";
+import NewCallPage from "@/(dashboard)/call-page";
+import LandingPage from "@/(website)/landing";
+import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
+import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
+import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
+import Deactivated from "@/components/deactivated";
+import CallScreen from "@/components/extended-avatar";
+import RedirectPage from "@/components/redirect-page";
+import EndCallScreen from "@/components/student-dashboard/end-call-screen";
+import OverviewDashboardPage from "@/Home";
+import RootLayout from "@/layout/RootLayout";
+import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
 import { Suspense, lazy } from "react";
+import type { RouteObject } from "react-router-dom";
+import ProtectedRoute from "./ProtectedRoute";
 const AdminDashboard = lazy(() => import("@/(dashboard)/admin-dashboard"));
 const StudentDashboard = lazy(() => import("@/(dashboard)/student-dashboard"));
 const ViewStudentsDashboard = lazy(
   () => import("@/(dashboard)/view-students-dashboard")
 );
-import OverviewDashboardPage from "@/Home";
-import RootLayout from "@/layout/RootLayout";
-import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
 const SaleObjectionDetailsPage = lazy(
   () => import("@/workflow-details/[id]/SaleObjectionDetailsPage")
 );
@@ -56,17 +67,7 @@ const TrainingAndLearning = lazy(
   () => import("@/workflows/training-and-learning")
 );
 const UXProductFeedback = lazy(() => import("@/workflows/ux-product-feedback"));
-import type { RouteObject } from "react-router-dom";
-import ProtectedRoute from "./ProtectedRoute";
-import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
-import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
-import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
 const ExtendedAvatarTest = lazy(() => import("@/(dashboard)/extended-avatar"));
-import LandingPage from "@/(website)/landing";
-import CallScreen from "@/components/extended-avatar";
-import NewCallPage from "@/(dashboard)/call-page";
-import EndCallScreen from "@/components/student-dashboard/end-call-screen";
-import Deactivated from "@/components/deactivated";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -852,6 +853,16 @@ export const appRoutes: RouteObject[] = [
           </ProtectedRoute>
         ),
       },
+      
+      {
+        path: "/user-redirect",
+        element: (
+          <ProtectedRoute>
+            <RedirectPage />
+          </ProtectedRoute>
+        ),
+      },
+
       {
         path: "/signup",
         element: <Signup />,
