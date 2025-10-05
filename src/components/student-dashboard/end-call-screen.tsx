@@ -8,6 +8,7 @@ import {
   FormMessage,
 } from "@/components/ui/form";
 import { Textarea } from "@/components/ui/textarea";
+import RatingInput from "@/components/form/rating-input";
 import { useAuthStore } from "@/lib/authStore";
 import { auth, db } from "@/lib/firebase";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -23,6 +24,7 @@ import LanguageSwitcher from "../language-switcher";
 import { Card, CardContent, CardHeader } from "../ui/card";
 
 const FormSchema = z.object({
+  rating: z.number().min(1).max(5),
   review: z
     .string()
     .min(10, {
@@ -44,12 +46,14 @@ export default function EndCallScreen() {
   const navigate = useNavigate();
   const form = useForm<z.infer<typeof FormSchema>>({
     resolver: zodResolver(FormSchema),
+    defaultValues: { rating: 5, review: "" },
   });
   async function onSubmit(data: z.infer<typeof FormSchema>) {
     try {
       const studentData: Record<string, unknown> = {
         displayName: user?.displayName,
         review: data.review,
+        rating: data.rating,
         email: user?.email,
         createdAt: new Date().toISOString(),
       };
@@ -118,6 +122,19 @@ export default function EndCallScreen() {
               >
                 <FormField
                   control={form.control}
+                  name="rating"
+                  render={({ field }) => (
+                    <FormItem className="flex justify-center">
+                      <FormControl>
+                        <RatingInput value={field.value} onChange={(v) => field.onChange(v)} />
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
+
+                <FormField
+                  control={form.control}
                   name="review"
                   render={({ field }) => (
                     <FormItem>
@@ -130,7 +147,7 @@ export default function EndCallScreen() {
                         />
                       </FormControl>
                       <FormDescription>
-                        {t("student.endCall.maxChars")}{" "}
+                        {t("student.endCall.maxChars")} {" "}
                         {form.getValues("review")?.length}/500
                       </FormDescription>
                       <FormMessage />

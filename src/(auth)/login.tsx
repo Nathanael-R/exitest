@@ -78,6 +78,15 @@ export default function Login() {
       if (!user) {
         return;
       }
+      // First check if the user exists in the admins collection
+      const adminDoc = await getDoc(doc(db, "admins", user.uid));
+      if (adminDoc.exists()) {
+        useAuthStore.setState({ role: "admin" });
+        try { clearUserRoleCache(user.uid); } catch (e) { console.warn("role cache clear failed", e); }
+        navigate("/user-redirect", { replace: true });
+        return;
+      }
+
       const userDoc = await getDoc(doc(db, "students", user.uid));
       if (userDoc.exists()) {
         const userData = userDoc.data();
@@ -92,9 +101,14 @@ export default function Login() {
         } catch (e) {
           console.warn("role cache clear failed", e);
         }
-        const target =
-          role === "student" ? "/student-dashboard" : "/user-redirect";
-        navigate(target, { replace: true });
+        console.log("User role:", userData.role);
+        if (userData.role === "student") {
+          const target = "/student-dashboard";
+          navigate(target, { replace: true });
+        } else {
+          const target = "/user-redirect";
+          navigate(target, { replace: true });
+        }
       } else {
         const tenant = getTenantFromHostname(window.location.hostname);
         const studentData: Record<string, unknown> = {
@@ -118,7 +132,9 @@ export default function Login() {
     return;
   }
 
-  if (!initializing && user?.emailVerified) {
+  // Only redirect automatically after auth initialization when we know the user's role.
+  // If role isn't loaded yet we should wait — otherwise we briefly flash the generic redirect page.
+  if (!initializing && user?.emailVerified && role != null) {
     const target = role === "student" ? "/student-dashboard" : "/user-redirect";
     return <Navigate to={target} replace />;
   }
