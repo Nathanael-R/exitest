@@ -24,6 +24,8 @@ import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 import BackToDashboardButton from "@/components/BackToDashboardButton";
+import { useTranslation } from "react-i18next";
+import type { Session } from "@/hooks/useSessions";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -38,10 +40,15 @@ const durationOptions = [
 type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function TherapyAndCoaching() {
+  const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
     useState<string | null>(null);
-  const { data: sessions = [], isLoading, error } = useSessions();
+  const { data, isLoading, error } = useSessions();
+  const sessions = useMemo<Session[]>(
+    () => (Array.isArray(data) ? (data as Session[]) : []),
+    [data]
+  );
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
     {
@@ -101,8 +108,13 @@ export default function TherapyAndCoaching() {
           (opt) => opt.label === durationFilter
         );
         if (durationOption) {
-          const [minutes, seconds] = session.duration.split(":").map(Number);
-          const totalSeconds = minutes * 60 + seconds;
+          const parts = session.duration.split(":").map(Number);
+          const totalSeconds =
+            parts.length === 3
+              ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+              : parts.length === 2
+              ? parts[0] * 60 + parts[1]
+              : 0;
           if (
             totalSeconds < durationOption.min ||
             totalSeconds > durationOption.max
@@ -195,7 +207,7 @@ export default function TherapyAndCoaching() {
     return (
       <div className="p-4 text-red-500">
         <BackToDashboardButton className="mb-2" />
-        Error loading sessions: {error.message}
+        {t("admin.xtm.errorLoading")} {error.message}
       </div>
     );
   }
@@ -207,7 +219,7 @@ export default function TherapyAndCoaching() {
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            Therapy and Coaching
+            {t("workflows.therapyAndCoaching.title")}
           </CardTitle>
 
           <div className="flex items-center space-x-3">
@@ -222,7 +234,7 @@ export default function TherapyAndCoaching() {
                       )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
                     ? format(dateRange[0].startDate, "MMM d, yyyy")
-                    : "Date"}
+                    : t("admin.xtm.date")}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -279,7 +291,7 @@ export default function TherapyAndCoaching() {
                 onClick={clearDateRange}
                 className="text-xs text-red-400 hover:text-red-300"
               >
-                Clear dates
+                {t("admin.xtm.clearDates")}
               </button>
             )}
 
@@ -288,7 +300,7 @@ export default function TherapyAndCoaching() {
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center px-4 py-2 bg-white/5 border border-white/20 rounded-md text-white hover:bg-white/10 transition-colors">
                   <Filter className="mr-2 h-4 w-4" />
-                  Filter
+                  {t("admin.xtm.filter")}
                   {isAnyFilterActive && (
                     <span className="ml-2 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                       {
@@ -311,7 +323,7 @@ export default function TherapyAndCoaching() {
               <DropdownMenuContent className="w-72 p-4 backdrop-blur-md bg-white/10 border border-white/10 text-white">
                 <div className="space-y-4">
                   <div className="flex justify-between items-center">
-                    <span className="font-medium">Filters</span>
+                    <span className="font-medium">{t("admin.xtm.filters")}</span>
                     {isAnyFilterActive && (
                       <button
                         onClick={(e) => {
@@ -320,7 +332,7 @@ export default function TherapyAndCoaching() {
                         }}
                         className="text-xs text-blue-400 hover:text-blue-300"
                       >
-                        Clear all
+                        {t("admin.xtm.clearAll")}
                       </button>
                     )}
                   </div>
@@ -328,7 +340,7 @@ export default function TherapyAndCoaching() {
                   {/* Status */}
                   <div>
                     <label className="block text-sm font-medium mb-1">
-                      Status
+                      {t("admin.xtm.status")}
                     </label>
                     <div className="space-y-2">
                       {statusOptions.map((status) => (
@@ -342,7 +354,13 @@ export default function TherapyAndCoaching() {
                             onChange={() => setStatusFilter(status)}
                             className="h-4 w-4 text-blue-600 border-gray-600 focus:ring-blue-500 bg-gray-700"
                           />
-                          <span className="text-sm">{status}</span>
+                          <span className="text-sm">
+                            {status === "All"
+                              ? t("admin.xtm.statusOptions.all")
+                              : status === "Completed"
+                              ? t("admin.xtm.statusOptions.completed")
+                              : t("admin.xtm.statusOptions.inProgress")}
+                          </span>
                         </label>
                       ))}
                     </div>
@@ -351,7 +369,7 @@ export default function TherapyAndCoaching() {
                   {/* Duration */}
                   <div>
                     <label className="block text-sm font-medium mb-1">
-                      Duration
+                      {t("admin.xtm.duration")}
                     </label>
                     <div className="space-y-2">
                       {durationOptions.map((option) => (
@@ -365,7 +383,17 @@ export default function TherapyAndCoaching() {
                             onChange={() => setDurationFilter(option.label)}
                             className="h-4 w-4 text-blue-600 border-gray-600 focus:ring-blue-500 bg-gray-700"
                           />
-                          <span className="text-sm">{option.label}</span>
+                          <span className="text-sm">
+                            {option.label === "All"
+                              ? t("admin.xtm.durationOptions.all")
+                              : option.label === "< 1 min"
+                              ? t("admin.xtm.durationOptions.lt1")
+                              : option.label === "1-5 min"
+                              ? t("admin.xtm.durationOptions.m1_5")
+                              : option.label === "5-15 min"
+                              ? t("admin.xtm.durationOptions.m5_15")
+                              : t("admin.xtm.durationOptions.gt15")}
+                          </span>
                         </label>
                       ))}
                     </div>
@@ -379,7 +407,7 @@ export default function TherapyAndCoaching() {
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="Search conversations..."
+                  placeholder={t("admin.xtm.searchPlaceholder")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -438,7 +466,7 @@ export default function TherapyAndCoaching() {
         <div className="px-4 pt-4">
           <div className="flex justify-between items-center mb-4">
             <CardTitle className="text-white text-xl font-bold">
-              Therapy and Coaching
+              {t("workflows.therapyAndCoaching.title")}
             </CardTitle>
             <Button
               variant="outline"
@@ -466,7 +494,7 @@ export default function TherapyAndCoaching() {
           <div className="relative mb-4">
             <input
               type="text"
-              placeholder="Search conversations..."
+              placeholder={t("admin.xtm.searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -500,14 +528,14 @@ export default function TherapyAndCoaching() {
           <div className="fixed inset-0 z-50 bg-gray-900/80 flex justify-end">
             <div className="w-4/5 max-w-sm bg-gray-800 h-full overflow-y-auto">
               <div className="p-4 border-b border-gray-700 flex justify-between items-center">
-                <h3 className="text-lg font-medium text-white">Filters</h3>
+                <h3 className="text-lg font-medium text-white">{t("admin.xtm.filters")}</h3>
                 <div className="flex items-center space-x-2">
                   {isAnyFilterActive && (
                     <button
                       onClick={clearFilters}
                       className="text-sm text-blue-400 hover:text-blue-300"
                     >
-                      Clear all
+                      {t("admin.xtm.clearAll")}
                     </button>
                   )}
                   <button
@@ -525,7 +553,7 @@ export default function TherapyAndCoaching() {
                 {/* Status Filter */}
                 <div>
                   <h4 className="text-sm font-medium text-gray-300 mb-2">
-                    Status
+                    {t("admin.xtm.status")}
                   </h4>
                   <div className="space-y-2">
                     {statusOptions.map((status) => (
@@ -539,7 +567,13 @@ export default function TherapyAndCoaching() {
                           onChange={() => setStatusFilter(status)}
                           className="h-4 w-4 border-gray-600 text-blue-600 focus:ring-blue-500"
                         />
-                        <span className="text-sm text-gray-300">{status}</span>
+                        <span className="text-sm text-gray-300">
+                          {status === "All"
+                            ? t("admin.xtm.statusOptions.all")
+                            : status === "Completed"
+                            ? t("admin.xtm.statusOptions.completed")
+                            : t("admin.xtm.statusOptions.inProgress")}
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -548,7 +582,7 @@ export default function TherapyAndCoaching() {
                 {/* Duration Filter */}
                 <div>
                   <h4 className="text-sm font-medium text-gray-300 mb-2">
-                    Duration
+                    {t("admin.xtm.duration")}
                   </h4>
                   <div className="space-y-2">
                     {durationOptions.map((option) => (
@@ -565,7 +599,15 @@ export default function TherapyAndCoaching() {
                           className="h-4 w-4 border-gray-600 text-blue-600 focus:ring-blue-500"
                         />
                         <span className="text-sm text-gray-300">
-                          {option.label}
+                          {option.label === "All"
+                            ? t("admin.xtm.durationOptions.all")
+                            : option.label === "< 1 min"
+                            ? t("admin.xtm.durationOptions.lt1")
+                            : option.label === "1-5 min"
+                            ? t("admin.xtm.durationOptions.m1_5")
+                            : option.label === "5-15 min"
+                            ? t("admin.xtm.durationOptions.m5_15")
+                            : t("admin.xtm.durationOptions.gt15")}
                         </span>
                       </label>
                     ))}
@@ -578,7 +620,7 @@ export default function TherapyAndCoaching() {
                   onClick={() => setIsMobileFilterOpen(false)}
                   className="w-full"
                 >
-                  Apply Filters
+                  {t("admin.xtm.applyFilters")}
                 </Button>
               </div>
             </div>
@@ -601,8 +643,9 @@ export default function TherapyAndCoaching() {
     <div className="min-h-screen w-full overflow-hidden">
       <div className="container mx-auto max-w-6xl p-4 h-full flex flex-col space-y-6">
         <PageBreadcrumb
-          pageName="Therapy & Coaching"
+          pageName={t("workflows.therapyAndCoaching.title")}
           pageHref="/workflows/therapy-and-coaching"
+          sessionLabel={t("admin.xtm.sessionLabel")}
         />
         {renderDesktopView()}
         {renderMobileView()}

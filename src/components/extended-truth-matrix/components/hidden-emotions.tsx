@@ -1,3 +1,4 @@
+import { useTranslation } from "react-i18next";
 import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -16,8 +17,10 @@ type HiddenEmotionRow = {
   timestamp: string;
   speech: string;
   facial_expression: string;
+  reasoning: string;
   body_language: string;
   leakage: string;
+  hightlighted_words?: string[];
 };
 
 export interface HiddenEmotionsProps {
@@ -32,12 +35,12 @@ export interface HiddenEmotionsProps {
   conversationId: string;
   className?: string;
 }
-
 export function HiddenEmotions({
   leakageValue = 50,
   conversationId,
   className,
 }: HiddenEmotionsProps) {
+  const { t } = useTranslation();
   const { data, isLoading, isError } = useHiddenEmotions(conversationId);
 
   if (isLoading) {
@@ -47,7 +50,8 @@ export function HiddenEmotions({
     return <div>Error loading deception probability data</div>;
   }
 
-  const results = data?.analysis ?? [];
+  const results = data?.[0]?.analysis ?? [];
+
   const leakageValues = (results as HiddenEmotionRow[])
     .map((r) => {
       const m = String(r.leakage || "").match(/(\d+(?:\.\d+)?)%/);
@@ -61,7 +65,7 @@ export function HiddenEmotions({
     : leakageValue;
   const columns: InfoTableColumn<HiddenEmotionRow>[] = [
     {
-      header: "Type",
+      header: t("admin.xtm.labels.type", { defaultValue: "Type" }),
       accessor: "type",
       render: (val) => {
         const v = String(val || "");
@@ -80,15 +84,15 @@ export function HiddenEmotions({
       cellClassName: "align-middle",
     },
     {
-      header: "Timestamp",
+      header: t("admin.xtm.labels.timestamp", { defaultValue: "Timestamp" }),
       accessor: "timestamp",
       cellClassName: "whitespace-nowrap",
     },
-    { header: "Speech", accessor: { title: "speech" } },
-    { header: "Facial Expression", accessor: { title: "facial_expression" } },
-    { header: "Body Language", accessor: { title: "body_language" } },
+    { header: t("admin.xtm.labels.speech", { defaultValue: "Speech" }), accessor: { title: "speech" } },
+    { header: t("admin.xtm.labels.facialExpression", { defaultValue: "Facial Expression" }), accessor: { title: "facial_expression" } },
+    { header: t("admin.xtm.labels.bodyLanguage", { defaultValue: "Body Language" }), accessor: { title: "body_language" } },
     {
-      header: "Leakage (%)",
+      header: t("admin.xtm.labels.leakagePercent", { defaultValue: "Leakage (%)" }),
       accessor: { title: "leakage" },
       render: (val) => {
         const text = String(val || "");
@@ -102,33 +106,52 @@ export function HiddenEmotions({
   ];
 
   function processEmotionData() {
-    const emotions: { [key: string]: number[] } = {
-      joy: [],
-      anger: [],
-      fear: [],
-    };
+    // data[0].analysis is an array of HiddenEmotions rows where `risk` can be
+    // strings like "70% suppressed discouragement" or similar. We need to
+    // extract the percent and a canonical emotion name and average percentages
+    // per emotion for the radar chart.
+    if (!data?.[0]?.analysis) return [];
 
-    if (!data?.analysis) return [];
-    data?.analysis.forEach((item) => {
-      const match = item.leakage.match(/(\d+)% suppressed (\w+)/);
+    const rows = data[0].analysis as unknown as Array<Record<string, unknown>>;
+
+    // Map of label -> list of numeric percentages
+    const buckets: Record<string, number[]> = {};
+
+    // Match percent then anything after (label). We accept any non-empty trailing text as label.
+    const re = /([0-9]{1,3}(?:\.[0-9]+)?)%\s*(?:[-–—:]?\s*)?(.*)/i;
+
+    rows.forEach((r) => {
+      const risk = String(r.risk ?? r.Risk ?? "").trim();
+      const match = risk.match(re);
       if (match) {
-        const percentage = Number.parseInt(match[1]);
-        const emotion = match[2].toLowerCase();
-        if (emotions[emotion]) {
-          emotions[emotion].push(percentage);
-        }
+        const pct = parseFloat(match[1]);
+        let label = (match[2] || "").trim();
+        if (!label) label = "Suppressed";
+
+        label = label
+          .replace(/^suppressed\s*/i, "Suppressed ")
+          .replace(/\s+/g, " ")
+          .trim();
+
+        if (!buckets[label]) buckets[label] = [];
+        buckets[label].push(Math.max(0, Math.min(100, Math.round(pct))));
       }
     });
 
-    const averages = Object.entries(emotions).map(([emotion, values]) => ({
-      emotion: `Suppressed ${
-        emotion.charAt(0).toUpperCase() + emotion.slice(1)
-      }`,
-      value:
-        values.length > 0
-          ? Math.round(values.reduce((a, b) => a + b, 0) / values.length)
-          : 0,
+    const averages = Object.keys(buckets).map((label) => ({
+      emotion: label.charAt(0).toUpperCase() + label.slice(1),
+      value: Math.round(
+        buckets[label].reduce((s, v) => s + v, 0) / buckets[label].length
+      ),
     }));
+
+    if (averages.length === 0) {
+      return [
+        { emotion: "Suppressed Fear", value: 0 },
+        { emotion: "Suppressed Anger", value: 0 },
+        { emotion: "Suppressed Joy", value: 0 },
+      ];
+    }
 
     return averages;
   }
@@ -146,10 +169,10 @@ export function HiddenEmotions({
       <Card className="bg-transparent border border-gray-700/40">
         <CardHeader className="pb-2">
           <CardTitle className="text-white text-base">
-            Hidden Emotions & Intentions
+            {t("admin.xtm.labels.hiddenEmotionsTitle", { defaultValue: "Hidden Emotions & Intentions" })}
           </CardTitle>
           <p className="text-xs text-gray-400 mt-1">
-            Highlights moments for hidden emotions and intentions
+            {t("admin.xtm.labels.hiddenEmotionsSubtitle", { defaultValue: "Highlights moments for hidden emotions and intentions" })}
           </p>
         </CardHeader>
         <CardContent className="pt-0">
@@ -167,14 +190,14 @@ export function HiddenEmotions({
         </CardContent>
       </Card>
 
-      <div className="flex flex-col md:flex-row gap-6">
-        <Card className="bg-transparent max-w-4xl aspect-square border border-gray-700/40">
+      <div className="flex flex-col lg:flex-row gap-6">
+        <Card className="bg-transparent max-w-md xl:max-w-3xl aspect-square border border-gray-700/40">
           <CardHeader className="pb-2">
             <CardTitle className="text-white text-base">
-              Peak Mismatch Card
+              {t("admin.xtm.labels.peakMismatchCard", { defaultValue: "Peak Mismatch Card" })}
             </CardTitle>
             <p className="text-xs text-gray-400 mt-1">
-              Highlights moments where verbal and nonverbal signals don't align.
+              {t("admin.xtm.labels.peakMismatchSubtitle", { defaultValue: "Highlights moments where verbal and nonverbal signals don't align." })}
             </p>
           </CardHeader>
           <CardContent>

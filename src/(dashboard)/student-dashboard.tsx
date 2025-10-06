@@ -42,35 +42,15 @@ export default function StudentDashboard() {
             >
               {t("student.testAvatar")}
             </Button>
-            {/* <Dialog>
-              <DialogTrigger asChild>
-                <Button
-                  variant="outline"
-                  className="bg-white/5 border-white/20 text-white rounded-full p-2"
-                >
-                  {t("student.whistleblower")}
-                </Button>
-              </DialogTrigger>
-              <DialogContent
-                className="sm:max-w-md bg-background border-border/30"
-                onOpenAutoFocus={(e) => e.preventDefault()}
-              >
-                <DialogHeader>
-                  <DialogTitle>{t("student.whistleblower")}</DialogTitle>
-                  <DialogDescription>
-                    {t("student.whistleblowerDescription")}
-                  </DialogDescription>
-                </DialogHeader>
-                <DialogFooter>
-                  <Button variant="outline" onClick={() => {}}>
-                    {t("common.cancel")}
-                  </Button>
-                  <Button onClick={() => {}}>
-                    {t("common.submit")}
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog> */}
+
+            <Button
+              variant="outline"
+              className="bg-white text-black hover:bg-white/80 rounded-full px-6"
+              onClick={() => navigate("/student-dashboard/workflows")}
+            >
+              View extended whistleblower
+            </Button>
+
             <AccountDialog
               onLogout={signUserOut}
               trigger={

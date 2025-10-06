@@ -15,7 +15,7 @@ import {
 import { useEmotionalJourney } from "@/data/hooks/student-dashboard/useEmotionalTrend";
 import { useAuthStore } from "@/lib/authStore";
 import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
@@ -28,26 +28,24 @@ export default function StudentEmotionalJourney() {
   const userId = user?.uid || "";
   const query = useEmotionalJourney(userId);
   const { t } = useTranslation();
-  useEffect(() => {
-    console.log("emotional journey", query.data);
-  }, [query.data]);
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
     const list = query.data as fetchStudentEmotionalJourneyResponse[];
     const first = Array.isArray(list) && list.length > 0 ? list[0] : undefined;
     const series = Array.isArray(first?.output) ? first.output : [];
     if (series.length === 0) return [];
+    // Map and sort by numeric session to ensure a continuous X axis
     const mapped = series
       .map((d) => {
         const session = d.session;
         const score = d.score;
         if (typeof session !== "number" || typeof score !== "number")
           return null;
-        const label = `S${session}`;
         const value = score <= 1 ? Math.round(score * 100) : Math.round(score);
-        return { label, focus: value };
+        return { session, label: `S${session}` as string, focus: value };
       })
-      .filter(Boolean) as { label: string; focus: number }[];
+      .filter(Boolean) as { session: number; label: string; focus: number }[];
+    mapped.sort((a, b) => a.session - b.session);
     return mapped.length ? mapped : [];
   }, [query.isSuccess, query.data]);
 
@@ -78,7 +76,10 @@ export default function StudentEmotionalJourney() {
           vertical={false}
         />
         <XAxis
-          dataKey="label"
+          dataKey="session"
+          type="number"
+          domain={["dataMin", "dataMax"]}
+          tickFormatter={(v) => `S${v}`}
           tickLine={false}
           axisLine={false}
           tickMargin={5}
@@ -89,7 +90,8 @@ export default function StudentEmotionalJourney() {
           content={<ChartTooltipContent />}
         />
         <Area
-          type="natural"
+          // Use monotoneX for smoother continuous connection along numeric X
+          type="monotoneX"
           dataKey="focus"
           connectNulls
           stroke="#ffffff"

@@ -1,14 +1,12 @@
 import DeceptionProbability from "@/components/extended-truth-matrix/components/deception-probability";
 import HiddenEmotions from "@/components/extended-truth-matrix/components/hidden-emotions";
 import ObjectionAuthenticity from "@/components/extended-truth-matrix/components/objection-authenticity";
-import StressConfidenceDetection from "@/components/extended-truth-matrix/components/stress-dynamics";
 import { Card, CardContent } from "@/components/ui/card";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { VideoComp } from "@/components/video-comp";
-import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
-import LanguageSwitcher from "@/components/language-switcher";
+import { useParams } from "react-router-dom";
 
 export default function ExtendedTruthMatrixDetails() {
   const { conversationId } = useParams<{ conversationId: string }>();
@@ -16,9 +14,6 @@ export default function ExtendedTruthMatrixDetails() {
 
   return (
     <div className="p-5 md:py-12 space-y-6">
-      <div className="flex items-center justify-end">
-        <LanguageSwitcher />
-      </div>
       <PageBreadcrumb
         conversationId={conversationId}
         pageName={t("admin.xtm.title")}
@@ -41,12 +36,12 @@ export default function ExtendedTruthMatrixDetails() {
           >
             {t("admin.xtm.sections.hiddenEmotions", "Hidden Emotions")}
           </TabsTrigger>
-          <TabsTrigger
+          {/* <TabsTrigger
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
             value="stress-confidence-dynamics"
           >
             {t("admin.xtm.sections.stressConfidence", "Stress/Confidence Dynamics")}
-          </TabsTrigger>
+          </TabsTrigger> */}
           <TabsTrigger
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
             value="objection-authenticity"
@@ -69,9 +64,9 @@ export default function ExtendedTruthMatrixDetails() {
             <TabsContent value="hidden-emotions">
               <HiddenEmotions conversationId={conversationId} />
             </TabsContent>
-            <TabsContent value="stress-confidence-dynamics">
+            {/* <TabsContent value="stress-confidence-dynamics">
               <StressConfidenceDetection conversationId={conversationId} />
-            </TabsContent>
+            </TabsContent> */}
             <TabsContent value="objection-authenticity">
               <ObjectionAuthenticity conversationId={conversationId} />
             </TabsContent>

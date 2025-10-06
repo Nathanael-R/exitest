@@ -7,12 +7,15 @@ interface FollowUpTableProps {
 }
 
 export function FollowUpTable({ conversationId }: FollowUpTableProps) {
-  const { data, error, isError, isLoading } = useCrmFollowUpTriggers(conversationId);
+  const { data, error, isError } = useCrmFollowUpTriggers(conversationId);
 
   if (isError) {
-    return <div className="text-red-400 p-4 bg-red-500/10 rounded-lg">{String(error)}</div>;
+    return (
+      <div className="text-red-400 p-4 bg-red-500/10 rounded-lg">
+        {String(error)}
+      </div>
+    );
   }
-
 
   return (
     <Card className="flex-grow bg-black/20 border border-white/20 rounded-2xl">
@@ -25,12 +28,19 @@ export function FollowUpTable({ conversationId }: FollowUpTableProps) {
         <AutomationItem
           trigger={[
             { label: "Objection", value: "Price" },
-            { label: "Persona", value: data ? data[0].output.persona : "Unknown" },
+            {
+              label: "Persona",
+              value: data ? data?.[0]?.output.persona : "Unknown",
+            },
           ]}
-          action={[{ label: data ? data[0].output.action.type : "Unknown", value: data ? data[0].output.action.template : "Unknown" }]}
+          action={[
+            {
+              label: data ? data?.[0]?.output.action.type : "Unknown",
+              value: data ? data?.[0]?.output.action.template : "Unknown",
+            },
+          ]}
         />
       </CardContent>
     </Card>
   );
 }
-

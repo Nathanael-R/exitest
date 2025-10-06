@@ -41,6 +41,29 @@ type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function ExtendedTruthMatrix() {
   const { t } = useTranslation();
+  const statusLabel = (s: StatusFilter) =>
+    s === "All"
+      ? t("admin.xtm.statusOptions.all")
+      : s === "Completed"
+      ? t("admin.xtm.statusOptions.completed")
+      : t("admin.xtm.statusOptions.inProgress");
+
+  const durationLabel = (label: DurationFilter) => {
+    switch (label) {
+      case "All":
+        return t("admin.xtm.durationOptions.all");
+      case "< 1 min":
+        return t("admin.xtm.durationOptions.lt1");
+      case "1-5 min":
+        return t("admin.xtm.durationOptions.m1_5");
+      case "5-15 min":
+        return t("admin.xtm.durationOptions.m5_15");
+      case "> 15 min":
+        return t("admin.xtm.durationOptions.gt15");
+      default:
+        return label;
+    }
+  };
   const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
     useState<string | null>(null);
   const navigate = useNavigate();
@@ -108,8 +131,13 @@ export default function ExtendedTruthMatrix() {
           (opt) => opt.label === durationFilter
         );
         if (durationOption) {
-          const [minutes, seconds] = session.duration.split(":").map(Number);
-          const totalSeconds = minutes * 60 + seconds;
+          const parts = session.duration.split(":").map(Number);
+          const totalSeconds =
+            parts.length === 3
+              ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+              : parts.length === 2
+              ? parts[0] * 60 + parts[1]
+              : 0;
           if (
             totalSeconds < durationOption.min ||
             totalSeconds > durationOption.max
@@ -198,7 +226,10 @@ export default function ExtendedTruthMatrix() {
     return (
       <div className="p-4 text-red-500">
         <BackToDashboardButton className="mb-2" />
-        <p>Error loading sessions: {error.message}</p>
+        <p>
+          {t("admin.xtm.errorLoading")}
+          {error?.message ? `: ${error.message}` : ""}
+        </p>
       </div>
     );
   }
@@ -354,7 +385,7 @@ export default function ExtendedTruthMatrix() {
                             onChange={() => setStatusFilter(status)}
                             className="h-4 w-4 text-blue-600 border-gray-600 focus:ring-blue-500 bg-gray-700"
                           />
-                          <span className="text-sm">{status}</span>
+                          <span className="text-sm">{statusLabel(status)}</span>
                         </label>
                       ))}
                     </div>
@@ -377,7 +408,7 @@ export default function ExtendedTruthMatrix() {
                             onChange={() => setDurationFilter(option.label)}
                             className="h-4 w-4 text-blue-600 border-gray-600 focus:ring-blue-500 bg-gray-700"
                           />
-                          <span className="text-sm">{option.label}</span>
+                          <span className="text-sm">{durationLabel(option.label)}</span>
                         </label>
                       ))}
                     </div>
@@ -553,7 +584,7 @@ export default function ExtendedTruthMatrix() {
                           onChange={() => setStatusFilter(status)}
                           className="h-4 w-4 border-gray-600 text-blue-600 focus:ring-blue-500"
                         />
-                        <span className="text-sm text-gray-300">{status}</span>
+                        <span className="text-sm text-gray-300">{statusLabel(status)}</span>
                       </label>
                     ))}
                   </div>
@@ -579,7 +610,7 @@ export default function ExtendedTruthMatrix() {
                           className="h-4 w-4 border-gray-600 text-blue-600 focus:ring-blue-500"
                         />
                         <span className="text-sm text-gray-300">
-                          {option.label}
+                          {durationLabel(option.label)}
                         </span>
                       </label>
                     ))}

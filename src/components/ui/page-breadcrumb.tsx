@@ -6,10 +6,11 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/components/ui/breadcrumb";
-import { Home } from "lucide-react";
-import { Button } from "./button";
+import { ChevronLeft, Home } from "lucide-react";
 import { useNavigate } from "react-router-dom";
-import { useAuthStore } from "@/lib/authStore";
+import LanguageSwitcher from "../language-switcher";
+import { Button } from "./button";
+import { useTranslation } from "react-i18next";
 
 type PageBreadcrumbProps = {
   pageName: string;
@@ -27,20 +28,20 @@ export function PageBreadcrumb({
   sessionLabel = "Session",
   formatId,
 }: PageBreadcrumbProps) {
+  const { t } = useTranslation();
   const idDisplay = conversationId
     ? formatId
       ? formatId(conversationId)
       : conversationId.replace(/_/g, " ")
     : undefined;
+
   const navigate = useNavigate();
-  const role = useAuthStore((s) => s.role);
-  const dashboardPath = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
   return (
     <div className="">
       <Breadcrumb>
         <BreadcrumbList className="flex items-center">
           <BreadcrumbItem>
-            <BreadcrumbLink href={dashboardPath} className="hover:text-yellow-400">
+            <BreadcrumbLink href="/" className="hover:text-yellow-400">
               <Home size={17} />
             </BreadcrumbLink>
           </BreadcrumbItem>
@@ -70,9 +71,17 @@ export function PageBreadcrumb({
           )}
         </BreadcrumbList>
       </Breadcrumb>
-      <Button className="mt-2 bg-white text-black" onClick={() => navigate(dashboardPath)}>
-        Back to Dashboard
-      </Button>
+      <div className="flex items-center justify-between">
+        <Button
+          variant="outline"
+          className="bg-transparent border-white/20 mt-5 text-white"
+          onClick={() => navigate("/student-dashboard")}
+        >
+          <ChevronLeft />
+          {t("breadcrumb.backToDashboard", "Back to dashboard")}
+        </Button>
+        <LanguageSwitcher />
+      </div>
     </div>
   );
 }

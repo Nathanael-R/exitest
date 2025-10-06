@@ -23,6 +23,7 @@ export function LeadScoringDashboard({
   conversationId,
 }: LeadScoringDashboardProps) {
   const { data, isLoading, isError, error } = useCrmLeadScores(conversationId);
+  
   const [openDialog, setOpenDialog] = useState(false);
 
   const barData = React.useMemo(() => {

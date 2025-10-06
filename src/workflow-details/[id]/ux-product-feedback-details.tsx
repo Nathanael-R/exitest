@@ -1,14 +1,14 @@
-import { Button } from "@/components/ui/button";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import UserEmotion from "@/components/ux-product-feedback/components/user-emotion";
 import UserPosture from "@/components/ux-product-feedback/components/user-posture";
 import UserResponseMapping from "@/components/ux-product-feedback/components/user-response-mapping";
 import UserVisualFeedback from "@/components/ux-product-feedback/components/user-visual-feedback";
-import { Settings } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
 
 function UXProductFeedbackDetails() {
+  const { t } = useTranslation();
   const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
@@ -26,7 +26,7 @@ function UXProductFeedbackDetails() {
     ) {
       setCurrentVisibleSections(newSections);
     }
-  }, [searchParams]);
+  }, [searchParams, currentVisibleSections]);
 
   const componentSections = [
     { id: "6.1", comp: conversationId ? <UserPosture /> : null },
@@ -45,21 +45,14 @@ function UXProductFeedbackDetails() {
       <div className="space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName="UX & Product Feedback"
-          pageHref="/ux-product-feedback"
-          sessionLabel="Session"
+          pageName={t("workflows.uxProductFeedback.title")}
+          pageHref="/workflows/ux-product-feedback"
+          sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />
         <div className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold text-balance text-white">
-            UX & Product Feedback
+            {t("workflows.uxProductFeedback.title")}
           </h1>
-          <Button
-            variant="outline"
-            size="icon"
-            className="border-gray-700 bg-gray-800 hover:bg-gray-700"
-          >
-            <Settings className="h-4 w-4" />
-          </Button>
         </div>
 
         <div className="space-y-8">

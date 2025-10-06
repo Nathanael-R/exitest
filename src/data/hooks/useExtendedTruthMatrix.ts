@@ -18,7 +18,7 @@ export const useDeceptionProbability = (conversationId: string) => {
 };
 
 export const useHiddenEmotions = (conversationId: string) => {
-  return useQuery<HiddenEmotionsData>({
+  return useQuery<HiddenEmotionsData[]>({
     queryKey: ["hidden-emotions", conversationId],
     queryFn: () => fetchHiddenEmotions(conversationId),
     staleTime: 5 * 60 * 1000,

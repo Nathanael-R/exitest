@@ -3,6 +3,7 @@ import StatusBadge from "@/components/ui/StatusBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChevronRight } from "lucide-react";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export type StatusValue = "Completed" | "In Progress" | "Pending" | string;
 
@@ -32,6 +33,7 @@ const MobileSessionsList: React.FC<Props> = ({
   onPageChange,
   onOpen,
 }) => {
+  const { t } = useTranslation();
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
   return (
@@ -91,10 +93,11 @@ const MobileSessionsList: React.FC<Props> = ({
             disabled={page === 1}
             className="bg-white text-black border-white hover:bg-gray-200 disabled:opacity-50 shadow-[0_0_2px_black]"
           >
-            Previous
+            {t("pagination.previous", "Previous")}
           </Button>
           <span className="text-sm text-gray-300">
-            Page {page} of {totalPages}
+            {t("mobile.page", "Page")} {page} {t("pagination.of", "of")}{" "}
+            {totalPages}
           </span>
           <Button
             variant="outline"
@@ -103,7 +106,7 @@ const MobileSessionsList: React.FC<Props> = ({
             disabled={page * pageSize >= totalItems}
             className="bg-white text-black border-white hover:bg-gray-200 disabled:opacity-50 shadow-[0_0_2px_black]"
           >
-            Next
+            {t("pagination.next", "Next")}
           </Button>
         </div>
       </div>

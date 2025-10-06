@@ -2,6 +2,7 @@ import CRMtagcomp from "./crm-tag";
 import { FollowUpTable } from "./follow-up-table";
 import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
 import { PersonaRadarChart } from "./persona-radar-chart";
+import { useTranslation } from "react-i18next";
 
 interface CrmDetailContentProps {
   selectedSections: string[];
@@ -12,6 +13,7 @@ export default function CrmDetailsContent({
   selectedSections = [],
   conversationId,
 }: CrmDetailContentProps) {
+  const { t } = useTranslation();
   // const sectionTagsEnabled = selectedSections.includes("3.2");
   // const sectionAutomationEnabled = selectedSections.includes("3.5");
 
@@ -32,7 +34,7 @@ export default function CrmDetailsContent({
           </div>
           <div className="backdrop-blur-md bg-white/20 py-3">
             <h3 className="text-lg font-semibold text-white text-center">
-              Cautious Evaluator
+              {t("crm.persona.cautiousEvaluator", { defaultValue: "Cautious Evaluator" })}
             </h3>
           </div>
         </div>

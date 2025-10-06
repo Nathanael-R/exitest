@@ -4,15 +4,12 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart";
 import { useStudentWeeklyEngagement } from "@/data/hooks/student-dashboard/useWeeklyEngagement";
-import { useAuthStore } from "@/lib/authStore";
 import type { fetchStudentWeeklyEngagementResponse } from "@/types/data/student";
 import { useTranslation } from "react-i18next";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 
 export function StudentWeeklyEngagement() {
-  const user = useAuthStore((s) => s.user);
-  const userId = user?.uid || "";
-  const { data, isLoading, isError } = useStudentWeeklyEngagement(userId);
+  const { data, isLoading, isError } = useStudentWeeklyEngagement();
   const { t, i18n } = useTranslation();
   const chartData: { day: string; value: number }[] = (() => {
     const first = (Array.isArray(data) ? data[0] : undefined) as

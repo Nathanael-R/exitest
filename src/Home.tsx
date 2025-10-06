@@ -4,9 +4,11 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
-import PageBreadcrumb from "./components/ui/page-breadcrumb";
+import PageBreadcrumb from "@/components/ui/page-breadcrumb";
+import { useTranslation } from "react-i18next";
 
 export default function OverviewDashboardPage() {
+  const { t } = useTranslation();
   const ObservationTranscription = [
     {
       id: "observation-transcription",
@@ -171,11 +173,8 @@ export default function OverviewDashboardPage() {
       className="relative w-full px-5 md:py-12 min-h-screen"
     >
       <div className="max-w-7xl mx-auto w-full space-y-6">
-        <PageBreadcrumb
-          pageName="Overview"
-          pageHref="/"
-        />
-        <h1 className="text-2xl font-bold text-white">Overview</h1>
+        <PageBreadcrumb pageName={t("overview.title", { defaultValue: "Overview" })} pageHref="/" />
+        <h1 className="text-2xl font-bold text-white">{t("overview.title", { defaultValue: "Overview" })}</h1>
 
         {allSections.map((section, index) => (
           <div

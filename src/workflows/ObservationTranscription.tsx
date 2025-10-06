@@ -1,3 +1,4 @@
+import MobileSessionsList from "@/components/conversation/MobileSessionsList";
 import SessionsTable from "@/components/conversation/SessionsTable";
 import { SectionSelectionModal } from "@/components/observation/SectionSelectionModal";
 import { Button } from "@/components/ui/button";
@@ -13,7 +14,6 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import MobileSessionsList from "@/components/conversation/MobileSessionsList";
 import { useSessions } from "@/hooks/useSessions";
 import { format, isAfter, isBefore, parse } from "date-fns";
 import { Calendar, ChevronDown, Filter, X } from "lucide-react";
@@ -25,6 +25,7 @@ import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "./DateRangePicker.module.css";
 // import { useNavigate } from "react-router-dom";
 import BackToDashboardButton from "@/components/BackToDashboardButton";
+import { useTranslation } from "react-i18next";
 
 const statusOptions = ["All", "Completed", "In progress"] as const;
 type StatusFilter = (typeof statusOptions)[number];
@@ -39,10 +40,11 @@ const durationOptions = [
 type DurationFilter = (typeof durationOptions)[number]["label"];
 
 export default function DashboardPage() {
+  const { t } = useTranslation();
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [selectedConversationIdForModal, setSelectedConversationIdForModal] =
     useState<string | null>(null);
-  const { data: sessions = [], isLoading, error } = useSessions();
+  const { data: sessionsRaw, isLoading, error } = useSessions();
   const [currentPage, setCurrentPage] = useState(1);
   const [dateRange, setDateRange] = useState([
     {
@@ -61,6 +63,7 @@ export default function DashboardPage() {
   // const navigate = useNavigate();
   // Filter sessions based on current filters and search query
   const filteredSessions = useMemo(() => {
+    const sessions = Array.isArray(sessionsRaw) ? sessionsRaw : [];
     const searchLower = searchQuery.toLowerCase();
     return sessions.filter((session) => {
       // Filter by search query
@@ -103,8 +106,13 @@ export default function DashboardPage() {
           (opt) => opt.label === durationFilter
         );
         if (durationOption) {
-          const [minutes, seconds] = session.duration.split(":").map(Number);
-          const totalSeconds = minutes * 60 + seconds;
+          const parts = session.duration.split(":").map(Number);
+          const totalSeconds =
+            parts.length === 3
+              ? parts[0] * 3600 + parts[1] * 60 + parts[2]
+              : parts.length === 2
+              ? parts[0] * 60 + parts[1]
+              : 0;
           if (
             totalSeconds < durationOption.min ||
             totalSeconds > durationOption.max
@@ -116,7 +124,7 @@ export default function DashboardPage() {
 
       return true;
     });
-  }, [sessions, dateRange, statusFilter, durationFilter, searchQuery]);
+  }, [sessionsRaw, dateRange, statusFilter, durationFilter, searchQuery]);
 
   // Calculate total pages based on filtered results
   // total pages computed in SessionsTable for desktop; mobile uses sessions.length
@@ -207,7 +215,7 @@ export default function DashboardPage() {
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            Observation and Transcription
+            {t("workflows.observationTranscription.title")}
           </CardTitle>
 
           <div className="flex items-center space-x-3">
@@ -222,7 +230,7 @@ export default function DashboardPage() {
                       )} - ${format(dateRange[0].endDate, "MMM d, yyyy")}`
                     : dateRange[0].startDate
                     ? format(dateRange[0].startDate, "MMM d, yyyy")
-                    : "Date"}
+                    : t("admin.xtm.date")}
                   <ChevronDown className="ml-2 h-4 w-4 text-gray-900" />
                 </button>
               </PopoverTrigger>
@@ -288,7 +296,7 @@ export default function DashboardPage() {
               <DropdownMenuTrigger asChild>
                 <button className="flex items-center px-4 py-2 bg-white/5 border border-white/20 rounded-md text-white hover:bg-white/10 transition-colors">
                   <Filter className="mr-2 h-4 w-4" />
-                  Filter
+                  {t("admin.xtm.filter")}
                   {isAnyFilterActive && (
                     <span className="ml-2 bg-blue-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
                       {
@@ -320,7 +328,7 @@ export default function DashboardPage() {
                         }}
                         className="text-xs text-blue-400 hover:text-blue-300"
                       >
-                        Clear all
+                        {t("admin.xtm.clearAll")}
                       </button>
                     )}
                   </div>
@@ -328,7 +336,7 @@ export default function DashboardPage() {
                   {/* Status */}
                   <div>
                     <label className="block text-sm font-medium mb-1">
-                      Status
+                      {t("admin.xtm.status")}
                     </label>
                     <div className="space-y-2">
                       {statusOptions.map((status) => (
@@ -351,7 +359,7 @@ export default function DashboardPage() {
                   {/* Duration */}
                   <div>
                     <label className="block text-sm font-medium mb-1">
-                      Duration
+                      {t("admin.xtm.duration")}
                     </label>
                     <div className="space-y-2">
                       {durationOptions.map((option) => (
@@ -379,7 +387,7 @@ export default function DashboardPage() {
               <div className="relative">
                 <input
                   type="text"
-                  placeholder="Search conversations..."
+                  placeholder={t("admin.xtm.searchPlaceholder")}
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -438,7 +446,7 @@ export default function DashboardPage() {
         <div className="px-4 pt-4">
           <div className="flex justify-between items-center mb-4">
             <CardTitle className="text-white text-xl font-bold">
-              Observation and Transcription
+              {t("workflows.observationTranscription.title")}
             </CardTitle>
             <Button
               variant="outline"
@@ -466,7 +474,7 @@ export default function DashboardPage() {
           <div className="relative mb-4">
             <input
               type="text"
-              placeholder="Search conversations..."
+              placeholder={t("admin.xtm.searchPlaceholder")}
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2 bg-white/5 border border-white/20 rounded-md text-white placeholder-gray-400 focus:outline-hidden focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
@@ -606,8 +614,6 @@ export default function DashboardPage() {
         />
         {renderDesktopView()}
         {renderMobileView()}
-
-        {/* Modal */}
         {selectedConversationIdForModal && (
           <SectionSelectionModal
             isOpen={isModalOpen}

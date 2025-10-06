@@ -17,12 +17,18 @@ export const resources = {
         advanced: "Advanced",
         pro: "Pro",
       },
+      crm: {
+        persona: {
+          cautiousEvaluator: "Cautious Evaluator",
+        },
+      },
       app: {
         brand: "KASTEL - XA",
         login: "Login",
         signup: "Sign Up",
         signout: "Sign out",
       },
+      
       landing: {
         exportData: "Export Data",
         hero: {
@@ -108,6 +114,21 @@ export const resources = {
       header: {
         welcome: "WELCOME {{name}}",
         ahi: "Academy Health Index: {{val}}%",
+      },
+      breadcrumb: {
+        backToDashboard: "Back to dashboard",
+      },
+      workflows: {
+        observationTranscription: { title: "Observation & Transcription" },
+        uxProductFeedback: { title: "UX Product Feedback" },
+        trainingAndLearning: { title: "Training and Learning" },
+        therapyAndCoaching: { title: "Therapy and Coaching" },
+        strategicDecision: { title: "Strategic Decision" },
+        salesAndObjection: { title: "Sales & Objection" },
+        crmIntegration: { title: "CRM Integration" },
+        conversationAnalysis: {
+          title: "Conversation Analysis & Summarization",
+        },
       },
       admin: {
         reviewSubmittedTitle: "Review submitted",
@@ -252,7 +273,49 @@ export const resources = {
             objectionAuthenticityDesc:
               "Assesses the authenticity of objections by analyzing verbal and non-verbal cues across the conversation.",
           },
+          labels: {
+            type: "Type",
+            timestamp: "Timestamp",
+            speech: "Speech",
+            facialExpression: "Facial Expression",
+            bodyLanguage: "Body Language",
+            confidenceGauge: "Confidence Gauge",
+            noEvents: "No deception events found.",
+            matchOccurrence: "Match Occurrence",
+            mismatchOccurrence: "Mismatch Occurrence",
+            leakagePercent: "Leakage (%)",
+            hiddenEmotionsTitle: "Hidden Emotions & Intentions",
+            hiddenEmotionsSubtitle: "Highlights moments for hidden emotions and intentions",
+            peakMismatchCard: "Peak Mismatch Card",
+            peakMismatchSubtitle: "Highlights moments where verbal and nonverbal signals don't align.",
+          },
         },
+      },
+      overview: {
+        title: "Overview",
+      },
+      table: {
+        summary: "Summary",
+        timestamp: "Timestamp",
+        objectDetected: "Object Detected",
+        behaviorTag: "Behavior Tag",
+        loading: "Loading...",
+        failedToLoadBehavior: "Failed to load behavior data",
+        noBehaviorData: "No behavior data available",
+      },
+      pagination: {
+        previous: "Previous",
+        next: "Next",
+        showing: "Showing",
+        to: "to",
+        of: "of",
+        result: "result",
+        results: "results",
+        first: "First",
+        last: "Last",
+      },
+      mobile: {
+        page: "Page",
       },
       student: {
         endCall: {
@@ -467,6 +530,14 @@ export const resources = {
   },
   es: {
     translation: {
+      crm: {
+        persona: {
+          cautiousEvaluator: "Evaluador Cauteloso",
+        },
+      },
+      overview: {
+        title: "Resumen",
+      },
       studentCard: {
         sessionSingular: "Sesión",
         sessionPlural: "Sesiones",
@@ -565,6 +636,21 @@ export const resources = {
       header: {
         welcome: "BIENVENIDO {{name}}",
         ahi: "Índice de salud de la academia: {{val}}%",
+      },
+      breadcrumb: {
+        backToDashboard: "Volver al panel",
+      },
+      workflows: {
+        observationTranscription: { title: "Observación y Transcripción" },
+        uxProductFeedback: { title: "Retroalimentación de Producto UX" },
+        trainingAndLearning: { title: "Formación y Aprendizaje" },
+        therapyAndCoaching: { title: "Terapia y Coaching" },
+        strategicDecision: { title: "Decisión Estratégica" },
+        salesAndObjection: { title: "Ventas y Objeciones" },
+        crmIntegration: { title: "Integración CRM" },
+        conversationAnalysis: {
+          title: "Análisis y Resumen de Conversaciones",
+        },
       },
       admin: {
         reviewSubmittedTitle: "Reseña enviada",
@@ -717,7 +803,46 @@ export const resources = {
             objectionAuthenticityDesc:
               "Evalúa la autenticidad de objeciones analizando pistas verbales y no verbales a lo largo de la conversación.",
           },
+          labels: {
+            type: "Tipo",
+            timestamp: "Marca de tiempo",
+            speech: "Discurso",
+            facialExpression: "Expresión facial",
+            bodyLanguage: "Lenguaje corporal",
+            confidenceGauge: "Indicador de confianza",
+            noEvents: "No se encontraron eventos de engaño.",
+            matchOccurrence: "Ocurrencia de coincidencia",
+            mismatchOccurrence: "Ocurrencia de desajuste",
+            leakagePercent: "Fuga (%)",
+            hiddenEmotionsTitle: "Emociones ocultas e intenciones",
+            hiddenEmotionsSubtitle: "Destaca momentos de emociones e intenciones ocultas",
+            peakMismatchCard: "Tarjeta de desajuste máximo",
+            peakMismatchSubtitle: "Destaca momentos donde no se alinean señales verbales y no verbales.",
+          },
         },
+      },
+      table: {
+        summary: "Resumen",
+        timestamp: "Marca de tiempo",
+        objectDetected: "Objeto detectado",
+        behaviorTag: "Etiqueta de comportamiento",
+        loading: "Cargando...",
+        failedToLoadBehavior: "No se pudieron cargar los datos de comportamiento",
+        noBehaviorData: "No hay datos de comportamiento disponibles",
+      },
+      pagination: {
+        previous: "Anterior",
+        next: "Siguiente",
+        showing: "Mostrando",
+        to: "a",
+        of: "de",
+        result: "resultado",
+        results: "resultados",
+        first: "Primero",
+        last: "Último",
+      },
+      mobile: {
+        page: "Página",
       },
       student: {
         endCall: {

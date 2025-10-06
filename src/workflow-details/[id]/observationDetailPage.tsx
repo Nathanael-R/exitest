@@ -1,14 +1,12 @@
 import { ManageContentSectionsModal } from "@/components/observation/ManageContentSectionsModal";
 import { SessionDetailContent } from "@/components/observation/SessionDetailContent";
-import { Button } from "@/components/ui/button";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
-import {
-  SlidersHorizontal
-} from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
 
 export default function ObservationDetailPage() {
+  const { t } = useTranslation();
   const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
@@ -28,7 +26,7 @@ export default function ObservationDetailPage() {
     ) {
       setCurrentVisibleSections(newSections);
     }
-  }, [searchParams]);
+  }, [searchParams, currentVisibleSections]);
 
   return (
     <div
@@ -37,22 +35,13 @@ export default function ObservationDetailPage() {
       <div className="p-6 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName="Observation & Transcription"
+          pageName={t("workflows.observationTranscription.title")}
           pageHref="/workflows/observation-transcription"
-          sessionLabel="Session"
+          sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />
 
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold">Observation & Transcription</h1>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsManageModalOpen(true)}
-            className="text-gray-900 hover:text-gray-700 bg-white"
-          >
-            <SlidersHorizontal className="w-5 h-5" />
-            <span className="sr-only">Manage Sections</span>
-          </Button>
+          <h1 className="text-3xl font-bold">{t("workflows.observationTranscription.title")}</h1>
         </div>
 
         <SessionDetailContent

@@ -1,12 +1,12 @@
-import { Button } from "@/components/ui/button";
 import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import TherapyDetailContent from "@/components/ui/therapy-and-couching/TherapyDetailsContent";
 import { ManageTherapySectionModal } from "@/components/ui/therapy-and-couching/manageTherapySectionModal";
-import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useParams, useSearchParams } from "react-router-dom";
 
 export default function TherapyDetailPage() {
+  const { t } = useTranslation();
   const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
@@ -26,7 +26,7 @@ export default function TherapyDetailPage() {
     ) {
       setCurrentVisibleSections(newSections);
     }
-  }, [searchParams]);
+  }, [searchParams, currentVisibleSections]);
 
   return (
     <div
@@ -35,23 +35,12 @@ export default function TherapyDetailPage() {
       <div className="p-6 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName="Therapy, Coaching & Mental Processes"
+          pageName={t("workflows.therapyAndCoaching.title")}
           pageHref="/workflows/therapy-and-coaching"
-          sessionLabel="Session"
+          sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold">
-            Therapy, Coaching & Mental Processes
-          </h1>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsManageModalOpen(true)}
-            className="text-gray-900 hover:text-gray-700 bg-white"
-          >
-            <SlidersHorizontal className="w-5 h-5" />
-            <span className="sr-only">Manage Sections</span>
-          </Button>
+          <h1 className="text-3xl font-bold">{t("workflows.therapyAndCoaching.title")}</h1>
         </div>
         <TherapyDetailContent />
       </div>

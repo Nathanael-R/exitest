@@ -5,8 +5,10 @@ interface Analysis {
   intent_conf: number;
   type: string;
   risk: string;
+  reasoning: string
   facial_expression: string;
   body_language: string;
+  highlighted_words: string[];
 }
 export interface DeceptionProbabilityData {
   conversation_id: string;
@@ -31,7 +33,10 @@ export interface StressAnalysisData {
 interface HiddenEmotions {
   timestamp: string;
   speech: string;
+  reasoning: string;
   facial_expression: string;
+  highlighted_words: string[];
+  risk: string;
   type: string;
   body_language: string;
   leakage: string;
@@ -48,7 +53,9 @@ export const fetchDeceptionProbability = async (
   conversationId: string,
   type: string = "deception"
 ): Promise<DeceptionProbabilityData> => {
-  const url = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/42b1b7cc-c317-4106-9604-09183b865bab");
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/42b1b7cc-c317-4106-9604-09183b865bab"
+  );
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -73,8 +80,10 @@ export const fetchDeceptionProbability = async (
 export const fetchHiddenEmotions = async (
   conversationId: string,
   type: string = "emotions"
-): Promise<HiddenEmotionsData> => {
-  const url = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/04102857-0ec7-40eb-ab56-d97e220b52f3");
+): Promise<HiddenEmotionsData[]> => {
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/04102857-0ec7-40eb-ab56-d97e220b52f3"
+  );
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
@@ -88,16 +97,15 @@ export const fetchHiddenEmotions = async (
   }
   const data = await res.json();
   if (!data) throw new Error("Empty response from hidden emotions endpoint");
-  const normalized: HiddenEmotionsData[] = Array.isArray(data) ? data : [data];
-  if (!normalized.length)
-    throw new Error("Hidden emotions: normalized array empty");
-  return normalized[0];
+  return data;
 };
 export const fetchStressDynamics = async (
   conversationId: string,
   type: string = "stress"
 ): Promise<StressAnalysisData> => {
-  const url = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/26e67c83-6d3e-4ea2-b863-ab0c7984d019");
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/26e67c83-6d3e-4ea2-b863-ab0c7984d019"
+  );
   const res = await fetch(url, {
     method: "POST",
     headers: { "Content-Type": "application/json" },

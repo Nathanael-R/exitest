@@ -1,23 +1,23 @@
 import type { ApiSession, Session } from "@/api/types";
 import { fetchStudentSessions } from "@/data/fetchers/student-dashboard/student-sessions";
 import { useQuery } from "@tanstack/react-query";
-import {
-    differenceInMinutes,
-    differenceInSeconds,
-    format,
-    parseISO,
-} from "date-fns";
+import { differenceInSeconds, format, parseISO } from "date-fns";
 
 const mapToSession = (session: ApiSession): Session => {
-  let duration = "00:00";
+  let duration = "0:00";
   if (session.timeOfStart && session.timeOfEnd) {
     const start = new Date(session.timeOfStart);
     const end = new Date(session.timeOfEnd);
-    const minutes = differenceInMinutes(end, start);
-    const seconds = differenceInSeconds(end, start) % 60;
-    duration = `${minutes.toString().padStart(2, "0")}:${seconds
-      .toString()
-      .padStart(2, "0")}`;
+    const totalSeconds = Math.max(0, differenceInSeconds(end, start));
+    const hours = Math.floor(totalSeconds / 3600);
+    const minutes = Math.floor((totalSeconds % 3600) / 60);
+    const seconds = totalSeconds % 60;
+    duration =
+      hours > 0
+        ? `${hours}:${minutes.toString().padStart(2, "0")}:${seconds
+            .toString()
+            .padStart(2, "0")}`
+        : `${minutes}:${seconds.toString().padStart(2, "0")}`;
   }
 
   const date = session.timeOfStart

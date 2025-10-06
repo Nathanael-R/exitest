@@ -17,6 +17,7 @@ import {
   ChevronsRight,
 } from "lucide-react";
 import React from "react";
+import { useTranslation } from "react-i18next";
 
 export type ColumnKey =
   | "session"
@@ -56,6 +57,7 @@ export const SessionsTable: React.FC<Props> = ({
   action,
   columns = defaultColumns,
 }) => {
+  const { t } = useTranslation();
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const colVisible = Object.fromEntries(
     columns.map((c) => [c, true])
@@ -69,27 +71,27 @@ export const SessionsTable: React.FC<Props> = ({
             <TableRow className="border-white/10 hover:bg-transparent">
               {colVisible.session && (
                 <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Session
+                  {t("admin.xtm.sessionLabel", "Session")}
                 </TableHead>
               )}
               {colVisible.summary && (
                 <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Summary
+                  {t("table.summary", "Summary")}
                 </TableHead>
               )}
               {colVisible.duration && (
                 <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Duration
+                  {t("admin.xtm.duration", "Duration")}
                 </TableHead>
               )}
               {colVisible.status && (
                 <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Status
+                  {t("admin.xtm.status", "Status")}
                 </TableHead>
               )}
               {colVisible.date && (
                 <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Date
+                  {t("admin.xtm.date", "Date")}
                 </TableHead>
               )}
               {colVisible.actions && (
@@ -164,7 +166,7 @@ export const SessionsTable: React.FC<Props> = ({
                 : "bg-gray-900 text-white hover:bg-gray-800"
             }`}
           >
-            Previous
+            {t("pagination.previous", "Previous")}
           </button>
           <button
             onClick={() => onPageChange(Math.min(totalPages, page + 1))}
@@ -175,24 +177,25 @@ export const SessionsTable: React.FC<Props> = ({
                 : "bg-gray-900 text-white hover:bg-gray-800"
             }`}
           >
-            Next
+            {t("pagination.next", "Next")}
           </button>
         </div>
         <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-gray-400">
-              Showing{" "}
+              {t("pagination.showing", "Showing")} {" "}
               <span className="font-medium">
                 {totalItems === 0 ? 0 : (page - 1) * pageSize + 1}
               </span>{" "}
-              to
+              {t("pagination.to", "to")}
               <span className="font-medium">
                 {" "}
                 {Math.min(page * pageSize, totalItems)}
               </span>{" "}
-              of
-              <span className="font-medium"> {totalItems}</span>{" "}
-              {totalItems === 1 ? "result" : "results"}
+              {t("pagination.of", "of")}<span className="font-medium"> {totalItems}</span>{" "}
+              {totalItems === 1
+                ? t("pagination.result", "result")
+                : t("pagination.results", "results")}
             </p>
           </div>
           <div>
@@ -209,7 +212,7 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">First</span>
+                <span className="sr-only">{t("pagination.first", "First")}</span>
                 <ChevronsLeft className="h-5 w-5" aria-hidden="true" />
               </button>
               <button
@@ -221,7 +224,7 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">Previous</span>
+                <span className="sr-only">{t("pagination.previous", "Previous")}</span>
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
@@ -261,7 +264,7 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">Next</span>
+                <span className="sr-only">{t("pagination.next", "Next")}</span>
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
               <button
@@ -273,7 +276,7 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">Last</span>
+                <span className="sr-only">{t("pagination.last", "Last")}</span>
                 <ChevronsRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </nav>
