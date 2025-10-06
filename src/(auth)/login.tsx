@@ -13,6 +13,8 @@ import type { User } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
 import { Eye, EyeOff, Key } from "lucide-react";
 import { useState } from "react";
+import { sendPasswordResetEmail } from "firebase/auth";
+import { toast } from "sonner";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
@@ -50,6 +52,7 @@ export default function Login() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    getValues,
   } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema) as unknown as Resolver<LoginForm>,
     defaultValues: { email: "", password: "" },
@@ -57,6 +60,7 @@ export default function Login() {
 
   const navigate = useNavigate();
   const { login, isLoading: authLoading, error: authError } = useLogin(auth);
+  const [sendingReset, setSendingReset] = useState(false);
 
   async function onSubmit(data: LoginForm) {
     const sanitize = (str: string) => removeControlChars(str).trim();
@@ -82,7 +86,11 @@ export default function Login() {
       const adminDoc = await getDoc(doc(db, "admins", user.uid));
       if (adminDoc.exists()) {
         useAuthStore.setState({ role: "admin" });
-        try { clearUserRoleCache(user.uid); } catch (e) { console.warn("role cache clear failed", e); }
+        try {
+          clearUserRoleCache(user.uid);
+        } catch (e) {
+          console.warn("role cache clear failed", e);
+        }
         navigate("/user-redirect", { replace: true });
         return;
       }
@@ -225,6 +233,36 @@ export default function Login() {
                   {isSubmitting || authLoading
                     ? t("auth.login.signingIn")
                     : t("auth.login.submit")}
+                </Button>
+              </div>
+              <div className="mt-3 flex justify-center">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="text-white/90 underline"
+                  onClick={async () => {
+                    const email = String(getValues("email") || "").trim();
+                    if (!email) {
+                      toast(t("auth.forgotPassword.enterEmail"));
+                      return;
+                    }
+                    try {
+                      setSendingReset(true);
+                      await sendPasswordResetEmail(auth, email);
+                      toast(t("auth.forgotPassword.sent"));
+                    } catch (e) {
+                      console.error(e);
+                      toast(t("auth.forgotPassword.failed"));
+                    } finally {
+                      setSendingReset(false);
+                    }
+                  }}
+                  disabled={sendingReset}
+                >
+                  {sendingReset
+                    ? t("auth.forgotPassword.sending")
+                    : t("auth.forgotPassword.title")}
                 </Button>
               </div>
               <p className="text-sm text-white/80 text-center">

@@ -355,6 +355,12 @@ export const resources = {
           verifiedDesc: "Your email is verified. You can proceed.",
           goDashboard: "Go to dashboard",
         },
+        forgotPassword: {
+          title: "Forgot Password?",
+          sending: "Sending...",
+          sent: "Password reset link has ben sent to your email",
+          failed: "Couldn't send reset instructions, please try again",
+        },
         redirect: {
           admin:
             "Hi there, looks like you're trying to login using a mail registered as an admin. You're currently on the site meant for students. Please use the admin dashboard to access admin features.",
@@ -795,6 +801,13 @@ export const resources = {
           signingIn: "Iniciando sesión...",
           submit: "Iniciar sesión",
           noAccount: "¿No tienes una cuenta?",
+        },
+        forgotPassword: {
+          title: "¿Olvidaste tu contraseña?",
+          sending: "Enviando...",
+          sent: "Se ha enviado el enlace de restablecimiento de contraseña a tu correo electrónico",
+          failed:
+            "No se pudieron enviar las instrucciones de restablecimiento, por favor intenta de nuevo",
         },
         signupPage: {
           title: "Crear Neural Link",
