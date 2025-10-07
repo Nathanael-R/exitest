@@ -74,8 +74,9 @@ export const fetchFollowUpTriggers = async (conversationId: string) => {
     }
   );
   const data = await response.json();
+  console.log("Follow-up triggers response:", data);
   if (!response.ok) {
-    throw new Error("Failed to fetch strategic decisions");
+    throw new Error("Failed to fetch follow-up triggers");
   }
   return data;
 };

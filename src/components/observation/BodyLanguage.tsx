@@ -1,9 +1,9 @@
+import { useBehaviorTimeline } from "@/data/hooks/useObservation";
 import {
   BODY_LANGUAGE_DESCRIPTIONS,
   FACIAL_EXPRESSION_DESCRIPTIONS,
 } from "@/lib/constants/expressions";
 import { useState } from "react";
-import { useBehaviorTimeline } from "@/data/hooks/useObservation";
 interface BodyLanguageSectionProps {
   conversationId: string;
 }
@@ -41,6 +41,7 @@ export function BodyLanguageSection({
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
   const { data: behaviorTimeline, isLoading, error } = useBehaviorTimeline(conversationId);
+
   return (
     <div className="p-6 bg-white/10 border border-white/20 rounded-2xl">
       <h2 className="text-xl font-semibold mb-2">

@@ -39,7 +39,7 @@ const sectionsData: SectionItem[] = [
 ]
 
 export function CrmSelectionModal({ isOpen, onClose, conversationId }: CrmSelectionModalProps) {
-  const [selectedSections, setSelectedSections] = useState<string[]>(["3.1", "3.2", "3.3", "3.4","3.5"])
+  const [selectedSections, setSelectedSections] = useState<string[]>(["3.3", "3.4","3.5"])
   const navigate = useNavigate()
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
@@ -51,7 +51,7 @@ export function CrmSelectionModal({ isOpen, onClose, conversationId }: CrmSelect
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/admin-dashboard/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
+      navigate(`/student-dashboard/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No conversationId provided to the CRM modal for navigation.")

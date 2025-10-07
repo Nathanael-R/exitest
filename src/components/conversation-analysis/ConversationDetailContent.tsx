@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { ProtocolTable } from "./protocol-table";
 import { EmotionalHighlightsChart } from "../chart/emotional-highlights-chart";
 import { useNeedsObjectionsIdeas, useEmotionalHighlights, useProtocolData, useFollowUpRecommendations } from '@/data/hooks/useConversationAnalysis';
@@ -53,7 +53,6 @@ export function ConversationDetailContent({
           </div>
         )}
 
-        {/* Section 2.3: Extraction of needs, objections, ideas */}
         {selectedSections.includes('2.3') && (
           <div className="w-full border border-white/20 p-4 md:p-6 rounded-2xl backdrop-blur-md bg-white/10">
             <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">2.3 Extraction of needs, objections, ideas</h2>
