@@ -1,8 +1,6 @@
-import React from "react";
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "../ui/card";
-import { FuturisticProgressBar } from "./components/progress-bar";
 import { useAuth } from "@/lib/useAuth";
 import { useTranslation } from "react-i18next";
+import { Card, CardDescription, CardHeader, CardTitle } from "../ui/card";
 
 function WelcomeHeader({progressPercentage}: {progressPercentage: number}) {
   const { user } = useAuth();
@@ -18,16 +16,6 @@ function WelcomeHeader({progressPercentage}: {progressPercentage: number}) {
           {t("header.ahi", { val: progressPercentage })}
         </CardDescription>
       </CardHeader>
-      <CardContent className="max-w-5xl mx-auto">
-        <div className="hidden md:flex items-center gap-1 w-full">
-          <div className="h-7 w-2 bg-white shrink-0" />
-          <FuturisticProgressBar
-            progress={progressPercentage}
-            className="w-full"
-          />
-          <div className="h-7 w-2 bg-white shrink-0" />
-        </div>
-      </CardContent>
     </Card>
   );
 }

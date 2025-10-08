@@ -19,9 +19,6 @@ import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
 
-//
-
-// chart config label is localized inline in the ChartContainer
 
 export default function StudentEmotionalJourney() {
   const user = useAuthStore((s) => s.user);
@@ -34,7 +31,6 @@ export default function StudentEmotionalJourney() {
     const first = Array.isArray(list) && list.length > 0 ? list[0] : undefined;
     const series = Array.isArray(first?.output) ? first.output : [];
     if (series.length === 0) return [];
-    // Map and sort by numeric session to ensure a continuous X axis
     const mapped = series
       .map((d) => {
         const session = d.session;
@@ -49,7 +45,7 @@ export default function StudentEmotionalJourney() {
     return mapped.length ? mapped : [];
   }, [query.isSuccess, query.data]);
 
-  const ChartBody = ({ height = "h-56" }: { height?: string }) => (
+  const ChartBody = ({ height = "min-h-56" }: { height?: string }) => (
     <ChartContainer
       config={{
         focus: {

@@ -1,120 +1,102 @@
 import {
+  Crown,
   Eye,
-  GalleryVerticalEnd,
   GraduationCap,
   Handshake,
   HeartHandshake,
-  LogOut,
   MessageSquareText,
   SquareTerminal,
   Workflow
 } from "lucide-react";
 import * as React from "react";
+import { useTranslation } from "react-i18next";
 
 import { NavMain } from "@/components/nav-main";
 import {
   Sidebar,
   SidebarContent,
-  SidebarFooter,
   SidebarHeader,
-  SidebarRail,
+  SidebarRail
 } from "@/components/ui/sidebar";
-import { useAuthStore } from "@/lib/authStore";
-import { useLocation, useNavigate } from "react-router-dom";
-import { Button } from "./ui/button";
-import { useTranslation } from "react-i18next";
-import type { TFunction } from "i18next";
 
-function buildNav(base: string, t: TFunction) {
-  return [
+const data = {
+  navMain: [
     {
-      title: t("admin.sidebar.overview", { defaultValue: "Overview" }),
-      url: `${base}/overview`,
+      title: "sidebar.overview",
+      url: "/student-dashboard/workflows/overview",
       icon: SquareTerminal,
       isActive: true,
     },
     {
-      title: t("workflows.observationTranscription.title", { defaultValue: "Observation & Transcription" }),
-      url: `${base}/observation-transcription`,
+      title: "sidebar.observation_and_transcription",
+      url: "/student-dashboard/workflows/observation-transcription",
       icon: Eye,
     },
     {
-      title: t("workflows.conversationAnalysis.title", { defaultValue: "Conversation Analysis" }),
-      url: `${base}/conversation-analysis`,
+      title: "sidebar.conversation_analysis",
+      url: "/student-dashboard/workflows/conversation-analysis",
       icon: MessageSquareText,
     },
     {
-      title: t("workflows.crmIntegration.title", { defaultValue: "CRM Integration & Qualification" }),
-      url: `${base}/crm-integration`,
+      title: "sidebar.crm_integration",
+      url: "/student-dashboard/workflows/crm-integration",
       icon: Workflow,
     },
     {
-      title: t("workflows.salesAndObjection.title", { defaultValue: "Sales & Objection Handling" }),
-      url: `${base}/sales-objections`,
+      title: "sidebar.sales_objection_handling",
+      url: "/student-dashboard/workflows/sales-objections",
       icon: Handshake,
     },
     // {
     //   title: "Strategic Decision Support",
-    //   url: `${base}/strategic-decision`,
+    //   url: "/student-dashboard/workflows/strategic-decision",
     //   icon: ShieldCheck,
     // },
     // {
     //   title: "UX & Product Feedback",
-    //   url: `${base}/ux-product-feedback`,
+    //   url: "/student-dashboard/workflows/ux-product-feedback",
     //   icon: BarChart3,
     // },
     {
-      title: t("workflows.therapyAndCoaching.title", { defaultValue: "Therapy & Coaching" }),
-      url: `${base}/therapy-and-coaching`,
+      title: "sidebar.therapy_and_coaching",
+      url: "/student-dashboard/workflows/therapy-and-coaching",
       icon: HeartHandshake,
     },
     {
-      title: t("workflows.trainingAndLearning.title", { defaultValue: "Training & Learning" }),
-      url: `${base}/training-and-learning`,
+      title: "sidebar.training_and_learning",
+      url: "/student-dashboard/workflows/training-and-learning",
       icon: GraduationCap,
     },
     {
-      title: t("admin.xtm.title", { defaultValue: "Extended Truth Matrix" }),
-      url: `${base}/extended-truth-matrix`,
+      title: "sidebar.extended_truth_matrix",
+      url: "/student-dashboard/workflows/extended-truth-matrix",
       icon: Workflow,
     },
-  ];
-}
+  ],
+};
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { t } = useTranslation();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const signOut = useAuthStore((s) => s.signOut);
-  const base = location.pathname.startsWith("/student-dashboard")
-    ? "/student-dashboard/workflows"
-    : "/admin-dashboard/workflows";
-  const items = React.useMemo(() => buildNav(base, t), [base, t]);
-  async function onLogout() {
-    try {
-      await signOut();
-    } finally {
-      navigate("/login", { replace: true });
-    }
-  }
+
+  // Map nav items to translated titles
+  const items = data.navMain.map((it) => ({
+    ...it,
+    title: t(it.title),
+  }));
+
   return (
     <Sidebar collapsible="icon" {...props} className="">
       <SidebarHeader className="flex flex-row space-x-2 bg-[#09090b] text-white border">
-        <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-          <GalleryVerticalEnd className="size-4" />
+        <div className="flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary text-white">
+          <Crown className="size-5" fill="white"/>
         </div>
         <div className="grid flex-1 text-left text-sm leading-tight">
-          <span className="truncate text-2xl font-semibold">Exideus</span>
+          <span className="truncate text-2xl font-semibold">KASTEL - XA</span>
         </div>
       </SidebarHeader>
       <SidebarContent className="bg-black text-white">
         <NavMain items={items} />
       </SidebarContent>
-      <SidebarFooter className="bg-black text-white border border-brand-border">
-        <Button className="bg-white text-black" onClick={onLogout}>
-          <LogOut /> {t("common.logout", { defaultValue: "Logout" })}
-        </Button>
-      </SidebarFooter>
       <SidebarRail />
     </Sidebar>
   );

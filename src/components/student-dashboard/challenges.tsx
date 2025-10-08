@@ -1,9 +1,3 @@
-import React from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
-import { useTopChallenges } from "@/data/hooks/student-dashboard/useTopChallenges";
-import type { fetchStudentsTopChallengesResponse } from "@/types/data/student";
-import { useAuthStore } from "@/lib/authStore";
-import { useTranslation } from "react-i18next";
 import {
   Dialog,
   DialogContent,
@@ -12,6 +6,13 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
+import { useTopChallenges } from "@/data/hooks/student-dashboard/useTopChallenges";
+import { useAuthStore } from "@/lib/authStore";
+import type { fetchStudentsTopChallengesResponse } from "@/types/data/student";
+import { Clock, Heart } from "lucide-react";
+import { useTranslation } from "react-i18next";
+import { Button } from "../ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 
 export default function Challenges() {
   const user = useAuthStore((s) => s.user);
@@ -62,7 +63,11 @@ export default function Challenges() {
             </ul>
           </div>
           <div>
-            <h3 className="text-white/90 font-medium mb-2">{t("student.topTopicsData.title")}</h3>
+            <div className="">
+              <h3 className="text-white/90 font-medium mb-2">
+                {t("student.topTopicsData.title")}
+              </h3>
+            </div>
             <ul className="space-y-3">
               {topics.slice(0, 3).map((tpc, idx) => (
                 <li
@@ -85,14 +90,60 @@ export default function Challenges() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Card className="border-white/20 bg-transparent backdrop-blur-xl cursor-pointer">
-          <CardHeader>
-            <CardTitle className="text-white text-center font-orbitron text-lg">
-              {t("student.topChallenges")}
-            </CardTitle>
-          </CardHeader>
-          <Body />
-        </Card>
+        <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
+          <Card className="border-white/20 bg-transparent backdrop-blur-xl cursor-pointer">
+            <CardHeader className="flex items-center justify-between">
+              <CardTitle className="text-white font-orbitron text-lg">
+                {t("student.topTopicsData.title", "Recent topics")}
+              </CardTitle>
+              <Button className="bg-white/10">
+                View more
+              </Button>
+            </CardHeader>
+            <CardContent className="text-white/80">
+              <ul className="space-y-3">
+                {topics.slice(0, 3).map((tpc, idx) => (
+                  <li
+                    key={idx}
+                    className="bg-white/5 capitalize rounded-md p-3 border border-white/10"
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className="bg-blue-400/10 p-3">
+                        <Clock className="text-white/70" />
+                      </div>
+                      <p className="text-sm leading-snug">{tpc.topic}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+          <Card className="border-white/20 bg-transparent backdrop-blur-xl cursor-pointer">
+            <CardHeader className="flex items-center justify-between">
+              <CardTitle className="text-white font-orbitron text-lg">
+                {t("student.topChallenges")}
+              </CardTitle>
+              <Button className="bg-white/10">View more</Button>
+            </CardHeader>
+            <CardContent className="text-white/80">
+              <ul className="space-y-3">
+                {challenges.slice(0, 3).map((c, idx) => (
+                  <li
+                    key={idx}
+                    className="bg-white/5 rounded-md p-3 capitalize border border-white/10"
+                  >
+                    <div className="flex items-center gap-2">
+                      <div className="bg-white/20 p-3">
+                        <Heart className="w-4 h-4 text-white/70" />
+                      </div>
+                      <p className="text-sm leading-snug">{c.challenge}</p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
       </DialogTrigger>
       <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20 text-white">
         <DialogHeader>

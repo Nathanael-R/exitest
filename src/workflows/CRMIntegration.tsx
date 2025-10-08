@@ -219,7 +219,7 @@ export default function CRMIntegration() {
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            {t("workflows.crmIntegration.title")}
+            {t("workflows.crm.title")}
           </CardTitle>
 
           <div className="flex items-center space-x-3">

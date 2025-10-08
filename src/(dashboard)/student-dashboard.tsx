@@ -1,10 +1,13 @@
 import AccountDialog from "@/components/account-dialog";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import LanguageSwitcher from "@/components/language-switcher";
+import CoreSkills from "@/components/student-dashboard/core-skills/core-skills";
+import TruthFlag from "@/components/student-dashboard/etm/truth-flags";
 import MilestoneBadges from "@/components/student-dashboard/milestone-badges";
 import StudentCard from "@/components/student-dashboard/student-card";
 import StudentEmotionalJourney from "@/components/student-dashboard/student-emotional-journey";
 import StudentProgressEngagement from "@/components/student-dashboard/student-progress";
+import { StudentWeeklyEngagement } from "@/components/student-dashboard/student-weekly-engagement";
 import { Button } from "@/components/ui/button";
 import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
@@ -68,16 +71,32 @@ export default function StudentDashboard() {
         <WelcomeHeader progressPercentage={progressPercentage} />
         {/* <WelcomeScreen /> */}
 
-        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
-          <div className="lg:col-span-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-4">
+          <div className="col-span-1 lg:col-span-2">
             <StudentEmotionalJourney />
           </div>
-
-          <MilestoneBadges />
+          <div className="col-span-1 lg:col-span-2 grid grid-cols-2 gap-4 h-full items-stretch">
+            <div className="h-full">
+              <StudentCard />
+            </div>
+            <div className="h-full">
+              <MilestoneBadges />
+            </div>
+          </div>
+        </div>
+        <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-4">
+          <div className="md:col-span-6 lg:col-span-5 h-full md:min-h-[120px]">
+            <CoreSkills />
+          </div>
+          <div className="md:col-span-3 lg:col-span-4 h-full md:min-h-[120px]">
+            <StudentWeeklyEngagement />
+          </div>
+          <div className="md:col-span-3 lg:col-span-3 h-full md:min-h-[120px]">
+            <TruthFlag />
+          </div>
         </div>
         <div className="flex flex-wrap lg:flex-nowrap gap-5 items-center">
           <StudentProgressEngagement />
-          <StudentCard />
         </div>
       </div>
     </div>

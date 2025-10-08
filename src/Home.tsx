@@ -1,10 +1,8 @@
-"use client";
-
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
-import PageBreadcrumb from "@/components/ui/page-breadcrumb";
+import PageBreadcrumb from "./components/ui/page-breadcrumb";
 import { useTranslation } from "react-i18next";
 
 export default function OverviewDashboardPage() {
@@ -12,159 +10,138 @@ export default function OverviewDashboardPage() {
   const ObservationTranscription = [
     {
       id: "observation-transcription",
-      title: "Observation & Transcription",
-      subtitle: "CAPTURE AND STRUCTURE VISUAL INPUT DATA",
+      title: t("home.sections.observation.title"),
+      subtitle: t("home.sections.observation.subtitle"),
       workflows: [
-        {
-          id: "1.1",
-          text: "Live transcription of body language and facial expressions",
-        },
-        {
-          id: "1.2",
-          text: "Emotion detection mapped to conversation timeline",
-        },
-        { id: "1.3", text: "Object recognition to enrich context" },
-        { id: "1.4", text: "Visual summaries" },
-        { id: "1.5", text: "Screenshot based feedback tagging" },
+        { id: "1.1", text: t("home.sections.observation.workflows.t1") },
+        { id: "1.2", text: t("home.sections.observation.workflows.t2") },
+        { id: "1.3", text: t("home.sections.observation.workflows.t3") },
+        { id: "1.4", text: t("home.sections.observation.workflows.t4") },
+        { id: "1.5", text: t("home.sections.observation.workflows.t5") }
       ],
       imageSrc: "/one.png",
-  viewLink: "/admin-dashboard/workflows/observation-transcription",
-    },
+      viewLink: "/admin-dashboard/workflows/observation-transcription"
+    }
   ];
   const ConversationAnalysis = [
     {
       id: "conversation-analysis",
-      title: "Conversation Analysis & Summarization",
-      subtitle: "POST SESSION INSIGHTS AND STRUCTURED UNDERSTANDING",
+      title: t("home.sections.conversation.title"),
+      subtitle: t("home.sections.conversation.subtitle"),
       workflows: [
-        { id: "2.1", text: "Summary of spoken + observed behavior" },
-        { id: "2.2", text: "Detection of emotional highlights and shifts" },
-        { id: "2.3", text: "Extraction of needs, objections, ideas" },
-        { id: "2.4", text: "Behavioral-based advice recommendations" },
-        {
-          id: "2.5",
-          text: "Auto-generated protocol with visual/emotional annotations",
-        },
+        { id: "2.1", text: t("home.sections.conversation.workflows.t1") },
+        { id: "2.2", text: t("home.sections.conversation.workflows.t2") },
+        { id: "2.3", text: t("home.sections.conversation.workflows.t3") },
+        { id: "2.4", text: t("home.sections.conversation.workflows.t4") },
+        { id: "2.5", text: t("home.sections.conversation.workflows.t5") }
       ],
       imageSrc: "/two.png",
-  viewLink: "/admin-dashboard/workflows/conversation-analysis",
-    },
+      viewLink: "/admin-dashboard/workflows/conversation-analysis"
+    }
   ];
   const CrmIntegration = [
     {
       id: "crm-integration",
-      title: "CRM Integration & Qualification",
-      subtitle: "PUSH USER DATA IN CRM FOR ACTIONABLE FOLLOW-UPS",
+      title: t("home.sections.crm.title"),
+      subtitle: t("home.sections.crm.subtitle"),
       workflows: [
-        { id: "3.1", text: "Lead scoring based on emotions and content" },
-        {
-          id: "3.2",
-          text: "CRM tag assignment based on gestures, tone, or keywords",
-        },
-        { id: "3.3", text: "Persona mapping through visual & verbal cues" },
-        { id: "3.4", text: "Contact status updates based on session behavior" },
-        {
-          id: "3.5",
-          text: "Triggers for follow-up automations based on behavior",
-        },
+        { id: "3.1", text: t("home.sections.crm.workflows.t1") },
+        { id: "3.2", text: t("home.sections.crm.workflows.t2") },
+        { id: "3.3", text: t("home.sections.crm.workflows.t3") },
+        { id: "3.4", text: t("home.sections.crm.workflows.t4") },
+        { id: "3.5", text: t("home.sections.crm.workflows.t5") }
       ],
       imageSrc: "/one.png",
-  viewLink: "/admin-dashboard/workflows/crm-integration",
-    },
+      viewLink: "/admin-dashboard/workflows/crm-integration"
+    }
   ];
   const SalesObjection = [
     {
       id: "sales-objection",
-      title: "Sales & Objection Handling",
-      subtitle: "DRIVE CONVERSION THROUGH EMOTIONAL INTELLIGENCE",
+      title: t("home.sections.sales.title"),
+      subtitle: t("home.sections.sales.subtitle"),
       workflows: [
-        { id: "4.1", text: "Real-time detection of buying signals" },
-        { id: "4.2", text: "Post-call analysis of objections" },
-        { id: "4.3", text: "Personalized follow-up flows" },
-        { id: "4.4", text: "Live avatar objection handling" },
+        { id: "4.1", text: t("home.sections.sales.workflows.t1") },
+        { id: "4.2", text: t("home.sections.sales.workflows.t2") },
+        { id: "4.3", text: t("home.sections.sales.workflows.t3") },
+        { id: "4.4", text: t("home.sections.sales.workflows.t4") }
       ],
       imageSrc: "/one.png",
-  viewLink: "/admin-dashboard/workflows/sales-objections",
-    },
+      viewLink: "/admin-dashboard/workflows/sales-objections"
+    }
   ];
-  const StrategicDecision = [
-    {
-      id: "strategic-decision",
-      title: "Strategic Decision Support",
-      subtitle: "INSIGHTS TO HELP LEADERSHIP OR TEAM-BASED DECISIONS.",
-      workflows: [{ id: "5.1", text: "Mood Analysis of Participants" }],
-      imageSrc: "/one.png",
-  viewLink: "/admin-dashboard/workflows/strategic-decision",
-    },
-  ];
-  const UxProductFeedback = [
-    {
-      id: "ux-product-feedback",
-      title: "UX & Product Feedback",
-      subtitle: "VISUAL - EMOTIONAL CUES TO IMPROVE PRODUCT DESIGN",
-      workflows: [
-        { id: "1.1", text: "Body Language (used for posture insight)" },
-        { id: "1.2", text: "Emotion (metrics can flag frustration or flow)" },
-        {
-          id: "1.3",
-          text: "Object Recognition (e.g. interacting with UI elements)",
-        },
-        {
-          id: "1.4 / 2.1",
-          text: "Summarization of behavior can apply to UX feedback",
-        },
-        {
-          id: "2.2",
-          text: "Emotional Highlights (used to detect friction points)",
-        },
-      ],
-      imageSrc: "/two.png",
-  viewLink: "/admin-dashboard/workflows/ux-product-feedback",
-    },
-  ];
-  const TherapyCoaching = [
-    {
-      id: "therapy-coaching",
-      title: "Therapy, Coaching & Mental Processes",
-      subtitle: "Emotional tracking and reflection for personal growth.",
-      workflows: [
-        { id: "1.2", text: "Emotion Timeline" },
-        { id: "2.2", text: "Emotional Shifts" },
-        { id: "2.4", text: "Behavior-Based Recommendations" },
-        { id: "2.5", text: "Session Protocol (can aid in progress tracking)" },
-        { id: "4.5", text: "Avatar Objection Handling" },
-      ],
-      imageSrc: "/one.png",
-  viewLink: "/admin-dashboard/workflows/therapy-and-coaching",
-    },
-  ];
+  // TrainingLearning section is defined above with translations
+  // const StrategicDecision = [
+  //   {
+  //     id: "strategic-decision",
+  //     title: "Strategic Decision Support",
+  //     subtitle: "INSIGHTS TO HELP LEADERSHIP OR TEAM-BASED DECISIONS.",
+  //     workflows: [{ id: "5.1", text: "Mood Analysis of Participants" }],
+  //     imageSrc: "/one.png",
+  // viewLink: "/admin-dashboard/workflows/strategic-decision",
+  //   },
+  // ];
+  // const UxProductFeedback = [
+  //   {
+  //     id: "ux-product-feedback",
+  //     title: "UX & Product Feedback",
+  //     subtitle: "VISUAL - EMOTIONAL CUES TO IMPROVE PRODUCT DESIGN",
+  //     workflows: [
+  //       { id: "1.1", text: "Body Language (used for posture insight)" },
+  //       { id: "1.2", text: "Emotion (metrics can flag frustration or flow)" },
+  //       {
+  //         id: "1.3",
+  //         text: "Object Recognition (e.g. interacting with UI elements)",
+  //       },
+  //       {
+  //         id: "1.4 / 2.1",
+  //         text: "Summarization of behavior can apply to UX feedback",
+  //       },
+  //       {
+  //         id: "2.2",
+  //         text: "Emotional Highlights (used to detect friction points)",
+  //       },
+  //     ],
+  //     imageSrc: "/two.png",
+  // viewLink: "/admin-dashboard/workflows/ux-product-feedback",
+  //   },
+  // ];
+  // const TherapyCoaching = [
+  //   {
+  //     id: "therapy-coaching",
+  //     subtitle: "Emotional tracking and reflection for personal growth.",
+  //     workflows: [
+  //       { id: "1.2", text: "Emotion Timeline" },
+  //       { id: "2.4", text: "Behavior-Based Recommendations" },
+  //       { id: "2.5", text: "Session Protocol (can aid in progress tracking)" },
+  //       { id: "4.5", text: "Avatar Objection Handling" },
+  //     ],
+  //     imageSrc: "/one.png",
+  // viewLink: "/admin-dashboard/workflows/therapy-and-coaching",
+  //   },
+  // ];
 
+  // (original TrainingLearning block removed — translations used above)
   const TrainingLearning = [
     {
       id: "training-learning",
-      title: "Training & Learning Environments",
-      subtitle: "FEEDBACK AND ADAPTATION FOR BETTER LEARNING OUTCOMES.",
+      title: t("home.sections.training.title"),
+      subtitle: t("home.sections.training.subtitle"),
       workflows: [
-        { id: "1.1", text: "Body Language Logging" },
-        { id: "1.2", text: "Tone/Emotion Detection" },
-        {
-          id: "2.3",
-          text: "Extraction of phrases (for tone/word choice analysis)",
-        },
-        { id: "4.5", text: "Real-Time Avatar Adaptation" },
+        { id: "1.1", text: t("home.sections.training.workflows.t1") },
+        { id: "1.2", text: t("home.sections.training.workflows.t2") },
+        { id: "2.3", text: t("home.sections.training.workflows.t3") },
+        { id: "4.5", text: t("home.sections.training.workflows.t4") }
       ],
       imageSrc: "/two.png",
-  viewLink: "/admin-dashboard/workflows/training-and-learning",
-    },
+      viewLink: "/admin-dashboard/workflows/training-and-learning"
+    }
   ];
   const allSections = [
     ...ObservationTranscription,
     ...ConversationAnalysis,
     ...CrmIntegration,
     ...SalesObjection,
-    ...StrategicDecision,
-    ...UxProductFeedback,
-    ...TherapyCoaching,
     ...TrainingLearning,
   ];
 
@@ -173,8 +150,8 @@ export default function OverviewDashboardPage() {
       className="relative w-full px-5 md:py-12 min-h-screen"
     >
       <div className="max-w-7xl mx-auto w-full space-y-6">
-        <PageBreadcrumb pageName={t("overview.title", { defaultValue: "Overview" })} pageHref="/" />
-        <h1 className="text-2xl font-bold text-white">{t("overview.title", { defaultValue: "Overview" })}</h1>
+        <PageBreadcrumb pageName={t("home.breadcrumb")} pageHref="/" />
+        <h1 className="text-2xl font-bold text-white">{t("home.pageTitle")}</h1>
 
         {allSections.map((section, index) => (
           <div
@@ -224,7 +201,7 @@ export default function OverviewDashboardPage() {
                 {section.subtitle}
               </p>
               <ul className="space-y-2 text-white/90 text-sm leading-relaxed">
-                {section.workflows.map((workflow) => (
+                {section.workflows.map((workflow: { id: string; text: string }) => (
                   <li key={workflow.id} className="flex">
                     <span className="font-bold text-white/90 mr-2">
                       {workflow.id}
@@ -239,7 +216,7 @@ export default function OverviewDashboardPage() {
                     variant="outline"
                     className="w-[84px] h-[38px] bg-white border-gray-300 text-gray-700 font-bold hover:bg-gray-100 hover:border-gray-400 px-4 py-3 text-sm  transition-colors duration-200 flex items-center justify-center rounded-[6px]"
                   >
-                    View
+                    {t("home.viewButton")}
                   </Button>
                 </Link>
               </div>

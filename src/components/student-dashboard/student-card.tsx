@@ -32,6 +32,7 @@ export function StudentLevelCard({
   texts: StudentCardTexts;
   level?: Level;
 }) {
+  const { t } = useTranslation();
   const imageSrc =
     level === "silver"
       ? "/advanced.png"
@@ -47,16 +48,26 @@ export function StudentLevelCard({
       : texts.beginnerLabel;
 
   return (
-    <div className="relative">
-      <p className="absolute w-full top-10 text-lg text-center font-bold">
-        {sessions ?? 0}{" "}
-        {sessions === 1 ? texts.sessionSingular : texts.sessionPlural}{" "}
-        {texts.completedSuffix}
-      </p>
-      <img src={imageSrc} alt={String(label)} />
-      <p className="absolute bottom-10 left-1/2 transform -translate-x-1/2 font-bold text-2xl md:text-4xl bg-gradient-to-b from-white to-gray-500 bg-clip-text text-transparent">
-        {label}
-      </p>
+    <div className="relative w-full max-w-sm rounded-lg overflow-hidden shadow-lg">
+      <img
+        src={imageSrc}
+        className="w-full h-96 object-contain"
+        alt={String(label)}
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
+      <div className="absolute top-10 left-0 right-0 flex items-center justify-center">
+        <div className="text-white/80 text-center">
+          {sessions ?? 0} {sessions === 1 ? texts.sessionSingular : texts.sessionPlural} {texts.completedSuffix}
+        </div>
+      </div>
+      <div className="absolute left-0 right-0 bottom-4 p-4 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-3">
+          <div className="font-bold text-lg md:text-2xl text-white text-center">
+            {label}
+          </div>
+          <Button className="whitespace-nowrap">{t("studentCard.moreInfo", "More info")}</Button>
+        </div>
+      </div>
     </div>
   );
 }
@@ -94,9 +105,7 @@ function StudentCardDetails({
         </DialogTitle>
       </DialogHeader>
 
-      <div className="mb-4 flex items-center justify-center">
-        <StudentLevelCard sessions={sessions} texts={texts} level={level} />
-      </div>
+      <StudentLevelCard sessions={sessions} texts={texts} level={level} />
 
       <div className="flex flex-col md:flex-row gap-4">
         {levels.map((l, i) => {

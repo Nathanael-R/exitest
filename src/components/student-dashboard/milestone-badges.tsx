@@ -1,9 +1,17 @@
 import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Dialog, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 import { useTranslation } from "react-i18next";
 import { useMilestones } from "@/data/hooks/student-dashboard/useMilestones";
 import { useAuthStore } from "@/lib/authStore";
+import { Button } from "../ui/button";
 
 export default function MilestoneBadges() {
   const user = useAuthStore((s) => s.user);
@@ -28,31 +36,38 @@ export default function MilestoneBadges() {
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
         </div>
       ) : !Array.isArray(milestones) || milestones.length === 0 ? (
-        <div className="p-4 text-center text-gray-400">{t("student.noDataFound")}</div>
+        <div className="p-4 text-center text-gray-400">
+          {t("student.noDataFound")}
+        </div>
       ) : (
-        <ul className="grid sm:grid-cols-2 gap-4">
-          {milestones.map((m) => (
-            <div className="space-y-3 max-w-md">
-              <div className="relative size-36 flex items-center justify-center">
-                {([0, 3, 6, 9] as const).map((inset, i) => (
-                  <div
-                    key={inset}
-                    className="absolute rounded-full bg-[conic-gradient(red,_orange,_yellow,_green,_cyan,_blue,_violet,_red,_red)]"
-                    style={{
-                      inset,
-                      mask: "radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5px))",
-                      WebkitMask: "radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px))",
-                      opacity: 1 - i * 0.08,
-                      filter: "drop-shadow(0 0 8px rgba(255,255,255,0.6))",
-                    }}
-                  />
-                ))}
-                <span className=" text-white font-orbitron text-center capitalize">{m.badge}</span>
-              </div>
-              <p>{m.desc}</p>
-            </div>
-          ))}
-        </ul>
+        <div className="space-y-3 flex flex-col items-center justify-center">
+          <Button>
+            More info
+          </Button>
+          <div className="relative size-36 flex items-center justify-center">
+            {([0, 3, 6, 9] as const).map((inset, i) => (
+              <div
+                key={inset}
+                className="absolute rounded-full bg-[conic-gradient(red,_orange,_yellow,_green,_cyan,_blue,_violet,_red,_red)]"
+                style={{
+                  inset,
+                  mask: "radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5px))",
+                  WebkitMask:
+                    "radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px))",
+                  opacity: 1 - i * 0.08,
+                  filter: "drop-shadow(0 0 8px rgba(255,255,255,0.6))",
+                }}
+              />
+            ))}
+            <span className=" text-white font-orbitron text-center capitalize">
+              {milestones[0].badge}
+            </span>
+          </div>
+          <p>
+            {"> 70% confidence"} 
+          </p>
+          {/* <p>{m.desc}</p> */}
+        </div>
       )}
     </CardContent>
   );
@@ -60,7 +75,7 @@ export default function MilestoneBadges() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer">
+        <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer max-w-md">
           <CardHeader>
             <CardTitle className="text-white text-center font-orbitron text-lg">
               {t("student.milestoneBadges")}
@@ -69,12 +84,16 @@ export default function MilestoneBadges() {
           <Body />
         </Card>
       </DialogTrigger>
-  <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
+      <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
         <DialogHeader>
-          <DialogTitle className="text-white text-lg">{t("student.milestoneBadges")}</DialogTitle>
+          <DialogTitle className="text-white text-lg">
+            {t("student.milestoneBadges")}
+          </DialogTitle>
         </DialogHeader>
         <Body />
-        <DialogFooter className="mt-3 text-sm text-white/80">{t("student.milestonesSummary")}</DialogFooter>
+        <DialogFooter className="mt-3 text-sm text-white/80">
+          {t("student.milestonesSummary")}
+        </DialogFooter>
       </DialogContent>
     </Dialog>
   );
