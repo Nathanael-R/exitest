@@ -10,6 +10,7 @@ import Deactivated from "@/components/deactivated";
 import CallScreen from "@/components/extended-avatar";
 import RedirectPage from "@/components/redirect-page";
 import EndCallScreen from "@/components/student-dashboard/end-call-screen";
+import WeeklyEngagementDetails from "@/components/student-dashboard/weekly-engagement/weekly-engagement-details";
 import OverviewDashboardPage from "@/Home";
 import RootLayout from "@/layout/RootLayout";
 import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
@@ -804,6 +805,14 @@ export const appRoutes: RouteObject[] = [
               </ProtectedRoute>
             ),
           },
+          {
+            path: "/student-dashboard/weekly-engagement-details",
+            element: (
+              <ProtectedRoute>
+                  <WeeklyEngagementDetails />
+              </ProtectedRoute>
+            ),
+          }
         ],
       },
       {

@@ -41,9 +41,7 @@ export default function MilestoneBadges() {
         </div>
       ) : (
         <div className="space-y-3 flex flex-col items-center justify-center">
-          <Button>
-            More info
-          </Button>
+          <Button>More info</Button>
           <div className="relative size-36 flex items-center justify-center">
             {([0, 3, 6, 9] as const).map((inset, i) => (
               <div
@@ -63,9 +61,7 @@ export default function MilestoneBadges() {
               {milestones[0].badge}
             </span>
           </div>
-          <p>
-            {"> 70% confidence"} 
-          </p>
+          <p>{"> 70% confidence"}</p>
           {/* <p>{m.desc}</p> */}
         </div>
       )}
@@ -90,7 +86,30 @@ export default function MilestoneBadges() {
             {t("student.milestoneBadges")}
           </DialogTitle>
         </DialogHeader>
-        <Body />
+        <div className="space-y-3 flex flex-col items-center justify-center">
+          <Button>More info</Button>
+          <div className="relative size-36 flex items-center justify-center">
+            {([0, 3, 6, 9] as const).map((inset, i) => (
+              <div
+                key={inset}
+                className="absolute rounded-full bg-[conic-gradient(red,_orange,_yellow,_green,_cyan,_blue,_violet,_red,_red)]"
+                style={{
+                  inset,
+                  mask: "radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5px))",
+                  WebkitMask:
+                    "radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px))",
+                  opacity: 1 - i * 0.08,
+                  filter: "drop-shadow(0 0 8px rgba(255,255,255,0.6))",
+                }}
+              />
+            ))}
+            <span className=" text-white font-orbitron text-center capitalize">
+              {milestones?.[0].badge}
+            </span>
+          </div>
+          <p>{"> 70% confidence"}</p>
+          <p className="text-white">{milestones?.[0].desc}</p>
+        </div>
         <DialogFooter className="mt-3 text-sm text-white/80">
           {t("student.milestonesSummary")}
         </DialogFooter>

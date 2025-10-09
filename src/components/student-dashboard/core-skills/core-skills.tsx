@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ChartConfig, ChartContainer } from "@/components/ui/chart";
 import { useAverageEmotions } from "@/data/hooks/student-dashboard/useAverageEmotions";
@@ -106,12 +105,12 @@ export default function CoreSkills() {
   );
 
   return (
-    <Card className="bg-white/5 border-none h-full">
+    <Card className="bg-transparent backdrop-blur-xl border-white/10 h-full">
       <CardHeader className="pt-2 flex flex-row justify-between items-center">
         <CardTitle className="text-white text-xl font-orbitron pt-2 text-center">
-          Core Skills
+          Body language
         </CardTitle>
-        <Button className="bg-white/10">More info</Button>
+        {/* <Button className="bg-white/10">More info</Button> */}
       </CardHeader>
       <CardContent className="grid grid-cols-1 sm:grid-cols-3 h-full items-center gap-2 py-2">
         <div className="text-center">

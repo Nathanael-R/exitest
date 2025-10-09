@@ -9,22 +9,15 @@ import { useTranslation } from "react-i18next";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis } from "recharts";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
 import { Button } from "../ui/button";
-// Button removed to keep header compact
+import { useNavigate } from "react-router-dom";
 
 export function StudentWeeklyEngagement() {
-  const { data } = useStudentWeeklyEngagement();
+  const query = useStudentWeeklyEngagement();
+  const data = query.data;
   const { t, i18n } = useTranslation();
+  const navigate = useNavigate();
   const chartData: { day: string; value: number }[] = (() => {
-    // Dummy fallback data (Mon-Sun) — used when there's no real data
-    const dummyDefaults = (() => {
-      const labels = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      return labels.map((d, i) => ({
-        day: d,
-        value: [2, 5, 3, 6, 4, 1, 0][i] || 0,
-      }));
-    })();
-
-    const first = (Array.isArray(data) ? data[0] : undefined) as
+    const first = (Array.isArray(data) ? data[0] : (data as fetchStudentWeeklyEngagementResponse | undefined)) as
       | fetchStudentWeeklyEngagementResponse
       | undefined;
     const list = Array.isArray(first?.weeklyEngagement)
@@ -38,9 +31,12 @@ export function StudentWeeklyEngagement() {
     const countsByDay: number[] = new Array(7).fill(0);
     for (const d of list) {
       const date = new Date(`${d.date}T00:00:00`);
-      const dayIndex = date.getDay();
-      countsByDay[dayIndex] += d.count || 0;
+      const dayIndex = isNaN(date.getTime()) ? undefined : date.getDay();
+      if (dayIndex !== undefined) {
+        countsByDay[dayIndex] += typeof d.count === "number" ? d.count : 0;
+      }
     }
+    // Build week labels for current week, fallback to 0 where no data
     const now = new Date();
     const sunday = new Date(now);
     sunday.setDate(now.getDate() - now.getDay());
@@ -52,52 +48,67 @@ export function StudentWeeklyEngagement() {
       const label = formatter.format(dayDate);
       weekData.push({ day: label, value: countsByDay[i] || 0 });
     }
-
-    // If there's no real data at all, return the dummy defaults (keep localized labels where possible)
-    const hasReal = weekData.some((w) => w.value && w.value > 0);
-    if (!hasReal) return dummyDefaults;
     return weekData;
   })();
 
+  const hasEngagement = chartData.some((d) => typeof d.value === "number" && d.value > 0);
+
   return (
-    <Card className="bg-transparent border-none">
+    <Card className="bg-transparent backdrop-blur-xl border-white/10">
       <CardHeader className="text-center py-2">
         <CardTitle className="text-white text-xl font-orbitron">
           {t("admin.studentActivityWeek", "Student Activity This Week")}
         </CardTitle>
-        <Button className="bg-white/10 w-fit mx-auto mt-2">More info</Button>
+        <Button
+          className="bg-white/10 w-fit mx-auto mt-2"
+          onClick={() =>
+            navigate("/student-dashboard/weekly-engagement-details")
+          }
+        >
+          More info
+        </Button>
       </CardHeader>
       <CardContent className="pt-2">
-        <ChartContainer
-          config={{
-            value: {
-              label: t("admin.studentActivityWeek"),
-              color: "hsl(var(--chart-4))",
-            },
-          }}
-          className="w-full h-full min-h-[100px]"
-        >
-          <ResponsiveContainer>
-            <BarChart data={chartData}>
-              <XAxis
-                dataKey="day"
-                axisLine={false}
-                className="text-white capitalize"
-                tickLine={false}
-                // Use inline style to ensure the SVG text fill isn't overridden by the
-                // global chart CSS selector applied in ChartContainer.
-                tick={{ fontSize: 13, fill: "white", style: { fill: "white" } }}
-              />
-              <YAxis hide />
-              <ChartTooltip content={<ChartTooltipContent />} />
-              <Bar
-                dataKey="value"
-                fill="var(--color-green-300)"
-                radius={[4, 4, 0, 0]}
-              />
-            </BarChart>
-          </ResponsiveContainer>
-        </ChartContainer>
+        {(query.isLoading || query.isFetching) && (
+          <div className="flex items-center justify-center h-24">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
+          </div>
+        )}
+
+        {!query.isLoading && !query.isFetching && !hasEngagement ? (
+          <div className="flex items-center justify-center h-40">
+            <p className="text-white/70">{t("student.noEngagement", "You have no engagement this week")}</p>
+          </div>
+        ) : (
+          <ChartContainer
+            config={{
+              value: {
+                label: t("admin.studentActivityWeek"),
+                color: "hsl(var(--chart-4))",
+              },
+            }}
+            className="w-full h-full min-h-[100px]"
+          >
+            <ResponsiveContainer>
+              <BarChart data={chartData}>
+                <XAxis
+                  dataKey="day"
+                  axisLine={false}
+                  className="text-white capitalize"
+                  tickLine={false}
+                  tick={{ fontSize: 13, fill: "white", style: { fill: "white" } }}
+                />
+                <YAxis hide />
+                <ChartTooltip content={<ChartTooltipContent />} />
+                <Bar
+                  dataKey="value"
+                  fill="var(--color-green-300)"
+                  radius={[4, 4, 0, 0]}
+                />
+              </BarChart>
+            </ResponsiveContainer>
+          </ChartContainer>
+        )}
       </CardContent>
     </Card>
   );

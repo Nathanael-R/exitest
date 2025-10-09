@@ -1,0 +1,80 @@
+import { Button } from "@/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { useTopChallengesSessions } from "@/data/hooks/student-dashboard/useTopChallenges";
+import { useAuthStore } from "@/lib/authStore";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
+
+function TopChallengesDialog() {
+  const { t, i18n } = useTranslation();
+  const user = useAuthStore((s) => s.user);
+  const userId = user?.uid || "";
+  const { data } = useTopChallengesSessions(userId);
+  const lang = i18n.language?.startsWith("es") ? "es" : "en";
+  const sessions = useMemo(() => data ?? [], [data]);
+  const navigate = useNavigate();
+  const getChallengeTitle = (s: (typeof sessions)[number]) => {
+    const c = s?.challenges?.[0];
+    if (!c) return "";
+    return (
+      (lang === "es" ? c.challenge_es : c.challenge_en) ||
+      c.challenge_en ||
+      c.challenge_es ||
+      ""
+    );
+  };
+  const getSuggestion = (s: (typeof sessions)[number]) => {
+    const c = s?.challenges?.[0];
+    if (!c) return "";
+    return (
+      (lang === "es" ? c.suggestion_es : c.suggestion_en) ||
+      c.suggestion_en ||
+      c.suggestion_es ||
+      t("common.noData", "No data")
+    );
+  };
+  return (
+    <div>
+      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+        {sessions?.map((session) => (
+          <Card
+            key={session.conversationId}
+            className="bg-transparent text-white rounded-2xl flex flex-col h-full"
+          >
+            <CardHeader>
+              <CardTitle className="text-white">
+                {getChallengeTitle(session)}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-3 flex-1">
+              <p>Suggestion</p>
+              <p className="text-sm text-gray-300">{getSuggestion(session)}</p>
+            </CardContent>
+            <CardFooter>
+              <Button
+                variant="outline"
+                className="w-full rounded-full bg-transparent"
+                onClick={() =>
+                  navigate(
+                    `/student-dashboard/workflows/extended-truth-matrix/session/${session.conversationId}`
+                  )
+                }
+              >
+                View Session
+              </Button>
+            </CardFooter>
+          </Card>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export default TopChallengesDialog;

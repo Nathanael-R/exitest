@@ -95,9 +95,7 @@ export default function StudentDashboard() {
             <TruthFlag />
           </div>
         </div>
-        <div className="flex flex-wrap lg:flex-nowrap gap-5 items-center">
-          <StudentProgressEngagement />
-        </div>
+        <StudentProgressEngagement />
       </div>
     </div>
   );

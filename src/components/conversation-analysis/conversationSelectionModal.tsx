@@ -33,7 +33,7 @@ const sectionsData: SectionItem[] = [
 ]
 
 export function ConversationSelectionModal({ isOpen, onClose, conversationId }: ConversationSelectionModalProps) {
-  const [selectedSections, setSelectedSections] = useState<string[]>(["2.3", "2.4", "2.5"]) // Default selected as per screenshot
+  const [selectedSections, setSelectedSections] = useState<string[]>(["2.3", "2.4"])
   const navigate = useNavigate()
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {

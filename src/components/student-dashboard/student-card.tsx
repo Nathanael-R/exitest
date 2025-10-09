@@ -48,7 +48,7 @@ export function StudentLevelCard({
       : texts.beginnerLabel;
 
   return (
-    <div className="relative w-full max-w-sm rounded-lg overflow-hidden shadow-lg">
+    <div className="relative w-full mx-auto max-w-sm rounded-lg overflow-hidden shadow-lg">
       <img
         src={imageSrc}
         className="w-full h-86 object-contain"

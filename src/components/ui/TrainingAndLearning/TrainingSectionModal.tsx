@@ -55,7 +55,7 @@ export function TrainingSectionModal({ isOpen, onClose, trainingId }: TrainingSe
     },
   ]
 
-  const [selectedSections, setSelectedSections] = useState<string[]>(["8.1", "8.2", "8.3", "8.4", "8.5"]) // Default selected as per screenshot
+  const [selectedSections, setSelectedSections] = useState<string[]>(["8.5"])
   const navigate = useNavigate()
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {

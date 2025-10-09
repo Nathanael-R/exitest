@@ -6,25 +6,26 @@ import {
 } from "@/components/ui/chart";
 import {
   Dialog,
+  DialogClose,
   DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useEmotionalJourney } from "@/data/hooks/student-dashboard/useEmotionalTrend";
 import { useAuthStore } from "@/lib/authStore";
 import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
+import { BookOpenText } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Area, AreaChart, CartesianGrid, XAxis, YAxis } from "recharts";
-
+import { Button } from "../ui/button";
+import TopEmotionsDialog from "./weekly-engagement/top-emotions-dialog";
 
 export default function StudentEmotionalJourney() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const query = useEmotionalJourney(userId);
   const { t } = useTranslation();
+  const startCall = () => (window.location.href = "/call/new");
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
     const list = query.data as fetchStudentEmotionalJourneyResponse[];
@@ -89,7 +90,12 @@ export default function StudentEmotionalJourney() {
           tickMargin={5}
           interval={0}
         />
-  <YAxis dataKey="focus" axisLine={false} tickMargin={10} domain={[0, 'auto']} />
+        <YAxis
+          dataKey="focus"
+          axisLine={false}
+          tickMargin={10}
+          domain={[0, "auto"]}
+        />
         <ChartTooltip
           cursor={{ stroke: "hsl(var(--border))" }}
           content={<ChartTooltipContent />}
@@ -143,8 +149,9 @@ export default function StudentEmotionalJourney() {
       <DialogTrigger asChild>
         <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer">
           <CardHeader>
-            <CardTitle className="text-white text-center text-xl font-orbitron">
+            <CardTitle className="text-white text-xl font-orbitron justify-between flex items-center">
               {t("student.emotionalJourneyTitle")}
+              <Button>More info</Button>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0 pr-10">
@@ -152,18 +159,43 @@ export default function StudentEmotionalJourney() {
           </CardContent>
         </Card>
       </DialogTrigger>
-      <DialogContent className="max-w-2xl bg-white/5 backdrop-blur-md border border-white/20">
-        <DialogHeader>
-          <DialogTitle className="text-white text-lg">
-            {t("student.emotionalJourneyTitle")}
-          </DialogTitle>
-        </DialogHeader>
+      <DialogContent className="max-w-3xl bg-white/5 backdrop-blur-md border border-white/20">
         <div className="mt-2">
-          <Content height="h-72" />
+          <TopEmotionsDialog />
         </div>
-        <DialogFooter className="mt-3 text-sm text-white/80">
-          {query?.data?.[0]?.summary ?? t("student.emotionalJourneySummary")}
-        </DialogFooter>
+        <div className="space-y-5">
+          <div className="space-y-3">
+            <div className="flex items-center gap-3 text-white">
+              <BookOpenText size={15} />
+              <p className="text-sm">Summarized Insight</p>
+            </div>
+            <div className="flex gap-6 pl-2">
+              <div className="bg-gray-600 min-h-8 w-[1px]" />
+              <p className="text-xs text-gray-300 leading-4 max-w-xl">
+                Here's how you've been feeling across your sessions. Your most
+                common emotional states reveal when you perform best and when
+                you tend to lose focus. Understanding these patterns can help
+                you stay balanced and confident in future calls.
+              </p>
+            </div>
+          </div>
+          <div className="flex justify-between">
+            <DialogClose asChild>
+              <Button
+                variant="outline"
+                className="bg-transparent rounded-full text-white"
+              >
+                Close
+              </Button>
+            </DialogClose>
+            <Button
+              className="rounded-full bg-white text-black"
+              onClick={() => startCall()}
+            >
+              Start a new session
+            </Button>
+          </div>
+        </div>
       </DialogContent>
     </Dialog>
   );

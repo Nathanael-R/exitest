@@ -1,0 +1,214 @@
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import {
+    ChartContainer,
+    ChartTooltip,
+    ChartTooltipContent,
+} from "@/components/ui/chart";
+import {
+    Select,
+    SelectContent,
+    SelectItem,
+    SelectTrigger,
+    SelectValue,
+} from "@/components/ui/select";
+import {
+    Tooltip,
+    TooltipContent,
+    TooltipTrigger,
+} from "@/components/ui/tooltip";
+import { useSessionsEmotions } from "@/data/hooks/student-dashboard/useSessionsEmotions";
+import { useAuthStore } from "@/lib/authStore";
+import { useMemo } from "react";
+import { useNavigate } from "react-router-dom";
+import {
+    PolarAngleAxis,
+    PolarGrid,
+    PolarRadiusAxis,
+    Radar,
+    RadarChart,
+} from "recharts";
+
+type PolarTickProps = {
+  payload?: { value?: string | number };
+  x?: number;
+  y?: number;
+  textAnchor?: "start" | "middle" | "end" | undefined;
+};
+
+function renderPolarAngleAxisTick(props: PolarTickProps) {
+  const { payload, x, y, textAnchor } = props;
+  return (
+    <text x={x} y={y} textAnchor={textAnchor} fill="#fff" fontSize={16}>
+      {payload?.value}
+    </text>
+  );
+}
+
+function renderPolarRadiusAxisTick(props: PolarTickProps) {
+  const { payload, x, y, textAnchor } = props;
+  return (
+    <text x={x} y={y} textAnchor={textAnchor} fill="#9CA3AF" fontSize={12}>
+      {payload?.value}
+    </text>
+  );
+}
+
+export default function TopEmotionsDialog() {
+  const user = useAuthStore((s) => s.user);
+  const userId = user?.uid || "";
+  const {
+    query,
+    windowSize,
+    setWindowSize,
+    sessions,
+    highestPerSession,
+    selectedIndex,
+    setSelectedIndex,
+    top3,
+  } = useSessionsEmotions(userId);
+  const navigate = useNavigate();
+  const hasData = (sessions?.length ?? 0) > 0;
+
+  const sessionPairs = useMemo(() => {
+    return sessions.map((s, i) => ({ s, hi: highestPerSession[i], i }));
+  }, [sessions, highestPerSession]);
+
+  const radarData = useMemo(() => {
+    return top3.length
+      ? top3
+      : [
+          { name: "Calm", value: 0 },
+          { name: "Happy", value: 0 },
+          { name: "Confused", value: 0 },
+        ];
+  }, [top3]);
+
+  return (
+    <div className="space-y-4">
+      <div className="flex items-center justify-between">
+        <h3 className="text-white text-lg font-semibold">Top Emotions</h3>
+        <div className="w-44">
+          <Select
+            value={String(windowSize)}
+            onValueChange={(v) =>
+              setWindowSize((v === "14" ? 14 : 7) as 7 | 14)
+            }
+          >
+            <SelectTrigger className="h-8 bg-white/5 text-white border-white/10">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="bg-neutral-900 text-white border-white/10">
+              <SelectItem value="7">Last 7 sessions</SelectItem>
+              <SelectItem value="14">Last 14 sessions</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      </div>
+
+      {/* Timeline */}
+      <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+        {query.isLoading || query.isFetching ? (
+          <div className="flex items-center justify-center h-28">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
+          </div>
+        ) : !hasData ? (
+          <div className="text-center text-white/60 py-8">
+            No sessions found
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <p className="text-white text-center">
+              Hover over a session to see details
+            </p>
+            <div className="relative">
+              <div className="h-0.5 bg-white/20" />
+              <div className="absolute inset-0 flex items-center justify-between">
+                {sessionPairs.map(({ s, hi, i }) => {
+                  const isActive = i === selectedIndex;
+                  return (
+                    <Tooltip key={s.conversationId}>
+                      <TooltipTrigger asChild>
+                        <button
+                          aria-label={`Session ${i + 1}`}
+                          onClick={() => setSelectedIndex(i)}
+                          className={`relative size-3 rounded-full transition-colors ${
+                            isActive ? "bg-green-400" : "bg-white"
+                          }`}
+                        />
+                      </TooltipTrigger>
+                      <TooltipContent className="bg-white/10 text-white border-white/20 backdrop-blur-md">
+                        <div className="font-medium">
+                          {Math.round(hi?.percentage ?? 0)}% {hi?.emotion}
+                        </div>
+                        <div className="text-white/80 text-xs">
+                          {new Date(hi?.timeOfStart || "").toLocaleString()}
+                        </div>
+                        <Button
+                          className="mt-3 border"
+                          onClick={() =>
+                            navigate(
+                              `/student-dashboard/workflows/extended-truth-matrix/session/${s.conversationId}`
+                            )
+                          }
+                        >
+                          View session
+                        </Button>
+                      </TooltipContent>
+                    </Tooltip>
+                  );
+                })}
+              </div>
+            </div>
+            {/* Emotion labels under line (highest emotion + percentage) */}
+            <div className="flex justify-between text-[11px] text-white/80">
+              {sessionPairs.map(({ hi, i }) => (
+                <div
+                  key={`elab-${i}`}
+                  className="w-20 capitalize text-center truncate"
+                >
+                  <p className="text-sm text-slate-400">
+                    {hi?.emotion ? `${Math.round(hi.percentage)}%` : "-"}
+                  </p>
+                  <p className="text-sm">{hi?.emotion}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+
+      <Card className="bg-transparent w-fit mx-auto border-white/20 pb-0">
+        <p className="text-white text-center text-xl">Emotions Experienced</p>
+        <ChartContainer
+          config={{ value: { label: "Confidence", color: "#3B82F6" } }}
+          className="h-72 w-full capitalize"
+        >
+          <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
+            <PolarGrid stroke="#ffffff" gridType="circle" />
+            <PolarAngleAxis dataKey="name" tick={renderPolarAngleAxisTick} />
+            <PolarRadiusAxis
+              angle={60}
+              domain={[0, 100]}
+              tick={renderPolarRadiusAxisTick}
+              axisLine={{ stroke: "#374151" }}
+            />
+            <ChartTooltip content={<ChartTooltipContent />} />
+            <Radar
+              name="Confidence"
+              dataKey="value"
+              stroke="green"
+              fill="green"
+              fillOpacity={0.3}
+              strokeWidth={2}
+              dot={{ fill: "green", stroke: "#fff", strokeWidth: 1, r: 4 }}
+            />
+          </RadarChart>
+        </ChartContainer>
+        <div className="text-white backdrop-blur-2xl h-12 flex items-center justify-center">
+          <p>Data across last 7 sessions</p>
+        </div>
+      </Card>
+    </div>
+  );
+}
