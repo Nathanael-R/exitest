@@ -45,7 +45,7 @@ export function ConversationSelectionModal({ isOpen, onClose, conversationId }: 
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/admin-dashboard/workflows/conversation-analysis/session/${conversationId}?sections=${sectionsQuery}`)
+      navigate(`/student-dashboard/workflows/conversation-analysis/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       // Handle case where conversationId is null (e.g., show an error or prevent navigation)

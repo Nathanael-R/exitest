@@ -46,14 +46,32 @@ export interface CrmTagsData {
   notes: string;
 }
 
+// export interface CrmFollowUpTriggersData {
+//   _id: string;
+//   id: string;
+//   conversationId: string;
+//   language_code: null | string;
+//   output: {
+//     triggeredActions: string[];
+//     contactUpdated: boolean;
+//     automationStarted: string[];
+//   };
+// }
+
+
 export interface CrmFollowUpTriggersData {
-  _id: string;
-  id: string;
-  conversationId: string;
-  language_code: null | string;
-  output: {
-    triggeredActions: string[];
-    contactUpdated: boolean;
-    automationStarted: string[];
-  };
+    _id: string,
+    conversationId: string,
+    output: {
+        persona: string,
+        emotions: string[],
+        engagementLevel: string,
+        action: {
+            type: string,
+            template: string,
+            channel: string,
+            note: string
+        }
+    }
+
 }
