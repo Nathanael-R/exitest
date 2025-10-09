@@ -24,7 +24,6 @@ const LANGS = [
 
 export function LanguageSwitcher({
   className,
-  forceReload = true,
   onChange,
 }: IProps) {
   const { i18n } = useTranslation();
@@ -51,12 +50,12 @@ export function LanguageSwitcher({
       } catch {
         /* ignore */
       }
-      if (forceReload) {
-        window.location.reload();
-      }
+      // if (forceReload) {
+      //   window.location.reload();
+      // }
       onChange?.(next);
     },
-    [current, forceReload, onChange, qc]
+    [current, onChange, qc]
   );
 
   return (
@@ -75,7 +74,7 @@ export function LanguageSwitcher({
       </SelectTrigger>
       <SelectContent className="min-w-[160px] bg-black text-white border-white/20">
         <p className="text-sm px-2">Select Language</p>
-        <Separator className="h-1 bg-white/50 my-2"/>
+        <Separator className="h-1 bg-white/50 my-2" />
         {LANGS.map(({ code, label, flag }) => (
           <SelectItem key={code} value={code} className="gap-2">
             <span className="inline-flex items-center gap-2">

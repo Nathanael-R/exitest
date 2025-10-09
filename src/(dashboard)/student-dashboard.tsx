@@ -71,11 +71,11 @@ export default function StudentDashboard() {
         <WelcomeHeader progressPercentage={progressPercentage} />
         {/* <WelcomeScreen /> */}
 
-        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-4">
-          <div className="col-span-1 lg:col-span-2">
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-8">
+          <div className="col-span-1 lg:col-span-5">
             <StudentEmotionalJourney />
           </div>
-          <div className="col-span-1 lg:col-span-2 grid grid-cols-2 gap-4 h-full items-stretch">
+          <div className="col-span-1 lg:col-span-3 grid grid-cols-2 gap-4 h-full items-stretch">
             <div className="h-full">
               <StudentCard />
             </div>

@@ -51,7 +51,7 @@ export function StudentLevelCard({
     <div className="relative w-full max-w-sm rounded-lg overflow-hidden shadow-lg">
       <img
         src={imageSrc}
-        className="w-full h-96 object-contain"
+        className="w-full h-86 object-contain"
         alt={String(label)}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />

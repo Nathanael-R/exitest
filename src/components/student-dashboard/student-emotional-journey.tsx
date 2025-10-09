@@ -42,6 +42,17 @@ export default function StudentEmotionalJourney() {
       })
       .filter(Boolean) as { session: number; label: string; focus: number }[];
     mapped.sort((a, b) => a.session - b.session);
+    // If there are fewer than 5 items, ensure sessions S1..S5 exist with focus=0 for missing ones
+    const MIN_SESSIONS = 5;
+    if (mapped.length > 0 && mapped.length < MIN_SESSIONS) {
+      const existing = new Set(mapped.map((m) => m.session));
+      for (let i = 1; i <= MIN_SESSIONS; i++) {
+        if (!existing.has(i)) {
+          mapped.push({ session: i, label: `S${i}`, focus: 0 });
+        }
+      }
+      mapped.sort((a, b) => a.session - b.session);
+    }
     return mapped.length ? mapped : [];
   }, [query.isSuccess, query.data]);
 
@@ -72,21 +83,19 @@ export default function StudentEmotionalJourney() {
           vertical={false}
         />
         <XAxis
-          dataKey="session"
-          type="number"
-          domain={["dataMin", "dataMax"]}
-          tickFormatter={(v) => `S${v}`}
+          dataKey="label"
           tickLine={false}
           axisLine={false}
           tickMargin={5}
+          interval={0}
         />
-        <YAxis dataKey="focus" axisLine={false} tickMargin={10} />
+  <YAxis dataKey="focus" axisLine={false} tickMargin={10} domain={[0, 'auto']} />
         <ChartTooltip
           cursor={{ stroke: "hsl(var(--border))" }}
           content={<ChartTooltipContent />}
         />
         <Area
-          // Use monotoneX for smoother continuous connection along numeric X
+          // Use monotoneX to prevent curve overshooting/undershooting below 0
           type="monotoneX"
           dataKey="focus"
           connectNulls
@@ -108,7 +117,7 @@ export default function StudentEmotionalJourney() {
   const Content = ({ height = "h-56" }: { height?: string }) => (
     <>
       {(query.isLoading || query.isFetching) && (
-        <div className="flex items-center justify-center h-56">
+        <div className="flex items-center justify-center h-48">
           <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
         </div>
       )}
