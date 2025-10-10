@@ -34,7 +34,7 @@ export default function ExtendedTruthMatrixDetails() {
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
             value="hidden-emotions"
           >
-            {t("admin.xtm.sections.hiddenEmotions", "Hidden Emotions")}
+            {t("admin.xtm.sections.hiddenEmotions.title", "Hidden Emotions")}
           </TabsTrigger>
           {/* <TabsTrigger
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"

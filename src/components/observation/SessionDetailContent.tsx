@@ -4,6 +4,7 @@ import { LiveTranscriptionSection } from "./LiveTranscriptionSection";
 import { ObjectRecognitionSection } from "./ObjectRecognitionSection";
 import { ScreenshotTagging } from "./ScreenshotTagging";
 import { VisualSummariesSection } from "./VisualSummariesSection";
+import { useTranslation } from "react-i18next";
 
 interface SessionDetailContentProps {
   selectedSections: string[];
@@ -14,10 +15,11 @@ export function SessionDetailContent({
   selectedSections,
   conversationId,
 }: SessionDetailContentProps) {
+  const { t } = useTranslation();
   if (!conversationId) {
     return (
       <div className="p-4 text-yellow-400 bg-yellow-900/20 rounded-lg">
-        No conversation selected. Please select a conversation to view details.
+        {t("admin.observation.sessionDetails.noConversation", "No conversation selected. Please select a conversation to view details.")}
       </div>
     );
   }

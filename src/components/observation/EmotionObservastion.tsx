@@ -1,5 +1,6 @@
 "use client";
 
+import React from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   PolarAngleAxis,
@@ -10,6 +11,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
+import { useTranslation } from "react-i18next";
 
 interface EmotionalDataItem {
   timestamp: string;
@@ -40,6 +42,7 @@ export function EmotionalObservastion({
   loading,
   error,
 }: EmotionalHighlightsChartProps) {
+  const { t } = useTranslation();
   // Process emotional data to count occurrences and average confidence
   const processEmotionalData = (emotions: EmotionalDataItem[]) => {
     const emotionData: EmotionCount = {};
@@ -79,11 +82,11 @@ export function EmotionalObservastion({
     return (
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white">Emotional Observation</CardTitle>
+          <CardTitle className="text-white">{t("observation.titles.emotionalObservation", "Emotional Observation")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="h-64 flex items-center justify-center text-gray-400">
-            Loading emotional data...
+            {t("observation.loading.emotionalData", "Loading emotional data...")}
           </div>
         </CardContent>
       </Card>
@@ -94,15 +97,15 @@ export function EmotionalObservastion({
     return (
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
-          <CardTitle className="text-white">Emotional Observation</CardTitle>
+          <CardTitle className="text-white">{t("observation.titles.emotionalObservation", "Emotional Observation")}</CardTitle>
         </CardHeader>
         <CardContent>
           <div className="h-64 flex flex-col items-center justify-center">
             <div className="text-red-400 mb-2">
-              {error || 'No emotional data available'}
+              {error || t("observation.empty.noEmotionalData", 'No emotional data available')}
             </div>
             <div className="text-sm text-gray-400">
-              Please check back later or refresh the page
+              {t("observation.hint.checkBackLater", "Please check back later or refresh the page")}
             </div>
           </div>
         </CardContent>
@@ -111,7 +114,7 @@ export function EmotionalObservastion({
   }
 
   // Custom tick formatter for the radar chart
-  const renderPolarAngleAxisTick = ({ x, y, payload, cx, cy, ...rest }: any) => {
+  const renderPolarAngleAxisTick = ({ x, y, payload, cx, cy, ...rest }: { x: number; y: number; payload: { value: string | number }; cx: number; cy: number }) => {
     return (
       <text
         {...rest}
@@ -128,7 +131,7 @@ export function EmotionalObservastion({
   };
 
   // Custom radial axis tick with percentage
-  const renderPolarRadiusAxisTick = (props: any) => {
+  const renderPolarRadiusAxisTick = (props: { x: number; y: number; payload: { value: number }; cx: number; cy: number }) => {
     const { x, y, payload, cx, cy, ...rest } = props;
     
     return (
@@ -147,7 +150,9 @@ export function EmotionalObservastion({
   };
 
   // Custom tooltip
-  const CustomTooltip = ({ active, payload, label }: any) => {
+  type TooltipPayload = Array<{ value: number; payload: { subject: string } }>;
+  type CustomTooltipProps = { active?: boolean; payload?: TooltipPayload };
+  const CustomTooltip: React.FC<CustomTooltipProps> = ({ active, payload }) => {
     if (!active || !payload || !payload.length) return null;
 
     return (

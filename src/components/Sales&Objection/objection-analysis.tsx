@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { InfoTable, InfoTableColumn } from "@/components/ui/info-table";
+import { useTranslation } from "react-i18next";
 
 export interface ObjectionAnalysisData {
   _id?: string;
@@ -30,7 +31,6 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
     if (!data) return [];
 
     const collect: ObjectionAnalysisData[] = [];
-
     const tryPush = (item: unknown) => {
       if (item && typeof item === "object") {
         const obj = item as ObjectionAnalysisData;
@@ -84,6 +84,8 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
     []
   );
 
+    const { t } = useTranslation();
+
   if (loading) {
     return (
       <div className="rounded-lg p-6">
@@ -113,8 +115,8 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
   return (
     <div className="rounded-lg w-full">
       <div className="mb-6">
-        <h2 className="text-lg font-semibold text-white mb-2">4.3 - Post-Call Objection Analysis</h2>
-        <p className="text-gray-400 text-sm">Highlights moments where verbal and nonverbal signals don't align.</p>
+        <h2 className="text-lg font-semibold text-white mb-2">4.3 - {t('workflows.sales.sections.4.3.title')}</h2>
+        <p className="text-gray-400 text-sm">{t('workflows.sales.sections.4.3.desc')}</p>
       </div>
       <InfoTable<Row>
         columns={columns}

@@ -1,4 +1,7 @@
 {
+  "app": {
+    "brand": "Exideus"
+  },
   "sidebar": {
     "overview": "Resumen",
     "observation_and_transcription": "Observación y Transcripción",
@@ -9,6 +12,57 @@
     "extended_truth_matrix": "Matriz de Verdad Extendida"
   },
   "admin": {
+    "studentActivityWeek": "Actividad del estudiante esta semana",
+    "xtm": {
+      "title": "Matriz de Verdad Extendida",
+      "sessionLabel": "Sesión",
+      "flagsTitle": "Banderas de Verdad Extendida",
+      "flagsDescription": "% de coincidencias y discrepancias a lo largo de las sesiones",
+      "matches": "Coincidencias",
+      "mismatches": "Discrepancias",
+      "labels": {
+        "type": "Tipo",
+        "timestamp": "Marca temporal",
+        "speech": "Discurso",
+        "facialExpression": "Expresión facial",
+        "bodyLanguage": "Lenguaje corporal",
+        "leakagePercent": "Fuga (%)",
+        "confidenceGauge": "Indicador de confianza",
+        "noEvents": "No se encontraron eventos.",
+        "matchOccurrence": "Ocurrencia de coincidencia",
+        "mismatchOccurrence": "Ocurrencia de discrepancia",
+        "hiddenEmotionsTitle": "Emociones e intenciones ocultas",
+        "hiddenEmotionsSubtitle": "Destaca momentos de emociones e intenciones ocultas",
+        "peakMismatchCard": "Tarjeta de máximas discrepancias",
+        "peakMismatchSubtitle": "Destaca momentos donde las señales verbales y no verbales no coinciden.",
+        "objectionAuthenticitySubtitle": "Destaca momentos de objeciones en el discurso frente a lenguaje facial/corporal"
+      },
+      "selection": {
+        "sections": {
+          "3.2": {
+            "title": "3.2 - Asignación de etiquetas CRM"
+          }
+        }
+      },
+      "training": {
+        "selection": {
+          "sections": {
+            "8.1": { "title": "Detección en tiempo real de señales de compra" },
+            "8.2": { "title": "Análisis posterior a la llamada de objeciones" },
+            "8.3": { "title": "Flujos de seguimiento personalizados" },
+            "8.4": { "title": "Flujos de seguimiento personalizados" },
+            "8.5": { "title": "Calibración emocional enfocada en ventas" }
+          }
+        }
+      },
+      "viewSelected": "Ver secciones seleccionadas ({{count}})",
+      "selectSections": "Selecciona secciones para mostrar. Puedes añadir más después",
+      "sections": {
+        "deceptionProbability": "Probabilidad de engaño",
+        "hiddenEmotions": "Emociones ocultas",
+        "objectionAuthenticity": "Autenticidad de objeción"
+      }
+    },
     "observation": {
       "manageSections": {
         "title": "Gestionar secciones de contenido",
@@ -48,5 +102,116 @@
   },
   "common": {
     "cancel": "Cancelar"
+  },
+  "workflows": {
+    "observationTranscription": {
+      "title": "Observación y Transcripción"
+    },
+    "conversationAnalysis": {
+      "title": "Análisis de Conversación"
+    },
+    "crmIntegration": {
+      "title": "Integración de CRM y Calificación"
+    },
+    "crm": {
+      "sections": {
+        "3.2": {
+          "empty": "No hay etiquetas asignadas"
+        }
+      }
+    },
+    "salesAndObjection": {
+      "title": "Ventas y Manejo de Objeciones"
+    },
+    "trainingAndLearning": {
+      "title": "Formación y Aprendizaje"
+    },
+    "therapyAndCoaching": {
+      "title": "Terapia y Coaching"
+    },
+    "uxProductFeedback": {
+      "title": "Retroalimentación de Producto (UX)"
+    },
+    "strategicDecision": {
+      "title": "Apoyo a Decisiones Estratégicas"
+    }
+  },
+  "xtm": {
+    "selection": {
+      "sections": {
+        "1.1": {
+          "title": "Transcripción en vivo de lenguaje corporal y expresiones faciales",
+          "description": "Analiza postura, gestos y patrones de movimiento para inferir niveles de compromiso, tensión u apertura."
+        },
+        "1.0": {
+          "title": "Tabla de lenguaje corporal y expresiones faciales",
+          "description": "Analiza postura, gestos y patrones de movimiento para inferir niveles de compromiso, tensión u apertura."
+        },
+        "1.2": {
+          "title": "Reconocimiento de emociones",
+          "description": "Detecta estados emocionales a partir de expresiones faciales como felicidad, frustración y confusión a lo largo del tiempo."
+        },
+        "1.3": {
+          "title": "Conciencia de objetos y entorno",
+          "description": "Identifica objetos, herramientas o elementos del entorno presentes o usados durante la sesión."
+        },
+        "1.4": {
+          "title": "Resúmenes visuales",
+          "description": "Crea un resumen breve y legible del comportamiento no verbal usando señales de emoción, postura y objetos de la sesión."
+        },
+        "1.5": {
+          "title": "Etiquetado de comentarios basado en capturas",
+          "description": "Guarda capturas de pantalla etiquetadas de momentos clave emocionales o conductuales para revisión o análisis rápido."
+        }
+      }
+    }
+  },
+  "observation": {
+    "objectRecognition": {
+      "title": "1.3 Reconocimiento de objetos para enriquecer el contexto",
+      "subtitle": "Destaca momentos en los que se detectan objetos."
+    }
+    ,
+    "errors": {
+      "failedToLoadEmotionalData": "No se pudo cargar datos emocionales",
+      "failedToLoadVisualSummaries": "No se pudieron cargar los resúmenes visuales"
+    },
+    "empty": {
+      "noEmotionalData": "No hay datos emocionales disponibles",
+      "noVisualSummaries": "No hay datos de resúmenes visuales disponibles"
+    },
+    "loading": {
+      "emotionalData": "Cargando datos emocionales..."
+    },
+    "titles": {
+      "emotionalObservation": "Observación emocional"
+    },
+    "hint": {
+      "checkBackLater": "Vuelve más tarde o actualiza la página"
+    }
+  },
+
+  "table": {
+    "timestamp": "Marca temporal",
+    "objectDetected": "Objeto detectado",
+    "behaviorTag": "Etiqueta de comportamiento",
+    "loading": "Cargando...",
+    "failedToLoadBehavior": "No se pudieron cargar los datos de comportamiento",
+    "noBehaviorData": "No hay datos de comportamiento disponibles"
+  },
+  "student": {
+    "testAvatar": "Probar avatar",
+    "emotionalJourneyTitle": "Viaje emocional",
+    "focus": "Enfoque",
+    "emotionalJourneyError": "No se pudo cargar el viaje emocional",
+    "noDataFound": "No se encontraron datos",
+    "emotionalJourneySummary": "Resumen del viaje emocional de tus sesiones recientes.",
+    "noEngagement": "No tienes participación esta semana",
+    "topTopicsData": {
+      "title": "Temas recientes",
+      "subtitle": "Frecuencia"
+    },
+    "topChallenges": "Principales desafíos",
+    "topChallengesSummary": "Resumen de los principales desafíos y temas de tus sesiones recientes."
   }
 }

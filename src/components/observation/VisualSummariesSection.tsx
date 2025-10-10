@@ -1,19 +1,25 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { useVisualSummaries } from "@/data/hooks/useObservation";
-
+import { useTranslation } from "react-i18next";
 
 interface VisualSummariesSectionProps {
   conversationId: string;
 }
 
 export function VisualSummariesSection({ conversationId }: VisualSummariesSectionProps) {
+  const { t } = useTranslation();
   const { data, isLoading, error } = useVisualSummaries(conversationId);
 
   return (
     <div className="col-span-12 md:col-span-6 lg:col-span-8 border border-white/20 p-6 rounded-2xl backdrop-blur-md bg-white/10">
-      <h2 className="text-xl font-semibold mb-4">1.4 Visual Summaries</h2>
+      <h2 className="text-xl font-semibold mb-4">
+        {t("xtm.selection.sections.1.4.title", "1.4 Visual Summaries")}
+      </h2>
       <p className="text-gray-400 mb-6">
-        Creates a short, human-readable summary from signals
+        {t(
+          "xtm.selection.sections.1.4.description",
+          "Creates a short, human-readable summary from signals"
+        )}
       </p>
       <div className="space-y-4 text-sm text-gray-300 max-h-[250px] md:max-h-[300px] lg:max-h-[300px] overflow-y-auto overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
         {isLoading && (
@@ -25,7 +31,7 @@ export function VisualSummariesSection({ conversationId }: VisualSummariesSectio
         )}
         {!!error && (
           <div className="text-red-400 p-2 rounded bg-red-900/30">
-            {(error as Error).message || "Failed to load visual summaries"}
+            {(error as Error).message || t("observation.errors.failedToLoadVisualSummaries", "Failed to load visual summaries")}
           </div>
         )}
         {!isLoading && !error && (data?.length ?? 0) > 0 ? (
@@ -45,7 +51,7 @@ export function VisualSummariesSection({ conversationId }: VisualSummariesSectio
           ))
         ) : (
           <p className="text-gray-400 italic py-2">
-            No visual summary data available
+            {t("observation.empty.noVisualSummaries", "No visual summary data available")}
           </p>
         )}
       </div>

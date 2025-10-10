@@ -35,9 +35,12 @@ const formatTimeString = (timeStr: string) => {
   }
 };
 
+import { useTranslation } from "react-i18next";
+
 export function BodyLanguageSection({
   conversationId,
 }: BodyLanguageSectionProps) {
+  const { t } = useTranslation();
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
   const { data: behaviorTimeline, isLoading, error } = useBehaviorTimeline(conversationId);
@@ -45,10 +48,13 @@ export function BodyLanguageSection({
   return (
     <div className="p-6 bg-white/10 border border-white/20 rounded-2xl">
       <h2 className="text-xl font-semibold mb-2">
-        1.1.1 Body language and facial expressions Table
+        {t("xtm.selection.sections.1.0.title", "1.1.1 Body language and facial expressions Table")}
       </h2>
       <p className="text-gray-400 mb-6 text-sm">
-        Identifies key user concerns and suggestions from transcripts.{" "}
+        {t(
+          "xtm.selection.sections.1.0.description",
+          "Identifies key user concerns and suggestions from transcripts."
+        )}
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -62,13 +68,13 @@ export function BodyLanguageSection({
               <thead className="sticky top-0 z-10">
                 <tr className="border-b border-white/10 text-white">
                   <th className="py-1 px-2 md:py-2 md:px-3 font-medium min-w-[80px] md:min-w-[80px] w-[15%]">
-                    Timestamp
+                    {t("table.timestamp", "Timestamp")}
                   </th>
                   <th className="py-1 px-2 md:py-2 md:px-3 font-medium min-w-[200px] md:min-w-[200px] w-[35%]">
-                    Facial Expression
+                    {t("admin.xtm.labels.facialExpression", "Facial Expression")}
                   </th>
                   <th className="py-1 px-2 md:py-2 md:px-3 font-medium min-w-[150px] md:min-w-[200px] w-[35%]">
-                    Body Language
+                    {t("admin.xtm.labels.bodyLanguage", "Body Language")}
                   </th>
                 </tr>
               </thead>
