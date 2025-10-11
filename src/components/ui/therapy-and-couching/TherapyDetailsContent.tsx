@@ -6,6 +6,8 @@ import { LongTermProgressChart } from "./LongTermProgressChart";
 import { PromptSuggestions } from "./PromptSuggestions";
 import { StressAnxietyChart } from "./StressAnxietyChart";
 import { AvatarReactionsTable } from "./avatar-reactions-table";
+import { Card, CardContent } from "../card";
+import { VideoComp } from "@/components/video-comp";
 
 export default function TherapyDashboard() {
   const { conversationId } = useParams<{ conversationId: string }>();
@@ -68,6 +70,11 @@ export default function TherapyDashboard() {
 
   return (
     <div className="w-full py-5 md:py-8 text-white">
+      <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
+        <CardContent className="p-0">
+          {conversationId && <VideoComp conversationId={conversationId} />}
+        </CardContent>
+      </Card>
       <div className="space-y-6">
         {/* <div className="flex items-center justify-between">
           <h1 className="text-2xl font-semibold text-balance text-white">
@@ -81,7 +88,6 @@ export default function TherapyDashboard() {
             <Settings className="h-4 w-4" />
           </Button>
         </div> */}
-
         <div className="space-y-8">
           {componentSections.map(
             (section) =>

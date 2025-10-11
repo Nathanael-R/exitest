@@ -2,6 +2,7 @@ import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useAvatarReactions } from "@/data/hooks/useTherapy";
 import { Card, CardContent, CardHeader, CardTitle } from "../card";
 import { Loader } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export function AvatarReactionsTable({
   conversationId,
@@ -14,11 +15,11 @@ export function AvatarReactionsTable({
     isError,
     error,
   } = useAvatarReactions(conversationId);
-
+  const { t } = useTranslation();
   const columns: InfoTableColumn[] = [
-    { header: "Timestamp", accessor: "timestamp", className: "w-[120px]" },
-    { header: "Trigger", accessor: "trigger", className: "min-w-[200px]" },
-    { header: "Response", accessor: "response", className: "min-w-[320px]" },
+    { header: t("workflows.therapy.sections.fourth.table.timestamp"), accessor: "timestamp" },
+    { header: t("workflows.therapy.sections.fourth.table.trigger"), accessor: "trigger" },
+    { header: t("workflows.therapy.sections.fourth.table.response"), accessor: "response" },
   ];
 
   if (isLoading) {
@@ -41,7 +42,7 @@ export function AvatarReactionsTable({
     <Card className="bg-white/5 border-brand-border">
       <CardHeader>
         <CardTitle className="text-lg font-medium text-white px-6 pt-6">
-          7.4.1 – Real-Time Avatar Reactions During Emotional Peaks
+          7.4.1 – {t("workflows.therapy.sections.fourth.title")}
         </CardTitle>
       </CardHeader>
       <CardContent>

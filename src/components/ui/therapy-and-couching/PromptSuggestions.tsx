@@ -47,7 +47,7 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
           <CardTitle className="text-white">
-            7.4.2 – {t('workflows.therapy.sections.fifth.title')}
+            7.4.2 – {t("workflows.therapy.sections.fifth.title")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -64,7 +64,7 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
           <CardTitle className="text-white">
-            7.4.2 – {t('workflows.therapy.sections.fifth.title')}
+            7.4.2 – {t("workflows.therapy.sections.fifth.title")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -83,7 +83,7 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
           <CardTitle className="text-white">
-            7.4.2 – {t('workflows.therapy.sections.fifth.title')}
+            7.4.2 – {t("workflows.therapy.sections.fifth.title")}
           </CardTitle>
         </CardHeader>
         <CardContent>
@@ -99,7 +99,7 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
       <CardHeader>
         <CardTitle className="text-white">
-          7.4.2 – {t('workflows.therapy.sections.fifth.title')}
+          7.4.2 – {t("workflows.therapy.sections.fifth.title")}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -110,13 +110,13 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
               <thead>
                 <tr className="border-b border-white/20">
                   <th className="text-left py-3 px-4 text-gray-300 w-1/3">
-                    {t('workflows.therapy.sections.fifth.table.emotion')}
+                    {t("workflows.therapy.sections.fifth.table.timestamp")}
                   </th>
                   <th className="text-left py-3 px-4 text-gray-300 w-1/3">
-                    {t('workflows.therapy.sections.fifth.table.timestamp')}
+                    {t("workflows.therapy.sections.fifth.table.emotion")}
                   </th>
                   <th className="text-left py-3 px-4 text-gray-300 w-1/3">
-                    {t('workflows.therapy.sections.fifth.table.prompt')}
+                    {t("workflows.therapy.sections.fifth.table.prompt")}
                   </th>
                 </tr>
               </thead>

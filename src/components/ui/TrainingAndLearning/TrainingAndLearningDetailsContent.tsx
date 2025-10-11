@@ -1,7 +1,9 @@
+import { VideoComp } from "@/components/video-comp";
 import { BodyLanguageCoaching } from "./BodyLanguageCoaching";
 import { DetectionUncertainty } from "./DetectionUncertainty";
 import { PersonalizedLearningFlow } from "./PersonalizedLearningFlow";
 import { SalesEmotionalChart } from "./sales-emotional-chart";
+import { Card, CardContent } from "../card";
 
 interface TrainingAndLearningDetailContentProps {
   selectedSections: string[];
@@ -14,6 +16,11 @@ export function TrainingAndLearningDetailsContent({
 }: TrainingAndLearningDetailContentProps) {
   return (
     <div className="min-h-screen text-white ">
+      <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
+        <CardContent className="p-0">
+          {conversationId && <VideoComp conversationId={conversationId} />}
+        </CardContent>
+      </Card>
       {/* Body Language Coaching - Section 8.1 */}
       {selectedSections.includes("8.1") && conversationId && (
         <BodyLanguageCoaching conversationId={conversationId} />

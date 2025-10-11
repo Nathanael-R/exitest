@@ -2,6 +2,8 @@ import { useTranslation } from "react-i18next";
 import CRMtagcomp from "./crm-tag";
 import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
 import { PersonaRadarChart } from "./persona-radar-chart";
+import { Card, CardContent } from "../ui/card";
+import { VideoComp } from "../video-comp";
 
 interface CrmDetailContentProps {
   selectedSections: string[];
@@ -16,6 +18,11 @@ export default function CrmDetailsContent({
 
   return (
     <div className="min-h-screen text-white space-y-6">
+      <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
+        <CardContent className="p-0">
+          {conversationId && <VideoComp conversationId={conversationId} />}
+        </CardContent>
+      </Card>
       {selectedSections.includes("3.1") && conversationId && (
         <div className="col-span-12">
           <LeadScoringDashboard conversationId={conversationId} />

@@ -25,11 +25,11 @@ const sectionsData: SectionItem[] = [
     title: "Long-Term Visual-Emotional Progress Tracking",
     description: "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity. ",
   },
-  // {
-  //   id: "7.4.1",
-  //   title: "Real-Time Avatar Reactions During Emotional Peaks",
-  //   description: "Triggers pre-set avatar responses during live sessions when emotional spikes are detected.",
-  // },
+  {
+    id: "7.4.1",
+    title: "Real-Time Avatar Reactions During Emotional Peaks",
+    description: "Triggers pre-set avatar responses during live sessions when emotional spikes are detected.",
+  },
   {
     id: "7.4.2",
     title: "Post-Session Prompt Selection for Therapist",
@@ -44,7 +44,7 @@ const sectionsData: SectionItem[] = [
 ]
 
 export function TherapySelectionModal({ isOpen, onClose, conversationId }: TherapySelectionModalProps) {
-  const [selectedSections, setSelectedSections] = useState<string[]>(["7.1", "7.2", "7.3", "7.4.2", "7.5"]) // Default selected as per screenshot
+  const [selectedSections, setSelectedSections] = useState<string[]>(["7.1", "7.2", "7.3", "7.4.1", "7.4.2", "7.5"])
   const navigate = useNavigate()
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {

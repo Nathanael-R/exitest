@@ -6,6 +6,8 @@ import {
 import { FollowUpFlows } from "./follow-up-flows";
 import { ObjectionAnalysis } from "./objection-analysis";
 import { WaveformSection } from "./WaveformSection";
+import { Card, CardContent } from "../ui/card";
+import { VideoComp } from "../video-comp";
 
 export interface WaveformData {
   _id: string;
@@ -46,7 +48,6 @@ export default function SaleObjectionDetailsContent({
   selectedSections = [],
   conversationId,
 }: SaleObjectionDetailContentProps) {
-  
   const waveformQuery = useWaveform(
     conversationId,
     selectedSections.includes("4.1")
@@ -62,6 +63,11 @@ export default function SaleObjectionDetailsContent({
 
   return (
     <div className="min-h-screen text-white p-0 md:p-0">
+      <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
+        <CardContent className="p-0">
+          {conversationId && <VideoComp conversationId={conversationId} />}
+        </CardContent>
+      </Card>
       <div className=" mx-auto space-y-6">
         {/* Waveform Section - 4.1 */}
         {selectedSections.includes("4.1") && (

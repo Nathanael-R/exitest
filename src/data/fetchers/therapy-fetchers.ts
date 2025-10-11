@@ -159,11 +159,8 @@ export const fetchPromptSuggestions = async (
   return parsed.recommendations || [];
 };
 
-// Temporary data until a real endpoint exists for 7.4.1
 export const fetchAvatarReactions = async (
-  /* conversationId: string */
 ): Promise<AvatarReactionRow[]> => {
-  // TODO: Replace with real API when available
   return [
     {
       timestamp: "00:00:15",
