@@ -1,6 +1,7 @@
 import DeceptionProbability from "@/components/extended-truth-matrix/components/deception-probability";
 import HiddenEmotions from "@/components/extended-truth-matrix/components/hidden-emotions";
 import ObjectionAuthenticity from "@/components/extended-truth-matrix/components/objection-authenticity";
+import StressConfidenceDetection from "@/components/extended-truth-matrix/components/stress-dynamics";
 import { Card, CardContent } from "@/components/ui/card";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -36,12 +37,12 @@ export default function ExtendedTruthMatrixDetails() {
           >
             {t("admin.xtm.sections.hiddenEmotions.title", "Hidden Emotions")}
           </TabsTrigger>
-          {/* <TabsTrigger
+          <TabsTrigger
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
             value="stress-confidence-dynamics"
           >
             {t("admin.xtm.sections.stressConfidence", "Stress/Confidence Dynamics")}
-          </TabsTrigger> */}
+          </TabsTrigger>
           <TabsTrigger
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
             value="objection-authenticity"
@@ -64,9 +65,9 @@ export default function ExtendedTruthMatrixDetails() {
             <TabsContent value="hidden-emotions">
               <HiddenEmotions conversationId={conversationId} />
             </TabsContent>
-            {/* <TabsContent value="stress-confidence-dynamics">
+            <TabsContent value="stress-confidence-dynamics">
               <StressConfidenceDetection conversationId={conversationId} />
-            </TabsContent> */}
+            </TabsContent>
             <TabsContent value="objection-authenticity">
               <ObjectionAuthenticity conversationId={conversationId} />
             </TabsContent>

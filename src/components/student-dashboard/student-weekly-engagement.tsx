@@ -54,7 +54,7 @@ export function StudentWeeklyEngagement() {
   const hasEngagement = chartData.some((d) => typeof d.value === "number" && d.value > 0);
 
   return (
-    <Card className="bg-transparent backdrop-blur-xl border-white/10">
+    <Card className="bg-transparent h-full backdrop-blur-xl border-white/10">
       <CardHeader className="text-center py-2">
         <CardTitle className="text-white text-xl font-orbitron">
           {t("admin.studentActivityWeek", "Student Activity This Week")}
@@ -65,7 +65,7 @@ export function StudentWeeklyEngagement() {
             navigate("/student-dashboard/weekly-engagement-details")
           }
         >
-          More info
+          {t("student.moreInfo", "More info")}
         </Button>
       </CardHeader>
       <CardContent className="pt-2">

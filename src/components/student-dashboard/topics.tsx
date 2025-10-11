@@ -92,12 +92,14 @@ export default function TopicsComp() {
     <Dialog>
       <DialogTrigger asChild>
         <div className="w-full">
-          <Card className="border-white/20 bg-transparent backdrop-blur-xl cursor-pointer">
+          <Card className="border-white/20 bg-transparent backdrop-blur-xl cursor-pointer h-full">
             <CardHeader className="flex items-center justify-between">
               <CardTitle className="text-white font-orbitron text-lg">
                 {t("student.topTopicsData.title", "Recent topics")}
               </CardTitle>
-              <Button className="bg-white/10">View more</Button>
+              <Button className="bg-white/10">
+                {t("student.moreInfo", "More info")}
+              </Button>
             </CardHeader>
             <CardContent className="text-white/80">
               {query.isLoading || query.isFetching ? (
@@ -129,16 +131,16 @@ export default function TopicsComp() {
       </DialogTrigger>
       <DialogContent className="max-w-4xl bg-white/5 backdrop-blur-md border border-white/20 text-white">
         <DialogHeader>
-          <DialogTitle className="text-white text-lg">
-            Top topics
-          </DialogTitle>
+          <DialogTitle className="text-white text-lg">Top topics</DialogTitle>
         </DialogHeader>
         {query.isLoading || query.isFetching ? (
           <div className="p-6 text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400 mx-auto" />
           </div>
         ) : query.isError ? (
-          <div className="p-6 text-center text-red-400">Failed to load topics</div>
+          <div className="p-6 text-center text-red-400">
+            Failed to load topics
+          </div>
         ) : (
           <TopTopicsDialog />
         )}
@@ -161,14 +163,14 @@ export default function TopicsComp() {
                 variant="outline"
                 className="bg-transparent rounded-full text-white"
               >
-                Close
+                {t("student.close", "Close")}
               </Button>
             </DialogClose>
             <Button
               className="rounded-full bg-white text-black"
               onClick={() => startCall()}
             >
-              Start a new session
+              {t("student.startSession", "Start Session")}
             </Button>
           </div>
         </div>

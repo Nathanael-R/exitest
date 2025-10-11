@@ -81,7 +81,7 @@ function TopTopicsDialog() {
                   className="w-full rounded-full bg-transparent"
                   onClick={() => navigate(`/student-dashboard/workflows/extended-truth-matrix/session/${session.conversationId}`)}
                 >
-                  {t("student.viewSessions", "View Sessions")}
+                  {t("student.viewSession", "View Session")}
                 </Button>
               </CardFooter>
             </Card>

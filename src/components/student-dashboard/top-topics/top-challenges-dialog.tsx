@@ -67,7 +67,7 @@ function TopChallengesDialog() {
                   )
                 }
               >
-                View Session
+                  {t("student.viewSession", "View Session")}
               </Button>
             </CardFooter>
           </Card>

@@ -1,6 +1,7 @@
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useAvatarReactions } from "@/data/hooks/useTherapy";
 import { Card, CardContent, CardHeader, CardTitle } from "../card";
+import { Loader } from "lucide-react";
 
 export function AvatarReactionsTable({
   conversationId,
@@ -22,7 +23,9 @@ export function AvatarReactionsTable({
 
   if (isLoading) {
     return (
-      <div className="text-center py-4 text-gray-400">Loading reactions…</div>
+      <div className="text-center py-4 text-gray-400">
+        <Loader className="animate-spin" />
+      </div>
     );
   }
   if (isError) {

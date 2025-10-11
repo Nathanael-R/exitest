@@ -1,32 +1,33 @@
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
-    ChartContainer,
-    ChartTooltip,
-    ChartTooltipContent,
+  ChartContainer,
+  ChartTooltip,
+  ChartTooltipContent,
 } from "@/components/ui/chart";
 import {
-    Select,
-    SelectContent,
-    SelectItem,
-    SelectTrigger,
-    SelectValue,
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
 } from "@/components/ui/select";
 import {
-    Tooltip,
-    TooltipContent,
-    TooltipTrigger,
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useSessionsEmotions } from "@/data/hooks/student-dashboard/useSessionsEmotions";
 import { useAuthStore } from "@/lib/authStore";
+import { t } from "i18next";
 import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
-    PolarAngleAxis,
-    PolarGrid,
-    PolarRadiusAxis,
-    Radar,
-    RadarChart,
+  PolarAngleAxis,
+  PolarGrid,
+  PolarRadiusAxis,
+  Radar,
+  RadarChart,
 } from "recharts";
 
 type PolarTickProps = {
@@ -78,16 +79,16 @@ export default function TopEmotionsDialog() {
     return top3.length
       ? top3
       : [
-          { name: "Calm", value: 0 },
-          { name: "Happy", value: 0 },
-          { name: "Confused", value: 0 },
+          { name: t("student.topEmotions.default.calm", "Calm"), value: 0 },
+          { name: t("student.topEmotions.default.happy", "Happy"), value: 0 },
+          { name: t("student.topEmotions.default.confused", "Confused"), value: 0 },
         ];
   }, [top3]);
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-white text-lg font-semibold">Top Emotions</h3>
+        <h3 className="text-white text-lg font-semibold">{t("student.topEmotions.title", "Top Emotions")}</h3>
         <div className="w-44">
           <Select
             value={String(windowSize)}
@@ -99,8 +100,8 @@ export default function TopEmotionsDialog() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-neutral-900 text-white border-white/10">
-              <SelectItem value="7">Last 7 sessions</SelectItem>
-              <SelectItem value="14">Last 14 sessions</SelectItem>
+              <SelectItem value="7">{t("student.topEmotions.last7", "Last 7 sessions")}</SelectItem>
+              <SelectItem value="14">{t("student.topEmotions.last14", "Last 14 sessions")}</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -114,12 +115,12 @@ export default function TopEmotionsDialog() {
           </div>
         ) : !hasData ? (
           <div className="text-center text-white/60 py-8">
-            No sessions found
+            {t("student.topEmotions.noData", "No sessions found")}
           </div>
         ) : (
           <div className="space-y-4">
             <p className="text-white text-center">
-              Hover over a session to see details
+              {t("student.topEmotions.hover", "Hover over a session to see details")}
             </p>
             <div className="relative">
               <div className="h-0.5 bg-white/20" />
@@ -152,7 +153,7 @@ export default function TopEmotionsDialog() {
                             )
                           }
                         >
-                          View session
+                          {t("student.viewSession", "View Session")}
                         </Button>
                       </TooltipContent>
                     </Tooltip>
@@ -160,7 +161,6 @@ export default function TopEmotionsDialog() {
                 })}
               </div>
             </div>
-            {/* Emotion labels under line (highest emotion + percentage) */}
             <div className="flex justify-between text-[11px] text-white/80">
               {sessionPairs.map(({ hi, i }) => (
                 <div
@@ -179,7 +179,7 @@ export default function TopEmotionsDialog() {
       </div>
 
       <Card className="bg-transparent w-fit mx-auto border-white/20 pb-0">
-        <p className="text-white text-center text-xl">Emotions Experienced</p>
+        <p className="text-white text-center text-xl">{t("student.topEmotions.emotions", "Emotions experienced")}</p>
         <ChartContainer
           config={{ value: { label: "Confidence", color: "#3B82F6" } }}
           className="h-72 w-full capitalize"
@@ -206,7 +206,11 @@ export default function TopEmotionsDialog() {
           </RadarChart>
         </ChartContainer>
         <div className="text-white backdrop-blur-2xl h-12 flex items-center justify-center">
-          <p>Data across last 7 sessions</p>
+          <p>
+            {t("student.topEmotions.data", "Data across the last {{count}} sessions", {
+              count: windowSize,
+            })}
+          </p>
         </div>
       </Card>
     </div>

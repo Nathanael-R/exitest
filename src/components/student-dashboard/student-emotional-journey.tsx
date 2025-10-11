@@ -147,11 +147,11 @@ export default function StudentEmotionalJourney() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer">
+        <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer h-full">
           <CardHeader>
             <CardTitle className="text-white text-xl font-orbitron justify-between flex items-center">
               {t("student.emotionalJourneyTitle")}
-              <Button>More info</Button>
+              <Button>{t("student.moreInfo", "More info")}</Button>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0 pr-10">
@@ -167,15 +167,15 @@ export default function StudentEmotionalJourney() {
           <div className="space-y-3">
             <div className="flex items-center gap-3 text-white">
               <BookOpenText size={15} />
-              <p className="text-sm">Summarized Insight</p>
+              <p className="text-sm">{t("student.summarizedInsight", "Summarized Insight")}</p>
             </div>
             <div className="flex gap-6 pl-2">
               <div className="bg-gray-600 min-h-8 w-[1px]" />
               <p className="text-xs text-gray-300 leading-4 max-w-xl">
-                Here's how you've been feeling across your sessions. Your most
-                common emotional states reveal when you perform best and when
-                you tend to lose focus. Understanding these patterns can help
-                you stay balanced and confident in future calls.
+                {t(
+                  "student.emotionalJourney.dialogDescription",
+                  "Here's how you've been feeling across your sessions. Your most common emotional states reveal when you perform best and when you tend to lose focus."
+                )}
               </p>
             </div>
           </div>
@@ -185,14 +185,14 @@ export default function StudentEmotionalJourney() {
                 variant="outline"
                 className="bg-transparent rounded-full text-white"
               >
-                Close
+                {t("student.close", "Close")}
               </Button>
             </DialogClose>
             <Button
               className="rounded-full bg-white text-black"
               onClick={() => startCall()}
             >
-              Start a new session
+              {t("student.startSession", "Start a new session")}
             </Button>
           </div>
         </div>

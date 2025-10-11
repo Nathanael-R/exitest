@@ -1,7 +1,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
 import { useStressAnalysis } from "@/data/hooks/useExtendedTruthMatrix";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Area,
   AreaChart,
@@ -17,8 +20,13 @@ type StressConfidenceRow = {
   speech: string;
   facial_expression: string;
   body_language: string;
-  intensity: string;
+  risk: string;
+  reasoning?: string;
 };
+
+function escapeRegExp(string: string): string {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
 
 export interface StressConfidenceDetectionProps {
   rows?: StressConfidenceRow[];
@@ -29,13 +37,17 @@ export function StressConfidenceDetection({
   conversationId,
 }: StressConfidenceDetectionProps) {
   const { data, isLoading, isError } = useStressAnalysis(conversationId);
+  const { t } = useTranslation();
+  useEffect(() => {
+    console.log("StressConfidenceDetection data:", data);
+  }, [data]);
   const columns: InfoTableColumn<StressConfidenceRow>[] = [
     {
       header: "Type",
       accessor: "type",
       render: (val) => {
         const v = String(val || "");
-        const mismatch = v.toLowerCase() === "mismatch";
+        const mismatch = v.toLowerCase() === t("admin.xtm.deception.mismatch", "mismatch").toLowerCase();
         return (
           <span className={mismatch ? `text-red-400` : `text-green-400`}>
             {v}
@@ -45,16 +57,15 @@ export function StressConfidenceDetection({
       cellClassName: "align-middle",
     },
     {
-      header: "Timestamp",
+      header: t("admin.xtm.stress.table.timestamp", "Timestamp"),
       accessor: "timestamp",
       cellClassName: "whitespace-nowrap",
     },
-    { header: "Speech", accessor: { title: "speech" } },
-    { header: "Facial Expression", accessor: { title: "facial_expression" } },
-    { header: "Body Language", accessor: { title: "body_language" } },
+    { header: t("admin.xtm.stress.table.facialExpression", "Facial Expression"), accessor: { title: "facial_expression" } },
+    { header: t("admin.xtm.stress.table.bodyLanguage", "Body Language"), accessor: { title: "body_language" } },
     {
-      header: "Intensity",
-      accessor: { title: "intensity" },
+      header: t("admin.xtm.stress.table.intensity", "Intensity"),
+      accessor: { title: "risk" },
       render: (val) => {
         const text = String(val || "");
         return (
@@ -64,6 +75,82 @@ export function StressConfidenceDetection({
         );
       },
     },
+    {
+      header: t("admin.xtm.stress.table.actions", "Actions"),
+      accessor: "speech",
+      render: (val, row) => {
+        const speechText = String(val ?? "");
+        // highlighted words may come in different shapes
+        const rowRec = row as unknown as Record<string, unknown>;
+        const raw: unknown = rowRec.highlighted_words ?? rowRec.highlightedWords ?? [];
+        const words: string[] = Array.isArray(raw)
+          ? (raw as unknown as string[])
+          : typeof raw === "string"
+          ? raw
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean)
+          : [];
+        const isMismatch =
+          String(row.type || "").toLowerCase() ===
+          t("admin.xtm.deception.mismatch", "mismatch");
+
+        let displayText = speechText;
+        if (words.length > 0) {
+          const highlightClass = isMismatch ? "bg-red-600" : "bg-green-600";
+          const regex = new RegExp(`\\b(${words.map(escapeRegExp).join("|")})\\b`, "gi");
+          displayText = speechText.replace(
+            regex,
+            `<mark class="${highlightClass} text-white px-1 rounded">$&</mark>`
+          );
+        }
+
+        return (
+          <div className="flex gap-2">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button variant="outline" className="text-sm bg-transparent rounded-full px-2">
+                  {t("admin.xtm.stress.table.seeSpeech", "See Speech")}
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl bg-black text-white">
+                <DialogHeader>
+                  <DialogTitle>{t("admin.xtm.stress.table.speech", "Speech")}</DialogTitle>
+                </DialogHeader>
+                <div
+                  className="mt-2 text-sm text-white whitespace-pre-wrap"
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      displayText ||
+                      t("admin.xtm.deception.noSpeech", "No speech available"),
+                  }}
+                />
+              </DialogContent>
+            </Dialog>
+
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button className="text-sm bg-black rounded-full">
+                  {t("admin.xtm.deception.table.seeReasoning", "See Reasoning")}
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl bg-black text-white">
+                <DialogHeader>
+                  <DialogTitle>
+                    {t("admin.xtm.deception.table.reasoning", "Reasoning / Note")}
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="mt-2 text-sm text-white whitespace-pre-wrap">
+                  {String(row.reasoning || "") ||
+                    t("admin.xtm.deception.noReasoning", "No reasoning available")}
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
+        );
+      },
+      cellClassName: "whitespace-nowrap",
+    },
   ];
   const results = useMemo(
     () => (data?.analysis ?? []) as StressConfidenceRow[],
@@ -72,9 +159,9 @@ export function StressConfidenceDetection({
 
   const chartData = useMemo(() => {
     return results.map((r, idx) => {
-      const m = String(r.intensity || "").match(/(\d+(?:\.\d+)?)%/);
+      const m = String(r.risk || "").match(/(\d+(?:\.\d+)?)%/);
       const pct = m ? Math.min(100, Math.max(0, parseFloat(m[1]))) : 0;
-      const isConfidence = /confidence/i.test(String(r.intensity || ""));
+      const isConfidence = /confidence/i.test(String(r.risk || ""));
       return {
         time: r.timestamp || `T${idx + 1}`,
         stress: isConfidence ? 0 : pct,
@@ -97,10 +184,10 @@ export function StressConfidenceDetection({
       <Card className="bg-transparent border border-gray-700/40">
         <CardHeader className="pb-2">
           <CardTitle className="text-white text-base">
-            Stress / Confidence Detection Table
+            {t("admin.xtm.stress.title", "Stress / Confidence Summary")}
           </CardTitle>
           <p className="text-xs text-gray-400 mt-1">
-            Highlights moments for speech vs. facial insecurity
+            {t("admin.xtm.stress.desc", "Highlights moments for speech vs. facial insecurity")}
           </p>
         </CardHeader>
         <CardContent className="pt-0">
@@ -111,16 +198,16 @@ export function StressConfidenceDetection({
       <Card className="bg-transparent border border-gray-700/40">
         <CardHeader className="gap-3">
           <CardTitle className="text-white text-base">
-            Stress / Confidence Detection
+            {t("admin.xtm.stress.chartTitle", "Stress / Confidence Detection")}
           </CardTitle>
           <div className="flex items-center gap-5">
             <div className="flex items-center gap-2">
               <div className="rounded-full size-2 bg-red-500" />
-              <p className="text-white">Stress</p>
+              <p className="text-white">{t("admin.xtm.stress.legend.stress", "Stress")}</p>
             </div>
             <div className="flex items-center gap-2">
               <div className="rounded-full size-2 bg-green-500" />
-              <p className="text-white">Confidence</p>
+              <p className="text-white">{t("admin.xtm.stress.legend.confidence", "Confidence")}</p>
             </div>
           </div>
         </CardHeader>

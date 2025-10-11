@@ -22,7 +22,7 @@ interface StressAnalysisItem {
   facial_expression: string;
   body_language: string;
   type: string; // e.g. "Mismatch"
-  intensity: string; // e.g. "93% Confidence"
+  risk: string; // e.g. "93% Confidence"
 }
 export interface StressAnalysisData {
   conversation_id: string;

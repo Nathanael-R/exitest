@@ -65,7 +65,7 @@ export function StudentLevelCard({
           <div className="font-bold text-lg md:text-2xl text-white text-center">
             {label}
           </div>
-          <Button className="whitespace-nowrap">{t("studentCard.moreInfo", "More info")}</Button>
+          <Button className="whitespace-nowrap">{t("student.moreInfo", "More info")}</Button>
         </div>
       </div>
     </div>
@@ -98,7 +98,7 @@ function StudentCardDetails({
   };
 
   return (
-    <div className="p-6 text-white bg-black">
+    <div className="p-6 text-white h-full">
       <DialogHeader>
         <DialogTitle className="text-xl font-semibold">
           {t("card.title")}
@@ -167,7 +167,7 @@ export function StudentCardComponent({ texts }: { texts?: StudentCardTexts }) {
     <div>
       <Dialog>
         <DialogTrigger asChild>
-          <div className="cursor-pointer">
+          <div className="cursor-pointer h-full">
             <StudentLevelCard
               sessions={sessions}
               texts={merged}

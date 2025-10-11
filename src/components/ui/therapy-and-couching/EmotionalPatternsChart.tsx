@@ -23,6 +23,8 @@ interface EmotionalPatternsChartProps {
 }
 
 import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
+import { Loader } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 // Extract unique emotions from the emotional map
 const extractEmotions = (
@@ -173,10 +175,10 @@ export function EmotionalPatternsChart({
 }: EmotionalPatternsChartProps) {
   const { data, isLoading, isError, error } =
     useEmotionalPatterns(conversationId);
-
+  const { t } = useTranslation()
   if (isLoading) {
     return (
-      <div className="text-center py-8">Loading emotional patterns data...</div>
+      <div className="text-center py-8"><Loader className="animate-spin"/></div>
     );
   }
 
@@ -213,11 +215,10 @@ export function EmotionalPatternsChart({
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/10 mb-6">
       <CardHeader>
         <CardTitle className="text-lg md:text-xl text-white">
-          7.2 – Mapping Emotional Patterns Throughout a Session
+          7.2 – {t('workflows.therapy.sections.second.title')}
         </CardTitle>
         <p className="text-sm text-gray-400">
-          Tracks emotional intensity and type over time to reveal recurring
-          patterns, escalation points, and moments of relief.
+          {t('workflows.therapy.sections.second.subtitle')}
         </p>
         <div className="flex flex-wrap gap-4 text-sm mt-4">
           {emotions.map((emotion, index) => (

@@ -10,6 +10,8 @@ import {
 } from "recharts";
 
 import { useStressAnxiety } from "@/data/hooks/useTherapy";
+import { Loader } from "lucide-react";
+import { t } from "i18next";
 
 interface StressAnxietyChartProps {
   conversationId: string;
@@ -64,7 +66,7 @@ export function StressAnxietyChart({
 
   if (isLoading) {
     return (
-      <div className="text-center py-8">Loading stress and anxiety data...</div>
+      <div className="text-center py-8"><Loader className="animate-spin" /></div>
     );
   }
 
@@ -81,20 +83,21 @@ export function StressAnxietyChart({
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 mb-6">
       <CardHeader className="space-y-3">
         <CardTitle className="text-white text-lg md:text-xl">
-          7.1 – Detection of Stress, Anxiety, or Defensive Behavior
+          7.1 – {t('workflows.therapy.sections.first.title')}
+          
         </CardTitle>
         <div className="flex flex-wrap gap-2 md:gap-4 md:text-sm">
           <span className="flex items-center text-white gap-1 md:gap-2">
             <div className="w-2 h-2 md:w-3 md:h-3 bg-red-500 rounded-full"></div>
-            <span>Stress</span>
+            <span>{t('workflows.therapy.sections.first.graph.stress')}</span>
           </span>
           <span className="flex items-center text-white gap-1 md:gap-2">
             <div className="w-2 h-2 md:w-3 md:h-3 bg-yellow-500 rounded-full"></div>
-            <span>Anxiety</span>
+            <span>{t('workflows.therapy.sections.first.graph.anxiety')}</span>
           </span>
           <span className="flex items-center text-white gap-1 md:gap-2">
             <div className="w-2 h-2 md:w-3 md:h-3 bg-green-500 rounded-full"></div>
-            <span>Defensive behavior</span>
+            <span>{t('workflows.therapy.sections.first.graph.defensive')}</span>
           </span>
         </div>
       </CardHeader>

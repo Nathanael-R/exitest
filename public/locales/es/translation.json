@@ -190,16 +190,14 @@
       "checkBackLater": "Vuelve más tarde o actualiza la página"
     }
   },
-
-  "table": {
-    "timestamp": "Marca temporal",
-    "objectDetected": "Objeto detectado",
-    "behaviorTag": "Etiqueta de comportamiento",
-    "loading": "Cargando...",
-    "failedToLoadBehavior": "No se pudieron cargar los datos de comportamiento",
-    "noBehaviorData": "No hay datos de comportamiento disponibles"
-  },
   "student": {
+    "moreInfo": "Más información",
+    "summarizedInsight": "Resumen",
+    "emotionalJourney": {
+      "dialogDescription": "A continuación se muestra cómo te has sentido a lo largo de tus sesiones. Tus estados emocionales más comunes revelan cuándo rindes mejor y cuándo tiendes a perder foco. Entender estos patrones puede ayudarte a mantener el equilibrio y la confianza en futuras llamadas."
+    },
+    "close": "Cerrar",
+    "startNewSession": "Iniciar una nueva sesión",
     "testAvatar": "Probar avatar",
     "emotionalJourneyTitle": "Viaje emocional",
     "focus": "Enfoque",
@@ -213,5 +211,14 @@
     },
     "topChallenges": "Principales desafíos",
     "topChallengesSummary": "Resumen de los principales desafíos y temas de tus sesiones recientes."
+  }
+    ,
+  "table": {
+    "timestamp": "Marca temporal",
+    "objectDetected": "Objeto detectado",
+    "behaviorTag": "Etiqueta de comportamiento",
+    "loading": "Cargando...",
+    "failedToLoadBehavior": "No se pudieron cargar los datos de comportamiento",
+    "noBehaviorData": "No hay datos de comportamiento disponibles"
   }
 }

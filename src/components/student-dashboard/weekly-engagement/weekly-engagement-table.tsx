@@ -90,7 +90,7 @@ export default function WeeklyEngagementTable() {
 
   return (
     <div className="w-full rounded-3xl border border-white/20 bg-white/5 backdrop-blur-xl text-white p-4 md:p-6">
-      <div className="text-xl md:text-2xl font-orbitron mb-4">{t("admin.weeklyEngagement", "Weekly Engagement")}</div>
+      <div className="text-xl md:text-2xl font-orbitron mb-4">{t("admin.weeklyEngagement.title", "Weekly Engagement")}</div>
 
       {isError ? (
         <div className="p-4 text-center text-red-300">{t("student.couldNotLoad", "Couldn't get data")}</div>

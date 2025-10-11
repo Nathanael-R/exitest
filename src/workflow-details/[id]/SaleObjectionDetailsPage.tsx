@@ -38,7 +38,7 @@ export default function SaleObjectionDetailsPage() {
           sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold">{t("workflows.salesAndObjection.title")}</h1>
+          <h1 className="text-3xl font-bold">{t("workflows.sales.title")}</h1>
         </div>
 
         <SaleObjectionDetailsContent

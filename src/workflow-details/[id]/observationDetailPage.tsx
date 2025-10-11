@@ -41,7 +41,7 @@ export default function ObservationDetailPage() {
         />
 
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold">{t("workflows.observationTranscription.title")}</h1>
+          <h1 className="text-3xl font-bold">{t("workflows.observation.title")}</h1>
         </div>
 
         <SessionDetailContent

@@ -51,7 +51,7 @@ export default function StudentDashboard() {
               className="bg-white text-black hover:bg-white/80 rounded-full px-6"
               onClick={() => navigate("/student-dashboard/workflows")}
             >
-              View extended whistleblower
+              {t("student.viewWhistleBlower")}
             </Button>
 
             <AccountDialog

@@ -1,33 +1,24 @@
-import { useEffect, useMemo, useState } from "react";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import {
-  LineChart,
-  Line,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { X } from "lucide-react";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Dialog,
   DialogClose,
   DialogContent,
   DialogHeader,
   DialogTitle,
-  DialogFooter,
-  DialogTrigger,
+  DialogTrigger
 } from "@/components/ui/dialog";
+import { Loader, X } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
+import {
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
 
 // --- Interface definitions (unchanged) ---
 interface SessionData {
@@ -54,6 +45,7 @@ interface ChartDataPoint {
 }
 
 import { useLongTermProgress } from "@/data/hooks/useTherapy";
+import { useTranslation } from "react-i18next";
 
 interface LongTermProgressChartProps {
   conversationId: string;
@@ -113,14 +105,14 @@ export function LongTermProgressChart({
   const [data, setData] = useState<ChartDataPoint[]>([]);
   // const [notes, setNotes] = useState<string[]>([]);
   const [dateFilter, setDateFilter] = useState("all");
-  const [filterLabel, setFilterLabel] = useState("Filter Sessions");
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [summary, setSummary] = useState("");
-  const { data: apiData, isLoading, isError } = useLongTermProgress(
-    conversationId,
-    sessionNumber ?? 1
-  );
-
+  const {
+    data: apiData,
+    isLoading,
+    isError,
+  } = useLongTermProgress(conversationId, sessionNumber ?? 1);
+  const { t } = useTranslation()
   // --- REFINED: Data Mapping Function with Clearer Comments ---
   const mapSessionToChartData = (
     sessionData: SessionData[]
@@ -165,7 +157,9 @@ export function LongTermProgressChart({
           ...emotionPercentages,
           totalEmotions: totalCount,
           peakEmotion: session.peakEmotion?.emotion || peakEmotion,
-          peakConfidence: Math.round((session.peakEmotion?.confidence || 0) * 100) || peakConfidence,
+          peakConfidence:
+            Math.round((session.peakEmotion?.confidence || 0) * 100) ||
+            peakConfidence,
           avgConfidence: Math.round((session.avgConfidence || 0) * 100),
         };
       })
@@ -197,30 +191,26 @@ export function LongTermProgressChart({
       switch (dateFilter) {
         case "today":
           return sessionDate >= startOfToday;
-        case "yesterday":
-          {
-            const startOfYesterday = new Date(startOfToday);
-            startOfYesterday.setDate(startOfToday.getDate() - 1);
-            return sessionDate >= startOfYesterday && sessionDate < startOfToday;
-          }
-        case "last7":
-          {
-            const sevenDaysAgo = new Date(startOfToday);
-            sevenDaysAgo.setDate(startOfToday.getDate() - 7);
-            return sessionDate >= sevenDaysAgo;
-          }
-        case "last30":
-          {
-            const thirtyDaysAgo = new Date(startOfToday);
-            thirtyDaysAgo.setDate(startOfToday.getDate() - 30);
-            return sessionDate >= thirtyDaysAgo;
-          }
-        case "last365":
-          {
-            const yearAgo = new Date(startOfToday);
-            yearAgo.setFullYear(startOfToday.getFullYear() - 1);
-            return sessionDate >= yearAgo;
-          }
+        case "yesterday": {
+          const startOfYesterday = new Date(startOfToday);
+          startOfYesterday.setDate(startOfToday.getDate() - 1);
+          return sessionDate >= startOfYesterday && sessionDate < startOfToday;
+        }
+        case "last7": {
+          const sevenDaysAgo = new Date(startOfToday);
+          sevenDaysAgo.setDate(startOfToday.getDate() - 7);
+          return sessionDate >= sevenDaysAgo;
+        }
+        case "last30": {
+          const thirtyDaysAgo = new Date(startOfToday);
+          thirtyDaysAgo.setDate(startOfToday.getDate() - 30);
+          return sessionDate >= thirtyDaysAgo;
+        }
+        case "last365": {
+          const yearAgo = new Date(startOfToday);
+          yearAgo.setFullYear(startOfToday.getFullYear() - 1);
+          return sessionDate >= yearAgo;
+        }
         case "all":
         default:
           return true;
@@ -257,7 +247,15 @@ export function LongTermProgressChart({
     return Array.from(allEmotions).sort();
   }, [data]);
 
-  const CustomTooltip = ({ active, payload, label }: { active?: boolean; payload?: { payload?: ChartDataPoint }[]; label?: number }) => {
+  const CustomTooltip = ({
+    active,
+    payload,
+    label,
+  }: {
+    active?: boolean;
+    payload?: { payload?: ChartDataPoint }[];
+    label?: number;
+  }) => {
     if (active && payload && payload.length) {
       const dataPoint = data.find((d) => d.time === label);
       if (!dataPoint) return null;
@@ -284,13 +282,16 @@ export function LongTermProgressChart({
         .sort((a, b) => b.value - a.value);
 
       return (
-        <div className="bg-gray-800 p-3 border border-gray-700 rounded-lg shadow-lg text-sm min-w-[200px] relative" style={{ 
-          pointerEvents: 'auto',
-          maxWidth: '300px',
-          transform: 'translateX(-100%)',
-          left: '100%',
-          marginLeft: '10px'
-        }}>
+        <div
+          className="bg-gray-800 p-3 border border-gray-700 rounded-lg shadow-lg text-sm min-w-[200px] relative"
+          style={{
+            pointerEvents: "auto",
+            maxWidth: "300px",
+            transform: "translateX(-100%)",
+            left: "100%",
+            marginLeft: "10px",
+          }}
+        >
           <p className="font-medium text-white mb-2">
             Session {label} • {new Date(dataPoint.date).toLocaleDateString()}
           </p>
@@ -335,73 +336,20 @@ export function LongTermProgressChart({
     return null;
   };
 
-  const handleFilterChange = (value: string, label: string) => {
-    setDateFilter(value);
-    setFilterLabel(label);
-  };
-
   const ChartWrapper = ({ children }: { children: React.ReactNode }) => (
     <Card className="backdrop-blur-md bg-white/10 border border-white/20 mb-6">
       <CardHeader>
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
           <div>
             <CardTitle className="text-white text-lg">
-              7.3 – Long-Term Emotion & Confidence Feedback
+              7.3 – {t('workflows.therapy.sections.third.title')}
             </CardTitle>
             <p className="text-sm text-gray-400 mt-1">
-              Showing emotion distribution across sessions
+              {t('workflows.therapy.sections.third.subtitle')}
             </p>
           </div>
 
           <div className="flex items-center gap-4">
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  variant="outline"
-                  className="bg-white text-sm text-dark hover:text-gray-600 hover:bg-white"
-                >
-                  {filterLabel}
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="w-56 bg-gray-800 border-gray-700 text-white">
-                <DropdownMenuLabel>Filter by Date</DropdownMenuLabel>
-                <DropdownMenuSeparator className="bg-gray-700" />
-                <DropdownMenuItem
-                  onSelect={() => handleFilterChange("today", "Today")}
-                >
-                  Today
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onSelect={() => handleFilterChange("yesterday", "Yesterday")}
-                >
-                  Yesterday
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onSelect={() => handleFilterChange("last7", "Last 7 days")}
-                >
-                  Last 7 days
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onSelect={() => handleFilterChange("last30", "Last 30 days")}
-                >
-                  Last 30 days
-                </DropdownMenuItem>
-                <DropdownMenuItem
-                  onSelect={() =>
-                    handleFilterChange("last365", "Last 12 months")
-                  }
-                >
-                  Last 12 months
-                </DropdownMenuItem>
-                <DropdownMenuSeparator className="bg-gray-700" />
-                <DropdownMenuItem
-                  onSelect={() => handleFilterChange("all", "All Time")}
-                >
-                  All Time
-                </DropdownMenuItem>
-              </DropdownMenuContent>
-            </DropdownMenu>
-
             <Dialog open={isSummaryOpen} onOpenChange={setIsSummaryOpen}>
               <DialogTrigger asChild>
                 <Button
@@ -410,17 +358,16 @@ export function LongTermProgressChart({
                   className="bg-white text-sm text-dark hover:text-gray-600 hover:bg-white"
                   onClick={() => setIsSummaryOpen(true)}
                 >
-                  View more info
+                  {t('workflows.therapy.sections.third.view')}
                 </Button>
               </DialogTrigger>
               <DialogContent className="bg-white/5 backdrop-blur-md border border-white/20 max-w-2xl max-h-[90vh] flex flex-col">
                 <DialogHeader>
                   <DialogTitle className="text-white text-lg font-semibold">
-                    Session Summary
+                    {t('workflows.therapy.sections.third.summary')}
                   </DialogTitle>
                   <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
                     <X className="h-4 w-4 text-white" />
-                    <span className="sr-only">Close</span>
                   </DialogClose>
                 </DialogHeader>
 
@@ -437,16 +384,6 @@ export function LongTermProgressChart({
                     )}
                   </div>
                 </div>
-
-                <DialogFooter className="mt-4">
-                  <Button
-                    onClick={() => setIsSummaryOpen(false)}
-                    variant="outline"
-                    className="bg-white text-dark hover:bg-gray-100"
-                  >
-                    Close
-                  </Button>
-                </DialogFooter>
               </DialogContent>
             </Dialog>
           </div>
@@ -475,7 +412,9 @@ export function LongTermProgressChart({
     return (
       <ChartWrapper>
         <div className="h-64 flex items-center justify-center">
-          <p className="text-gray-400 text-sm">Loading progress data...</p>
+          <p className="text-gray-400 text-sm">
+            <Loader className="animate-spin h-5 w-5" />
+          </p>
         </div>
       </ChartWrapper>
     );
@@ -484,7 +423,9 @@ export function LongTermProgressChart({
     return (
       <ChartWrapper>
         <div className="h-64 flex flex-col items-center justify-center text-center p-4">
-          <p className="text-red-400 font-medium">Failed to load data. Please try again later.</p>
+          <p className="text-red-400 font-medium">
+            Failed to load data. Please try again later.
+          </p>
         </div>
       </ChartWrapper>
     );
@@ -503,7 +444,7 @@ export function LongTermProgressChart({
     <ChartWrapper>
       <div className="h-[500px] w-full px-2">
         <ResponsiveContainer width="100%" height="100%" className="relative">
-          <LineChart 
+          <LineChart
             data={data}
             margin={{ top: 20, right: 10, left: 10, bottom: 40 }}
             layout="horizontal"
@@ -539,8 +480,8 @@ export function LongTermProgressChart({
                 position: "insideLeft",
                 fill: "#9CA3AF",
                 fontSize: 12,
-                style: { textAnchor: 'middle' },
-                offset: 0
+                style: { textAnchor: "middle" },
+                offset: 0,
               }}
               scale="linear"
               type="number"
@@ -550,10 +491,10 @@ export function LongTermProgressChart({
               content={<CustomTooltip />}
               wrapperStyle={{
                 zIndex: 100,
-                position: 'absolute',
-                pointerEvents: 'auto',
-                maxWidth: '300px',
-                overflow: 'visible'
+                position: "absolute",
+                pointerEvents: "auto",
+                maxWidth: "300px",
+                overflow: "visible",
               }}
               isAnimationActive={false}
               offset={20}

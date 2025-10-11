@@ -35,9 +35,9 @@ export function WaveformSection({ data }: WaveformSectionProps) {
                   <th className="text-left py-3 px-4 text-white font-medium border-b border-white/20 whitespace-nowrap">
                     {t('workflows.sales.sections.4.1.table.headers.trigger', 'Triggered By')}
                   </th>
-                  <th className="text-left py-3 px-4 text-white font-medium border-b border-white/20 whitespace-nowrap">
+                  {/* <th className="text-left py-3 px-4 text-white font-medium border-b border-white/20 whitespace-nowrap">
                     {t('workflows.sales.sections.4.1.table.headers.timestamp', 'Timestamp')}
-                  </th>
+                  </th> */}
                   <th className="text-left py-3 px-4 text-white font-medium border-b border-white/20">
                     {t('workflows.sales.sections.4.1.table.headers.context', 'Context Note')}
                   </th>
@@ -75,9 +75,9 @@ export function WaveformSection({ data }: WaveformSectionProps) {
                           )}
                         </div>
                       </td>
-                      <td className="py-3 px-4 text-xs text-gray-300 font-mono border-b border-white/10 whitespace-nowrap">
+                      {/* <td className="py-3 px-4 text-xs text-gray-300 font-mono border-b border-white/10 whitespace-nowrap">
                         {item.timestamp || "N/A"}
-                      </td>
+                      </td> */}
                       <td className="py-3 px-4 text-sm text-gray-300 border-b border-white/10">
                         {item.contextNote || "N/A"}
                       </td>

@@ -69,7 +69,7 @@ export default function TruthFlag() {
         </CardDescription>
         <Dialog>
           <DialogTrigger asChild>
-            <Button className="bg-white/10 w-fit mx-auto">More info</Button>
+            <Button className="bg-white/10 w-fit mx-auto">{t("student.moreInfo", "More info")}</Button>
           </DialogTrigger>
           <DialogContent className="bg-white/5 backdrop-blur-md border border-white/20">
             <DialogHeader>
