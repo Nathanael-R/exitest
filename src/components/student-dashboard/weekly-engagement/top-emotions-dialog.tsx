@@ -12,6 +12,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { Separator } from "@/components/ui/separator";
 import {
   Tooltip,
   TooltipContent,
@@ -117,7 +118,7 @@ export default function TopEmotionsDialog() {
       </div>
 
       {/* Timeline */}
-      <div className="rounded-xl border border-white/10 bg-black/20 p-4">
+      <div className="rounded-xl border border-white/10 bg-black/20 py-4 px-7">
         {query.isLoading || query.isFetching ? (
           <div className="flex items-center justify-center h-28">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
@@ -134,33 +135,36 @@ export default function TopEmotionsDialog() {
                 "Hover over a session to see details"
               )}
             </p>
-            <div className="relative">
-              <div className="h-0.5 bg-white/20" />
-              <div className="absolute inset-0 flex items-center justify-between">
+            <div className="relative h-5">
+              <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-white/20" />
+              <div className="absolute inset-0 flex justify-between">
                 {sessionPairs.map(({ s, hi, i }) => {
                   const isActive = i === selectedIndex;
                   return (
                     <Tooltip key={s.conversationId}>
                       <TooltipTrigger asChild>
-                        <div className="relative inline-flex items-center justify-center cursor-pointer">
+                        <div className="relative flex items-center justify-center cursor-pointer">
                           <span
-                            aria-hidden="true"
-                            className={`pointer-events-none select-none absolute -top-5 left-1/2 -translate-x-1/2 text-xs ${
+                            className={`absolute -top-4 text-xs ${
                               isActive ? "text-green-400" : "text-white/80"
                             }`}
                           >
-                            {i + 1}
+                            S_{i + 1}
                           </span>
                           <button
                             aria-label={`Session ${i + 1}`}
                             onClick={() => setSelectedIndex(i)}
-                            className={`relative size-3 rounded-full transition-colors ${
+                            className={`absolute top-1/2 -translate-y-1/2 size-3 rounded-full transition-colors ${
                               isActive ? "bg-green-400" : "bg-white"
                             }`}
                           />
                         </div>
                       </TooltipTrigger>
-                      <TooltipContent className="bg-white/10 text-white border-white/20 backdrop-blur-md max-w-xs">
+                      <TooltipContent className="bg-white/10 text-white border-white/20 backdrop-blur-md max-w-xs" align="start">
+                        <div className="">
+                          <p className="">Session {i + 1}</p>
+                          <Separator className="my-3"/>
+                        </div>
                         <div className="font-semibold mb-2 text-sm">
                           {Math.round(hi?.percentage ?? 0)}% {hi?.emotion}
                         </div>
@@ -190,16 +194,34 @@ export default function TopEmotionsDialog() {
                 })}
               </div>
             </div>
-            <div className="flex justify-between text-[11px] text-white/80">
+            <div className="flex justify-between">
               {sessionPairs.map(({ hi, i }) => (
                 <div
                   key={`elab-${i}`}
-                  className="w-20 capitalize text-center truncate"
+                  className="capitalize text-center truncate"
                 >
-                  <p className="text-sm text-slate-400">
+                  <p
+                    className={`text-sm ${
+                      hi && hi.emotion
+                        ? Math.round(hi.percentage) >= 50
+                          ? "text-green-400"
+                          : "text-red-400"
+                        : "text-slate-400"
+                    }`}
+                  >
                     {hi?.emotion ? `${Math.round(hi.percentage)}%` : "-"}
                   </p>
-                  <p className="text-sm">{hi?.emotion}</p>
+                  <p
+                    className={`text-sm ${
+                      hi && hi.emotion
+                        ? Math.round(hi.percentage) >= 50
+                          ? "text-green-400"
+                          : "text-red-400"
+                        : "text-white/80"
+                    }`}
+                  >
+                    {hi?.emotion}
+                  </p>
                 </div>
               ))}
             </div>

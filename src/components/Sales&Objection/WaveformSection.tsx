@@ -20,7 +20,6 @@ export function WaveformSection({ data }: WaveformSectionProps) {
       </div>
 
       <div className="w-full">
-        {/* Desktop Table */}
         <div className="hidden md:block  h-[300px] md:h-[300px] lg:h-[350px] xl:h-[400px]">
           <div className="h-full overflow-y-auto overflow-x-auto pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             <table className="w-full  rounded-lg border-separate border-spacing-0 overflow-hidden">
