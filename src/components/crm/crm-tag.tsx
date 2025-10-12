@@ -1,15 +1,15 @@
-import { useCrmFollowUpTriggers } from "@/data/hooks/useCrm";
+import { useCrmTags } from "@/data/hooks/useCrm";
 import { useTranslation } from "react-i18next";
 import { Card } from "../ui/card";
 
 export function CRMtagcomp({ conversationId }: { conversationId?: string }) {
-  const { data, isError, error } = useCrmFollowUpTriggers(conversationId);
+  const { data, isError, error } = useCrmTags(conversationId);
   const { t } = useTranslation();
   if (isError) {
     return <div>{String((error as Error)?.message || error)}</div>;
   }
-  const tags = Array.isArray(data?.[0]?.output?.emotions)
-    ? (data![0].output.emotions as string[])
+  const tags = Array.isArray(data?.[0]?.tags)
+    ? (data![0].tags as string[])
     : [];
 
   return (

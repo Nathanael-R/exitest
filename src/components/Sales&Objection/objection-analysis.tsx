@@ -26,7 +26,13 @@ interface Row extends Record<string, unknown> {
   followUpAction: string;
 }
 
-export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisProps) {
+export function ObjectionAnalysis({
+  data,
+  loading,
+  error,
+}: ObjectionAnalysisProps) {
+  const { t } = useTranslation();
+
   const rows: Row[] = useMemo(() => {
     if (!data) return [];
 
@@ -72,19 +78,30 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
 
   const columns: InfoTableColumn<Row>[] = useMemo(
     () => [
-      { header: "Agreement", accessor: "agreementType" },
       {
-        header: "Confidence",
+        header: t("workflows.sales.sections.4.3.table.headers.agreementType"),
+        accessor: "agreementType",
+      },
+      {
+        header: t(
+          "workflows.sales.sections.4.3.table.headers.confidencePercent"
+        ),
         accessor: "confidencePercent",
         render: (v) => <span className="text-gray-300">{String(v)}%</span>,
       },
-      { header: "Reason", accessor: "reason", cellClassName: "max-w-xs" },
-      { header: "Follow Up", accessor: "followUpAction" },
+      {
+        header: t("workflows.sales.sections.4.3.table.headers.reason"),
+        accessor: "reason",
+        cellClassName: "max-w-xs",
+      },
+      {
+        header: t("workflows.sales.sections.4.3.table.headers.followUpAction"),
+        accessor: "followUpAction",
+      },
     ],
-    []
+    [t]
   );
 
-    const { t } = useTranslation();
 
   if (loading) {
     return (
@@ -99,7 +116,9 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
   if (error) {
     return (
       <div className="rounded-lg p-6">
-        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400">{error}</div>
+        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400">
+          {error}
+        </div>
       </div>
     );
   }
@@ -107,7 +126,9 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
   if (!rows.length) {
     return (
       <div className="rounded-lg p-6">
-        <div className="text-gray-400">No objection analysis data available</div>
+        <div className="text-gray-400">
+          No objection analysis data available
+        </div>
       </div>
     );
   }
@@ -115,8 +136,12 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
   return (
     <div className="rounded-lg w-full">
       <div className="mb-6">
-        <h2 className="text-lg font-semibold text-white mb-2">4.3 - {t('workflows.sales.sections.4.3.title')}</h2>
-        <p className="text-gray-400 text-sm">{t('workflows.sales.sections.4.3.desc')}</p>
+        <h2 className="text-lg font-semibold text-white mb-2">
+          4.3 - {t("workflows.sales.sections.4.3.title")}
+        </h2>
+        <p className="text-gray-400 text-sm">
+          {t("workflows.sales.sections.4.3.desc")}
+        </p>
       </div>
       <InfoTable<Row>
         columns={columns}

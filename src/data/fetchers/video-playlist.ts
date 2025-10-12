@@ -28,7 +28,6 @@ export async function fetchVideoPlaylist(
     });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data: ApiResponse = await res.json();
-    console.log("Fetched video playlist:", data);
     return (data.videos || [])
       .filter((v) => v?.url)
       .map((v) => ({ url: v.url as string, timestamp: v.timestamp }));

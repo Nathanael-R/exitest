@@ -49,12 +49,9 @@ export function FollowUpFlows({ data }: FollowUpFlowsProps) {
             </div>
           </div>
 
-          {/* Arrow - Hidden on mobile, visible on md and up */}
           <div className="hidden md:flex items-center justify-center mx-2">
             <ArrowRight className="w-6 h-6 text-gray-400" />
           </div>
-
-          {/* Arrow - Only shown on mobile */}
           <div className="flex md:hidden items-center justify-center py-2">
             <ArrowDown className="w-6 h-6 text-gray-400" />
           </div>

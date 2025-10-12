@@ -189,6 +189,16 @@ export const resources = {
             3.3: {
               title: "Persona Mapping",
             },
+            3.4: {
+              title: "Follow-up Automation Triggers",
+              items: {
+                trigger: "Trigger",
+                objection: "Objection",
+                persona: "Persona",
+                action: "Action",
+                status: "Status",
+              },
+            },
           },
         },
         training: {
@@ -231,6 +241,13 @@ export const resources = {
             1.1: {
               title: "Live transcription of body language & facial expressions",
               desc: "Identifies key user concerns and suggestions from transcripts.",
+              table: {
+                headers: {
+                  timestamp: "Timestamp",
+                  facialExpression: "Facial Expression",
+                  bodyLanguage: "Body Language",
+                },
+              },
             },
             1.2: {
               title: "Emotional highlights and shifts",
@@ -285,6 +302,14 @@ export const resources = {
             4.3: {
               title: "Post-Call Objection Analysis",
               desc: "Highlights moments where verbal and nonverbal signals don't align.",
+              table: {
+                headers: {
+                  agreementType: "Agreement",
+                  confidencePercent: "Confidence",
+                  reason: "Reason",
+                  followUpAction: "Follow Up",
+                },
+              },
             },
             4.4: {
               title: "Personalized Follow-Up Flows",
@@ -356,6 +381,7 @@ export const resources = {
                 scared: "Scared",
               },
             },
+            info: "This chart shows how stress, anxiety, and defensive behaviour change over several sessions. The goal is to see long-term progress, not just what happens in one meeting.",
           },
         },
         ux: { title: "UX & Product Feedback" },
@@ -940,7 +966,7 @@ export const resources = {
             intensity: "Intensity",
           },
           chartTitle: "Stress / Confidence Detection",
-        }
+        },
       },
       sidebar: {
         overview: "Overview",
@@ -963,6 +989,7 @@ export const resources = {
         loading: "Loading...",
         failedToLoadBehavior: "Failed to load behavior data",
         noBehaviorData: "No behavior data available",
+        insight: "Insight",
       },
       pagination: {
         previous: "Previous",
@@ -1813,6 +1840,7 @@ export const resources = {
                 defensive: "Comportamiento defensivo",
                 intensity: "Intensidad",
               },
+              info: {},
             },
             7.2: {
               title: "Mapeo de patrones emocionales a lo largo de una sesión",
@@ -1880,6 +1908,16 @@ export const resources = {
             3.3: {
               title: "Mapeo de Personas",
             },
+            3.4: {
+              title: "Activadores de automatización de seguimiento",
+              items: {
+                trigger: "Disparador",
+                objection: "Objeción",
+                persona: "Persona",
+                action: "Acción",
+                status: "Estado",
+              },
+            },
           },
         },
         training: {
@@ -1923,6 +1961,13 @@ export const resources = {
               title:
                 "Transcripción en vivo del lenguaje corporal y de las expresiones faciales",
               desc: "Identifica las principales inquietudes y sugerencias de los usuarios a partir de las transcripciones.",
+              table: {
+                headers: {
+                  timestamp: "Marca de tiempo",
+                  facialExpression: "Expresión facial",
+                  bodyLanguage: "Lenguaje corporal",
+                },
+              },
             },
             1.2: {
               title: "Destacados y cambios emocionales",
@@ -1979,6 +2024,14 @@ export const resources = {
             4.3: {
               title: "Análisis de Objeciones Post-Llamada",
               desc: "Destaca momentos en los que las señales verbales y no verbales no se alinean.",
+              table: {
+                headers: {
+                  agreementType: "Tipo de acuerdo",
+                  confidencePercent: "Confianza",
+                  reason: "Razonamiento",
+                  followUpAction: "Seguimiento",
+                },
+              },
             },
             4.4: {
               title: "Flujos de Seguimiento Personalizados",
@@ -2054,6 +2107,7 @@ export const resources = {
                 scared: "Asustado",
               },
             },
+            info: "Este gráfico muestra cómo cambian el estrés, la ansiedad y el comportamiento defensivo a lo largo de varias sesiones. El objetivo es observar el progreso a largo plazo, no solo lo que ocurre en una sola reunión.",
           },
         },
         ux: { title: "UX y Retroalimentación de Producto" },
@@ -2679,6 +2733,7 @@ export const resources = {
         failedToLoadBehavior:
           "No se pudieron cargar los datos de comportamiento",
         noBehaviorData: "No hay datos de comportamiento disponibles",
+        insight: "Información",
       },
       pagination: {
         previous: "Anterior",

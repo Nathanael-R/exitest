@@ -1,4 +1,3 @@
-import SemiCircularGauge from "@/components/gauge";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -213,15 +212,15 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
     );
   }
 
-  const rows = (data?.analysis ?? []) as DeceptionRow[];
-  const total = rows.length;
-  const matchCount = rows.filter(
-    (r) => String(r.type || "").toLowerCase() === "match"
-  ).length;
-  const mismatchCount = rows.filter(
-    (r) => String(r.type || "").toLowerCase() === "mismatch"
-  ).length;
-  const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0);
+  //const rows = (data?.analysis ?? []) as DeceptionRow[];
+  //const total = rows.length;
+  // const matchCount = rows.filter(
+  //   (r) => String(r.type || "").toLowerCase() === "match"
+  // ).length;
+  // const mismatchCount = rows.filter(
+  //   (r) => String(r.type || "").toLowerCase() === "mismatch"
+  // ).length;
+  // const pct = (n: number) => (total ? Math.round((n / total) * 100) : 0);
 
   return (
     <div className="space-y-6">
@@ -246,7 +245,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
           )}
         </CardContent>
       </Card>
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+      {/* <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card className="bg-transparent border border-gray-700/40">
           <CardHeader className="p-4">
             <CardTitle className="text-white text-base">
@@ -272,7 +271,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
             </div>
           </CardContent>
         </Card>
-      </div>
+      </div> */}
     </div>
   );
 }

@@ -4,6 +4,7 @@ import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
 import { PersonaRadarChart } from "./persona-radar-chart";
 import { Card, CardContent } from "../ui/card";
 import { VideoComp } from "../video-comp";
+import { FollowUpTable } from "./follow-up-table";
 
 interface CrmDetailContentProps {
   selectedSections: string[];
@@ -48,18 +49,18 @@ export default function CrmDetailsContent({
           <CRMtagcomp conversationId={conversationId} />
         )}
 
-        {/* {selectedSections.includes("3.4") && conversationId && (
+        {selectedSections.includes("3.4") && conversationId && (
           <FollowUpTable conversationId={conversationId} />
-        )} */}
+        )}
       </div>
 
-      {/* 
-        {selectedSections.includes("3.5") && conversationId && (
+      
+        {/* {selectedSections.includes("3.5") && conversationId && (
           <div className="col-span-12 md:col-span-8 lg:col-span-8 backdrop-blur-md bg-white/5 border border-white/20 p-6 rounded-2xl">
             <h2 className="text-xl font-semibold mb-4">
               3.5 – Automation Configuration
             </h2>
-            <AutomationTrigger conversationId={conversationId} />
+            <AutomationItem conversationId={conversationId} />
           </div>
         )} */}
     </div>

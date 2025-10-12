@@ -9,11 +9,11 @@ import {
   DialogTrigger
 } from "@/components/ui/dialog";
 import { Loader, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CartesianGrid,
-  Line,
-  LineChart,
+  Bar,
+  BarChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -52,51 +52,6 @@ interface LongTermProgressChartProps {
   sessionNumber?: number | null;
 }
 
-// --- Helper functions (DEFAULT_COLORS, getEmotionColor) are unchanged ---
-const DEFAULT_COLORS = {
-  happy: "#22c55e",
-  neutral: "#a3a3a3",
-  confused: "#f43f5e",
-  frustrated: "#ef4444",
-  concerned: "#eab308",
-  engaged: "#3b82f6",
-  skeptical: "#8b5cf6",
-  decisive: "#14b8a6",
-  enthusiastic: "#f97316",
-  angry: "#dc2626",
-  surprised: "#8b5cf6",
-  curious: "#06b6d4",
-  hesitant: "#a3a3a3",
-  pensive: "#a3a3a3",
-  overwhelmed: "#d946ef",
-  avgConfidence: "#ffffff",
-} as const;
-
-const getEmotionColor = (emotion: string): string => {
-  if (emotion in DEFAULT_COLORS) {
-    return DEFAULT_COLORS[emotion as keyof typeof DEFAULT_COLORS];
-  }
-  const colors = [
-    "#10b981",
-    "#3b82f6",
-    "#8b5cf6",
-    "#ec4899",
-    "#f59e0b",
-    "#14b8a6",
-    "#6366f1",
-    "#f97316",
-    "#06b6d4",
-    "#a855f7",
-  ];
-  let hash = 0;
-  for (let i = 0; i < emotion.length; i++) {
-    hash = (hash << 5) - hash + emotion.charCodeAt(i);
-    hash = hash & hash;
-  }
-  return colors[Math.abs(hash) % colors.length];
-};
-
-// --- The Main Chart Component ---
 export function LongTermProgressChart({
   conversationId,
   sessionNumber = 4,
@@ -104,7 +59,7 @@ export function LongTermProgressChart({
   const [allData, setAllData] = useState<ChartDataPoint[]>([]);
   const [data, setData] = useState<ChartDataPoint[]>([]);
   // const [notes, setNotes] = useState<string[]>([]);
-  const [dateFilter, setDateFilter] = useState("all");
+  const [dateFilter] = useState("all");
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [summary, setSummary] = useState("");
   const {
@@ -225,27 +180,7 @@ export function LongTermProgressChart({
     setData(reindexedData);
   }, [allData, dateFilter]);
 
-  const availableMetrics = useMemo(() => {
-    const allEmotions = new Set<string>();
-    data.forEach((session) => {
-      Object.keys(session).forEach((key) => {
-        if (
-          ![
-            "time",
-            "date",
-            "conversationId",
-            "totalEmotions",
-            "peakEmotion",
-            "peakConfidence",
-            "avgConfidence",
-          ].includes(key)
-        ) {
-          allEmotions.add(key);
-        }
-      });
-    });
-    return Array.from(allEmotions).sort();
-  }, [data]);
+  // We only render avgConfidence as the bar value for long-term progress
 
   const CustomTooltip = ({
     active,
@@ -259,27 +194,6 @@ export function LongTermProgressChart({
     if (active && payload && payload.length) {
       const dataPoint = data.find((d) => d.time === label);
       if (!dataPoint) return null;
-
-      const emotionEntries = Object.entries(dataPoint)
-        .filter(
-          ([key]) =>
-            ![
-              "time",
-              "date",
-              "conversationId",
-              "totalEmotions",
-              "peakEmotion",
-              "peakConfidence",
-              "avgConfidence",
-            ].includes(key) &&
-            typeof dataPoint[key as keyof typeof dataPoint] === "number"
-        )
-        .map(([key, value]) => ({
-          name: key,
-          value: value as number,
-          color: getEmotionColor(key),
-        }))
-        .sort((a, b) => b.value - a.value);
 
       return (
         <div
@@ -296,38 +210,15 @@ export function LongTermProgressChart({
             Session {label} • {new Date(dataPoint.date).toLocaleDateString()}
           </p>
           <div className="space-y-1 mb-2">
-            {emotionEntries.map((entry, index) => (
-              <div
-                key={`emotion-${index}`}
-                className="flex items-center justify-between"
-              >
-                <div className="flex items-center">
-                  <div
-                    className="w-2.5 h-2.5 rounded-full mr-2 shrink-0"
-                    style={{ backgroundColor: entry.color }}
-                  />{" "}
-                  <span className="capitalize text-gray-300">
-                    {entry.name}:
-                  </span>
-                </div>
-                <span className="font-medium text-white">{entry.value}%</span>
-              </div>
-            ))}
+            <div className="flex items-center justify-between">
+              <span className="text-gray-300">Avg confidence</span>
+              <span className="font-medium text-white">{dataPoint.avgConfidence}%</span>
+            </div>
           </div>
           <div className="pt-2 mt-2 border-t border-gray-700 text-xs text-gray-400">
-            {/* <div className="flex justify-between">
-              <span>Total emotions:</span>
-              <span className="text-white">{dataPoint.totalEmotions || 0}</span>
-            </div> */}
-            {/* <div className="flex justify-between">
-              <span>Peak emotion:</span>
-              <span className="capitalize text-white">
-                {dataPoint.peakEmotion || "N/A"}
-              </span>
-            </div> */}
             <div className="flex justify-between">
-              <span>Avg confidence:</span>
-              <span className="text-white">{dataPoint.avgConfidence}%</span>
+              <span>Peak emotion:</span>
+              <span className="capitalize text-white">{dataPoint.peakEmotion || 'N/A'}</span>
             </div>
           </div>
         </div>
@@ -389,18 +280,8 @@ export function LongTermProgressChart({
           </div>
         </div>
 
-        <div className="flex gap-4 mt-2 flex-wrap pt-10">
-          {availableMetrics.map((key) => (
-            <div key={key} className="flex items-center gap-2">
-              <div
-                className="w-3 h-3 rounded-full shrink-0"
-                style={{ backgroundColor: getEmotionColor(key) }}
-              />
-              <span className="text-sm text-gray-300 capitalize truncate max-w-[100px]">
-                {key}
-              </span>
-            </div>
-          ))}
+        <div className="flex gap-4 mt-2 flex-wrap pt-6">
+          <span className="text-sm text-gray-400">Avg confidence per session</span>
         </div>
       </CardHeader>
 
@@ -444,10 +325,11 @@ export function LongTermProgressChart({
     <ChartWrapper>
       <div className="h-[500px] w-full px-2">
         <ResponsiveContainer width="100%" height="100%" className="relative">
-          <LineChart
+          <BarChart
             data={data}
             margin={{ top: 20, right: 10, left: 10, bottom: 40 }}
             layout="horizontal"
+            barCategoryGap="20%"
           >
             <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
             <XAxis
@@ -499,25 +381,14 @@ export function LongTermProgressChart({
               isAnimationActive={false}
               offset={20}
             />
-            {availableMetrics.map((key: string) => (
-              <Line
-                key={key}
-                type="monotone"
-                dataKey={key}
-                name={key}
-                stroke={getEmotionColor(key)}
-                strokeWidth={2}
-                dot={false}
-                activeDot={{
-                  r: 6,
-                  stroke: getEmotionColor(key),
-                  strokeWidth: 2,
-                  fill: "#1f2937",
-                }}
-                isAnimationActive={false}
-              />
-            ))}
-          </LineChart>
+            <Bar
+              dataKey="avgConfidence"
+              name="Avg confidence"
+              fill="hsl(var(--chart-1))"
+              isAnimationActive={false}
+              maxBarSize={40}
+            />
+          </BarChart>
         </ResponsiveContainer>
       </div>
     </ChartWrapper>

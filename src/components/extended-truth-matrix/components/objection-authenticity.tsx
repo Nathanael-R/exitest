@@ -8,7 +8,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import InfoTable, { InfoTableColumn } from "@/components/ui/info-table";
-import { useDeceptionProbability } from "@/data/hooks/useExtendedTruthMatrix";
+import { useObjectionAuthenticity } from "@/data/hooks/useExtendedTruthMatrix";
 import { useTranslation } from "react-i18next";
 
 type DeceptionRow = {
@@ -22,7 +22,6 @@ type DeceptionRow = {
   facial_expression: string;
   body_language: string;
   highlighted_words?: string[];
-  hightlighted_words?: string[]; // tolerate misspelling from some payloads
 };
 
 function escapeRegExp(string: string): string {
@@ -73,10 +72,6 @@ export default function ObjectionAuthenticity({
     {
       header: t("admin.xtm.authenticity.table.bodyLanguage", "Body Language"),
       accessor: { title: "body_language" },
-    },
-    {
-      header: t("admin.xtm.authenticity.table.note", "Note"),
-      accessor: "reasoning",
     },
     {
       header: t(
@@ -138,30 +133,67 @@ export default function ObjectionAuthenticity({
           );
         }
         return (
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button variant="outline" className="text-sm bg-transparent rounded-full px-2">
-                {t("admin.xtm.deception.table.seeSpeech", "See Speech")}
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-2xl bg-black text-white">
-              <DialogHeader>
-                <DialogTitle>
-                  {t("admin.xtm.authenticity.table.speech", "Speech")}
-                </DialogTitle>
-              </DialogHeader>
-              <div className="mt-2 text-sm text-white whitespace-pre-wrap" 
-              dangerouslySetInnerHTML={{ __html: displayText || t("admin.xtm.authenticity.noSpeech", "No speech available") }}
-              />
-            </DialogContent>
-          </Dialog>
+          <div className="">
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="text-sm bg-transparent rounded-full px-2"
+                >
+                  {t("admin.xtm.deception.table.seeSpeech", "See Speech")}
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl bg-black text-white">
+                <DialogHeader>
+                  <DialogTitle>
+                    {t("admin.xtm.authenticity.table.speech", "Speech")}
+                  </DialogTitle>
+                </DialogHeader>
+                <div
+                  className="mt-2 text-sm text-white whitespace-pre-wrap"
+                  dangerouslySetInnerHTML={{
+                    __html:
+                      displayText ||
+                      t(
+                        "admin.xtm.authenticity.noSpeech",
+                        "No speech available"
+                      ),
+                  }}
+                />
+              </DialogContent>
+            </Dialog>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button className="text-sm bg-black rounded-full">
+                  {t("admin.xtm.deception.table.seeReasoning", "See Reasoning")}
+                </Button>
+              </DialogTrigger>
+              <DialogContent className="max-w-2xl bg-black text-white">
+                <DialogHeader>
+                  <DialogTitle>
+                    {t(
+                      "admin.xtm.deception.table.reasoning",
+                      "Reasoning / Note"
+                    )}
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="mt-2 text-sm text-white whitespace-pre-wrap">
+                  {String(row.reasoning || "") ||
+                    t(
+                      "admin.xtm.deception.noReasoning",
+                      "No reasoning available"
+                    )}
+                </div>
+              </DialogContent>
+            </Dialog>
+          </div>
         );
       },
       cellClassName: "whitespace-nowrap",
     },
   ];
 
-  const { data, isLoading, isError } = useDeceptionProbability(conversationId);
+  const { data, isLoading, isError } = useObjectionAuthenticity(conversationId);
 
   if (isLoading) {
     return <div>{t("common.loading", "Loading...")}</div>;

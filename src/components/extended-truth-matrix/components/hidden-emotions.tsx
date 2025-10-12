@@ -1,4 +1,3 @@
-import SemiCircularGauge from "@/components/gauge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -16,10 +15,10 @@ import {
 } from "@/components/ui/dialog";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
+import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
 import { VisualFrames } from "./visual-frames";
-import { useEffect } from "react";
 
 type HiddenEmotionRow = {
   type: string;
@@ -51,7 +50,7 @@ function escapeRegExp(string: string): string {
 
 
 export function HiddenEmotions({
-  leakageValue = 50,
+  //leakageValue = 50,
   conversationId,
   className,
 }: HiddenEmotionsProps) {
@@ -75,17 +74,17 @@ export function HiddenEmotions({
 
   const results = data?.[0]?.analysis ?? [];
 
-  const riskValues = (results as HiddenEmotionRow[])
-    .map((r) => {
-      const m = String(r.risk || "").match(/(\d+(?:\.\d+)?)%/);
-      return m ? parseFloat(m[1]) : NaN;
-    })
-    .filter((n) => !Number.isNaN(n));
-  const avgRisk = riskValues.length
-    ? Math.round(
-        riskValues.reduce((s, v) => s + v, 0) / riskValues.length
-      )
-    : leakageValue;
+  // const riskValues = (results as HiddenEmotionRow[])
+  //   .map((r) => {
+  //     const m = String(r.risk || "").match(/(\d+(?:\.\d+)?)%/);
+  //     return m ? parseFloat(m[1]) : NaN;
+  //   })
+  //   .filter((n) => !Number.isNaN(n));
+  // const avgRisk = riskValues.length
+  //   ? Math.round(
+  //       riskValues.reduce((s, v) => s + v, 0) / riskValues.length
+  //     )
+  //   : leakageValue;
 
   const columns: InfoTableColumn<HiddenEmotionRow>[] = [
     {
@@ -394,8 +393,8 @@ export function HiddenEmotions({
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="flex flex-col items-center w-full gap-10">
-              <div className="w-full flex flex-col items-center justify-center">
+            <div className="">
+              {/* <div className="w-full flex flex-col items-center justify-center">
                 <SemiCircularGauge value={avgRisk} />
                 <p className="text-gray-400 text-center mt-3 max-w-xs">
                   {t(
@@ -403,10 +402,10 @@ export function HiddenEmotions({
                     "Below is the detailed leakage score depending on emotion intensity."
                   )}
                 </p>
-              </div>
+              </div> */}
               <ChartContainer
                 config={chartConfig}
-                className="mx-auto aspect-square max-h-[350px] w-full"
+                className="mx-auto aspect-square max-h-[350px]"
               >
                 <RadarChart data={chartData}>
                   <ChartTooltip

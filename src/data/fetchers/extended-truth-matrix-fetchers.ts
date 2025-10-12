@@ -5,7 +5,7 @@ interface Analysis {
   intent_conf: number;
   type: string;
   risk: string;
-  reasoning: string
+  reasoning: string;
   facial_expression: string;
   body_language: string;
   highlighted_words: string[];
@@ -24,10 +24,25 @@ interface StressAnalysisItem {
   type: string; // e.g. "Mismatch"
   risk: string; // e.g. "93% Confidence"
 }
+interface ObjectionAuthenticityItem {
+  type: string;
+  timestamp: string;
+  reasoning: string;
+  facial_expression: string;
+  body_language: string;
+  highlighted_words: string[];
+  risk: string;
+  speech: string;
+}
 export interface StressAnalysisData {
   conversation_id: string;
   analysis_type: string; // e.g. "Stress or Confidence Detection Table"
   analysis: StressAnalysisItem[];
+}
+export interface ObjectionAuthenticityData {
+  conversation_id: string;
+  analysis_type: string;
+  analysis: ObjectionAuthenticityItem[];
 }
 
 interface HiddenEmotions {
@@ -122,6 +137,34 @@ export const fetchStressDynamics = async (
   const normalized: StressAnalysisData[] = Array.isArray(data) ? data : [data];
   if (normalized.length === 0) {
     throw new Error("Stress analysis: normalized array empty");
+  }
+  return normalized[0];
+};
+export const fetchObjectionAuthenticity = async (
+  conversationId: string,
+  type: string = "objection"
+): Promise<ObjectionAuthenticityData> => {
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/0e29592e-4323-47d9-983a-f2057bf41f47"
+  );
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId, type }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(
+      `Objection authenticity fetch failed: ${res.status} ${res.statusText} - ${body}`
+    );
+  }
+  const data = await res.json();
+  if (!data) throw new Error("Empty response from Objection authenticity endpoint");
+  const normalized: ObjectionAuthenticityData[] = Array.isArray(data)
+    ? data
+    : [data];
+  if (normalized.length === 0) {
+    throw new Error("Objection authenticity: normalized array empty");
   }
   return normalized[0];
 };

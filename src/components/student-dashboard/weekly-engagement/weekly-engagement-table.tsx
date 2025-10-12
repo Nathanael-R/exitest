@@ -1,16 +1,16 @@
-import { useStudentWeeklyEngagement } from "@/data/hooks/student-dashboard/useWeeklyEngagement";
-import type { fetchStudentWeeklyEngagementResponse } from "@/types/data/student";
+import { useStudentWeeklyEngagementDetails } from "@/data/hooks/student-dashboard/useWeeklyEngagement";
 import dayjs from "dayjs";
+import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import React from "react";
-import { ChevronsLeft, ChevronLeft, ChevronRight, ChevronsRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { InfoTable, type InfoTableColumn } from "@/components/ui/info-table";
 
 type DayRow = {
   label: string;
   date: Date;
   sessions: number;
   avgMinutesText: string;
-  summary?: string;
+  challenges: string[];
 };
 
 function startOfWeekMonday(d: Date) {
@@ -28,16 +28,10 @@ function formatRange(a: Date, b: Date) {
 
 export default function WeeklyEngagementTable() {
   const { t, i18n } = useTranslation();
-  const { data, isLoading, isError, isFetching } = useStudentWeeklyEngagement();
+  const { data, isLoading, isError, isFetching } = useStudentWeeklyEngagementDetails();
 
-  const weekly = React.useMemo(() => {
-    const first = (Array.isArray(data) ? data[0] : undefined) as
-      | fetchStudentWeeklyEngagementResponse
-      | undefined;
-    return Array.isArray(first?.weeklyEngagement) ? first!.weeklyEngagement : [];
-  }, [data]);
+  const weekly = React.useMemo(() => (Array.isArray(data) ? data : []), [data]);
 
-  // Group all entries by the Monday-start week key "YYYY-MM-DD"
   const weeksMap = React.useMemo(() => {
     const map = new Map<string, { start: Date; items: typeof weekly }>();
     for (const it of weekly) {
@@ -73,11 +67,20 @@ export default function WeeklyEngagementTable() {
       d.setDate(start.getDate() + i);
       const label = formatter.format(d);
       const matches = active.items.filter((it) => it.date === dayjs(d).format("YYYY-MM-DD"));
-      const sessions = matches.reduce((acc, it) => acc + (it.count || 0), 0);
+      const sessions = matches.reduce((acc, it) => acc + (it.sessions || 0), 0);
       const totalMinutes = matches.reduce((acc, it) => acc + (it.totalMinutes || 0), 0);
       const avg = sessions > 0 ? Math.round(totalMinutes / sessions) : 0;
       const avgMinutesText = sessions > 0 ? `${avg} ${t("student.minutes", "minutes")}` : "-";
-      rows.push({ label, date: d, sessions, avgMinutesText, summary: undefined });
+      // Gather unique challenges for that day if present in API
+      const challengeSet = new Set<string>();
+      for (const m of matches) {
+        if (Array.isArray(m.challenges)) {
+          m.challenges.forEach((c) => {
+            if (c && typeof c === "string") challengeSet.add(c);
+          });
+        }
+      }
+      rows.push({ label, date: d, sessions, avgMinutesText, challenges: Array.from(challengeSet) });
     }
     return rows;
   }, [active, i18n.language, t]);
@@ -87,6 +90,37 @@ export default function WeeklyEngagementTable() {
   const rangeText = active
     ? formatRange(active.start, new Date(new Date(active.start).setDate(active.start.getDate() + 6)))
     : "";
+
+  const columns = React.useMemo<InfoTableColumn<DayRow>[]>(
+    () => [
+      {
+        header: t("student.day", "Day"),
+        accessor: "label",
+        className: "bg-white/5 ",
+        cellClassName: "bg-black/20 capitalize",
+      },
+      {
+        header: t("student.session", "Session"),
+        accessor: "sessions",
+        className: "bg-white/5",
+        cellClassName: "bg-black/20",
+      },
+      {
+        header: t("student.avgDuration", "Average Duration"),
+        accessor: "avgMinutesText",
+        className: "bg-white/5",
+        cellClassName: "bg-black/20",
+      },
+      {
+        header: t("student.summary", "Summary"),
+        accessor: "challenges",
+        className: "bg-white/5",
+        cellClassName: "bg-black/20",
+        render: (_v, row) => (row.challenges && row.challenges.length ? row.challenges.join(", ") : "-"),
+      },
+    ],
+    [t]
+  );
 
   return (
     <div className="w-full rounded-3xl border border-white/20 bg-white/5 backdrop-blur-xl text-white p-4 md:p-6">
@@ -99,28 +133,13 @@ export default function WeeklyEngagementTable() {
       ) : !active ? (
         <div className="p-4 text-center text-white/60">{t("student.noDataFound", "No data found")}</div>
       ) : (
-        <div className="overflow-x-auto">
-          <table className="w-full text-left text-sm md:text-base border-separate border-spacing-y-2">
-            <thead>
-              <tr className="text-white/80">
-                <th className="px-4 py-3 rounded-l-xl bg-white/5 border border-white/10">{t("student.day", "Day")}</th>
-                <th className="px-4 py-3 bg-white/5 border-t border-b border-white/10">{t("student.session", "Session")}</th>
-                <th className="px-4 py-3 bg-white/5 border-t border-b border-white/10">{t("student.avgDuration", "Average Duration")}</th>
-                <th className="px-4 py-3 rounded-r-xl bg-white/5 border border-white/10">{t("student.summary", "Summary")}</th>
-              </tr>
-            </thead>
-            <tbody>
-              {days.map((row, idx) => (
-                <tr key={idx} className="">
-                  <td className="px-4 py-4 rounded-l-xl bg-black/20 border border-white/10">{row.label}</td>
-                  <td className="px-4 py-4 bg-black/20 border-t border-b border-white/10">{row.sessions}</td>
-                  <td className="px-4 py-4 bg-black/20 border-t border-b border-white/10">{row.avgMinutesText}</td>
-                  <td className="px-4 py-4 rounded-r-xl bg-black/20 border border-white/10">{row.summary || "-"}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-
+        <div>
+          <InfoTable<DayRow>
+            columns={columns}
+            data={days}
+            className="bg-white/5"
+            rowKey={(row) => dayjs(row.date).format("YYYY-MM-DD")}
+          />
           <div className="flex items-center justify-between mt-4 text-white/80">
             <div>{rangeText}</div>
             <div className="flex items-center gap-2">

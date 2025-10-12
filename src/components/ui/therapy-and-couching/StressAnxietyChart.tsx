@@ -10,8 +10,10 @@ import {
 } from "recharts";
 
 import { useStressAnxiety } from "@/data/hooks/useTherapy";
-import { Loader } from "lucide-react";
+import { Loader, BookOpenText } from "lucide-react";
 import { t } from "i18next";
+import { Button } from "../button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../dialog";
 
 interface StressAnxietyChartProps {
   conversationId: string;
@@ -66,7 +68,9 @@ export function StressAnxietyChart({
 
   if (isLoading) {
     return (
-      <div className="text-center py-8"><Loader className="animate-spin" /></div>
+      <div className="text-center py-8">
+        <Loader className="animate-spin" />
+      </div>
     );
   }
 
@@ -82,22 +86,49 @@ export function StressAnxietyChart({
   return (
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 mb-6">
       <CardHeader className="space-y-3">
-        <CardTitle className="text-white text-lg md:text-xl">
-          7.1 – {t('workflows.therapy.sections.first.title')}
-          
-        </CardTitle>
+        <div className="flex justify-between gap-3 items-center flex-wrap">
+          <CardTitle className="text-white text-lg md:text-xl">
+            7.1 – {t("workflows.therapy.sections.first.title")}
+          </CardTitle>
+            <Dialog>
+              <DialogTrigger asChild>
+                <Button className="self-start bg-transparent text-white" variant="outline">{t("student.moreInfo")}</Button>
+              </DialogTrigger>
+              <DialogContent className="bg-[#111827] border-white/10 text-white sm:max-w-2xl md:max-w-3xl">
+                <DialogHeader>
+                  <DialogTitle className="text-white text-xl md:text-2xl">
+                    7.1 – {t("workflows.therapy.sections.first.title")}
+                  </DialogTitle>
+                </DialogHeader>
+                <div className="mt-2">
+                  <div className="rounded-xl border border-white/10 bg-white/5 p-4 md:p-6">
+                    <div className="flex items-center gap-2 text-white/90 mb-3 md:mb-4">
+                      <BookOpenText className="w-4 h-4" />
+                      <span className="font-medium">{t("table.insight")}</span>
+                    </div>
+                    <p className="text-sm text-gray-300 leading-relaxed mb-3">
+                      {t("workflows.therapy.sections.info")}
+                    </p>
+                    <p>
+                      {data?.chart_insight || t("workflows.therapy.sections.first.insightFallback", "No insights available for this session.")}
+                    </p>
+                  </div>
+                </div>
+              </DialogContent>
+            </Dialog>
+        </div>
         <div className="flex flex-wrap gap-2 md:gap-4 md:text-sm">
           <span className="flex items-center text-white gap-1 md:gap-2">
             <div className="w-2 h-2 md:w-3 md:h-3 bg-red-500 rounded-full"></div>
-            <span>{t('workflows.therapy.sections.first.graph.stress')}</span>
+            <span>{t("workflows.therapy.sections.first.graph.stress")}</span>
           </span>
           <span className="flex items-center text-white gap-1 md:gap-2">
             <div className="w-2 h-2 md:w-3 md:h-3 bg-yellow-500 rounded-full"></div>
-            <span>{t('workflows.therapy.sections.first.graph.anxiety')}</span>
+            <span>{t("workflows.therapy.sections.first.graph.anxiety")}</span>
           </span>
           <span className="flex items-center text-white gap-1 md:gap-2">
             <div className="w-2 h-2 md:w-3 md:h-3 bg-green-500 rounded-full"></div>
-            <span>{t('workflows.therapy.sections.first.graph.defensive')}</span>
+            <span>{t("workflows.therapy.sections.first.graph.defensive")}</span>
           </span>
         </div>
       </CardHeader>

@@ -36,7 +36,7 @@ export interface LongTermSessionData {
     emotion: string;
     confidence: number;
   };
-  avgConfidence: number; // 0..1
+  avgConfidence: number;
 }
 
 export interface LongTermProgressApiResponse {

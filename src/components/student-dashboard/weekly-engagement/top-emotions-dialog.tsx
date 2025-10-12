@@ -67,7 +67,7 @@ export default function TopEmotionsDialog() {
     selectedIndex,
     setSelectedIndex,
     top3,
-  } = useSessionsEmotions(userId);
+  } = useSessionsEmotions("S8Ojcpg4evh8xyLK26Q2uhXWktH2");
   const navigate = useNavigate();
   const hasData = (sessions?.length ?? 0) > 0;
 
@@ -81,14 +81,19 @@ export default function TopEmotionsDialog() {
       : [
           { name: t("student.topEmotions.default.calm", "Calm"), value: 0 },
           { name: t("student.topEmotions.default.happy", "Happy"), value: 0 },
-          { name: t("student.topEmotions.default.confused", "Confused"), value: 0 },
+          {
+            name: t("student.topEmotions.default.confused", "Confused"),
+            value: 0,
+          },
         ];
   }, [top3]);
 
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h3 className="text-white text-lg font-semibold">{t("student.topEmotions.title", "Top Emotions")}</h3>
+        <h3 className="text-white text-lg font-semibold">
+          {t("student.topEmotions.title", "Top Emotions")}
+        </h3>
         <div className="w-44">
           <Select
             value={String(windowSize)}
@@ -100,8 +105,12 @@ export default function TopEmotionsDialog() {
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="bg-neutral-900 text-white border-white/10">
-              <SelectItem value="7">{t("student.topEmotions.last7", "Last 7 sessions")}</SelectItem>
-              <SelectItem value="14">{t("student.topEmotions.last14", "Last 14 sessions")}</SelectItem>
+              <SelectItem value="7">
+                {t("student.topEmotions.last7", "Last 7 sessions")}
+              </SelectItem>
+              <SelectItem value="14">
+                {t("student.topEmotions.last14", "Last 14 sessions")}
+              </SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -120,7 +129,10 @@ export default function TopEmotionsDialog() {
         ) : (
           <div className="space-y-4">
             <p className="text-white text-center">
-              {t("student.topEmotions.hover", "Hover over a session to see details")}
+              {t(
+                "student.topEmotions.hover",
+                "Hover over a session to see details"
+              )}
             </p>
             <div className="relative">
               <div className="h-0.5 bg-white/20" />
@@ -130,23 +142,40 @@ export default function TopEmotionsDialog() {
                   return (
                     <Tooltip key={s.conversationId}>
                       <TooltipTrigger asChild>
-                        <button
-                          aria-label={`Session ${i + 1}`}
-                          onClick={() => setSelectedIndex(i)}
-                          className={`relative size-3 rounded-full transition-colors ${
-                            isActive ? "bg-green-400" : "bg-white"
-                          }`}
-                        />
+                        <div className="relative inline-flex items-center justify-center cursor-pointer">
+                          <span
+                            aria-hidden="true"
+                            className={`pointer-events-none select-none absolute -top-5 left-1/2 -translate-x-1/2 text-xs ${
+                              isActive ? "text-green-400" : "text-white/80"
+                            }`}
+                          >
+                            {i + 1}
+                          </span>
+                          <button
+                            aria-label={`Session ${i + 1}`}
+                            onClick={() => setSelectedIndex(i)}
+                            className={`relative size-3 rounded-full transition-colors ${
+                              isActive ? "bg-green-400" : "bg-white"
+                            }`}
+                          />
+                        </div>
                       </TooltipTrigger>
-                      <TooltipContent className="bg-white/10 text-white border-white/20 backdrop-blur-md">
-                        <div className="font-medium">
+                      <TooltipContent className="bg-white/10 text-white border-white/20 backdrop-blur-md max-w-xs">
+                        <div className="font-semibold mb-2 text-sm">
                           {Math.round(hi?.percentage ?? 0)}% {hi?.emotion}
                         </div>
-                        <div className="text-white/80 text-xs">
-                          {new Date(hi?.timeOfStart || "").toLocaleString()}
-                        </div>
+                        <p className="text-sm text-white/80">
+                          {s.analysis
+                            ? s.analysis.length > 100
+                              ? s.analysis.slice(0, 100) + "..."
+                              : s.analysis
+                            : t(
+                                "student.topEmotions.noAnalysis",
+                                "No analysis available"
+                              )}
+                        </p>
                         <Button
-                          className="mt-3 border"
+                          className="mt-3 border bg-white/10"
                           onClick={() =>
                             navigate(
                               `/student-dashboard/workflows/extended-truth-matrix/session/${s.conversationId}`
@@ -179,7 +208,9 @@ export default function TopEmotionsDialog() {
       </div>
 
       <Card className="bg-transparent w-fit mx-auto border-white/20 pb-0">
-        <p className="text-white text-center text-xl">{t("student.topEmotions.emotions", "Emotions experienced")}</p>
+        <p className="text-white text-center text-xl">
+          {t("student.topEmotions.emotions", "Emotions experienced")}
+        </p>
         <ChartContainer
           config={{ value: { label: "Confidence", color: "#3B82F6" } }}
           className="h-72 w-full capitalize"
@@ -207,9 +238,13 @@ export default function TopEmotionsDialog() {
         </ChartContainer>
         <div className="text-white backdrop-blur-2xl h-12 flex items-center justify-center">
           <p>
-            {t("student.topEmotions.data", "Data across the last {{count}} sessions", {
-              count: windowSize,
-            })}
+            {t(
+              "student.topEmotions.data",
+              "Data across the last {{count}} sessions",
+              {
+                count: windowSize,
+              }
+            )}
           </p>
         </div>
       </Card>

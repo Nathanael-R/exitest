@@ -8,7 +8,7 @@ import {
 } from "@/components/ui/card";
 import { useTopTopicsSessions } from "@/data/hooks/student-dashboard/useTopChallenges";
 import { useAuthStore } from "@/lib/authStore";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -17,13 +17,15 @@ function TopTopicsDialog() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { data, isLoading, isError } = useTopTopicsSessions(userId);
+  useEffect(() => {
+    console.log("TopTopicsDialog data", data);
+  }, [data]);
   const lang = i18n.language?.startsWith("es") ? "es" : "en";
   const sessions = useMemo(() => data ?? [], [data]);
 
   const getTopicTitle = (s: (typeof sessions)[number]) => {
     const t0 = s?.topics?.[0];
     if (!t0) return "";
-    // prefer current language, fallback to the other
     const name =
       (lang === "es" ? t0.topic_es : t0.topic_en) ||
       t0.topic_en ||
@@ -79,7 +81,11 @@ function TopTopicsDialog() {
                 <Button
                   variant="outline"
                   className="w-full rounded-full bg-transparent"
-                  onClick={() => navigate(`/student-dashboard/workflows/extended-truth-matrix/session/${session.conversationId}`)}
+                  onClick={() =>
+                    navigate(
+                      `/student-dashboard/workflows/extended-truth-matrix/session/${session.conversationId}`
+                    )
+                  }
                 >
                   {t("student.viewSession", "View Session")}
                 </Button>

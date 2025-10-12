@@ -20,23 +20,17 @@ export interface fetchStudentsTopChallengesResponse {
 }
 
 export interface StudentTopChallengesSessions {
+  challengeKey: string;
+  challenge: string;
+  suggestion: string;
   conversationId: string;
-  challenges: {
-    challengeKey_en?: string;
-    challengeKey_es?: string;
-    challenge_en?: string;
-    challenge_es?: string;
-    occurrences: number;
-    suggestion_en?: string;
-    suggestion_es?: string;
-  }[];
+  dateTime: string;
 }
 
 export interface StudentTopTopicsSessions {
   conversationId: string;
   topics: {
-    topicKey_en?: string;
-    topicKey_es?: string;
+    topicKey: string;
     topic_en?: string;
     topic_es?: string;
     frequency: number;
@@ -52,6 +46,12 @@ export interface fetchStudentWeeklyEngagementResponse {
     totalMinutes: number;
   }[];
   summary: string;
+}
+export interface fetchStudentWeeklyEngagementResponseDetails {
+  date: string;
+  sessions: number;
+  totalMinutes: number;
+  challenges: string[];
 }
 export interface fetchStudentSummaryResponse {
   output: {
@@ -92,6 +92,7 @@ export interface StudentSessionEmotionsItem {
     count: number;
     percentage: number; // 0..100
   }[];
+  analysis?: string;
 }
 
 export type FetchStudentSessionsEmotionsResponse = StudentSessionEmotionsItem[];

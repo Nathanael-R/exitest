@@ -3,7 +3,7 @@ import { CrmDescriptionData, CrmFollowUpTriggersData, CrmPersonaData, CrmScoring
 import { fetchCrmLeadDescription, fetchCrmLeadScores, fetchCrmPersonaMap, fetchCrmTags, fetchFollowUpTriggers } from '../fetchers/crm-fetchers';
 
 export function useCrmTags(conversationId?: string) {
-  return useQuery<CrmTagsData>({
+  return useQuery<CrmTagsData[]>({
     queryKey: ['crm', 'tags', conversationId],
     enabled: !!conversationId,
     staleTime: 5 * 60 * 1000,

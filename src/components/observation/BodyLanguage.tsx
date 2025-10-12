@@ -3,7 +3,7 @@ import {
   BODY_LANGUAGE_DESCRIPTIONS,
   FACIAL_EXPRESSION_DESCRIPTIONS,
 } from "@/lib/constants/expressions";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 interface BodyLanguageSectionProps {
   conversationId: string;
 }
@@ -45,6 +45,9 @@ export function BodyLanguageSection({
   const itemsPerPage = 5;
   const { data: behaviorTimeline, isLoading, error } = useBehaviorTimeline(conversationId);
 
+  useEffect(() => {
+    console.log("Behavior Timeline Data:", behaviorTimeline);
+  }, [behaviorTimeline]);
   return (
     <div className="p-6 bg-white/10 border border-white/20 rounded-2xl">
       <h2 className="text-xl font-semibold mb-2">
@@ -68,13 +71,13 @@ export function BodyLanguageSection({
               <thead className="sticky top-0 z-10">
                 <tr className="border-b border-white/10 text-white">
                   <th className="py-1 px-2 md:py-2 md:px-3 font-medium min-w-[80px] md:min-w-[80px] w-[15%]">
-                    {t("table.timestamp", "Timestamp")}
+                    {t("workflows.observation.sections.1.1.table.headers.timestamp", "Timestamp")}
                   </th>
                   <th className="py-1 px-2 md:py-2 md:px-3 font-medium min-w-[200px] md:min-w-[200px] w-[35%]">
-                    {t("admin.xtm.labels.facialExpression", "Facial Expression")}
+                    {t("workflows.observation.sections.1.1.table.headers.facialExpression", "Facial Expression")}
                   </th>
                   <th className="py-1 px-2 md:py-2 md:px-3 font-medium min-w-[150px] md:min-w-[200px] w-[35%]">
-                    {t("admin.xtm.labels.bodyLanguage", "Body Language")}
+                    {t("workflows.observation.sections.1.1.table.headers.bodyLanguage", "Body Language")}
                   </th>
                 </tr>
               </thead>

@@ -13,32 +13,18 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
 function TopChallengesDialog() {
-  const { t, i18n } = useTranslation();
+  const { t } = useTranslation();
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { data } = useTopChallengesSessions(userId);
-  const lang = i18n.language?.startsWith("es") ? "es" : "en";
   const sessions = useMemo(() => data ?? [], [data]);
   const navigate = useNavigate();
   const getChallengeTitle = (s: (typeof sessions)[number]) => {
-    const c = s?.challenges?.[0];
-    if (!c) return "";
-    return (
-      (lang === "es" ? c.challenge_es : c.challenge_en) ||
-      c.challenge_en ||
-      c.challenge_es ||
-      ""
-    );
+    // new API uses `challenge` directly
+    return s?.challenge || s?.challengeKey || "";
   };
   const getSuggestion = (s: (typeof sessions)[number]) => {
-    const c = s?.challenges?.[0];
-    if (!c) return "";
-    return (
-      (lang === "es" ? c.suggestion_es : c.suggestion_en) ||
-      c.suggestion_en ||
-      c.suggestion_es ||
-      t("common.noData", "No data")
-    );
+    return s?.suggestion || t("common.noData", "No data");
   };
   return (
     <div>
@@ -54,8 +40,11 @@ function TopChallengesDialog() {
               </CardTitle>
             </CardHeader>
             <CardContent className="space-y-3 flex-1">
-              <p>Suggestion</p>
+              <p>{t("student.challenges.suggestionLabel", "Suggestion")}</p>
               <p className="text-sm text-gray-300">{getSuggestion(session)}</p>
+              {session.dateTime && (
+                <p className="text-xs text-gray-400 mt-2">{new Date(session.dateTime).toLocaleString()}</p>
+              )}
             </CardContent>
             <CardFooter>
               <Button

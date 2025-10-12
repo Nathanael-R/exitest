@@ -58,20 +58,16 @@ export interface CrmTagsData {
 //   };
 // }
 
-
 export interface CrmFollowUpTriggersData {
-    _id: string,
-    conversationId: string,
-    output: {
-        persona: string,
-        emotions: string[],
-        engagementLevel: string,
-        action: {
-            type: string,
-            template: string,
-            channel: string,
-            note: string
-        }
-    }
-
+  conversationId: string;
+  output: {
+    trigger: {
+      objection: string;
+      persona: string;
+    },
+    action: {
+      type: string;
+      template: string;
+    };
+  };
 }

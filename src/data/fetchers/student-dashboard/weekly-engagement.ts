@@ -19,7 +19,7 @@ export const fetchStudentWeekEngagement = async (user_id: string) => {
 
 export const fetchStudentWeekEngagementDetails = async (user_id: string) => {
   const response = await fetch(
-  withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/11bf53e3-b418-4802-919f-1818f929aebf`),
+  withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/weekly-engagement`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

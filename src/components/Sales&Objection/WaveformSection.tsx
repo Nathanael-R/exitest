@@ -19,9 +19,6 @@ export function WaveformSection({ data }: WaveformSectionProps) {
         </p>
       </div>
 
-      {/* Waveform visualization */}
-
-      {/* Data table */}
       <div className="w-full">
         {/* Desktop Table */}
         <div className="hidden md:block  h-[300px] md:h-[300px] lg:h-[350px] xl:h-[400px]">
