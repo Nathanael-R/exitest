@@ -19,6 +19,7 @@ import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
 import { useTranslation } from "react-i18next";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
 import { VisualFrames } from "./visual-frames";
+import { useEffect } from "react";
 
 type HiddenEmotionRow = {
   type: string;
@@ -27,7 +28,7 @@ type HiddenEmotionRow = {
   facial_expression: string;
   reasoning: string;
   body_language: string;
-  leakage: string;
+  risk: string;
   highlighted_words?: string[];
 };
 
@@ -57,6 +58,10 @@ export function HiddenEmotions({
   const { t } = useTranslation();
   const { data, isLoading, isError } = useHiddenEmotions(conversationId);
 
+  useEffect(() => {
+    // For debugging: log data when it changes
+    console.log("HiddenEmotions data:", data);
+  }, [data]);
   if (isLoading) {
     return <div className="w-full">{t("common.loading", "Loading...")}</div>;
   }
@@ -70,15 +75,15 @@ export function HiddenEmotions({
 
   const results = data?.[0]?.analysis ?? [];
 
-  const leakageValues = (results as HiddenEmotionRow[])
+  const riskValues = (results as HiddenEmotionRow[])
     .map((r) => {
-      const m = String(r.leakage || "").match(/(\d+(?:\.\d+)?)%/);
+      const m = String(r.risk || "").match(/(\d+(?:\.\d+)?)%/);
       return m ? parseFloat(m[1]) : NaN;
     })
     .filter((n) => !Number.isNaN(n));
-  const avgLeakage = leakageValues.length
+  const avgRisk = riskValues.length
     ? Math.round(
-        leakageValues.reduce((s, v) => s + v, 0) / leakageValues.length
+        riskValues.reduce((s, v) => s + v, 0) / riskValues.length
       )
     : leakageValue;
 
@@ -124,6 +129,13 @@ export function HiddenEmotions({
         "Body Language"
       ),
       accessor: { title: "body_language" },
+    },
+    {
+      header: t(
+        "admin.xtm.sections.hiddenEmotions.table.leakage",
+        "Leakage"
+      ),
+      accessor: { title: "risk" },
     },
     {
       header: t(
@@ -384,7 +396,7 @@ export function HiddenEmotions({
           <CardContent>
             <div className="flex flex-col items-center w-full gap-10">
               <div className="w-full flex flex-col items-center justify-center">
-                <SemiCircularGauge value={avgLeakage} />
+                <SemiCircularGauge value={avgRisk} />
                 <p className="text-gray-400 text-center mt-3 max-w-xs">
                   {t(
                     "admin.xtm.sections.hiddenEmotions.leakageScore",

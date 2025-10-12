@@ -55,7 +55,7 @@ export function StudentLevelCard({
         alt={String(label)}
       />
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
-      <div className="absolute top-20 md:top-10 left-0 right-0 flex items-center justify-center">
+      <div className="absolute top-15 md:top-10 left-0 right-0 flex items-center justify-center">
         <div className="text-white/80 text-center">
           {sessions ?? 0} {sessions === 1 ? texts.sessionSingular : texts.sessionPlural} {texts.completedSuffix}
         </div>
