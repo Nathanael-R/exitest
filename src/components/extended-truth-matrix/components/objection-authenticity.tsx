@@ -74,6 +74,10 @@ export default function ObjectionAuthenticity({
       accessor: { title: "body_language" },
     },
     {
+      header: t("admin.xtm.sections.hiddenEmotions.table.leakage", "Leakage"),
+      accessor: { title: "risk" },
+    },
+    {
       header: t(
         "admin.xtm.deception.table.highlightedWords",
         "Highlighted Words"
