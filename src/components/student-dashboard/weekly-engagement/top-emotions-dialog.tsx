@@ -68,7 +68,7 @@ export default function TopEmotionsDialog() {
     selectedIndex,
     setSelectedIndex,
     top3,
-  } = useSessionsEmotions("S8Ojcpg4evh8xyLK26Q2uhXWktH2");
+  } = useSessionsEmotions(userId);
   const navigate = useNavigate();
   const hasData = (sessions?.length ?? 0) > 0;
 

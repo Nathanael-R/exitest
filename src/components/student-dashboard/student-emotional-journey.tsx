@@ -167,15 +167,12 @@ export default function StudentEmotionalJourney() {
           <div className="space-y-3">
             <div className="flex items-center gap-3 text-white">
               <BookOpenText size={15} />
-              <p className="text-sm">{t("student.summarizedInsight", "Summarized Insight")}</p>
+              <p className="text-sm">{t("table.insight", "Summarized Insight")}</p>
             </div>
             <div className="flex gap-6 pl-2">
               <div className="bg-gray-600 min-h-8 w-[1px]" />
               <p className="text-xs text-gray-300 leading-4 max-w-xl">
-                {t(
-                  "student.emotionalJourney.dialogDescription",
-                  "Here's how you've been feeling across your sessions. Your most common emotional states reveal when you perform best and when you tend to lose focus."
-                )}
+                {query.data?.[0]?.summary}
               </p>
             </div>
           </div>
