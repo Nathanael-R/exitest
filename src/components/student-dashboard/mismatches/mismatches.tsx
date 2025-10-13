@@ -8,7 +8,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { useAverageEmotions } from "@/data/hooks/student-dashboard/useAverageEmotions";
+import { useAverageMismatches } from "@/data/hooks/student-dashboard/useAverageEmotions";
 import { useAuthStore } from "@/lib/authStore";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -24,18 +24,12 @@ import {
 
 export default function CoreSkills() {
   const user = useAuthStore((s) => s.user);
-  const { t } = useTranslation()
+  const { t } = useTranslation();
   const userId = user?.uid || "";
-  const { data: avgEmotions } = useAverageEmotions(userId);
+  const [selectedRange, setSelectedRange] = useState<"five" | "ten">("five");
+  const sortLimit = selectedRange === "ten" ? 10 : undefined;
+  const { data } = useAverageMismatches(userId, sortLimit);
   const navigate = useNavigate();
-  const emotions =
-    Array.isArray(avgEmotions) && avgEmotions.length > 0
-      ? avgEmotions[0].data
-      : [];
-  const parsePct = (p?: string) => {
-    const n = parseFloat(String(p ?? "0").replace("%", ""));
-    return Number.isFinite(n) ? Math.max(0, Math.min(100, n)) : 0;
-  };
 
   const chartConfig = {
     safari: {
@@ -56,13 +50,9 @@ export default function CoreSkills() {
     },
   } satisfies ChartConfig;
 
-  const firstEmotion = emotions[0];
-  const secondEmotion = emotions[1];
-  const thirdEmotion = emotions[2];
-
-  const firstEmotionPct = parsePct(firstEmotion?.percentage ?? 0);
-  const secondEmotionPct = parsePct(secondEmotion?.percentage ?? 0);
-  const thirdEmotionPct = parsePct(thirdEmotion?.percentage ?? 0);
+  const firstEmotionPct = data?.[0]?.deception;
+  const secondEmotionPct = data?.[0]?.emotions;
+  const thirdEmotionPct = data?.[0]?.objection;
 
   const chartData = [
     {
@@ -92,9 +82,8 @@ export default function CoreSkills() {
     return () => mq.removeEventListener?.("change", listener);
   }, []);
 
-  // Base sizes (current md sizes)
-  const baseContainer = 112; // px
-  const lgScale = 1.3; // increase by 30% on lg+
+  const baseContainer = 112;
+  const lgScale = 1.3;
   const containerSize = isLg
     ? Math.round(baseContainer * lgScale)
     : baseContainer;
@@ -116,21 +105,24 @@ export default function CoreSkills() {
           {t("student.mismatch.title")}
         </CardTitle>
         <div className="flex items-center gap-2">
-          <Select defaultValue="">
+          <Select
+            value={selectedRange}
+            onValueChange={(value) =>
+              setSelectedRange(value as "five" | "ten")
+            }
+          >
             <SelectTrigger
               className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
               aria-label="Select a value"
               style={{ color: "white" }}
             >
-              <SelectValue
-                placeholder={t("student.mismatch.select.five")}
-              />
+              <SelectValue placeholder={t("student.mismatch.select.five")} />
             </SelectTrigger>
             <SelectContent
               className="rounded-xl bg-black text-white w-48"
               sideOffset={5}
             >
-              <SelectItem value="first" className="hover:bg-white/10">
+              {/* <SelectItem value="first" className="hover:bg-white/10">
                 {t("student.mismatch.select.two")}
               </SelectItem>
               <SelectItem value="second" className="hover:bg-white/10">
@@ -138,16 +130,21 @@ export default function CoreSkills() {
               </SelectItem>
               <SelectItem value="third" className="hover:bg-white/10">
                 {t("student.mismatch.select.four")}
-              </SelectItem>
-              <SelectItem value="fourth" className="hover:bg-white/10">
+              </SelectItem>*/}
+              <SelectItem value="five" className="hover:bg-white/10">
                 {t("student.mismatch.select.five")}
               </SelectItem>
-              <SelectItem value="fifth" className="hover:bg-white/10">
+              <SelectItem value="ten" className="hover:bg-white/10">
                 {t("student.mismatch.select.ten")}
               </SelectItem>
             </SelectContent>
           </Select>
-          <Button onClick={() => navigate("/student-dashboard/workflows/extended-truth-matrix")} className="bg-white/5 border border-white/20 text-white">
+          <Button
+            onClick={() =>
+              navigate("/student-dashboard/workflows/extended-truth-matrix")
+            }
+            className="bg-white/5 border border-white/20 text-white"
+          >
             {t("student.moreInfo", "More info")}
           </Button>
         </div>
@@ -189,7 +186,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-yellow-500 text-3xl font-bold"
                           >
-                            {firstEmotionPct.toFixed(0)}
+                            {firstEmotionPct}
                           </tspan>
                         </text>
                       );
@@ -199,7 +196,9 @@ export default function CoreSkills() {
               </PolarRadiusAxis>
             </RadialBarChart>
           </ChartContainer>
-          <p className="text-white/80">{t("student.mismatch.headers.deception")}</p>
+          <p className="text-white/80">
+            {t("student.mismatch.headers.deception")}
+          </p>
         </div>
         <div className="text-center">
           <ChartContainer
@@ -249,7 +248,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-purple-500 text-3xl font-bold"
                           >
-                            {secondEmotionPct.toFixed(0)}
+                            {secondEmotionPct}
                           </tspan>
                         </text>
                       );
@@ -259,7 +258,9 @@ export default function CoreSkills() {
               </PolarRadiusAxis>
             </RadialBarChart>
           </ChartContainer>
-          <p className="text-white/80 text-base">{t("student.mismatch.headers.hidden")}</p>
+          <p className="text-white/80 text-base">
+            {t("student.mismatch.headers.hidden")}
+          </p>
         </div>
         <div className="text-center">
           <ChartContainer
@@ -309,7 +310,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-blue-400 text-3xl font-bold"
                           >
-                            {thirdEmotionPct.toFixed(0)}
+                            {thirdEmotionPct}
                           </tspan>
                         </text>
                       );
@@ -319,7 +320,9 @@ export default function CoreSkills() {
               </PolarRadiusAxis>
             </RadialBarChart>
           </ChartContainer>
-          <p className="text-white/80 text-base">{t("student.mismatch.headers.authenticity")}</p>
+          <p className="text-white/80 text-base">
+            {t("student.mismatch.headers.authenticity")}
+          </p>
         </div>
         <p className="text-xs text-gray-400 col-span-full text-center mt-2">
           {t("student.mismatch.footer")}

@@ -59,13 +59,11 @@ export interface fetchStudentSummaryResponse {
   };
 }
 
-export interface StudentAverageEmotionsDisplayed {
-  data: {
-    emotion: string;
-    count: number;
-    percentage: string;
-  }[];
-  summary: string;
+export interface StudentAverageMimatches {
+  deception: number;
+  emotions: number;
+  stress: number;
+  objection: number;
 }
 export interface StudentMilestoneBadges {
   _id: string;
