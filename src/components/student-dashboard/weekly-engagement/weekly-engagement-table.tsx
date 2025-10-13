@@ -94,25 +94,25 @@ export default function WeeklyEngagementTable() {
   const columns = React.useMemo<InfoTableColumn<DayRow>[]>(
     () => [
       {
-        header: t("student.day", "Day"),
+        header: t("admin.weeklyEngagement.table.day", "Day"),
         accessor: "label",
         className: "bg-white/5 ",
         cellClassName: "bg-black/20 capitalize",
       },
       {
-        header: t("student.session", "Session"),
+        header: t("admin.weeklyEngagement.table.session", "Session"),
         accessor: "sessions",
         className: "bg-white/5",
         cellClassName: "bg-black/20",
       },
       {
-        header: t("student.avgDuration", "Average Duration"),
+        header: t("admin.weeklyEngagement.table.avgDuration", "Average Duration"),
         accessor: "avgMinutesText",
         className: "bg-white/5",
         cellClassName: "bg-black/20",
       },
       {
-        header: t("student.summary", "Summary"),
+        header: t("admin.weeklyEngagement.table.summary", "Summary"),
         accessor: "challenges",
         className: "bg-white/5",
         cellClassName: "bg-black/20",

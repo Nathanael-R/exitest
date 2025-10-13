@@ -377,7 +377,7 @@ export const resources = {
                 sad: "Sad",
                 excited: "Excited",
                 confused: "Confused",
-                disapointed: "Disappointed",
+                disappointed: "Disappointed",
                 scared: "Scared",
               },
             },
@@ -440,6 +440,12 @@ export const resources = {
           title: "Weekly Engagement",
           activity: "Activity",
           dialog: "Number of calls made over the last 7 days",
+          table: {
+            day: "Day",
+            session: "Session",
+            avgDuration: "Average Duration",
+            summary: "Summary",
+          }
         },
         occurrence: "Occurrence",
         midCallLackFocus: "Lack of Focus in Mid-call",
@@ -2169,6 +2175,12 @@ export const resources = {
           title: "Participación semanal",
           activity: "Actividad",
           dialog: "Número de llamadas realizadas en los últimos 7 días",
+          table: {
+            day: "Día",
+            session: "Sesión",
+            avgDuration: "Duración promedio",
+            summary: "Resumen",
+          }
         },
         occurrence: "Ocurrencia",
         midCallLackFocus: "Falta de enfoque a mitad de llamada",
