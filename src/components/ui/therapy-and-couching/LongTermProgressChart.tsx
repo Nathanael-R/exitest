@@ -68,7 +68,7 @@ export function LongTermProgressChart({
     isError,
   } = useLongTermProgress(conversationId, sessionNumber ?? 1);
   const { t } = useTranslation()
-  // --- REFINED: Data Mapping Function with Clearer Comments ---
+
   const mapSessionToChartData = (
     sessionData: SessionData[]
   ): ChartDataPoint[] => {
@@ -180,8 +180,6 @@ export function LongTermProgressChart({
     setData(reindexedData);
   }, [allData, dateFilter]);
 
-  // We only render avgConfidence as the bar value for long-term progress
-
   const CustomTooltip = ({
     active,
     payload,
@@ -213,12 +211,6 @@ export function LongTermProgressChart({
             <div className="flex items-center justify-between">
               <span className="text-gray-300">Avg confidence</span>
               <span className="font-medium text-white">{dataPoint.avgConfidence}%</span>
-            </div>
-          </div>
-          <div className="pt-2 mt-2 border-t border-gray-700 text-xs text-gray-400">
-            <div className="flex justify-between">
-              <span>Peak emotion:</span>
-              <span className="capitalize text-white">{dataPoint.peakEmotion || 'N/A'}</span>
             </div>
           </div>
         </div>
@@ -279,12 +271,7 @@ export function LongTermProgressChart({
             </Dialog>
           </div>
         </div>
-
-        <div className="flex gap-4 mt-2 flex-wrap pt-6">
-          <span className="text-sm text-gray-400">Avg confidence per session</span>
-        </div>
       </CardHeader>
-
       <CardContent>{children}</CardContent>
     </Card>
   );
@@ -341,7 +328,7 @@ export function LongTermProgressChart({
               axisLine={{ stroke: "#374151" }}
               padding={{ left: 20, right: 20 }}
               label={{
-                value: "Sessions",
+                value: t("workflows.therapy.sections.third.table.sessions", "Sessions"),
                 position: "insideBottom",
                 offset: -5,
                 fill: "#9CA3AF",
@@ -351,13 +338,13 @@ export function LongTermProgressChart({
               stroke="#9CA3AF"
               fontSize={12}
               domain={[0, 100]}
-              tickFormatter={(value) => `${value}%`}
+              tickFormatter={(value) => `${value}`}
               tick={{ fill: "#9CA3AF", fontSize: 10 }}
               width={50}
               allowDataOverflow={false}
               interval={0}
               label={{
-                value: "Severity (%)",
+                value: `${t("workflows.therapy.sections.third.table.perSession", "Average confidence")} (%)`,
                 angle: -90,
                 position: "insideLeft",
                 fill: "#9CA3AF",

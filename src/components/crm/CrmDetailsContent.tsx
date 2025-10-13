@@ -1,10 +1,9 @@
-import { useTranslation } from "react-i18next";
-import CRMtagcomp from "./crm-tag";
-import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
-import { PersonaRadarChart } from "./persona-radar-chart";
 import { Card, CardContent } from "../ui/card";
 import { VideoComp } from "../video-comp";
+import CRMtagcomp from "./crm-tag";
 import { FollowUpTable } from "./follow-up-table";
+import { LeadScoringDashboard } from "./lead-scoring-dashboard.tsx";
+import { PersonaRadarChart } from "./persona-radar-chart";
 
 interface CrmDetailContentProps {
   selectedSections: string[];
@@ -15,7 +14,6 @@ export default function CrmDetailsContent({
   selectedSections = [],
   conversationId,
 }: CrmDetailContentProps) {
-  const { t } = useTranslation();
 
   return (
     <div className="min-h-screen text-white space-y-6">
@@ -35,11 +33,6 @@ export default function CrmDetailsContent({
             {conversationId && (
               <PersonaRadarChart conversationId={conversationId} />
             )}
-          </div>
-          <div className="backdrop-blur-md bg-white/20 py-3">
-            <h3 className="text-lg font-semibold text-white text-center">
-              {t("crm.persona.cautiousEvaluator", "Cautious Evaluator")}
-            </h3>
           </div>
         </div>
       )}

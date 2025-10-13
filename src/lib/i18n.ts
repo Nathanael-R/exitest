@@ -352,6 +352,14 @@ export const resources = {
               subtitle: "Showing emotion distribution across sessions",
               view: "View more details",
               summary: "Session summary",
+              table: {
+                sessions: "Sessions",
+                date: "Date",
+                duration: "Duration",
+                peakEmotion: "Peak Emotion",
+                avgConfidence: "Avg Confidence",
+                perSession: "Average confidence per session",
+              },
             },
             fourth: {
               title: "Real-Time Avatar Reactions During Emotional Peaks",
@@ -445,7 +453,7 @@ export const resources = {
             session: "Session",
             avgDuration: "Average Duration",
             summary: "Summary",
-          }
+          },
         },
         occurrence: "Occurrence",
         midCallLackFocus: "Lack of Focus in Mid-call",
@@ -1155,6 +1163,25 @@ export const resources = {
         averageEmotionsTitle: "Top Emotions",
         averageEmotionsSummary:
           "These charts highlight your three most frequent emotions across sessions.",
+        mismatch: {
+          title: "Mismatches",
+          headers: {
+            deception: "Deception Probability",
+            stress: "Stress / Confidence",
+            authenticity: "Objection Authenticity",
+            hidden: "Hidden Emotions",
+          },
+          select: {
+            five: "Last 5 calls",
+            ten: "Last 10 calls",
+            all: "All calls",
+            four: "Last 4 calls",
+            three: "Last 3 calls",
+            two: "Last 2 calls",
+          },
+          footer:
+            "Max Value = 50, Click on 'More Info' to see full details in the Extended Full Matrix",
+        },
       },
       auth: {
         creating: "Creating account...",
@@ -2083,6 +2110,14 @@ export const resources = {
                 "Mostrando la distribución de emociones a lo largo de las sesiones",
               view: "Ver más detalles",
               summary: "Resumen de la sesión",
+              table: {
+                sessions: "Sesiones",
+                date: "Fecha",
+                duration: "Duración",
+                peakEmotion: "Emoción Principal",
+                avgConfidence: "Confianza Promedio",
+                perSession: "Confianza promedio por sesión",
+              },
             },
             fourth: {
               title:
@@ -2180,7 +2215,7 @@ export const resources = {
             session: "Sesión",
             avgDuration: "Duración promedio",
             summary: "Resumen",
-          }
+          },
         },
         occurrence: "Ocurrencia",
         midCallLackFocus: "Falta de enfoque a mitad de llamada",
@@ -2854,6 +2889,25 @@ export const resources = {
         averageEmotionsTitle: "Emociones principales",
         averageEmotionsSummary:
           "Estos gráficos resaltan tus tres emociones más frecuentes a lo largo de las sesiones.",
+        mismatch: {
+          title: "Incongruencias",
+          headers: {
+            deception: "Probabilidad de Engaño",
+            stress: "Estrés / Confianza",
+            authenticity: "Autenticidad de Objeciones",
+            hidden: "Emociones Ocultas",
+          },
+          select: {
+            five: "Últimas 5 llamadas",
+            ten: "Últimas 10 llamadas",
+            all: "Todas las llamadas",
+            four: "Últimas 4 llamadas",
+            three: "Últimas 3 llamadas",
+            two: "Últimas 2 llamadas",
+          },
+          footer:
+            "Valor máximo = 50. Haz clic en 'Más información' para ver los detalles completos en la Matriz Extendida Completa",
+        },
       },
       auth: {
         creating: "Creando cuenta...",
