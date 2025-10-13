@@ -115,10 +115,20 @@ export function BodyLanguageSection({
                       "neutral") as BodyLanguageKey;
                     const facialExpression = (item.facial_expression ??
                       "neutral") as FacialExpressionKey;
-                    const facialExpressionContextNote =
+                    const facialExpressionEntry =
                       FACIAL_EXPRESSION_DESCRIPTIONS[facialExpression];
-                    const bodyLanguageContextNote =
+                    const bodyLanguageEntry =
                       BODY_LANGUAGE_DESCRIPTIONS[bodyLanguage];
+                    const facialExpressionContextNote = facialExpressionEntry
+                      ? t(facialExpressionEntry.key, {
+                          defaultValue: facialExpressionEntry.defaultValue,
+                        })
+                      : "";
+                    const bodyLanguageContextNote = bodyLanguageEntry
+                      ? t(bodyLanguageEntry.key, {
+                          defaultValue: bodyLanguageEntry.defaultValue,
+                        })
+                      : "";
 
                     return (
                       <tr
@@ -141,7 +151,7 @@ export function BodyLanguageSection({
                         </td>
                         <td className="py-1 px-2 md:py-2 md:px-3 text-gray-300 capitalize">
                           <h3 className="capitalize font-bold">
-                            {bodyLanguage.replace("_", " ")}
+                            {bodyLanguage.replace(/_/g, " ")}
                           </h3>
                           <span className="text-grey-500">
                             {bodyLanguageContextNote}
@@ -186,6 +196,25 @@ export function BodyLanguageSection({
                   const confidencePercentage = Math.round(
                     (item.confidence || 0) * 100
                   );
+                  const bodyLanguageKey = (item.body_lang_context ??
+                    item.body_lang ??
+                    "neutral") as BodyLanguageKey;
+                  const facialExpressionKey = (item.facial_expression ??
+                    "neutral") as FacialExpressionKey;
+                  const bodyLanguageEntry =
+                    BODY_LANGUAGE_DESCRIPTIONS[bodyLanguageKey];
+                  const facialExpressionEntry =
+                    FACIAL_EXPRESSION_DESCRIPTIONS[facialExpressionKey];
+                  const bodyLanguageDescription = bodyLanguageEntry
+                    ? t(bodyLanguageEntry.key, {
+                        defaultValue: bodyLanguageEntry.defaultValue,
+                      })
+                    : "";
+                  const facialExpressionDescription = facialExpressionEntry
+                    ? t(facialExpressionEntry.key, {
+                        defaultValue: facialExpressionEntry.defaultValue,
+                      })
+                    : "";
                   const confidenceColor =
                     confidencePercentage >= 80
                       ? "text-green-400"
@@ -206,8 +235,13 @@ export function BodyLanguageSection({
 
                         <div className="text-gray-400">Body Language:</div>
                         <div className="text-white capitalize">
-                          {item.body_lang || "N/A"}
+                          {bodyLanguageKey.replace(/_/g, " ")}
                         </div>
+                        {bodyLanguageDescription && (
+                          <div className="text-gray-400 col-span-2 text-xs">
+                            {bodyLanguageDescription}
+                          </div>
+                        )}
 
                         <div className="text-gray-400">Confidence:</div>
                         <div className={`${confidenceColor} font-mono`}>
@@ -218,9 +252,14 @@ export function BodyLanguageSection({
                         <div className="text-gray-400 text-sm mb-1">
                           Facial Expression:
                         </div>
-                        <div className="text-white">
-                          {item.facial_expression || "N/A"}
+                        <div className="text-white capitalize">
+                          {facialExpressionKey.replace(/_/g, " ")}
                         </div>
+                        {facialExpressionDescription && (
+                          <div className="text-gray-400 text-xs col-span-2">
+                            {facialExpressionDescription}
+                          </div>
+                        )}
                       </div>
                     </div>
                   );

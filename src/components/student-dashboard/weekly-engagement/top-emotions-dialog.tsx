@@ -235,7 +235,7 @@ export default function TopEmotionsDialog() {
         </p>
         <ChartContainer
           config={{ value: { label: "Confidence", color: "#3B82F6" } }}
-          className="h-72 w-full capitalize"
+          className="h-64 w-full capitalize"
         >
           <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
             <PolarGrid stroke="#ffffff" gridType="circle" />

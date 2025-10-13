@@ -2,6 +2,34 @@
   "app": {
     "brand": "Exideus"
   },
+  "expressions": {
+    "facial": {
+      "neutral": "No se detecta una emoción fuerte; el rostro está calmado y relajado.",
+      "smiling": "Comisuras hacia arriba, señal de amabilidad, felicidad o acuerdo.",
+      "frowning": "Comisuras hacia abajo, sugiere tristeza, desagrado o desaprobación.",
+      "raisedEyebrows": "Cejas elevadas, indica sorpresa, curiosidad o atención.",
+      "furrowedBrow": "Cejas juntas, muestra preocupación, confusión o concentración.",
+      "surprised": "Ojos abiertos, cejas elevadas y boca abierta, refleja sorpresa repentina.",
+      "confused": "Gesto de duda o incertidumbre, tal vez con la cabeza ladeada o ceño fruncido.",
+      "disgusted": "Nariz arrugada o labio doblado, muestra aversión o disgusto.",
+      "eyeContact": "Mirada directa a la otra persona, señala compromiso o confianza.",
+      "lookingAway": "Mirada desviada, puede mostrar distracción, incomodidad o reflexión.",
+      "blinking": "Parpadeo rápido o frecuente, a veces indica estrés, fatiga o nerviosismo."
+    },
+    "body": {
+      "relaxed": "El cuerpo se ve tranquilo, señal de comodidad y apertura.",
+      "tense": "Músculos tensos o rígidos, suele reflejar estrés o incomodidad.",
+      "leaningForward": "El cuerpo se inclina hacia delante, mostrando interés, participación o acuerdo.",
+      "leaningBack": "El cuerpo se reclina hacia atrás, tal vez señal de desinterés, defensa o relajación.",
+      "crossedArms": "Brazos cruzados frente al pecho, suele indicar defensa, resistencia o autoprotección.",
+      "openPosture": "Brazos y cuerpo abiertos y expansivos, señal de confianza y receptividad.",
+      "restless": "Movimiento constante, indica impaciencia, aburrimiento o energía nerviosa.",
+      "fidgeting": "Pequeños movimientos repetitivos, como golpear o ajustar objetos, a menudo por ansiedad.",
+      "nodding": "Cabeza arriba y abajo, suele señalar acuerdo, ánimo o atención.",
+      "shakingHead": "Cabeza de lado a lado, indica desacuerdo, desaprobación o incredulidad.",
+      "neutral": "Sin movimientos o gestos distintivos; el cuerpo está en reposo natural."
+    }
+  },
   "sidebar": {
     "overview": "Resumen",
     "observation_and_transcription": "Observación y Transcripción",

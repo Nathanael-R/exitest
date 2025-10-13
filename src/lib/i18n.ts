@@ -23,6 +23,54 @@ export const resources = {
         signup: "Sign Up",
         signout: "Sign out",
       },
+      expressions: {
+        facial: {
+          neutral: "No strong emotion detected; face is calm and relaxed.",
+          smiling:
+            "Mouth corners are raised, signaling friendliness, happiness, or agreement.",
+          frowning:
+            "Mouth corners are turned down, suggesting sadness, displeasure, or disapproval.",
+          raisedEyebrows:
+            "Eyebrows lifted, indicating surprise, curiosity, or attentiveness.",
+          furrowedBrow:
+            "Eyebrows drawn together, often showing concern, confusion, or concentration.",
+          surprised:
+            "Wide eyes, raised brows, and open mouth, reflecting sudden shock or amazement.",
+          confused:
+            "A puzzled or uncertain look, possibly with tilted head or furrowed brow.",
+          disgusted:
+            "Wrinkled nose or curled lip, showing aversion or dislike.",
+          eyeContact:
+            "Direct gaze towards the other person, signaling engagement or confidence.",
+          lookingAway:
+            "Gaze is directed away, which may show distraction, discomfort, or thoughtfulness.",
+          blinking:
+            "Rapid or frequent blinking, sometimes indicating stress, fatigue, or nervousness.",
+        },
+        body: {
+          relaxed: "Body appears at ease, signaling comfort and openness.",
+          tense:
+            "Muscles are tight or stiff, often reflecting stress or discomfort.",
+          leaningForward:
+            "Body is inclined forward, suggesting interest, engagement, or agreement.",
+          leaningBack:
+            "Body is leaned away, possibly signaling disinterest, defensiveness, or relaxation.",
+          crossedArms:
+            "Arms folded across chest, often showing defensiveness, resistance, or self-protection.",
+          openPosture:
+            "Arms and body are open and expansive, signaling confidence and receptiveness.",
+          restless:
+            "Constant shifting or movement, indicating impatience, boredom, or nervous energy.",
+          fidgeting:
+            "Small repetitive movements, such as tapping or adjusting objects, often due to anxiety.",
+          nodding:
+            "Head moving up and down, typically signaling agreement, encouragement, or attentiveness.",
+          shakingHead:
+            "Head moving side to side, indicating disagreement, disapproval, or disbelief.",
+          neutral:
+            "No distinct movement or gesture; body is in a natural resting state.",
+        },
+      },
       home: {
         pageTitle: "Overview",
         breadcrumb: "Overview",
@@ -1404,6 +1452,57 @@ export const resources = {
         signup: "Registrarse",
         signout: "Cerrar sesión",
       },
+      expressions: {
+        facial: {
+          neutral:
+            "No se detectó una emoción fuerte; el rostro está calmado y relajado.",
+          smiling:
+            "Las comisuras de los labios están levantadas, señalando amabilidad, felicidad o acuerdo.",
+          frowning:
+            "Las comisuras de los labios están hacia abajo, sugiriendo tristeza, desagrado o desaprobación.",
+          raisedEyebrows:
+            "Cejas levantadas, indicando sorpresa, curiosidad o atención.",
+          furrowedBrow:
+            "Cejas fruncidas, a menudo mostrando preocupación, confusión o concentración.",
+          surprised:
+            "Ojos muy abiertos, cejas levantadas y boca abierta, reflejando sorpresa o asombro.",
+          confused:
+            "Expresión de duda o incertidumbre, posiblemente con la cabeza inclinada o el ceño fruncido.",
+          disgusted:
+            "Nariz arrugada o labio curvado, mostrando aversión o desagrado.",
+          eyeContact:
+            "Mirada directa hacia la otra persona, señalando interés o confianza.",
+          lookingAway:
+            "La mirada se desvía, lo que puede indicar distracción, incomodidad o reflexión.",
+          blinking:
+            "Parpadeo rápido o frecuente, a veces señal de estrés, fatiga o nerviosismo.",
+        },
+        body: {
+          relaxed:
+            "El cuerpo se muestra relajado, señalando comodidad y apertura.",
+          tense:
+            "Los músculos están tensos o rígidos, reflejando estrés o incomodidad.",
+          leaningForward:
+            "El cuerpo se inclina hacia adelante, sugiriendo interés, participación o acuerdo.",
+          leaningBack:
+            "El cuerpo se inclina hacia atrás, posiblemente indicando desinterés, defensa o relajación.",
+          crossedArms:
+            "Brazos cruzados sobre el pecho, a menudo señal de defensa, resistencia o autoprotección.",
+          openPosture:
+            "Brazos y cuerpo abiertos y expansivos, señalando confianza y receptividad.",
+          restless:
+            "Movimiento constante, indicando impaciencia, aburrimiento o energía nerviosa.",
+          fidgeting:
+            "Pequeños movimientos repetitivos, como golpear o ajustar objetos, a menudo por ansiedad.",
+          nodding:
+            "Cabeza moviéndose hacia arriba y abajo, normalmente señal de acuerdo, ánimo o atención.",
+          shakingHead:
+            "Cabeza moviéndose de lado a lado, indicando desacuerdo, desaprobación o incredulidad.",
+          neutral:
+            "Sin movimiento o gesto distintivo; el cuerpo está en una posición de descanso natural.",
+        },
+      },
+
       home: {
         pageTitle: "Resumen",
         breadcrumb: "Resumen",
