@@ -168,7 +168,7 @@ export function EmotionalObservastion({
         <div className="h-64">
           <ResponsiveContainer width="100%" height="100%">
             <RadarChart data={chartData}>
-              <PolarGrid stroke="#374151" gridType="circle" />
+              <PolarGrid stroke="#ffffff90" gridType="circle" />
               <PolarAngleAxis
                 dataKey="subject"
                 tick={renderPolarAngleAxisTick}

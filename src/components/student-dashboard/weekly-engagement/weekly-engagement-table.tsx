@@ -115,7 +115,7 @@ export default function WeeklyEngagementTable() {
         header: t("admin.weeklyEngagement.table.summary", "Summary"),
         accessor: "challenges",
         className: "bg-white/5",
-        cellClassName: "bg-black/20",
+        cellClassName: "bg-black/20 max-w-48",
         render: (_v, row) => (row.challenges && row.challenges.length ? row.challenges.join(", ") : "-"),
       },
     ],
