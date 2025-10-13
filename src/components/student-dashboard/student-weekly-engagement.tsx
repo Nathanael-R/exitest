@@ -77,7 +77,7 @@ export function StudentWeeklyEngagement() {
 
         {!query.isLoading && !query.isFetching && !hasEngagement ? (
           <div className="flex items-center justify-center h-40">
-            <p className="text-white/70">{t("student.noEngagement", "You have no engagement this week")}</p>
+            <p className="text-white/70">{t("student.noDataFound", "You have no engagement this week")}</p>
           </div>
         ) : (
           <ChartContainer

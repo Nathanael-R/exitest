@@ -151,7 +151,7 @@ export default function StudentEmotionalJourney() {
           <CardHeader>
             <CardTitle className="text-white text-xl font-orbitron justify-between flex items-center">
               {t("student.emotionalJourneyTitle")}
-              <Button>{t("student.moreInfo", "More info")}</Button>
+              <Button className="bg-white/5 border border-white/20 text-white">{t("student.moreInfo", "More info")}</Button>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0 pr-10">
