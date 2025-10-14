@@ -9,7 +9,7 @@ export function useStudentWeeklyEngagement() {
     queryKey: ["weekly-engagement", userId],
     enabled: !!userId,
     staleTime: 5 * 60 * 1000,
-    queryFn: () => fetchStudentWeekEngagement(userId),
+    queryFn: () => fetchStudentWeekEngagement("S8Ojcpg4evh8xyLK26Q2uhXWktH2"),
   });
 }
 export function useStudentWeeklyEngagementDetails() {

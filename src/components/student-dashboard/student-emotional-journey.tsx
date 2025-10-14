@@ -42,8 +42,7 @@ export default function StudentEmotionalJourney() {
         return { session, label: `S${session}` as string, focus: value };
       })
       .filter(Boolean) as { session: number; label: string; focus: number }[];
-    mapped.sort((a, b) => a.session - b.session);
-    // If there are fewer than 5 items, ensure sessions S1..S5 exist with focus=0 for missing ones
+    mapped.sort((a, b) => a.session - b.session)
     const MIN_SESSIONS = 5;
     if (mapped.length > 0 && mapped.length < MIN_SESSIONS) {
       const existing = new Set(mapped.map((m) => m.session));
@@ -101,7 +100,6 @@ export default function StudentEmotionalJourney() {
           content={<ChartTooltipContent />}
         />
         <Area
-          // Use monotoneX to prevent curve overshooting/undershooting below 0
           type="monotoneX"
           dataKey="focus"
           connectNulls

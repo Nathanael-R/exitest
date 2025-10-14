@@ -6,10 +6,28 @@ import type {
   StudentSessionEmotionsItem,
 } from "@/types/data/student";
 
-export type SessionsWindow = 7 | 14;
+export type SessionsWindow = number;
+
+const MAX_SESSIONS_TO_DISPLAY = 7;
+
+const toNumber = (value: unknown) => {
+  if (typeof value === "number" && Number.isFinite(value)) return value;
+  if (typeof value === "string") {
+    const parsed = Number(value);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+  return 0;
+};
+
+const normPercent = (value: unknown) => {
+  const numeric = toNumber(value);
+  return numeric <= 1 ? numeric * 100 : numeric;
+};
 
 export function useSessionsEmotions(userId: string) {
-  const [windowSize, setWindowSize] = useState<SessionsWindow>(7);
+  const [windowSize, setWindowSize] = useState<SessionsWindow>(
+    MAX_SESSIONS_TO_DISPLAY
+  );
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
   const query = useQuery<FetchStudentSessionsEmotionsResponse | undefined>({
@@ -29,31 +47,94 @@ export function useSessionsEmotions(userId: string) {
     return arr;
   }, [query.data]);
 
-  const sessions = useMemo(() => {
-    const sliceCount = Math.min(windowSize, ordered.length || 0);
-    const windowed = sliceCount ? ordered.slice(-sliceCount) : [];
-    // Only keep sessions that have at least one emotion with a positive count/percentage
-    return windowed.filter(
-      (s) =>
-        Array.isArray(s.emotions) &&
-        s.emotions.some((e) => {
-          const pct = typeof e.percentage === "number" ? e.percentage : 0;
-          const cnt = typeof e.count === "number" ? e.count : 0;
-          return pct > 0 || cnt > 0;
-        })
-    );
-  }, [ordered, windowSize]);
+  const normalizedSessions = useMemo(() => {
+    return ordered.map((session) => {
+      const normalizedEmotions: StudentSessionEmotionsItem["emotions"] = [];
+
+      if (Array.isArray(session.emotions)) {
+        for (const emotion of session.emotions) {
+          const emotionName =
+            typeof emotion?.emotion === "string"
+              ? emotion.emotion.trim()
+              : "";
+          const percentageValue = normPercent(emotion?.percentage ?? 0);
+
+          if (!emotionName || percentageValue <= 0) {
+            continue;
+          }
+
+          const countValue =
+            typeof emotion?.count === "number" ||
+            typeof emotion?.count === "string"
+              ? emotion.count
+              : null;
+
+          normalizedEmotions.push({
+            emotion: emotionName,
+            count: countValue,
+            percentage: percentageValue,
+          });
+        }
+      }
+
+      return {
+        ...session,
+        emotions: normalizedEmotions,
+      } satisfies StudentSessionEmotionsItem;
+    });
+  }, [ordered]);
+
+  const usableSessions = useMemo(
+    () =>
+      normalizedSessions.filter(
+        (session) =>
+          Array.isArray(session.emotions) && session.emotions.length > 0
+      ),
+    [normalizedSessions]
+  );
+
+  const availableSessionsCount = usableSessions.length;
+
+  const effectiveWindowSize = useMemo(() => {
+    if (availableSessionsCount === 0) {
+      return 0;
+    }
+
+    if (availableSessionsCount > MAX_SESSIONS_TO_DISPLAY) {
+      return MAX_SESSIONS_TO_DISPLAY;
+    }
+
+    return Math.min(windowSize, availableSessionsCount);
+  }, [availableSessionsCount, windowSize]);
 
   useEffect(() => {
-    // default to the latest session when data/window changes
+    if (availableSessionsCount === 0) {
+      return;
+    }
+
+    const desiredSize = Math.min(
+      availableSessionsCount,
+      MAX_SESSIONS_TO_DISPLAY
+    );
+
+    if (windowSize !== desiredSize) {
+      setWindowSize(desiredSize);
+    }
+  }, [availableSessionsCount, windowSize]);
+
+  const sessions = useMemo(() => {
+    return effectiveWindowSize
+      ? usableSessions.slice(-effectiveWindowSize)
+      : [];
+  }, [effectiveWindowSize, usableSessions]);
+
+  useEffect(() => {
     if (sessions.length) {
       setSelectedIndex(sessions.length - 1);
     } else {
       setSelectedIndex(0);
     }
   }, [sessions.length]);
-
-  const normPercent = (p: number) => (p <= 1 ? p * 100 : p);
 
   const highestPerSession = useMemo(
     () =>
@@ -81,21 +162,22 @@ export function useSessionsEmotions(userId: string) {
   const top3 = useMemo(() => {
     if (!selectedSession) return [] as { name: string; value: number }[];
     return [...selectedSession.emotions]
-      .map((e) => ({ ...e, percentage: normPercent(e.percentage) }))
-      .sort((a, b) => b.percentage - a.percentage)
-      .slice(0, 3)
-      .map((e) => ({ name: e.emotion, value: Math.round(e.percentage) }));
+      .map((e) => ({ name: e.emotion, value: Math.round(normPercent(e.percentage)) }))
+      .sort((a, b) => b.value - a.value)
+      .slice(0, 5);
   }, [selectedSession]);
 
   return {
     query,
-    windowSize,
+    windowSize: effectiveWindowSize,
     setWindowSize,
     sessions,
     highestPerSession,
     selectedIndex: clampedSelectedIndex,
     setSelectedIndex,
     top3,
+    availableSessionsCount,
+    displayedSessionsCount: effectiveWindowSize,
   } as const;
 }
 

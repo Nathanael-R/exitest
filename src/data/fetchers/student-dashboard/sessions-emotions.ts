@@ -13,6 +13,7 @@ export async function fetchStudentSessionsEmotions(user_id: string) {
 	});
 	const data = (await res.json()) as FetchStudentSessionsEmotionsResponse;
 	if (!res.ok) throw new Error("Failed to fetch sessions emotions");
+	console.log("Fetched sessions emotions:", data);
 	return data;
 }
 

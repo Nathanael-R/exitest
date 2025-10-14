@@ -32,7 +32,7 @@ export const fetchStudentsTopChallengesSessions = async (user_id: string) => {
 };
 export const fetchStudentsTopTopicsSessions = async (user_id: string) => {
   const response = await fetch(
-    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/01822f14-7da1-4008-82b2-34730a085ded`),
+    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/00b93e4b-5d2a-4963-b143-4fc541186117`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -41,7 +41,7 @@ export const fetchStudentsTopTopicsSessions = async (user_id: string) => {
   );
   const data = await response.json();
   if (!response.ok) {
-    throw new Error("Failed to fetch top challenges data");
+    throw new Error("Failed to fetch top topics data");
   }
   return data;
 };

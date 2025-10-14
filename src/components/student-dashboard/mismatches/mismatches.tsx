@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/select";
 import { useAverageMismatches } from "@/data/hooks/student-dashboard/useAverageEmotions";
 import { useAuthStore } from "@/lib/authStore";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
@@ -22,54 +22,98 @@ import {
   RadialBarChart,
 } from "recharts";
 
+const MAX_MISMATCH_VALUE = 50;
+
+const clampMismatchValue = (value?: number | null) => {
+  if (typeof value !== "number" || Number.isNaN(value)) {
+    return 0;
+  }
+
+  return Math.min(Math.max(value, 0), MAX_MISMATCH_VALUE);
+};
+
 export default function CoreSkills() {
   const user = useAuthStore((s) => s.user);
   const { t } = useTranslation();
   const userId = user?.uid || "";
-  const [selectedRange, setSelectedRange] = useState<"five" | "ten">("five");
-  const sortLimit = selectedRange === "ten" ? 10 : undefined;
+  type RangeOption = "two" | "three" | "four" | "five" | "ten";
+  const sortLimitMap: Record<RangeOption, number | undefined> = {
+    two: 2,
+    three: 3,
+    four: 4,
+    five: undefined,
+    ten: 10,
+  };
+
+  const rangeOptions = useMemo(
+    () =>
+      (["two", "three", "four", "five", "ten"] as RangeOption[]).map(
+        (value) => ({
+          value,
+          label: t(`student.mismatch.select.${value}`),
+        })
+      ),
+    [t]
+  );
+
+  const [selectedRange, setSelectedRange] = useState<RangeOption>("five");
+  const sortLimit = sortLimitMap[selectedRange];
   const { data } = useAverageMismatches(userId, sortLimit);
   const navigate = useNavigate();
 
-  const chartConfig = {
-    safari: {
-      label: "Safari",
-      color: "var(--color-amber-500)",
-    },
-  } satisfies ChartConfig;
-  const proChartConfig = {
-    pro: {
-      label: "Pro",
-      color: "var(--color-blue-400)",
-    },
-  } satisfies ChartConfig;
-  const advancedChartConfig = {
-    advanced: {
-      label: "Advanced",
-      color: "var(--color-purple-500)",
-    },
-  } satisfies ChartConfig;
+  const firstMismatchValue = clampMismatchValue(data?.[0]?.deception);
+  const secondMismatchValue = clampMismatchValue(data?.[0]?.emotions);
+  const thirdMismatchValue = clampMismatchValue(data?.[0]?.objection);
 
-  const firstEmotionPct = data?.[0]?.deception;
-  const secondEmotionPct = data?.[0]?.emotions;
-  const thirdEmotionPct = data?.[0]?.objection;
+  const chartConfig = useMemo(
+    () =>
+      ({
+        safari: {
+          label: t("student.mismatch.headers.deception"),
+          color: "var(--color-amber-500)",
+        },
+      }) satisfies ChartConfig,
+    [t]
+  );
+
+  const advancedChartConfig = useMemo(
+    () =>
+      ({
+        advanced: {
+          label: t("student.mismatch.headers.hidden"),
+          color: "var(--color-purple-500)",
+        },
+      }) satisfies ChartConfig,
+    [t]
+  );
+
+  const proChartConfig = useMemo(
+    () =>
+      ({
+        pro: {
+          label: t("student.mismatch.headers.authenticity"),
+          color: "var(--color-blue-400)",
+        },
+      }) satisfies ChartConfig,
+    [t]
+  );
 
   const chartData = [
     {
       browser: "safari",
-      visitors: firstEmotionPct,
+      visitors: firstMismatchValue,
       fill: "var(--color-safari)",
     },
   ];
   const advancedChartData = [
     {
       browser: "advanced",
-      visitors: secondEmotionPct,
+      visitors: secondMismatchValue,
       fill: "var(--color-advanced)",
     },
   ];
   const proChartData = [
-    { browser: "pro", visitors: thirdEmotionPct, fill: "var(--color-pro)" },
+    { browser: "pro", visitors: thirdMismatchValue, fill: "var(--color-pro)" },
   ];
 
   const [isLg, setIsLg] = useState(false);
@@ -82,12 +126,7 @@ export default function CoreSkills() {
     return () => mq.removeEventListener?.("change", listener);
   }, []);
 
-  const baseContainer = 112;
-  const lgScale = 1.3;
-  const containerSize = isLg
-    ? Math.round(baseContainer * lgScale)
-    : baseContainer;
-
+  const lgScale = 1.1;
   const baseInner = 47;
   const baseOuter = 65;
   const innerRadius = isLg ? Math.round(baseInner * lgScale) : baseInner;
@@ -100,16 +139,14 @@ export default function CoreSkills() {
 
   return (
     <Card className="bg-transparent backdrop-blur-xl border-white/10 h-full">
-      <CardHeader className="pt-2 flex flex-col lg:flex-row justify-between items-center">
+      <CardHeader className="pt-2 flex flex-col xl:flex-row justify-between items-center">
         <CardTitle className="text-white text-2xl font-orbitron pt-2 text-center">
           {t("student.mismatch.title")}
         </CardTitle>
         <div className="flex items-center gap-2">
           <Select
             value={selectedRange}
-            onValueChange={(value) =>
-              setSelectedRange(value as "five" | "ten")
-            }
+            onValueChange={(value) => setSelectedRange(value as RangeOption)}
           >
             <SelectTrigger
               className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
@@ -122,21 +159,11 @@ export default function CoreSkills() {
               className="rounded-xl bg-black text-white w-48"
               sideOffset={5}
             >
-              {/* <SelectItem value="first" className="hover:bg-white/10">
-                {t("student.mismatch.select.two")}
-              </SelectItem>
-              <SelectItem value="second" className="hover:bg-white/10">
-                {t("student.mismatch.select.three")}
-              </SelectItem>
-              <SelectItem value="third" className="hover:bg-white/10">
-                {t("student.mismatch.select.four")}
-              </SelectItem>*/}
-              <SelectItem value="five" className="hover:bg-white/10">
-                {t("student.mismatch.select.five")}
-              </SelectItem>
-              <SelectItem value="ten" className="hover:bg-white/10">
-                {t("student.mismatch.select.ten")}
-              </SelectItem>
+              {rangeOptions.map(({ value, label }) => (
+                <SelectItem key={value} value={value} className="hover:bg-white/10">
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <Button
@@ -149,13 +176,11 @@ export default function CoreSkills() {
           </Button>
         </div>
       </CardHeader>
-      <CardContent className="grid grid-cols-1 sm:grid-cols-3 h-full items-center gap-2 py-2">
+      <CardContent className="grid grid-cols-1 md:grid-cols-3 h-full items-center gap-2 py-2">
         <div className="text-center">
           <ChartContainer
             config={chartConfig}
-            className={`mx-auto aspect-square w-[${containerSize}px] max-h-[${containerSize}px] lg:w-[${Math.round(
-              baseContainer * lgScale
-            )}px] lg:max-h-[${Math.round(baseContainer * lgScale)}px]`}
+            className={`mx-auto aspect-square w-48 max-h-48`}
           >
             <RadialBarChart
               data={chartData}
@@ -164,7 +189,11 @@ export default function CoreSkills() {
               innerRadius={innerRadius}
               outerRadius={outerRadius}
             >
-              <PolarAngleAxis type="number" domain={[30, 100]} tick={false} />
+              <PolarAngleAxis
+                type="number"
+                domain={[0, MAX_MISMATCH_VALUE]}
+                tick={false}
+              />
               <RadialBar
                 dataKey="visitors"
                 cornerRadius={10}
@@ -186,7 +215,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-yellow-500 text-3xl font-bold"
                           >
-                            {firstEmotionPct}
+                            {firstMismatchValue}
                           </tspan>
                         </text>
                       );
@@ -203,9 +232,7 @@ export default function CoreSkills() {
         <div className="text-center">
           <ChartContainer
             config={advancedChartConfig}
-            className={`mx-auto aspect-square w-[${containerSize}px] max-h-[${containerSize}px] lg:w-[${Math.round(
-              baseContainer * lgScale
-            )}px] lg:max-h-[${Math.round(baseContainer * lgScale)}px]`}
+            className={`mx-auto aspect-square w-48 max-h-48`}
           >
             <RadialBarChart
               data={advancedChartData}
@@ -217,7 +244,7 @@ export default function CoreSkills() {
               <PolarAngleAxis
                 angleAxisId={0}
                 type="number"
-                domain={[0, 100]}
+                domain={[0, MAX_MISMATCH_VALUE]}
                 tick={false}
               />
               <PolarGrid
@@ -248,7 +275,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-purple-500 text-3xl font-bold"
                           >
-                            {secondEmotionPct}
+                            {secondMismatchValue}
                           </tspan>
                         </text>
                       );
@@ -265,9 +292,7 @@ export default function CoreSkills() {
         <div className="text-center">
           <ChartContainer
             config={proChartConfig}
-            className={`mx-auto aspect-square w-[${containerSize}px] max-h-[${containerSize}px] lg:w-[${Math.round(
-              baseContainer * lgScale
-            )}px] lg:max-h-[${Math.round(baseContainer * lgScale)}px]`}
+            className={`mx-auto aspect-square w-48 max-h-48`}
           >
             <RadialBarChart
               data={proChartData}
@@ -279,7 +304,7 @@ export default function CoreSkills() {
               <PolarAngleAxis
                 angleAxisId={0}
                 type="number"
-                domain={[0, 100]}
+                domain={[0, MAX_MISMATCH_VALUE]}
                 tick={false}
               />
               <PolarGrid
@@ -310,7 +335,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-blue-400 text-3xl font-bold"
                           >
-                            {thirdEmotionPct}
+                            {thirdMismatchValue}
                           </tspan>
                         </text>
                       );
