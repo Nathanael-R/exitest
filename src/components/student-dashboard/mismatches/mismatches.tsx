@@ -22,6 +22,16 @@ import {
   RadialBarChart,
 } from "recharts";
 
+const MAX_MISMATCH_VALUE = 50;
+
+const clampMismatchValue = (value?: number | null) => {
+  if (typeof value !== "number" || Number.isNaN(value)) {
+    return 0;
+  }
+
+  return Math.min(Math.max(value, 0), MAX_MISMATCH_VALUE);
+};
+
 export default function CoreSkills() {
   const user = useAuthStore((s) => s.user);
   const { t } = useTranslation();
@@ -51,45 +61,59 @@ export default function CoreSkills() {
   const { data } = useAverageMismatches(userId, sortLimit);
   const navigate = useNavigate();
 
-  const chartConfig = {
-    safari: {
-      label: "Safari",
-      color: "var(--color-amber-500)",
-    },
-  } satisfies ChartConfig;
-  const proChartConfig = {
-    pro: {
-      label: "Pro",
-      color: "var(--color-blue-400)",
-    },
-  } satisfies ChartConfig;
-  const advancedChartConfig = {
-    advanced: {
-      label: "Advanced",
-      color: "var(--color-purple-500)",
-    },
-  } satisfies ChartConfig;
+  const firstMismatchValue = clampMismatchValue(data?.[0]?.deception);
+  const secondMismatchValue = clampMismatchValue(data?.[0]?.emotions);
+  const thirdMismatchValue = clampMismatchValue(data?.[0]?.objection);
 
-  const firstEmotionPct = data?.[0]?.deception;
-  const secondEmotionPct = data?.[0]?.emotions;
-  const thirdEmotionPct = data?.[0]?.objection;
+  const chartConfig = useMemo(
+    () =>
+      ({
+        safari: {
+          label: t("student.mismatch.headers.deception"),
+          color: "var(--color-amber-500)",
+        },
+      }) satisfies ChartConfig,
+    [t]
+  );
+
+  const advancedChartConfig = useMemo(
+    () =>
+      ({
+        advanced: {
+          label: t("student.mismatch.headers.hidden"),
+          color: "var(--color-purple-500)",
+        },
+      }) satisfies ChartConfig,
+    [t]
+  );
+
+  const proChartConfig = useMemo(
+    () =>
+      ({
+        pro: {
+          label: t("student.mismatch.headers.authenticity"),
+          color: "var(--color-blue-400)",
+        },
+      }) satisfies ChartConfig,
+    [t]
+  );
 
   const chartData = [
     {
       browser: "safari",
-      visitors: firstEmotionPct,
+      visitors: firstMismatchValue,
       fill: "var(--color-safari)",
     },
   ];
   const advancedChartData = [
     {
       browser: "advanced",
-      visitors: secondEmotionPct,
+      visitors: secondMismatchValue,
       fill: "var(--color-advanced)",
     },
   ];
   const proChartData = [
-    { browser: "pro", visitors: thirdEmotionPct, fill: "var(--color-pro)" },
+    { browser: "pro", visitors: thirdMismatchValue, fill: "var(--color-pro)" },
   ];
 
   const [isLg, setIsLg] = useState(false);
@@ -102,12 +126,7 @@ export default function CoreSkills() {
     return () => mq.removeEventListener?.("change", listener);
   }, []);
 
-  const baseContainer = 112;
-  const lgScale = 1.3;
-  const containerSize = isLg
-    ? Math.round(baseContainer * lgScale)
-    : baseContainer;
-
+  const lgScale = 1.1;
   const baseInner = 47;
   const baseOuter = 65;
   const innerRadius = isLg ? Math.round(baseInner * lgScale) : baseInner;
@@ -161,9 +180,7 @@ export default function CoreSkills() {
         <div className="text-center">
           <ChartContainer
             config={chartConfig}
-            className={`mx-auto aspect-square w-[${containerSize}px] max-h-[${containerSize}px] lg:w-[${Math.round(
-              baseContainer * lgScale
-            )}px] lg:max-h-[${Math.round(baseContainer * lgScale)}px]`}
+            className={`mx-auto aspect-square w-48 max-h-48`}
           >
             <RadialBarChart
               data={chartData}
@@ -172,7 +189,11 @@ export default function CoreSkills() {
               innerRadius={innerRadius}
               outerRadius={outerRadius}
             >
-              <PolarAngleAxis type="number" domain={[30, 100]} tick={false} />
+              <PolarAngleAxis
+                type="number"
+                domain={[0, MAX_MISMATCH_VALUE]}
+                tick={false}
+              />
               <RadialBar
                 dataKey="visitors"
                 cornerRadius={10}
@@ -194,7 +215,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-yellow-500 text-3xl font-bold"
                           >
-                            {firstEmotionPct}
+                            {firstMismatchValue}
                           </tspan>
                         </text>
                       );
@@ -211,9 +232,7 @@ export default function CoreSkills() {
         <div className="text-center">
           <ChartContainer
             config={advancedChartConfig}
-            className={`mx-auto aspect-square w-[${containerSize}px] max-h-[${containerSize}px] lg:w-[${Math.round(
-              baseContainer * lgScale
-            )}px] lg:max-h-[${Math.round(baseContainer * lgScale)}px]`}
+            className={`mx-auto aspect-square w-48 max-h-48`}
           >
             <RadialBarChart
               data={advancedChartData}
@@ -225,7 +244,7 @@ export default function CoreSkills() {
               <PolarAngleAxis
                 angleAxisId={0}
                 type="number"
-                domain={[0, 100]}
+                domain={[0, MAX_MISMATCH_VALUE]}
                 tick={false}
               />
               <PolarGrid
@@ -256,7 +275,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-purple-500 text-3xl font-bold"
                           >
-                            {secondEmotionPct}
+                            {secondMismatchValue}
                           </tspan>
                         </text>
                       );
@@ -273,9 +292,7 @@ export default function CoreSkills() {
         <div className="text-center">
           <ChartContainer
             config={proChartConfig}
-            className={`mx-auto aspect-square w-[${containerSize}px] max-h-[${containerSize}px] lg:w-[${Math.round(
-              baseContainer * lgScale
-            )}px] lg:max-h-[${Math.round(baseContainer * lgScale)}px]`}
+            className={`mx-auto aspect-square w-48 max-h-48`}
           >
             <RadialBarChart
               data={proChartData}
@@ -287,7 +304,7 @@ export default function CoreSkills() {
               <PolarAngleAxis
                 angleAxisId={0}
                 type="number"
-                domain={[0, 100]}
+                domain={[0, MAX_MISMATCH_VALUE]}
                 tick={false}
               />
               <PolarGrid
@@ -318,7 +335,7 @@ export default function CoreSkills() {
                             y={viewBox.cy}
                             className="fill-blue-400 text-3xl font-bold"
                           >
-                            {thirdEmotionPct}
+                            {thirdMismatchValue}
                           </tspan>
                         </text>
                       );

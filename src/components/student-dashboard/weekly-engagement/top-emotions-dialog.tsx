@@ -1,10 +1,11 @@
 import { Button } from "@/components/ui/button";
-import { Card } from "@/components/ui/card";
+import { Card, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartContainer,
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -61,17 +62,26 @@ export default function TopEmotionsDialog() {
   const userId = user?.uid || "";
   const {
     query,
-    windowSize,
     setWindowSize,
     sessions,
     highestPerSession,
     selectedIndex,
     setSelectedIndex,
     top3,
+    displayedSessionsCount,
   } = useSessionsEmotions(userId);
   const navigate = useNavigate();
   const hasData = (sessions?.length ?? 0) > 0;
-
+  const effectiveSessionCount = displayedSessionsCount;
+  const filterLabel = effectiveSessionCount
+    ? t(
+        "student.topEmotions.lastCount",
+        "Last {{count}} sessions",
+        {
+          count: effectiveSessionCount,
+        }
+      )
+    : t("student.topEmotions.noSessionsOption", "No sessions available");
   const sessionPairs = useMemo(() => {
     return sessions.map((s, i) => ({ s, hi: highestPerSession[i], i }));
   }, [sessions, highestPerSession]);
@@ -97,21 +107,30 @@ export default function TopEmotionsDialog() {
         </h3>
         <div className="w-44">
           <Select
-            value={String(windowSize)}
-            onValueChange={(v) =>
-              setWindowSize((v === "14" ? 14 : 7) as 7 | 14)
+            value={
+              effectiveSessionCount ? String(effectiveSessionCount) : undefined
             }
+            onValueChange={(v) => {
+              const numericValue = Number.parseInt(v, 10);
+              if (Number.isFinite(numericValue) && numericValue > 0) {
+                setWindowSize(numericValue);
+              }
+            }}
+            disabled={!effectiveSessionCount}
           >
             <SelectTrigger className="h-8 bg-white/5 text-white border-white/10">
-              <SelectValue />
+              <SelectValue placeholder={filterLabel} />
             </SelectTrigger>
             <SelectContent className="bg-neutral-900 text-white border-white/10">
-              <SelectItem value="7">
-                {t("student.topEmotions.last7", "Last 7 sessions")}
-              </SelectItem>
-              <SelectItem value="14">
-                {t("student.topEmotions.last14", "Last 14 sessions")}
-              </SelectItem>
+              {effectiveSessionCount ? (
+                <SelectItem value={String(effectiveSessionCount)}>
+                  {filterLabel}
+                </SelectItem>
+              ) : (
+                <SelectItem value="0" disabled>
+                  {filterLabel}
+                </SelectItem>
+              )}
             </SelectContent>
           </Select>
         </div>
@@ -160,10 +179,13 @@ export default function TopEmotionsDialog() {
                           />
                         </div>
                       </TooltipTrigger>
-                      <TooltipContent className="bg-white/10 text-white border-white/20 backdrop-blur-md max-w-xs" align="start">
+                      <TooltipContent
+                        className="bg-white/10 text-white border-white/20 backdrop-blur-md max-w-xs"
+                        align="start"
+                      >
                         <div className="">
                           <p className="">Session {i + 1}</p>
-                          <Separator className="my-3"/>
+                          <Separator className="my-3" />
                         </div>
                         <div className="font-semibold mb-2 text-sm">
                           {Math.round(hi?.percentage ?? 0)}% {hi?.emotion}
@@ -228,48 +250,89 @@ export default function TopEmotionsDialog() {
           </div>
         )}
       </div>
-
-      <Card className="bg-transparent w-fit mx-auto border-white/20 pb-0">
-        <p className="text-white text-center text-xl">
-          {t("student.topEmotions.emotions", "Emotions experienced")}
-        </p>
-        <ChartContainer
-          config={{ value: { label: "Confidence", color: "#3B82F6" } }}
-          className="h-64 w-full capitalize"
-        >
-          <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
-            <PolarGrid stroke="#ffffff" gridType="circle" />
-            <PolarAngleAxis dataKey="name" tick={renderPolarAngleAxisTick} />
-            <PolarRadiusAxis
-              angle={60}
-              domain={[0, 100]}
-              tick={renderPolarRadiusAxisTick}
-              axisLine={{ stroke: "#374151" }}
-            />
-            <ChartTooltip content={<ChartTooltipContent />} />
-            <Radar
-              name="Confidence"
-              dataKey="value"
-              stroke="green"
-              fill="green"
-              fillOpacity={0.3}
-              strokeWidth={2}
-              dot={{ fill: "green", stroke: "#fff", strokeWidth: 1, r: 4 }}
-            />
-          </RadarChart>
-        </ChartContainer>
-        <div className="text-white backdrop-blur-2xl h-12 flex items-center justify-center">
-          <p>
-            {t(
-              "student.topEmotions.data",
-              "Data across the last {{count}} sessions",
-              {
-                count: windowSize,
-              }
-            )}
-          </p>
-        </div>
-      </Card>
+      <ScrollArea className="h-[40vh] max-h-[40vh] pr-2">
+        <Card className="bg-transparent w-fit mx-auto border-white/20 pb-0">
+          <CardHeader>
+            <CardTitle className="text-white">
+              {t("student.topEmotions.emotions", "Emotions experienced")}
+            </CardTitle>
+            <p className="text-white/80 text-sm">
+              {t("student.topEmotions.chartSubtitle", "Here, you'll find a range of 2-5 emotions experienced during the session.")}
+            </p>
+          </CardHeader>
+          <ChartContainer
+            config={{ value: { color: "#3B82F6" } }}
+            className="h-64 w-full capitalize"
+          >
+            <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
+              <PolarGrid stroke="#ffffff" gridType="circle" />
+              <PolarAngleAxis dataKey="name" tick={renderPolarAngleAxisTick} />
+              <PolarRadiusAxis
+                angle={60}
+                domain={[0, 100]}
+                tick={renderPolarRadiusAxisTick}
+                axisLine={{ stroke: "#374151" }}
+              />
+              <ChartTooltip
+                content={
+                  <ChartTooltipContent
+                    hideLabel
+                    hideIndicator
+                    formatter={(value, _name, _item, _index, rawPayload) => {
+                      const payload = (rawPayload ?? {}) as {
+                        name?: string;
+                        emotion?: string;
+                      };
+                      const emotion =
+                        typeof payload.name === "string"
+                          ? payload.name
+                          : payload.emotion;
+                      const numeric =
+                        typeof value === "number"
+                          ? value
+                          : Number.parseFloat(value as string);
+                      const percentage = Number.isFinite(numeric)
+                        ? Math.round(numeric)
+                        : 0;
+                      return (
+                        <div className="flex w-full items-center justify-between gap-4">
+                          <span className="capitalize text-muted-foreground">
+                            {emotion ||
+                              t("student.topEmotions.unknown", "Emotion")}
+                          </span>
+                          <span className="font-semibold text-foreground">
+                            {percentage}%
+                          </span>
+                        </div>
+                      );
+                    }}
+                  />
+                }
+              />
+              <Radar
+                name="Confidence"
+                dataKey="value"
+                stroke="green"
+                fill="green"
+                fillOpacity={0.3}
+                strokeWidth={2}
+                dot={{ fill: "green", stroke: "#fff", strokeWidth: 1, r: 4 }}
+              />
+            </RadarChart>
+          </ChartContainer>
+          <div className="text-white backdrop-blur-2xl h-12 flex items-center justify-center">
+            <p>
+              {t(
+                "student.topEmotions.data",
+                "Data across the last {{count}} sessions",
+                {
+                  count: sessionPairs.length,
+                }
+              )}
+            </p>
+          </div>
+        </Card>
+      </ScrollArea>
     </div>
   );
 }

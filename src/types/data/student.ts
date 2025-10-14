@@ -29,12 +29,10 @@ export interface StudentTopChallengesSessions {
 
 export interface StudentTopTopicsSessions {
   conversationId: string;
-  topics: {
-    topicKey: string;
-    topic_en?: string;
-    topic_es?: string;
-    frequency: number;
-  }[];
+  topicKey: string;
+  topic: string;
+  Frequency: number;
+  dateTime: string;
 }
 
 export interface fetchStudentWeeklyEngagementResponse {
@@ -87,8 +85,8 @@ export interface StudentSessionEmotionsItem {
   timeOfStart: string; // ISO date string
   emotions: {
     emotion: string;
-    count: number;
-    percentage: number; // 0..100
+    count: number | string | null;
+    percentage: number | string | null; // 0..100
   }[];
   analysis?: string;
 }

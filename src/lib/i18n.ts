@@ -1153,6 +1153,9 @@ export const resources = {
           emotions: "Emotions experienced",
           data: "Data across the last {{count}} sessions",
           noData: "No sessions found",
+          chartSubtitle: "Here, you'll find a range of 2-5 emotions experienced during the session.",
+          lastCount: "Last {{count}} sessions",
+          noSessionsOption: "No sessions available",
           default: {
             happy: "Happy",
             calm: "Calm",
@@ -2914,6 +2917,9 @@ export const resources = {
           emotions: "Emociones experimentadas",
           data: "Datos de las últimas {{count}} sesiones",
           noData: "No se encontraron sesiones",
+          chartSubtitle: "Aquí encontrarás un rango de 2 a 5 emociones experimentadas durante la sesión.",
+          noSessionOption: "No hay suficientes datos de sesión para mostrar este período.",
+          lastCount: "Últimas {{count}} sesiones",
           default: {
             happy: "Feliz",
             calm: "Tranquilo",

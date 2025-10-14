@@ -1,9 +1,8 @@
 import AccountDialog from "@/components/account-dialog";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import LanguageSwitcher from "@/components/language-switcher";
-import CoreSkills from "@/components/student-dashboard/mismatches/mismatches";
-import TruthFlag from "@/components/student-dashboard/etm/truth-flags";
 import MilestoneBadges from "@/components/student-dashboard/milestone-badges";
+import CoreSkills from "@/components/student-dashboard/mismatches/mismatches";
 import StudentCard from "@/components/student-dashboard/student-card";
 import StudentEmotionalJourney from "@/components/student-dashboard/student-emotional-journey";
 import StudentProgressEngagement from "@/components/student-dashboard/student-progress";
@@ -85,15 +84,15 @@ export default function StudentDashboard() {
           </div>
         </div>
         <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-4">
-          <div className="md:col-span-6 lg:col-span-5 h-full md:min-h-[120px]">
+          <div className="md:col-span-8 h-full md:min-h-[120px]">
             <CoreSkills />
           </div>
-          <div className="md:col-span-3 lg:col-span-4 h-full md:min-h-[120px]">
+          <div className="md:col-span-4 h-full md:min-h-[120px]">
             <StudentWeeklyEngagement />
           </div>
-          <div className="md:col-span-3 lg:col-span-3 h-full md:min-h-[120px]">
+          {/* <div className="md:col-span-3 lg:col-span-3 h-full md:min-h-[120px]">
             <TruthFlag />
-          </div>
+          </div> */}
         </div>
         <StudentProgressEngagement />
       </div>
