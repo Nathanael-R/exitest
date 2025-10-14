@@ -9,7 +9,7 @@ import {
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useTopTopicsSessions } from "@/data/hooks/student-dashboard/useTopChallenges";
 import { useAuthStore } from "@/lib/authStore";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -18,9 +18,6 @@ function TopTopicsDialog() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { data, isLoading, isError } = useTopTopicsSessions(userId);
-  useEffect(() => {
-    console.log("TopTopicsDialog data", data);
-  }, [data]);
   const sessions = useMemo(() => data ?? [], [data]);
 
   const getTopicTitle = (session: (typeof sessions)[number]) => {
@@ -89,7 +86,7 @@ function TopTopicsDialog() {
                   {session.topic && (
                     <p>
                       {t(
-                        "student.topics.primaryLabel",
+                        "student.topTopics.topic",
                         "Primary topic: {{topic}}",
                         {
                           topic: session.topic,
@@ -100,7 +97,7 @@ function TopTopicsDialog() {
                   {frequencyText && <p>{frequencyText}</p>}
                   {dateText && (
                     <p>
-                      {t("student.topics.date", "Date: {{value}}", {
+                      {t("student.topTopics.date", "Date: {{value}}", {
                         value: dateText,
                       })}
                     </p>

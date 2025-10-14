@@ -17,9 +17,11 @@ export function StudentWeeklyEngagement() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const chartData: { day: string; value: number }[] = (() => {
-    const first = (Array.isArray(data) ? data[0] : (data as fetchStudentWeeklyEngagementResponse | undefined)) as
-      | fetchStudentWeeklyEngagementResponse
-      | undefined;
+    const first = (
+      Array.isArray(data)
+        ? data[0]
+        : (data as fetchStudentWeeklyEngagementResponse | undefined)
+    ) as fetchStudentWeeklyEngagementResponse | undefined;
     const list = Array.isArray(first?.weeklyEngagement)
       ? first!.weeklyEngagement
       : [];
@@ -51,13 +53,15 @@ export function StudentWeeklyEngagement() {
     return weekData;
   })();
 
-  const hasEngagement = chartData.some((d) => typeof d.value === "number" && d.value > 0);
+  const hasEngagement = chartData.some(
+    (d) => typeof d.value === "number" && d.value > 0
+  );
 
   return (
     <Card className="bg-transparent h-full backdrop-blur-xl border-white/10">
       <CardHeader className="text-center py-2">
         <CardTitle className="text-white text-xl font-orbitron">
-          {t("admin.studentActivityWeek", "Student Activity This Week")}
+          {t("student.weeklyEngagement.title", "Student Activity This Week")}
         </CardTitle>
         <Button
           className="bg-white/10 w-fit mx-auto mt-2"
@@ -77,13 +81,15 @@ export function StudentWeeklyEngagement() {
 
         {!query.isLoading && !query.isFetching && !hasEngagement ? (
           <div className="flex items-center justify-center h-40">
-            <p className="text-white/70">{t("student.noDataFound", "You have no engagement this week")}</p>
+            <p className="text-white/70">
+              {t("student.noDataFound", "You have no engagement this week")}
+            </p>
           </div>
         ) : (
           <ChartContainer
             config={{
               value: {
-                label: t("admin.studentActivityWeek"),
+                label: t("student.weeklyEngagement.chartArea", "Your sessions for this day"),
                 color: "hsl(var(--chart-4))",
               },
             }}
@@ -93,12 +99,36 @@ export function StudentWeeklyEngagement() {
               <BarChart data={chartData}>
                 <XAxis
                   dataKey="day"
-                  axisLine={false}
                   className="text-white capitalize"
                   tickLine={false}
-                  tick={{ fontSize: 13, fill: "white", style: { fill: "white" } }}
+                  tick={{
+                    fontSize: 13,
+                    fill: "white",
+                    style: { fill: "white" },
+                  }}
                 />
-                <YAxis hide />
+                <YAxis
+                  dataKey="value"
+                  className="text-white"
+                  tickLine={false}
+                  tick={{
+                    fontSize: 13,
+                    fill: "white",
+                    style: { fill: "white" },
+                  }}
+                  label={{
+                    value: t("student.weeklyEngagement.yAxisLabel", "engagements"),
+                    angle: -90,
+                    position: "insideLeft",
+                    offset: 0,
+                    fill: "white",
+                    fontSize: 13,
+                  }}
+                  allowDecimals={false}
+                  domain={[0, "dataMax"]}
+                  width={30}
+                  minTickGap={4}
+                />
                 <ChartTooltip content={<ChartTooltipContent />} />
                 <Bar
                   dataKey="value"

@@ -1163,6 +1163,17 @@ export const resources = {
             confused: "Confused",
           },
         },
+        weeklyEngagement: {
+          title: "Your activity over the week",
+          yAxisLabel: "Total number of sessions",
+          chartArea: "Your sessions for this day",
+        },
+        topTopics: {
+          frequency: "Frequency: {{count}}",
+          date: "Date: {{value}}",
+          topic: "Primary Topic: {{topic}}",
+          title: "Top Topics Discussed",
+        },
         viewSessions: "View Sessions",
         moreInfo: "More info",
         viewSession: "View Session",
@@ -2908,6 +2919,17 @@ export const resources = {
           placeholder: "Cuéntanos sobre tu experiencia...",
           maxChars: "Máx. 500 caracteres.",
           submit: "Enviar",
+        },
+        weeklyEngagement: {
+          title: "Tu actividad durante la semana",
+          yAxisLabel: "Número total de sesiones",
+          chartArea: "Tus sesiones de este día",
+        },
+        topTopics: {
+          frequency: "Frecuencia: {{count}}",
+          date: "Fecha: {{value}}",
+          topic: "Tema Principal: {{topic}}",
+          title: "Temas Principales Discutidos",
         },
         topEmotions: {
           title: "Emociones Principales",

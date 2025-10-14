@@ -83,11 +83,11 @@ export default function StudentDashboard() {
             </div>
           </div>
         </div>
-        <div className="mt-5 grid grid-cols-1 md:grid-cols-12 gap-4">
-          <div className="md:col-span-8 h-full md:min-h-[120px]">
+        <div className="mt-5 grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div className="lg:col-span-8 h-full md:min-h-[120px]">
             <CoreSkills />
           </div>
-          <div className="md:col-span-4 h-full md:min-h-[120px]">
+          <div className="lg:col-span-4 h-full md:min-h-[120px]">
             <StudentWeeklyEngagement />
           </div>
           {/* <div className="md:col-span-3 lg:col-span-3 h-full md:min-h-[120px]">
