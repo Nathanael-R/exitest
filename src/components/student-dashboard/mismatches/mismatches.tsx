@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/select";
 import { useAverageMismatches } from "@/data/hooks/student-dashboard/useAverageEmotions";
 import { useAuthStore } from "@/lib/authStore";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import {
@@ -26,8 +26,28 @@ export default function CoreSkills() {
   const user = useAuthStore((s) => s.user);
   const { t } = useTranslation();
   const userId = user?.uid || "";
-  const [selectedRange, setSelectedRange] = useState<"five" | "ten">("five");
-  const sortLimit = selectedRange === "ten" ? 10 : undefined;
+  type RangeOption = "two" | "three" | "four" | "five" | "ten";
+  const sortLimitMap: Record<RangeOption, number | undefined> = {
+    two: 2,
+    three: 3,
+    four: 4,
+    five: undefined,
+    ten: 10,
+  };
+
+  const rangeOptions = useMemo(
+    () =>
+      (["two", "three", "four", "five", "ten"] as RangeOption[]).map(
+        (value) => ({
+          value,
+          label: t(`student.mismatch.select.${value}`),
+        })
+      ),
+    [t]
+  );
+
+  const [selectedRange, setSelectedRange] = useState<RangeOption>("five");
+  const sortLimit = sortLimitMap[selectedRange];
   const { data } = useAverageMismatches(userId, sortLimit);
   const navigate = useNavigate();
 
@@ -100,16 +120,14 @@ export default function CoreSkills() {
 
   return (
     <Card className="bg-transparent backdrop-blur-xl border-white/10 h-full">
-      <CardHeader className="pt-2 flex flex-col lg:flex-row justify-between items-center">
+      <CardHeader className="pt-2 flex flex-col xl:flex-row justify-between items-center">
         <CardTitle className="text-white text-2xl font-orbitron pt-2 text-center">
           {t("student.mismatch.title")}
         </CardTitle>
         <div className="flex items-center gap-2">
           <Select
             value={selectedRange}
-            onValueChange={(value) =>
-              setSelectedRange(value as "five" | "ten")
-            }
+            onValueChange={(value) => setSelectedRange(value as RangeOption)}
           >
             <SelectTrigger
               className="max-w-36 text-white rounded-l border  border-white/50 sm:ml-auto sm:flex "
@@ -122,21 +140,11 @@ export default function CoreSkills() {
               className="rounded-xl bg-black text-white w-48"
               sideOffset={5}
             >
-              {/* <SelectItem value="first" className="hover:bg-white/10">
-                {t("student.mismatch.select.two")}
-              </SelectItem>
-              <SelectItem value="second" className="hover:bg-white/10">
-                {t("student.mismatch.select.three")}
-              </SelectItem>
-              <SelectItem value="third" className="hover:bg-white/10">
-                {t("student.mismatch.select.four")}
-              </SelectItem>*/}
-              <SelectItem value="five" className="hover:bg-white/10">
-                {t("student.mismatch.select.five")}
-              </SelectItem>
-              <SelectItem value="ten" className="hover:bg-white/10">
-                {t("student.mismatch.select.ten")}
-              </SelectItem>
+              {rangeOptions.map(({ value, label }) => (
+                <SelectItem key={value} value={value} className="hover:bg-white/10">
+                  {label}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <Button
@@ -149,7 +157,7 @@ export default function CoreSkills() {
           </Button>
         </div>
       </CardHeader>
-      <CardContent className="grid grid-cols-1 sm:grid-cols-3 h-full items-center gap-2 py-2">
+      <CardContent className="grid grid-cols-1 md:grid-cols-3 h-full items-center gap-2 py-2">
         <div className="text-center">
           <ChartContainer
             config={chartConfig}

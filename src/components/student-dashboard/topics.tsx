@@ -117,7 +117,7 @@ export default function TopicsComp() {
                     >
                       <div className="flex items-center gap-2">
                         <div className="bg-blue-400/10 p-3">
-                          <Clock className="text-white/70" />
+                          <Clock className="text-white/70 w-4 h-4" />
                         </div>
                         <p className="text-sm leading-snug">{tpc.topic}</p>
                       </div>
