@@ -44,7 +44,6 @@ export function useVideoPlaylist({
     );
   }, [videos]);
 
-  // duration helpers
   const getVideoDuration = useCallback(async (url: string): Promise<number> => {
     return new Promise((resolve) => {
       const video = document.createElement("video");
