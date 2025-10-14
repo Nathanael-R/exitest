@@ -27,7 +27,7 @@ export function useVideoPlaylist({
   } = useQuery<VideoItem[]>({
     queryKey: ["video-playlist", conversationId],
     enabled: !!conversationId && enabled,
-    staleTime: 60_000,
+    staleTime: Infinity,
     queryFn: () => {
       if (!conversationId) return Promise.resolve([]);
       return fetchVideoPlaylist(conversationId, apiUrl, fetchTimeoutMs);
