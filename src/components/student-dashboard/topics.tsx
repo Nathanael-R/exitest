@@ -27,66 +27,6 @@ export default function TopicsComp() {
   const topics: fetchStudentsTopChallengesResponse["output"]["topTopics"] =
     first?.output?.topTopics ?? [];
   const startCall = () => (window.location.href = "/call/new");
-  // const Body = () => (
-  //   <CardContent className="text-white/80 space-y-4">
-  //     {isError ? (
-  //       <div className="p-4 text-center">
-  //         <div className="text-sm text-red-400 p-3 bg-red-900/20 rounded-lg">
-  //           {t("student.couldNotLoad", "Couldn't get data")}
-  //         </div>
-  //       </div>
-  //     ) : isLoading || isFetching ? (
-  //       <div className="flex items-center justify-center h-24">
-  //         <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
-  //       </div>
-  //     ) : challenges.length === 0 && topics.length === 0 ? (
-  //       <div className="p-4 text-center text-gray-400">
-  //         {t("student.noDataFound")}
-  //       </div>
-  //     ) : (
-  //       <div className="grid gap-6 lg:grid-cols-2">
-  //         <div>
-  //           <h3 className="text-white/90 font-medium mb-2">
-  //             {t("student.topChallengesData.title")}
-  //           </h3>
-  //           <ul className="space-y-3">
-  //             {challenges.slice(0, 3).map((c, idx) => (
-  //               <li
-  //                 key={idx}
-  //                 className="bg-white/5 rounded-md p-3 border border-white/10"
-  //               >
-  //                 <p className="text-sm leading-snug">{c.challenge}</p>
-  //                 <p className="text-xs text-white/60 mt-1">
-  //                   {t("student.topChallengesData.subtitle")}: {c.occurrence}
-  //                 </p>
-  //               </li>
-  //             ))}
-  //           </ul>
-  //         </div>
-  //         <div>
-  //           <div className="">
-  //             <h3 className="text-white/90 font-medium mb-2">
-  //               {t("student.topTopicsData.title")}
-  //             </h3>
-  //           </div>
-  //           <ul className="space-y-3">
-  //             {topics.slice(0, 3).map((tpc, idx) => (
-  //               <li
-  //                 key={idx}
-  //                 className="bg-white/5 rounded-md p-3 border border-white/10"
-  //               >
-  //                 <p className="text-sm leading-snug">{tpc.topic}</p>
-  //                 <p className="text-xs text-white/60 mt-1">
-  //                   {t("student.topTopicsData.subtitle")}: {tpc.frequency}
-  //                 </p>
-  //               </li>
-  //             ))}
-  //           </ul>
-  //         </div>
-  //       </div>
-  //     )}
-  //   </CardContent>
-  // );
 
   return (
     <Dialog>
@@ -131,7 +71,10 @@ export default function TopicsComp() {
       </DialogTrigger>
       <DialogContent className="max-w-4xl bg-white/5 backdrop-blur-md border border-white/20 text-white">
         <DialogHeader>
-          <DialogTitle className="text-white text-lg">Top topics</DialogTitle>
+          <DialogTitle className="text-white text-lg">
+            {" "}
+            {t("student.topTopicsData.title", "Recent topics")}
+          </DialogTitle>
         </DialogHeader>
         {query.isLoading || query.isFetching ? (
           <div className="p-6 text-center">
