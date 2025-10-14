@@ -118,29 +118,54 @@ export default function StudentEmotionalJourney() {
     </ChartContainer>
   );
 
-  const Content = ({ height = "h-56" }: { height?: string }) => (
-    <>
-      {(query.isLoading || query.isFetching) && (
-        <div className="flex items-center justify-center h-48">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
-        </div>
-      )}
-      {query.isError && (
-        <div className="p-4 text-center">
+  const Content = ({ height = "h-56" }: { height?: string }) => {
+    const showInitialLoading = query.isLoading && data.length === 0;
+    const showRefreshing = !query.isLoading && query.isFetching;
+    const showEmptyState = !showInitialLoading && !query.isFetching && data.length === 0;
+
+    if (query.isError) {
+      return (
+        <div
+          className={`flex flex-col items-center justify-center ${height} w-full p-4 text-center`}
+        >
           <div className="text-sm p-3 text-white rounded-lg ">
             {t("student.emotionalJourneyError")}
           </div>
         </div>
-      )}
-      {!query.isLoading && !query.isFetching && data.length === 0 ? (
-        <div className="p-6 text-center text-gray-400">
+      );
+    }
+
+    if (showInitialLoading) {
+      return (
+        <div
+          className={`relative ${height} w-full flex items-center justify-center`}
+        >
+          <div className="animate-spin rounded-full h-9 w-9 border-b-2 border-green-400"></div>
+        </div>
+      );
+    }
+
+    if (showEmptyState) {
+      return (
+        <div
+          className={`flex items-center justify-center ${height} w-full text-center text-gray-400`}
+        >
           {t("student.noDataFound")}
         </div>
-      ) : (
+      );
+    }
+
+    return (
+      <div className="relative w-full">
         <ChartBody height={height} />
-      )}
-    </>
-  );
+        {showRefreshing && (
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <Dialog>
