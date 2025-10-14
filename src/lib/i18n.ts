@@ -1153,7 +1153,8 @@ export const resources = {
           emotions: "Emotions experienced",
           data: "Data across the last {{count}} sessions",
           noData: "No sessions found",
-          chartSubtitle: "Here, you'll find a range of 2-5 emotions experienced during the session.",
+          chartSubtitle:
+            "Here, you'll find a range of 2-5 emotions experienced during the session.",
           lastCount: "Last {{count}} sessions",
           noSessionsOption: "No sessions available",
           default: {
@@ -2917,8 +2918,10 @@ export const resources = {
           emotions: "Emociones experimentadas",
           data: "Datos de las últimas {{count}} sesiones",
           noData: "No se encontraron sesiones",
-          chartSubtitle: "Aquí encontrarás un rango de 2 a 5 emociones experimentadas durante la sesión.",
-          noSessionOption: "No hay suficientes datos de sesión para mostrar este período.",
+          chartSubtitle:
+            "Aquí encontrarás un rango de 2 a 5 emociones experimentadas durante la sesión.",
+          noSessionOption:
+            "No hay suficientes datos de sesión para mostrar este período.",
           lastCount: "Últimas {{count}} sesiones",
           default: {
             happy: "Feliz",
@@ -3075,6 +3078,61 @@ export const resources = {
         hidePassword: "Ocultar contraseña",
         placeholderEmail: "tu@empresa.com",
       },
+      account: {
+        tabs: {
+          account: "Cuenta",
+          security: "Seguridad",
+        },
+        logout: "Cerrar sesión",
+        dialogTitle: "Cuenta",
+        firstName: {
+          label: "Nombre",
+          placeholder: "Tu nombre",
+        },
+        email: {
+          label: "Correo electrónico",
+          placeholder: "juan@ejemplo.com",
+        },
+        profilePicture: {
+          title: "Foto de perfil",
+          maxSize: "Máximo 5 MB",
+          acceptedTypes: "Tipos aceptados: JPG, PNG, JPEG.",
+          uploading: "Subiendo...",
+          uploadProgress: "{{progress}}%",
+          uploadSuccess: "Foto de perfil actualizada",
+          uploadFailed: "Error al subir la imagen",
+          unsupportedTypeTitle: "Tipo de archivo no compatible",
+          unsupportedTypeDesc: "Por favor, sube una imagen JPG o PNG.",
+          fileTooLargeTitle: "Archivo demasiado grande",
+          fileTooLargeDesc: "El tamaño máximo permitido es de 5 MB.",
+        },
+        save: {
+          saving: "Guardando...",
+          uploading: "Subiendo {{progress}}%...",
+          saveChanges: "Guardar cambios",
+          accountUpdated: "Cuenta actualizada",
+          saveFailed: "No se pudieron guardar los cambios",
+        },
+        security: {
+          title: "Seguridad",
+          prevPasswordLabel: "Introduce tu contraseña anterior",
+          newPasswordLabel: "Introduce tu nueva contraseña",
+          confirmPasswordLabel: "Confirma tu nueva contraseña",
+          showPassword: "Mostrar contraseña",
+          hidePassword: "Ocultar contraseña",
+          passwordsMismatch: "Las contraseñas no coinciden.",
+          enterPrevPasswordToast: "Introduce tu contraseña anterior",
+          fillNewConfirmToast: "Completa la nueva contraseña y la confirmación",
+          mismatchToast: "La nueva contraseña y la confirmación no coinciden",
+          noEmailToast: "No hay correo electrónico asociado a la cuenta",
+          resetEmailSent: "Correo de restablecimiento enviado",
+          resetEmailDesc:
+            "Revisa tu bandeja de entrada para confirmar el cambio.",
+          resetFailed: "Error al enviar el correo",
+          confirmButton: "Confirmar cambio de contraseña",
+        },
+      },
+
       card: {
         title: "Nivel de crecimiento",
         session: "Iniciar nueva sesión",
