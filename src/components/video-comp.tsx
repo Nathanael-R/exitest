@@ -262,7 +262,7 @@ export function VideoComp({ conversationId }: VideoCompProps) {
             <div className="relative w-full h-full">
               <video
                 ref={videoRef}
-                src={mediaUrl(selected.url)}
+                src={selected.url}
                 controls
                 playsInline
                 className="w-full aspect-video bg-black object-contain"
@@ -300,9 +300,9 @@ export function VideoComp({ conversationId }: VideoCompProps) {
                 <span>REC</span>
               </div>
             </div>
-              <div className="mt-4 h-16 bg-black rounded-xl flex items-center justify-center">
+              {/* <div className="mt-4 h-16 bg-black rounded-xl flex items-center justify-center">
                 <div ref={waveformContainerRef} className="h-[15px] w-full" />
-              </div>
+              </div> */}
           </div>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-gray-300">
