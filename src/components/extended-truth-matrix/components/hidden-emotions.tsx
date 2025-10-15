@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   ChartConfig,
@@ -6,29 +5,28 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
-import { useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
+import { useMemo } from "react";
+import {
+  InsightDialogTrigger,
+  type InsightDialogRecord,
+} from "./view-insights-dialog";
 import { VisualFrames } from "./visual-frames";
 
 type HiddenEmotionRow = {
   type: string;
   timestamp: string;
   speech: string;
+  speechHtml?: string;
   facial_expression: string;
   reasoning: string;
   body_language: string;
   risk: string;
   highlighted_words?: string[];
+  rowIndex: number;
 };
 
 export interface HiddenEmotionsProps {
@@ -57,10 +55,90 @@ export function HiddenEmotions({
   const { t } = useTranslation();
   const { data, isLoading, isError } = useHiddenEmotions(conversationId);
 
-  useEffect(() => {
-    // For debugging: log data when it changes
-    console.log("HiddenEmotions data:", data);
-  }, [data]);
+  const mismatchLabel = t("admin.xtm.deception.mismatch", "mismatch").toLowerCase();
+
+  const results = useMemo<HiddenEmotionRow[]>(() => {
+    const ensureString = (value: unknown) =>
+      typeof value === "string" ? value : value == null ? "" : String(value);
+
+    const rawResults = (data?.[0]?.analysis ?? []) as unknown as Array<
+      Record<string, unknown>
+    >;
+
+    return rawResults.map((item, index) => {
+      const type = ensureString(item["type"]);
+      const timestamp = ensureString(item["timestamp"]);
+      const speech = ensureString(item["speech"]);
+      const facial = ensureString(item["facial_expression"] ?? item["facialExpression"]);
+      const body = ensureString(item["body_language"] ?? item["bodyLanguage"]);
+      const reasoning = ensureString(item["reasoning"] ?? item["Reasoning"]);
+      const risk = ensureString(item["risk"] ?? item["Risk"]);
+
+      const highlightedSource =
+        item["highlighted_words"] ?? item["highlightedWords"] ?? item["hightlighted_words"];
+      let highlightedWords: string[] = [];
+      if (Array.isArray(highlightedSource)) {
+        highlightedWords = highlightedSource
+          .map((word) => ensureString(word))
+          .filter(Boolean);
+      } else if (typeof highlightedSource === "string") {
+        highlightedWords = highlightedSource
+          .split(",")
+          .map((w) => w.trim())
+          .filter(Boolean);
+      }
+
+      const isMismatch = type.toLowerCase() === mismatchLabel;
+      const highlightClass = isMismatch ? "bg-red-600" : "bg-green-600";
+      const baseSpeechHtml = speech ? speech.replace(/\n/g, "<br />") : "";
+      const speechHtml =
+        speech && highlightedWords.length > 0
+          ? speech.replace(
+              new RegExp(`\\b(${highlightedWords.map(escapeRegExp).join("|")})\\b`, "gi"),
+              `<mark class="${highlightClass} text-white px-1 rounded">$&</mark>`
+            )
+          : baseSpeechHtml;
+
+      return {
+        type,
+        timestamp,
+        speech,
+        speechHtml,
+        facial_expression: facial,
+        reasoning,
+        body_language: body,
+        risk,
+        highlighted_words: highlightedWords,
+        rowIndex: index,
+      } satisfies HiddenEmotionRow;
+    });
+  }, [data, mismatchLabel]);
+
+  const viewInsightLabel = t("admin.xtm.insight.viewInsight", "View Insight");
+  const speechSectionLabel = t("admin.xtm.insight.speechTranscript", "Speech Transcript");
+  const insightSectionLabel = t("admin.xtm.insight.insightTitle", "Insight");
+  const noSpeechLabel = t("admin.xtm.deception.noSpeech", "No speech available");
+  const noInsightLabel = t("admin.xtm.deception.noReasoning", "No reasoning available");
+  const defaultInsightTitle = t("admin.xtm.insight.genericTitle", "Insight");
+  const indexPrefix = t("admin.xtm.insight.indexPrefix", "Insight");
+  const ofLabel = t("common.of", "of");
+
+  const insightRecords = useMemo<InsightDialogRecord[]>(
+    () =>
+      results.map((row) => ({
+        id: row.timestamp
+          ? `${row.timestamp}-${row.rowIndex}`
+          : String(row.rowIndex),
+        title: row.type || defaultInsightTitle,
+        timestamp: row.timestamp,
+        speechHtml: row.speechHtml || (row.speech ? row.speech.replace(/\n/g, "<br />") : ""),
+        speechText: row.speech,
+        reasoning: row.reasoning,
+        typeLabel: row.type || indexPrefix,
+      })),
+    [results, defaultInsightTitle, indexPrefix]
+  );
+
   if (isLoading) {
     return <div className="w-full">{t("common.loading", "Loading...")}</div>;
   }
@@ -72,17 +150,15 @@ export function HiddenEmotions({
     );
   }
 
-  const results = data?.[0]?.analysis ?? [];
-
-  // const riskValues = (results as HiddenEmotionRow[])
+  // const leakageValues = (results as HiddenEmotionRow[])
   //   .map((r) => {
   //     const m = String(r.risk || "").match(/(\d+(?:\.\d+)?)%/);
   //     return m ? parseFloat(m[1]) : NaN;
   //   })
   //   .filter((n) => !Number.isNaN(n));
-  // const avgRisk = riskValues.length
+  // const avgLeakage = leakageValues.length
   //   ? Math.round(
-  //       riskValues.reduce((s, v) => s + v, 0) / riskValues.length
+  //       leakageValues.reduce((s, v) => s + v, 0) / leakageValues.length
   //     )
   //   : leakageValue;
 
@@ -92,8 +168,7 @@ export function HiddenEmotions({
       accessor: "type",
       render: (val) => {
         const v = String(val || "");
-        const mismatch =
-          v.toLowerCase() === t("admin.xtm.deception.mismatch", "mismatch");
+        const mismatch = v.toLowerCase() === mismatchLabel;
         const base = "font-semibold";
         return (
           <span
@@ -129,7 +204,7 @@ export function HiddenEmotions({
       ),
       accessor: { title: "body_language" },
     },
-    {
+        {
       header: t(
         "admin.xtm.sections.hiddenEmotions.table.leakage",
         "Leakage"
@@ -143,20 +218,14 @@ export function HiddenEmotions({
       ),
       accessor: "highlighted_words",
       render: (val, row) => {
-        const rowRec = row as unknown as Record<string, unknown>;
-        const raw: unknown =
-          val ?? rowRec.highlighted_words ?? rowRec.hightlighted_words;
-        const words: string[] = Array.isArray(raw)
-          ? (raw as unknown as string[])
-          : typeof raw === "string"
-          ? raw
-              .split(",")
-              .map((s) => s.trim())
+        const words: string[] = Array.isArray(val)
+          ? val
+          : val
+          ? String(val)
+              .split(/\s*,\s*/g)
               .filter(Boolean)
           : [];
-        const mismatch =
-          String(row.type || "").toLowerCase() ===
-          t("admin.xtm.deception.mismatch", "mismatch");
+        const mismatch = String(row.type || "").toLowerCase() === mismatchLabel;
         const base = mismatch
           ? "bg-red-600 text-white"
           : "bg-green-600 text-white";
@@ -181,79 +250,32 @@ export function HiddenEmotions({
     {
       header: t("admin.xtm.sections.deception.table.actions", "Actions"),
       accessor: "speech",
-      render: (val, row) => {
-        const speechText = String(val ?? "");
-        const highlightedWords = row.highlighted_words || [];
-        const isMismatch =
-          String(row.type || "").toLowerCase() ===
-          t("admin.xtm.deception.mismatch", "mismatch");
-        let displayText = speechText;
-        if (highlightedWords.length > 0) {
-          const highlightClass = isMismatch ? "bg-red-600" : "bg-green-600";
-          const regex = new RegExp(
-            `\\b(${highlightedWords.map(escapeRegExp).join("|")})\\b`,
-            "gi"
-          );
-          displayText = speechText.replace(
-            regex,
-            `<mark class="${highlightClass} text-white px-1 rounded">$&</mark>`
-          );
-        }
+      render: (_, row) => {
+        if (!insightRecords.length) return null;
+        const index = Math.max(
+          0,
+          Math.min(row.rowIndex ?? 0, insightRecords.length - 1)
+        );
+
         return (
-          <div className="flex gap-2">
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button variant="outline" className="text-sm bg-transparent rounded-full px-2">
-                  {t(
-                    "admin.xtm.sections.hiddenEmotions.table.seeSpeech",
-                    "See Speech"
-                  )}
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-2xl bg-black text-white">
-                <DialogHeader>
-                  <DialogTitle>
-                    {t(
-                      "admin.xtm.sections.hiddenEmotions.table.speech",
-                      "Speech"
-                    )}
-                  </DialogTitle>
-                </DialogHeader>
-                <div
-                  className="mt-2 text-sm text-white whitespace-pre-wrap"
-                  dangerouslySetInnerHTML={{
-                    __html:
-                      displayText ||
-                      t("admin.xtm.deception.noSpeech", "No speech available"),
-                  }}
-                />
-              </DialogContent>
-            </Dialog>
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button className="text-sm bg-black rounded-full">
-                  {t("admin.xtm.deception.table.seeReasoning", "See Reasoning")}
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="max-w-2xl bg-black text-white">
-                <DialogHeader>
-                  <DialogTitle>
-                    {t(
-                      "admin.xtm.deception.table.reasoning",
-                      "Reasoning / Note"
-                    )}
-                  </DialogTitle>
-                </DialogHeader>
-                <div className="mt-2 text-sm text-white whitespace-pre-wrap">
-                  {String(row.reasoning || "") ||
-                    t(
-                      "admin.xtm.deception.noReasoning",
-                      "No reasoning available"
-                    )}
-                </div>
-              </DialogContent>
-            </Dialog>
-          </div>
+          <InsightDialogTrigger
+            records={insightRecords}
+            currentIndex={index}
+            labels={{
+              trigger: viewInsightLabel,
+              speechTitle: speechSectionLabel,
+              insightTitle: insightSectionLabel,
+              noSpeech: noSpeechLabel,
+              noInsight: noInsightLabel,
+              indexLabel: (current, total, record) => {
+                const labelBase = record.typeLabel?.length
+                  ? record.typeLabel
+                  : indexPrefix;
+                return `${labelBase} ${current + 1} ${ofLabel} ${total}`;
+              },
+            }}
+            triggerClassName="bg-transparent px-3 border-white/30 text-white hover:bg-white/10"
+          />
         );
       },
       cellClassName: "whitespace-nowrap",
@@ -393,9 +415,9 @@ export function HiddenEmotions({
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <div className="">
+            <div className="flex flex-col items-center w-full gap-10">
               {/* <div className="w-full flex flex-col items-center justify-center">
-                <SemiCircularGauge value={avgRisk} />
+                <SemiCircularGauge value={avgLeakage} />
                 <p className="text-gray-400 text-center mt-3 max-w-xs">
                   {t(
                     "admin.xtm.sections.hiddenEmotions.leakageScore",
@@ -405,7 +427,7 @@ export function HiddenEmotions({
               </div> */}
               <ChartContainer
                 config={chartConfig}
-                className="mx-auto aspect-square max-h-[350px]"
+                className="mx-auto aspect-square max-h-[350px] w-full"
               >
                 <RadarChart data={chartData}>
                   <ChartTooltip

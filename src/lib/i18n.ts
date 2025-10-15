@@ -407,6 +407,7 @@ export const resources = {
                 peakEmotion: "Peak Emotion",
                 avgConfidence: "Avg Confidence",
                 perSession: "Average confidence per session",
+                intensity: "Intensity"
               },
               filters: {
                 allEmotions: "All emotions",
@@ -674,6 +675,12 @@ export const resources = {
           sessionLabel: "Session",
           selectSections: "Select sections to display, You can add more later",
           viewSelected: "View Selected Sections({{count}})",
+                            insight: {
+            viewInsight: "View Insight",
+            speechTranscript: "Speech Transcript",
+            insightTitle: "Insight Title",
+            insight: "Insight Description",
+          },
           selection: {
             title: "Conversation Analysis and Summary",
             subtitle: "Select sections to display, You can add more later",
@@ -2237,6 +2244,7 @@ export const resources = {
                 peakEmotion: "Emoción Principal",
                 avgConfidence: "Confianza Promedio",
                 perSession: "Confianza promedio por sesión",
+                intensity: "Intensidad",
               },
               filters: {
                 allEmotions: "Todas las emociones",
@@ -2523,6 +2531,12 @@ export const resources = {
           viewExtendedMatrix: "Ver Matriz de Verdad Extendida",
           errorLoading: "Error al cargar sesiones",
           sessionLabel: "Sesión",
+                    insight: {
+            viewInsight: "Ver información",
+            speechTranscript: "Transcripción del discurso",
+            insightTitle: "Título de la idea",
+            insight: "Descripción de la idea",
+          },
           selectSections:
             "Seleccione secciones para mostrar. Puede agregar más después",
           viewSelected: "Ver secciones seleccionadas({{count}})",

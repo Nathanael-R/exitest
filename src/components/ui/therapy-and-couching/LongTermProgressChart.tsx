@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Select,
@@ -7,20 +6,13 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger
-} from "@/components/ui/dialog";
-import { Loader, X } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { Loader } from "lucide-react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   CartesianGrid,
   Bar,
   BarChart,
+  Cell,
   LabelList,
   ResponsiveContainer,
   Tooltip,
@@ -70,17 +62,48 @@ const BASE_CHART_FIELDS = new Set([
   "avgConfidence",
 ]);
 
-const EMOTION_COLORS = [
-  "#2563EB",
-  "#38BDF8",
-  "#22D3EE",
-  "#F97316",
-  "#FACC15",
-  "#A855F7",
-  "#34D399",
-  "#F87171",
-  "#0EA5E9",
-];
+const DEFAULT_COLORS = {
+  happy: "#22c55e",
+  neutral: "#a3a3a3",
+  confused: "#f43f5e",
+  frustrated: "#ef4444",
+  concerned: "#eab308",
+  engaged: "#3b82f6",
+  skeptical: "#8b5cf6",
+  decisive: "#14b8a6",
+  enthusiastic: "#f97316",
+  angry: "#dc2626",
+  surprised: "#8b5cf6",
+  curious: "#06b6d4",
+  hesitant: "#a3a3a3",
+  pensive: "#a3a3a3",
+  overwhelmed: "#d946ef",
+  avgConfidence: "#ffffff",
+} as const;
+
+const getEmotionColor = (emotion: string): string => {
+  if (emotion in DEFAULT_COLORS) {
+    return DEFAULT_COLORS[emotion as keyof typeof DEFAULT_COLORS];
+  }
+  const colors = [
+    "#10b981",
+    "#3b82f6",
+    "#8b5cf6",
+    "#ec4899",
+    "#f59e0b",
+    "#14b8a6",
+    "#6366f1",
+    "#f97316",
+    "#06b6d4",
+    "#a855f7",
+  ];
+  let hash = 0;
+  for (let i = 0; i < emotion.length; i++) {
+    hash = (hash << 5) - hash + emotion.charCodeAt(i);
+    hash = hash & hash;
+  }
+  return colors[Math.abs(hash) % colors.length];
+};
 
 const getContrastingTextColor = (hexColor: string) => {
   const sanitized = hexColor.replace("#", "");
@@ -94,24 +117,96 @@ const getContrastingTextColor = (hexColor: string) => {
   return luminance > 0.6 ? "#111827" : "#F9FAFB";
 };
 
+const SESSION_OPTIONS: number[] = [1, 2, 3, 5, 7, 10];
+const DEFAULT_MAX_SESSION_OPTION = SESSION_OPTIONS[SESSION_OPTIONS.length - 1];
+
+const toNumber = (input?: number | string) => {
+  if (typeof input === "number") return input;
+  if (typeof input === "string") {
+    const parsed = Number(input);
+    return Number.isFinite(parsed) ? parsed : 0;
+  }
+  return 0;
+};
+
+type SegmentLabelProps = {
+  x?: number | string;
+  y?: number | string;
+  width?: number | string;
+  height?: number | string;
+  value?: number | string;
+  fill?: string;
+  payload?: ChartDataPoint;
+};
+
+// --- The Main Chart Component ---
 export function LongTermProgressChart({
   conversationId,
-  sessionNumber = 10,
+  sessionNumber = 4,
 }: LongTermProgressChartProps) {
   const [allData, setAllData] = useState<ChartDataPoint[]>([]);
   const [data, setData] = useState<ChartDataPoint[]>([]);
-  // const [notes, setNotes] = useState<string[]>([]);
   const [dateFilter] = useState("all");
   const [selectedEmotion, setSelectedEmotion] = useState<string>("all");
-  const [isSummaryOpen, setIsSummaryOpen] = useState(false);
-  const [summary, setSummary] = useState("");
+  const [maxObservedSessions, setMaxObservedSessions] = useState(0);
+  const parsedSessionProp = Number(sessionNumber ?? 0);
+  const initialSessionCount = SESSION_OPTIONS.some((option) => option === parsedSessionProp)
+    ? parsedSessionProp
+    : DEFAULT_MAX_SESSION_OPTION;
+  const [selectedSessionCount, setSelectedSessionCount] = useState<number>(initialSessionCount);
   const {
     data: apiData,
     isLoading,
     isError,
-  } = useLongTermProgress(conversationId, sessionNumber ?? 1);
-  const { t } = useTranslation();
+  } = useLongTermProgress(conversationId, selectedSessionCount ?? 1);
+  const { t } = useTranslation()
+  const currentSessionCount = apiData?.data?.length ?? 0;
 
+  useEffect(() => {
+    setMaxObservedSessions(0);
+  }, [conversationId]);
+
+  useEffect(() => {
+    if (currentSessionCount > 0) {
+      setMaxObservedSessions((prev) => (currentSessionCount > prev ? currentSessionCount : prev));
+    }
+  }, [currentSessionCount]);
+
+  const sessionOptions = useMemo(() => {
+    if (maxObservedSessions > 0 && maxObservedSessions < DEFAULT_MAX_SESSION_OPTION) {
+      const options = SESSION_OPTIONS.filter((option) => option < maxObservedSessions);
+      options.push(maxObservedSessions);
+      return Array.from(new Set(options)).sort((a, b) => a - b);
+    }
+    return [...SESSION_OPTIONS];
+  }, [maxObservedSessions]);
+
+  useEffect(() => {
+    if (sessionNumber != null) {
+      const normalizedProp = Number(sessionNumber);
+      if (!Number.isFinite(normalizedProp)) {
+        return;
+      }
+
+      const normalizedTarget = sessionOptions.includes(normalizedProp)
+        ? normalizedProp
+        : sessionOptions[sessionOptions.length - 1] ?? DEFAULT_MAX_SESSION_OPTION;
+
+      if (normalizedTarget && normalizedTarget !== selectedSessionCount) {
+        setSelectedSessionCount(normalizedTarget);
+      }
+    }
+  }, [sessionNumber, sessionOptions, selectedSessionCount]);
+
+  useEffect(() => {
+    if (!sessionOptions.includes(selectedSessionCount)) {
+      const fallback = sessionOptions[sessionOptions.length - 1] ?? DEFAULT_MAX_SESSION_OPTION;
+      if (fallback && fallback !== selectedSessionCount) {
+        setSelectedSessionCount(fallback);
+      }
+    }
+  }, [sessionOptions, selectedSessionCount]);
+  // --- REFINED: Data Mapping Function with Clearer Comments ---
   const mapSessionToChartData = (
     sessionData: SessionData[]
   ): ChartDataPoint[] => {
@@ -166,13 +261,17 @@ export function LongTermProgressChart({
 
   useEffect(() => {
     if (!apiData) return;
-    if (apiData.summary) setSummary(apiData.summary);
+
     if (apiData.data?.length) {
-      setAllData(mapSessionToChartData(apiData.data));
+      const mapped = mapSessionToChartData(apiData.data);
+      const limited = mapped.slice(
+        Math.max(0, mapped.length - selectedSessionCount)
+      );
+      setAllData(limited);
     } else {
       setAllData([]);
     }
-  }, [apiData]);
+  }, [apiData, selectedSessionCount]);
 
   useEffect(() => {
     const now = new Date();
@@ -270,11 +369,45 @@ export function LongTermProgressChart({
 
   const emotionColorMap = useMemo(() => {
     const map = new Map<string, string>();
-    sortedEmotionKeys.forEach((key, index) => {
-      map.set(key, EMOTION_COLORS[index % EMOTION_COLORS.length]);
+    sortedEmotionKeys.forEach((key) => {
+      map.set(key, getEmotionColor(key));
     });
     return map;
   }, [sortedEmotionKeys]);
+
+  const { stackedChartData, maxSegmentCount } = useMemo(() => {
+    let maxSegments = 0;
+
+    const processed = data.map((session) => {
+      const entries = visibleEmotionKeys
+        .map((key) => ({
+          key,
+          value: Number(session[key] ?? 0),
+        }))
+        .filter((entry) => Number.isFinite(entry.value) && entry.value > 0);
+
+      const sortedEntries = [...entries].sort((a, b) => a.value - b.value);
+      maxSegments = Math.max(maxSegments, sortedEntries.length);
+
+      const segmentRecord: Record<string, number | string> = {
+        __segmentCount: sortedEntries.length,
+      };
+
+      sortedEntries.forEach(({ key, value }, index) => {
+        segmentRecord[`segment_${index}`] = value;
+        segmentRecord[`segment_${index}_emotion`] = key;
+      });
+
+      return { ...session, ...segmentRecord };
+    });
+
+    const minimumSegments = selectedEmotion === "all" ? 0 : 1;
+
+    return {
+      stackedChartData: processed,
+      maxSegmentCount: Math.max(maxSegments, minimumSegments),
+    };
+  }, [data, visibleEmotionKeys, selectedEmotion]);
 
   const formatEmotionKey = (key: string) => {
     const normalized = key.replace(/_/g, " ");
@@ -283,25 +416,6 @@ export function LongTermProgressChart({
       (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
     );
     return t(`emotions.${key}`, titled);
-  };
-
-  type SegmentLabelProps = {
-    x?: number | string;
-    y?: number | string;
-    width?: number | string;
-    height?: number | string;
-    value?: number | string;
-    fill?: string;
-    payload?: ChartDataPoint;
-  };
-
-  const toNumber = (input?: number | string) => {
-    if (typeof input === "number") return input;
-    if (typeof input === "string") {
-      const parsed = Number(input);
-      return Number.isFinite(parsed) ? parsed : 0;
-    }
-    return 0;
   };
 
   const renderPercentageLabel = ({
@@ -342,7 +456,7 @@ export function LongTermProgressChart({
     );
   };
 
-  const renderDominantEmotionLabel = (barKey: string) => ({
+  const renderDominantEmotionLabel = (segmentIndex: number) => ({
     x = 0,
     y = 0,
     width = 0,
@@ -361,12 +475,27 @@ export function LongTermProgressChart({
       return null;
     }
 
-    const dominantEmotionKey =
-      selectedEmotion === "all"
-        ? String(payload.peakEmotion ?? barKey)
-        : selectedEmotion;
+    const segmentRecord = payload as Record<string, unknown>;
+    const segmentCountValue = segmentRecord.__segmentCount;
+    const segmentCount =
+      typeof segmentCountValue === "number" || typeof segmentCountValue === "string"
+        ? toNumber(segmentCountValue)
+        : 0;
+    const rawEmotion = segmentRecord[`segment_${segmentIndex}_emotion`];
+    const emotionKey = typeof rawEmotion === "string" ? rawEmotion : undefined;
 
-    if (dominantEmotionKey !== barKey) {
+    if (!emotionKey) {
+      return null;
+    }
+
+    const isTopSegment =
+      segmentCount > 0 ? segmentIndex === segmentCount - 1 : true;
+
+    if (selectedEmotion === "all" && !isTopSegment) {
+      return null;
+    }
+
+    if (selectedEmotion !== "all" && emotionKey !== selectedEmotion) {
       return null;
     }
 
@@ -384,7 +513,7 @@ export function LongTermProgressChart({
         fontSize={12}
         fontWeight={600}
       >
-        {formatEmotionKey(dominantEmotionKey)}
+        {formatEmotionKey(emotionKey)}
       </text>
     );
   };
@@ -393,9 +522,32 @@ export function LongTermProgressChart({
     "workflows.therapy.sections.third.filters.allEmotions",
     "All emotions"
   );
+  const sessionsFilterLabel = t(
+    "workflows.therapy.sections.third.filters.sessions",
+    "Sessions"
+  );
 
   const filterControls = (
-    <div className="flex items-center gap-2">
+    <div className="flex flex-wrap items-center gap-2">
+      <Select
+        value={String(selectedSessionCount)}
+        onValueChange={(value) => setSelectedSessionCount(Number(value))}
+      >
+        <SelectTrigger className="w-[140px] bg-white/10 border-white/20 text-white hover:bg-white/15">
+          <SelectValue placeholder={`${sessionsFilterLabel}`} />
+        </SelectTrigger>
+        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md">
+          {sessionOptions.map((option) => (
+            <SelectItem key={option} value={String(option)}>
+              {t(
+                "workflows.therapy.sections.third.filters.lastSessions",
+                "Last {{count}} sessions",
+                { count: option }
+              )}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
       <Select
         value={selectedEmotion}
         onValueChange={setSelectedEmotion}
@@ -437,7 +589,8 @@ export function LongTermProgressChart({
           key,
           value: Number(dataPoint[key] ?? 0),
         }))
-        .filter((entry) => entry.value > 0);
+        .filter((entry) => entry.value > 0)
+        .sort((a, b) => b.value - a.value);
 
       return (
         <div
@@ -451,7 +604,8 @@ export function LongTermProgressChart({
           }}
         >
           <p className="font-medium text-white mb-2">
-            Session {label} • {new Date(dataPoint.date).toLocaleDateString()}
+            {t("student.sessionLabel", "Session")} {label} •{" "}
+            {new Date(dataPoint.date).toLocaleDateString()}
           </p>
           <div className="space-y-2 mb-3">
             {entries.length ? (
@@ -481,7 +635,12 @@ export function LongTermProgressChart({
             )}
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
-            <span className="text-gray-400">Avg confidence</span>
+            <span className="text-gray-400">
+              {t(
+                "workflows.therapy.sections.third.table.avgConfidence",
+                "Avg confidence"
+              )}
+            </span>
             <span className="font-medium text-white">
               {dataPoint.avgConfidence}%
             </span>
@@ -494,10 +653,11 @@ export function LongTermProgressChart({
 
   const ChartWrapper = ({
     children,
-    filterControls,
+    filters,
   }: {
-    children: React.ReactNode;
-    filterControls?: React.ReactNode;
+    children: ReactNode;
+    filters?: ReactNode;
+    legendKeys: string[];
   }) => (
     <Card className="backdrop-blur-md bg-white/10 border border-white/20 mb-6">
       <CardHeader>
@@ -512,53 +672,21 @@ export function LongTermProgressChart({
           </div>
 
           <div className="flex items-center gap-4">
-            {filterControls}
-            <Dialog open={isSummaryOpen} onOpenChange={setIsSummaryOpen}>
-              <DialogTrigger asChild>
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="bg-white text-sm text-dark hover:text-gray-600 hover:bg-white"
-                  onClick={() => setIsSummaryOpen(true)}
-                >
-                  {t('workflows.therapy.sections.third.view')}
-                </Button>
-              </DialogTrigger>
-              <DialogContent className="bg-white/5 backdrop-blur-md border border-white/20 max-w-2xl max-h-[90vh] flex flex-col">
-                <DialogHeader>
-                  <DialogTitle className="text-white text-lg font-semibold">
-                    {t('workflows.therapy.sections.third.summary')}
-                  </DialogTitle>
-                  <DialogClose className="absolute right-4 top-4 rounded-sm opacity-70 ring-offset-background transition-opacity hover:opacity-100 focus:outline-hidden focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:pointer-events-none data-[state=open]:bg-accent data-[state=open]:text-muted-foreground">
-                    <X className="h-4 w-4 text-white" />
-                  </DialogClose>
-                </DialogHeader>
-
-                <div className="flex-1 overflow-y-auto px-1 py-2 -mx-2">
-                  <div className="px-3">
-                    {summary ? (
-                      <div className="text-white/90 leading-relaxed whitespace-pre-line">
-                        {summary}
-                      </div>
-                    ) : (
-                      <p className="text-gray-400 italic">
-                        No summary available
-                      </p>
-                    )}
-                  </div>
-                </div>
-              </DialogContent>
-            </Dialog>
+            {filters}
           </div>
         </div>
       </CardHeader>
+
       <CardContent>{children}</CardContent>
     </Card>
   );
 
   if (isLoading) {
     return (
-      <ChartWrapper filterControls={filterControls}>
+      <ChartWrapper
+        filters={filterControls}
+        legendKeys={sortedEmotionKeys}
+      >
         <div className="h-64 flex items-center justify-center">
           <p className="text-gray-400 text-sm">
             <Loader className="animate-spin h-5 w-5" />
@@ -569,10 +697,13 @@ export function LongTermProgressChart({
   }
   if (isError && allData.length === 0) {
     return (
-      <ChartWrapper filterControls={filterControls}>
+      <ChartWrapper
+        filters={filterControls}
+        legendKeys={sortedEmotionKeys}
+      >
         <div className="h-64 flex flex-col items-center justify-center text-center p-4">
           <p className="text-red-400 font-medium">
-            Failed to load data. Please try again later.
+            {t('workflows.therapy.sections.third.error', 'Failed to load data. Please try again later.')}
           </p>
         </div>
       </ChartWrapper>
@@ -580,20 +711,23 @@ export function LongTermProgressChart({
   }
   if (data.length === 0) {
     return (
-      <ChartWrapper filterControls={filterControls}>
+      <ChartWrapper
+        filters={filterControls}
+        legendKeys={sortedEmotionKeys}
+      >
         <div className="h-96 flex items-center justify-center text-gray-400">
-          No data available for the selected period.
+          {t('workflows.therapy.sections.third.noData', 'No data available for the selected period.')}
         </div>
       </ChartWrapper>
     );
   }
 
   return (
-    <ChartWrapper filterControls={filterControls}>
+    <ChartWrapper filters={filterControls} legendKeys={sortedEmotionKeys}>
       <div className="h-[500px] w-full px-2">
         <ResponsiveContainer width="100%" height="100%" className="relative">
           <BarChart
-            data={data}
+            data={stackedChartData}
             margin={{ top: 20, right: 10, left: 10, bottom: 40 }}
             layout="horizontal"
             barCategoryGap="20%"
@@ -608,7 +742,11 @@ export function LongTermProgressChart({
               axisLine={{ stroke: "#374151" }}
               padding={{ left: 20, right: 20 }}
               label={{
-                value: t("workflows.therapy.sections.third.table.sessions", "Sessions"),
+                value: t(
+                  "workflows.therapy.sections.third.table.sessionsWithCount",
+                  "Sessions (last {{count}})",
+                  { count: selectedSessionCount }
+                ),
                 position: "insideBottom",
                 offset: -5,
                 fill: "#9CA3AF",
@@ -625,8 +763,8 @@ export function LongTermProgressChart({
               interval={0}
               label={{
                 value: `${t(
-                  "workflows.therapy.sections.third.table.intensity",
-                  "Intensity"
+                  'workflows.therapy.sections.third.table.intensity',
+                  'Intensity'
                 )} (%)`,
                 angle: -90,
                 position: "insideLeft",
@@ -651,31 +789,44 @@ export function LongTermProgressChart({
               isAnimationActive={false}
               offset={20}
             />
-            {visibleEmotionKeys.map((key, index) => {
-              const color =
-                emotionColorMap.get(key) ??
-                EMOTION_COLORS[index % EMOTION_COLORS.length];
-              const isTopSegment = index === visibleEmotionKeys.length - 1;
+            {Array.from({ length: maxSegmentCount }).map((_, segmentIndex) => (
+              <Bar
+                key={`segment-${segmentIndex}`}
+                dataKey={`segment_${segmentIndex}`}
+                stackId="emotions"
+                isAnimationActive={false}
+                maxBarSize={48}
+                radius={
+                  segmentIndex === maxSegmentCount - 1 ? [8, 8, 0, 0] : [0, 0, 0, 0]
+                }
+              >
+                <LabelList
+                  dataKey={`segment_${segmentIndex}`}
+                  content={renderPercentageLabel}
+                />
+                <LabelList
+                  dataKey={`segment_${segmentIndex}`}
+                  content={renderDominantEmotionLabel(segmentIndex)}
+                />
+                {stackedChartData.map((session, dataIndex) => {
+                  const rawEmotion = (session as Record<string, unknown>)[
+                    `segment_${segmentIndex}_emotion`
+                  ];
+                  const emotionKey =
+                    typeof rawEmotion === "string" ? rawEmotion : undefined;
+                  const color = emotionKey
+                    ? emotionColorMap.get(emotionKey) ?? getEmotionColor(emotionKey)
+                    : "transparent";
 
-              return (
-                <Bar
-                  key={key}
-                  dataKey={key}
-                  name={formatEmotionKey(key)}
-                  stackId="emotions"
-                  fill={color}
-                  isAnimationActive={false}
-                  maxBarSize={48}
-                  radius={isTopSegment ? [8, 8, 0, 0] : [0, 0, 0, 0]}
-                >
-                  <LabelList dataKey={key} content={renderPercentageLabel} />
-                  <LabelList
-                    dataKey={key}
-                    content={renderDominantEmotionLabel(key)}
-                  />
-                </Bar>
-              );
-            })}
+                  return (
+                    <Cell
+                      key={`${session.conversationId ?? dataIndex}-segment-${segmentIndex}`}
+                      fill={color}
+                    />
+                  );
+                })}
+              </Bar>
+            ))}
           </BarChart>
         </ResponsiveContainer>
       </div>
