@@ -30,7 +30,7 @@ export const useEmotionalPatterns = (conversationId?: string) =>
 
 export const useLongTermProgress = (
   conversationId?: string,
-  sessionNumber: number = 1
+  sessionNumber: number = 10
 ) =>
   useQuery<LongTermProgressApiResponse>({
     queryKey: ["therapy", "long-term", conversationId, sessionNumber],

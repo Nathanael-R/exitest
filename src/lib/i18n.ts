@@ -408,6 +408,10 @@ export const resources = {
                 avgConfidence: "Avg Confidence",
                 perSession: "Average confidence per session",
               },
+              filters: {
+                allEmotions: "All emotions",
+                filterByEmotions: "Filter by emotions",
+              },
             },
             fourth: {
               title: "Real-Time Avatar Reactions During Emotional Peaks",
@@ -1175,7 +1179,8 @@ export const resources = {
           title: "Top Topics Discussed",
         },
         viewSessions: "View Sessions",
-        topTopicsSummary: "This section highlights your most discussed topics, those appearing more than once.",
+        topTopicsSummary:
+          "This section highlights your most discussed topics, those appearing more than once.",
         moreInfo: "More info",
         viewSession: "View Session",
         close: "Close",
@@ -2233,6 +2238,10 @@ export const resources = {
                 avgConfidence: "Confianza Promedio",
                 perSession: "Confianza promedio por sesión",
               },
+              filters: {
+                allEmotions: "Todas las emociones",
+                filterByEmotions: "Filtrar por emociones",
+              },
             },
             fourth: {
               title:
@@ -2968,7 +2977,8 @@ export const resources = {
           login: "Ir al inicio de sesión",
         },
         viewWhistleBlower: "Ver denunciante extendido",
-        topTopicsSummary: "Esta sección destaca tus temas más discutidos, aquellos que aparecen más de una vez.",
+        topTopicsSummary:
+          "Esta sección destaca tus temas más discutidos, aquellos que aparecen más de una vez.",
         viewSessions: "Ver sesiones",
         viewSession: "Ver sesión",
         testAvatar: "Probar Avatar",
@@ -3016,7 +3026,7 @@ export const resources = {
         weeklyEngagementSummary:
           "Tu participación semanal resume la actividad de sesiones y rachas para mantenerte motivado.",
         weeklyStreak: "Llevas 7 días seguidos",
-                topChallengesSummary:
+        topChallengesSummary:
           "Tus desafíos más comunes de tus sesiones más recientes junto con sugerencias para ayudarte a mejorarlos y superarlos.",
         averageEmotionsTitle: "Emociones principales",
         averageEmotionsSummary:

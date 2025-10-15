@@ -69,7 +69,7 @@ export default function MilestoneBadges() {
   return (
     <Dialog>
       <DialogTrigger asChild>
-        <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer max-w-md">
+        <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer max-w-md h-full">
           <CardHeader>
             <CardTitle className="text-white text-center font-orbitron text-lg">
               {t("student.milestoneBadges")}

@@ -96,7 +96,7 @@ const getContrastingTextColor = (hexColor: string) => {
 
 export function LongTermProgressChart({
   conversationId,
-  sessionNumber = 4,
+  sessionNumber = 10,
 }: LongTermProgressChartProps) {
   const [allData, setAllData] = useState<ChartDataPoint[]>([]);
   const [data, setData] = useState<ChartDataPoint[]>([]);
@@ -393,16 +393,9 @@ export function LongTermProgressChart({
     "workflows.therapy.sections.third.filters.allEmotions",
     "All emotions"
   );
-  const filterByEmotionLabel = t(
-    "workflows.therapy.sections.third.filters.filterByEmotion",
-    "Filter by emotion"
-  );
 
   const filterControls = (
     <div className="flex items-center gap-2">
-      <span className="hidden text-xs uppercase tracking-wide text-gray-300 md:block">
-        {filterByEmotionLabel}
-      </span>
       <Select
         value={selectedEmotion}
         onValueChange={setSelectedEmotion}
