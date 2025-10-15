@@ -45,9 +45,6 @@ export function BodyLanguageSection({
   const itemsPerPage = 5;
   const { data: behaviorTimeline, isLoading, error } = useBehaviorTimeline(conversationId);
 
-  useEffect(() => {
-    console.log("Behavior Timeline Data:", behaviorTimeline);
-  }, [behaviorTimeline]);
   return (
     <div className="p-6 bg-white/10 border border-white/20 rounded-2xl">
       <h2 className="text-xl font-semibold mb-2">

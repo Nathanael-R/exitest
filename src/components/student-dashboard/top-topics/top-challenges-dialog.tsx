@@ -6,6 +6,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { useTopChallengesSessions } from "@/data/hooks/student-dashboard/useTopChallenges";
 import { useAuthStore } from "@/lib/authStore";
 import { useMemo } from "react";
@@ -27,7 +28,7 @@ function TopChallengesDialog() {
     return s?.suggestion || t("common.noData", "No data");
   };
   return (
-    <div>
+    <ScrollArea className="max-h-[60vh] pr-3">
       <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
         {sessions?.map((session) => (
           <Card
@@ -43,7 +44,9 @@ function TopChallengesDialog() {
               <p>{t("student.challenges.suggestionLabel", "Suggestion")}</p>
               <p className="text-sm text-gray-300">{getSuggestion(session)}</p>
               {session.dateTime && (
-                <p className="text-xs text-gray-400 mt-2">{new Date(session.dateTime).toLocaleString()}</p>
+                <p className="text-xs text-gray-400 mt-2">
+                  {new Date(session.dateTime).toLocaleString()}
+                </p>
               )}
             </CardContent>
             <CardFooter>
@@ -56,13 +59,13 @@ function TopChallengesDialog() {
                   )
                 }
               >
-                  {t("student.viewSession", "View Session")}
+                {t("student.viewSession", "View Session")}
               </Button>
             </CardFooter>
           </Card>
         ))}
       </div>
-    </div>
+    </ScrollArea>
   );
 }
 

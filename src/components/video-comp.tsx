@@ -262,7 +262,7 @@ export function VideoComp({ conversationId }: VideoCompProps) {
             <div className="relative w-full h-full">
               <video
                 ref={videoRef}
-                src={mediaUrl(selected.url)}
+                src={selected.url}
                 controls
                 playsInline
                 className="w-full aspect-video bg-black object-contain"

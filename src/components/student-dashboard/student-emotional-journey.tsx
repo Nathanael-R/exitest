@@ -43,7 +43,6 @@ export default function StudentEmotionalJourney() {
       })
       .filter(Boolean) as { session: number; label: string; focus: number }[];
     mapped.sort((a, b) => a.session - b.session);
-    // If there are fewer than 5 items, ensure sessions S1..S5 exist with focus=0 for missing ones
     const MIN_SESSIONS = 5;
     if (mapped.length > 0 && mapped.length < MIN_SESSIONS) {
       const existing = new Set(mapped.map((m) => m.session));
@@ -94,14 +93,14 @@ export default function StudentEmotionalJourney() {
           dataKey="focus"
           axisLine={false}
           tickMargin={10}
-          domain={[0, "auto"]}
+          domain={[0, 100]}
+          ticks={[0, 25, 50, 75, 100]}
         />
         <ChartTooltip
           cursor={{ stroke: "hsl(var(--border))" }}
           content={<ChartTooltipContent />}
         />
         <Area
-          // Use monotoneX to prevent curve overshooting/undershooting below 0
           type="monotoneX"
           dataKey="focus"
           connectNulls
@@ -110,39 +109,70 @@ export default function StudentEmotionalJourney() {
           strokeWidth={2.5}
           strokeLinejoin="round"
           strokeLinecap="round"
-          isAnimationActive={false}
+          isAnimationActive={true}
           fill="transparent"
           dot={false}
-          activeDot={{ r: 4 }}
+          activeDot={{
+            r: 6,
+            fill: "hsl(var(--chart-1))",
+            stroke: "hsl(var(--background))",
+            strokeWidth: 2,
+          }}
           style={{ filter: "url(#glow)" }}
         />
       </AreaChart>
     </ChartContainer>
   );
 
-  const Content = ({ height = "h-56" }: { height?: string }) => (
-    <>
-      {(query.isLoading || query.isFetching) && (
-        <div className="flex items-center justify-center h-48">
-          <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
-        </div>
-      )}
-      {query.isError && (
-        <div className="p-4 text-center">
+  const Content = ({ height = "h-56" }: { height?: string }) => {
+    const showInitialLoading = query.isLoading && data.length === 0;
+    const showRefreshing = !query.isLoading && query.isFetching;
+    const showEmptyState =
+      !showInitialLoading && !query.isFetching && data.length === 0;
+
+    if (query.isError) {
+      return (
+        <div
+          className={`flex flex-col items-center justify-center ${height} w-full p-4 text-center`}
+        >
           <div className="text-sm p-3 text-white rounded-lg ">
             {t("student.emotionalJourneyError")}
           </div>
         </div>
-      )}
-      {!query.isLoading && !query.isFetching && data.length === 0 ? (
-        <div className="p-6 text-center text-gray-400">
+      );
+    }
+
+    if (showInitialLoading) {
+      return (
+        <div
+          className={`relative ${height} w-full flex items-center justify-center`}
+        >
+          <div className="animate-spin rounded-full h-9 w-9 border-b-2 border-green-400"></div>
+        </div>
+      );
+    }
+
+    if (showEmptyState) {
+      return (
+        <div
+          className={`flex items-center justify-center ${height} w-full text-center text-gray-400`}
+        >
           {t("student.noDataFound")}
         </div>
-      ) : (
+      );
+    }
+
+    return (
+      <div className="relative w-full">
         <ChartBody height={height} />
-      )}
-    </>
-  );
+        {showRefreshing && (
+          <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+          </div>
+        )}
+      </div>
+    );
+  };
 
   return (
     <Dialog>
@@ -151,7 +181,9 @@ export default function StudentEmotionalJourney() {
           <CardHeader>
             <CardTitle className="text-white text-xl font-orbitron justify-between flex items-center">
               {t("student.emotionalJourneyTitle")}
-              <Button className="bg-white/5 border border-white/20 text-white">{t("student.moreInfo", "More info")}</Button>
+              <Button className="bg-white/5 border border-white/20 text-white">
+                {t("student.moreInfo", "More info")}
+              </Button>
             </CardTitle>
           </CardHeader>
           <CardContent className="p-0 pr-10">
@@ -167,7 +199,9 @@ export default function StudentEmotionalJourney() {
           <div className="space-y-3">
             <div className="flex items-center gap-3 text-white">
               <BookOpenText size={15} />
-              <p className="text-sm">{t("table.insight", "Summarized Insight")}</p>
+              <p className="text-sm">
+                {t("table.insight", "Summarized Insight")}
+              </p>
             </div>
             <div className="flex gap-6 pl-2">
               <div className="bg-gray-600 min-h-8 w-[1px]" />

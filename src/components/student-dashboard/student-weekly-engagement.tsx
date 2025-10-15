@@ -17,9 +17,11 @@ export function StudentWeeklyEngagement() {
   const { t, i18n } = useTranslation();
   const navigate = useNavigate();
   const chartData: { day: string; value: number }[] = (() => {
-    const first = (Array.isArray(data) ? data[0] : (data as fetchStudentWeeklyEngagementResponse | undefined)) as
-      | fetchStudentWeeklyEngagementResponse
-      | undefined;
+    const first = (
+      Array.isArray(data)
+        ? data[0]
+        : (data as fetchStudentWeeklyEngagementResponse | undefined)
+    ) as fetchStudentWeeklyEngagementResponse | undefined;
     const list = Array.isArray(first?.weeklyEngagement)
       ? first!.weeklyEngagement
       : [];
@@ -51,13 +53,18 @@ export function StudentWeeklyEngagement() {
     return weekData;
   })();
 
-  const hasEngagement = chartData.some((d) => typeof d.value === "number" && d.value > 0);
+  const hasEngagement = chartData.some(
+    (d) => typeof d.value === "number" && d.value > 0
+  );
+
+  const showInitialLoading = query.isLoading && !data;
+  const showRefreshing = !query.isLoading && query.isFetching;
 
   return (
     <Card className="bg-transparent h-full backdrop-blur-xl border-white/10">
       <CardHeader className="text-center py-2">
         <CardTitle className="text-white text-xl font-orbitron">
-          {t("admin.studentActivityWeek", "Student Activity This Week")}
+          {t("student.weeklyEngagement.title", "Student Activity This Week")}
         </CardTitle>
         <Button
           className="bg-white/10 w-fit mx-auto mt-2"
@@ -69,45 +76,82 @@ export function StudentWeeklyEngagement() {
         </Button>
       </CardHeader>
       <CardContent className="pt-2">
-        {(query.isLoading || query.isFetching) && (
-          <div className="flex items-center justify-center h-24">
+        {showInitialLoading ? (
+          <div className="relative w-full min-h-[180px] flex items-center justify-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
           </div>
-        )}
-
-        {!query.isLoading && !query.isFetching && !hasEngagement ? (
-          <div className="flex items-center justify-center h-40">
-            <p className="text-white/70">{t("student.noDataFound", "You have no engagement this week")}</p>
+        ) : !hasEngagement && !query.isFetching ? (
+          <div className="flex items-center justify-center min-h-[180px]">
+            <p className="text-white/70">
+              {t("student.noDataFound", "You have no engagement this week")}
+            </p>
           </div>
         ) : (
-          <ChartContainer
-            config={{
-              value: {
-                label: t("admin.studentActivityWeek"),
-                color: "hsl(var(--chart-4))",
-              },
-            }}
-            className="w-full h-full min-h-[100px]"
-          >
-            <ResponsiveContainer>
-              <BarChart data={chartData}>
-                <XAxis
-                  dataKey="day"
-                  axisLine={false}
-                  className="text-white capitalize"
-                  tickLine={false}
-                  tick={{ fontSize: 13, fill: "white", style: { fill: "white" } }}
-                />
-                <YAxis hide />
-                <ChartTooltip content={<ChartTooltipContent />} />
-                <Bar
-                  dataKey="value"
-                  fill="var(--color-green-300)"
-                  radius={[4, 4, 0, 0]}
-                />
-              </BarChart>
-            </ResponsiveContainer>
-          </ChartContainer>
+          <div className="relative w-full">
+            <ChartContainer
+              config={{
+                value: {
+                  label: t(
+                    "student.weeklyEngagement.chartArea",
+                    "Your sessions for this day"
+                  ),
+                  color: "hsl(var(--chart-4))",
+                },
+              }}
+              className="w-full h-full min-h-[180px]"
+            >
+              <ResponsiveContainer>
+                <BarChart data={chartData}>
+                  <XAxis
+                    dataKey="day"
+                    className="text-white capitalize"
+                    tickLine={false}
+                    tick={{
+                      fontSize: 13,
+                      fill: "white",
+                      style: { fill: "white" },
+                    }}
+                  />
+                  <YAxis
+                    dataKey="value"
+                    className="text-white"
+                    tickLine={false}
+                    tick={{
+                      fontSize: 13,
+                      fill: "white",
+                      style: { fill: "white" },
+                    }}
+                    label={{
+                      value: t(
+                        "student.weeklyEngagement.yAxisLabel",
+                        "engagements"
+                      ),
+                      angle: -90,
+                      position: "insideLeft",
+                      offset: 0,
+                      fill: "white",
+                      fontSize: 13,
+                    }}
+                    allowDecimals={false}
+                    domain={[0, "dataMax"]}
+                    width={30}
+                    minTickGap={4}
+                  />
+                  <ChartTooltip content={<ChartTooltipContent />} />
+                  <Bar
+                    dataKey="value"
+                    fill="var(--color-green-300)"
+                    radius={[4, 4, 0, 0]}
+                  />
+                </BarChart>
+              </ResponsiveContainer>
+            </ChartContainer>
+            {showRefreshing && (
+              <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-white"></div>
+              </div>
+            )}
+          </div>
         )}
       </CardContent>
     </Card>
