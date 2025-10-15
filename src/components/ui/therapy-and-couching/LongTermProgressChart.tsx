@@ -148,6 +148,7 @@ export function LongTermProgressChart({
   const [data, setData] = useState<ChartDataPoint[]>([]);
   const [dateFilter] = useState("all");
   const [selectedEmotion, setSelectedEmotion] = useState<string>("all");
+  const [hasUserSelectedSessions, setHasUserSelectedSessions] = useState(false);
   const [maxObservedSessions, setMaxObservedSessions] = useState(0);
   const parsedSessionProp = Number(sessionNumber ?? 0);
   const initialSessionCount = SESSION_OPTIONS.some((option) => option === parsedSessionProp)
@@ -159,11 +160,12 @@ export function LongTermProgressChart({
     isLoading,
     isError,
   } = useLongTermProgress(conversationId, selectedSessionCount ?? 1);
-  const { t } = useTranslation()
+  const { t } = useTranslation();
   const currentSessionCount = apiData?.data?.length ?? 0;
 
   useEffect(() => {
     setMaxObservedSessions(0);
+    setHasUserSelectedSessions(false);
   }, [conversationId]);
 
   useEffect(() => {
@@ -182,6 +184,10 @@ export function LongTermProgressChart({
   }, [maxObservedSessions]);
 
   useEffect(() => {
+    if (hasUserSelectedSessions) {
+      return;
+    }
+
     if (sessionNumber != null) {
       const normalizedProp = Number(sessionNumber);
       if (!Number.isFinite(normalizedProp)) {
@@ -196,7 +202,7 @@ export function LongTermProgressChart({
         setSelectedSessionCount(normalizedTarget);
       }
     }
-  }, [sessionNumber, sessionOptions, selectedSessionCount]);
+  }, [sessionNumber, sessionOptions, selectedSessionCount, hasUserSelectedSessions]);
 
   useEffect(() => {
     if (!sessionOptions.includes(selectedSessionCount)) {
@@ -531,7 +537,10 @@ export function LongTermProgressChart({
     <div className="flex flex-wrap items-center gap-2">
       <Select
         value={String(selectedSessionCount)}
-        onValueChange={(value) => setSelectedSessionCount(Number(value))}
+        onValueChange={(value) => {
+          setHasUserSelectedSessions(true);
+          setSelectedSessionCount(Number(value));
+        }}
       >
         <SelectTrigger className="w-[140px] bg-white/10 border-white/20 text-white hover:bg-white/15">
           <SelectValue placeholder={`${sessionsFilterLabel}`} />

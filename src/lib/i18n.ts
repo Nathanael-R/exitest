@@ -407,10 +407,11 @@ export const resources = {
                 peakEmotion: "Peak Emotion",
                 avgConfidence: "Avg Confidence",
                 perSession: "Average confidence per session",
-                intensity: "Intensity"
+                intensity: "Intensity",
               },
               filters: {
                 allEmotions: "All emotions",
+                lastSessions: "Last {{count}} sessions",
                 filterByEmotions: "Filter by emotions",
               },
             },
@@ -675,7 +676,7 @@ export const resources = {
           sessionLabel: "Session",
           selectSections: "Select sections to display, You can add more later",
           viewSelected: "View Selected Sections({{count}})",
-                            insight: {
+          insight: {
             viewInsight: "View Insight",
             speechTranscript: "Speech Transcript",
             insightTitle: "Insight Title",
@@ -2247,6 +2248,7 @@ export const resources = {
                 intensity: "Intensidad",
               },
               filters: {
+                lastSessions: "Últimas {{count}} sesiones",
                 allEmotions: "Todas las emociones",
                 filterByEmotions: "Filtrar por emociones",
               },
@@ -2531,7 +2533,7 @@ export const resources = {
           viewExtendedMatrix: "Ver Matriz de Verdad Extendida",
           errorLoading: "Error al cargar sesiones",
           sessionLabel: "Sesión",
-                    insight: {
+          insight: {
             viewInsight: "Ver información",
             speechTranscript: "Transcripción del discurso",
             insightTitle: "Título de la idea",
