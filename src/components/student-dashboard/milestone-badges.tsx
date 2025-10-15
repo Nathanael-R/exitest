@@ -35,7 +35,7 @@ export default function MilestoneBadges() {
         <div className="flex items-center justify-center h-24">
           <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
         </div>
-      ) : !Array.isArray(milestones) || milestones.length === 0 ? (
+      ) : !Array.isArray(milestones) || milestones?.length === 0 ? (
         <div className="p-4 text-center text-gray-400">
           {t("student.noDataFound")}
         </div>
@@ -58,10 +58,9 @@ export default function MilestoneBadges() {
               />
             ))}
             <span className=" text-white font-orbitron text-center capitalize">
-              {milestones[0].badge}
+              {milestones?.[0]?.badge}
             </span>
           </div>
-          <p>{"> 70% confidence"}</p>
           {/* <p>{m.desc}</p> */}
         </div>
       )}
@@ -104,11 +103,11 @@ export default function MilestoneBadges() {
               />
             ))}
             <span className=" text-white font-orbitron text-center capitalize">
-              {milestones?.[0].badge}
+              {milestones?.[0]?.badge}
             </span>
           </div>
           <p>{"> 70% confidence"}</p>
-          <p className="text-white">{milestones?.[0].desc}</p>
+          <p className="text-white">{milestones?.[0]?.desc}</p>
         </div>
         <DialogFooter className="mt-3 text-sm text-white/80">
           {t("student.milestonesSummary")}

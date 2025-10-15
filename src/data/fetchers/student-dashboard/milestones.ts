@@ -10,6 +10,7 @@ export const fetchStudentMilestones = async (user_id: string) => {
     }
   );
   const data = await response.json();
+  console.log("Milestone Data:", data);
   if (!response.ok) {
     throw new Error("Failed to fetch milestone data");
   }
