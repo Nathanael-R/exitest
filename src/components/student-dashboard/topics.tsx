@@ -96,7 +96,7 @@ export default function TopicsComp() {
             <div className="flex gap-6 pl-2">
               <div className="bg-gray-600 min-h-8 w-[1px]" />
               <p className="text-xs text-gray-300 leading-4">
-                {t("student.topChallengesSummary")}
+                {t("student.topTopicsSummary")}
               </p>
             </div>
           </div>

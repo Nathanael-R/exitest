@@ -192,8 +192,8 @@ export default function TopEmotionsDialog() {
                         </div>
                         <p className="text-sm text-white/80">
                           {s.analysis
-                            ? s.analysis.length > 100
-                              ? s.analysis.slice(0, 100) + "..."
+                            ? s.analysis.length > 500
+                              ? s.analysis.slice(0, 500) + "..."
                               : s.analysis
                             : t(
                                 "student.topEmotions.noAnalysis",
@@ -320,7 +320,7 @@ export default function TopEmotionsDialog() {
               />
             </RadarChart>
           </ChartContainer>
-          <div className="text-white backdrop-blur-2xl h-12 flex items-center justify-center">
+          {/* <div className="text-white backdrop-blur-2xl h-12 flex items-center justify-center">
             <p>
               {t(
                 "student.topEmotions.data",
@@ -330,7 +330,7 @@ export default function TopEmotionsDialog() {
                 }
               )}
             </p>
-          </div>
+          </div> */}
         </Card>
       </ScrollArea>
     </div>

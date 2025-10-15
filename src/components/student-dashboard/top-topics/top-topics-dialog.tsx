@@ -19,6 +19,14 @@ function TopTopicsDialog() {
   const userId = user?.uid || "";
   const { data, isLoading, isError } = useTopTopicsSessions(userId);
   const sessions = useMemo(() => data ?? [], [data]);
+  const filteredSessions = useMemo(
+    () =>
+      sessions.filter((session) => {
+        const frequency = Number(session?.Frequency ?? 0);
+        return Number.isFinite(frequency) && frequency >= 2;
+      }),
+    [sessions]
+  );
 
   const getTopicTitle = (session: (typeof sessions)[number]) => {
     const baseTitle = session.topic?.trim();
@@ -60,16 +68,30 @@ function TopTopicsDialog() {
           {t("student.couldNotLoad", "Couldn't get data")}
         </div>
       ) : isLoading ? (
-        <div className="p-6 text-center text-white/70">
-          {t("common.loading", "Loading…")}
+        <div className="p-4">
+          <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+            {Array.from({ length: 2 }).map((_, i) => (
+              <div
+                key={i}
+                className="bg-white/5 rounded-2xl p-4 h-40 flex flex-col justify-between animate-pulse"
+              >
+                <div className="h-6 bg-white/10 rounded w-3/4 mb-3" />
+                <div className="space-y-2">
+                  <div className="h-3 bg-white/6 rounded w-full" />
+                  <div className="h-3 bg-white/6 rounded w-5/6" />
+                </div>
+                <div className="h-8 bg-white/10 rounded-full w-full mt-3" />
+              </div>
+            ))}
+          </div>
         </div>
-      ) : sessions.length === 0 ? (
+      ) : filteredSessions.length === 0 ? (
         <div className="p-4 text-center text-white/60">
           {t("student.noDataFound", "No data found")}
         </div>
       ) : (
         <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
-          {sessions.map((session) => {
+          {filteredSessions.map((session) => {
             const frequencyText = formatFrequency(session.Frequency);
             const dateText = formatDate(session.dateTime);
             return (

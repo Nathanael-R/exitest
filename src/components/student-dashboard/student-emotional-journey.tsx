@@ -66,7 +66,7 @@ export default function StudentEmotionalJourney() {
       }}
       className={`${height} w-full`}
     >
-      <AreaChart data={data}>
+  <AreaChart data={data} margin={{ right: 10 }}>
         <defs>
           <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
             <feGaussianBlur stdDeviation="10" result="coloredBlur" />

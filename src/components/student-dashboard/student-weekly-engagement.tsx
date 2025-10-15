@@ -128,6 +128,7 @@ export function StudentWeeklyEngagement() {
                       ),
                       angle: -90,
                       position: "insideLeft",
+                      style: { textAnchor: "middle" },
                       offset: 0,
                       fill: "white",
                       fontSize: 13,
