@@ -61,7 +61,6 @@ export default function MilestoneBadges() {
               {milestones?.[0]?.badge}
             </span>
           </div>
-          {/* <p>{m.desc}</p> */}
         </div>
       )}
     </CardContent>
@@ -86,7 +85,6 @@ export default function MilestoneBadges() {
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-3 flex flex-col items-center justify-center">
-          <Button>More info</Button>
           <div className="relative size-36 flex items-center justify-center">
             {([0, 3, 6, 9] as const).map((inset, i) => (
               <div
