@@ -1175,6 +1175,7 @@ export const resources = {
           title: "Top Topics Discussed",
         },
         viewSessions: "View Sessions",
+        topTopicsSummary: "This section highlights your most discussed topics, those appearing more than once.",
         moreInfo: "More info",
         viewSession: "View Session",
         close: "Close",
@@ -1222,7 +1223,7 @@ export const resources = {
           "Your weekly engagement summarizes session activity and streaks to keep you motivated.",
         weeklyStreak: "You're on a 7 day streak",
         topChallengesSummary:
-          "Your most common challenges and topics help personalize coaching suggestions.",
+          "Your most common challenges from your most recent sessions along with suggestions to help you improve and overcome them.",
         averageEmotionsTitle: "Top Emotions",
         averageEmotionsSummary:
           "These charts highlight your three most frequent emotions across sessions.",
@@ -2967,6 +2968,7 @@ export const resources = {
           login: "Ir al inicio de sesión",
         },
         viewWhistleBlower: "Ver denunciante extendido",
+        topTopicsSummary: "Esta sección destaca tus temas más discutidos, aquellos que aparecen más de una vez.",
         viewSessions: "Ver sesiones",
         viewSession: "Ver sesión",
         testAvatar: "Probar Avatar",
@@ -3014,8 +3016,8 @@ export const resources = {
         weeklyEngagementSummary:
           "Tu participación semanal resume la actividad de sesiones y rachas para mantenerte motivado.",
         weeklyStreak: "Llevas 7 días seguidos",
-        topChallengesSummary:
-          "Tus desafíos y temas más comunes ayudan a personalizar las sugerencias de coaching.",
+                topChallengesSummary:
+          "Tus desafíos más comunes de tus sesiones más recientes junto con sugerencias para ayudarte a mejorarlos y superarlos.",
         averageEmotionsTitle: "Emociones principales",
         averageEmotionsSummary:
           "Estos gráficos resaltan tus tres emociones más frecuentes a lo largo de las sesiones.",

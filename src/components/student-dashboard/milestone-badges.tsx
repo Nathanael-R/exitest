@@ -41,7 +41,7 @@ export default function MilestoneBadges() {
         </div>
       ) : (
         <div className="space-y-3 flex flex-col items-center justify-center">
-          <Button>{t("student.moreInfo", "More info")}</Button>
+          <Button className="bg-white/5 border border-white/20">{t("student.moreInfo", "More info")}</Button>
           <div className="relative size-36 flex items-center justify-center">
             {([0, 3, 6, 9] as const).map((inset, i) => (
               <div

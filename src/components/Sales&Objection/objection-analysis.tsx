@@ -15,6 +15,7 @@ export interface ObjectionAnalysisData {
 interface ObjectionAnalysisProps {
   data: ObjectionAnalysisData[];
   loading: boolean;
+  etm?: boolean;
   error: string | null;
 }
 
@@ -30,6 +31,7 @@ export function ObjectionAnalysis({
   data,
   loading,
   error,
+  etm,
 }: ObjectionAnalysisProps) {
   const { t } = useTranslation();
 
@@ -102,7 +104,6 @@ export function ObjectionAnalysis({
     [t]
   );
 
-
   if (loading) {
     return (
       <div className="rounded-lg p-6">
@@ -135,14 +136,16 @@ export function ObjectionAnalysis({
 
   return (
     <div className="rounded-lg w-full">
-      <div className="mb-6">
-        <h2 className="text-lg font-semibold text-white mb-2">
-          4.3 - {t("workflows.sales.sections.4.3.title")}
-        </h2>
-        <p className="text-gray-400 text-sm">
-          {t("workflows.sales.sections.4.3.desc")}
-        </p>
-      </div>
+      {!etm ? (
+        <div className="mb-6">
+          <h2 className="text-lg font-semibold text-white mb-2">
+            4.3 - {t("workflows.sales.sections.4.3.title")}
+          </h2>
+          <p className="text-gray-400 text-sm">
+            {t("workflows.sales.sections.4.3.desc")}
+          </p>
+        </div>
+      ) : null}
       <InfoTable<Row>
         columns={columns}
         data={rows}

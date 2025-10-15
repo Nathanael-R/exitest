@@ -1,3 +1,4 @@
+import { ObjectionAnalysis } from "@/components/Sales&Objection/objection-analysis";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
@@ -9,6 +10,7 @@ import {
 } from "@/components/ui/dialog";
 import InfoTable, { InfoTableColumn } from "@/components/ui/info-table";
 import { useObjectionAuthenticity } from "@/data/hooks/useExtendedTruthMatrix";
+import { useObjectionAnalysis } from "@/data/hooks/useSalesObjection";
 import { useTranslation } from "react-i18next";
 
 type DeceptionRow = {
@@ -198,6 +200,7 @@ export default function ObjectionAuthenticity({
   ];
 
   const { data, isLoading, isError } = useObjectionAuthenticity(conversationId);
+  const objectionQuery = useObjectionAnalysis(conversationId);
 
   if (isLoading) {
     return <div>{t("common.loading", "Loading...")}</div>;
@@ -214,29 +217,50 @@ export default function ObjectionAuthenticity({
   }
 
   return (
-    <Card className="mt-4 bg-transparent border border-gray-700/40">
-      <CardHeader className="pb-4">
-        <CardTitle className="text-white text-lg">
-          {t("admin.xtm.authenticity.title", "Objection Authenticity Table")}
-        </CardTitle>
-        <p className="text-xs text-white mt-1">
-          {t(
-            "admin.xtm.authenticity.desc",
-            "Highlights moments for speech objection vs. facial/body language"
-          )}
-        </p>
-      </CardHeader>
-      <CardContent className="pt-0">
-        <InfoTable<DeceptionRow>
-          columns={columns}
-          data={(data?.analysis ?? []) as DeceptionRow[]}
-        />
-        {!data?.analysis?.length && (
-          <p className="text-xs text-gray-400 mt-2">
-            {t("admin.xtm.deception.noData", "No deception events found.")}
+    <>
+      <Card className="mt-4 bg-transparent border border-gray-700/40">
+        <CardHeader className="pb-4">
+          <CardTitle className="text-white text-lg">
+            {t("admin.xtm.authenticity.title", "Objection Authenticity Table")}
+          </CardTitle>
+          <p className="text-xs text-white mt-1">
+            {t(
+              "admin.xtm.authenticity.desc",
+              "Highlights moments for speech objection vs. facial/body language"
+            )}
           </p>
-        )}
-      </CardContent>
-    </Card>
+        </CardHeader>
+        <CardContent className="pt-0">
+          <InfoTable<DeceptionRow>
+            columns={columns}
+            data={(data?.analysis ?? []) as DeceptionRow[]}
+          />
+          {!data?.analysis?.length && (
+            <p className="text-xs text-gray-400 mt-2">
+              {t("admin.xtm.deception.noData", "No deception events found.")}
+            </p>
+          )}
+        </CardContent>
+      </Card>
+      <Card className="bg-transparent border border-gray-700/40 mt-4">
+        <CardHeader className="">
+          <CardTitle className="text-white">
+            {t("workflows.sales.sections.4.3.desc")}
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <ObjectionAnalysis
+            data={objectionQuery.data || []}
+            loading={objectionQuery.isLoading}
+            error={
+              objectionQuery.isError
+                ? (objectionQuery.error as Error).message
+                : null
+            }
+            etm={true}
+          />
+        </CardContent>
+      </Card>
+    </>
   );
 }

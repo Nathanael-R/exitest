@@ -1,6 +1,13 @@
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
   Dialog,
   DialogClose,
   DialogContent,
@@ -9,11 +16,12 @@ import {
   DialogTrigger
 } from "@/components/ui/dialog";
 import { Loader, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   CartesianGrid,
   Bar,
   BarChart,
+  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -52,6 +60,40 @@ interface LongTermProgressChartProps {
   sessionNumber?: number | null;
 }
 
+const BASE_CHART_FIELDS = new Set([
+  "time",
+  "date",
+  "conversationId",
+  "totalEmotions",
+  "peakEmotion",
+  "peakConfidence",
+  "avgConfidence",
+]);
+
+const EMOTION_COLORS = [
+  "#2563EB",
+  "#38BDF8",
+  "#22D3EE",
+  "#F97316",
+  "#FACC15",
+  "#A855F7",
+  "#34D399",
+  "#F87171",
+  "#0EA5E9",
+];
+
+const getContrastingTextColor = (hexColor: string) => {
+  const sanitized = hexColor.replace("#", "");
+  if (sanitized.length !== 6) return "#111827";
+
+  const r = parseInt(sanitized.substring(0, 2), 16);
+  const g = parseInt(sanitized.substring(2, 4), 16);
+  const b = parseInt(sanitized.substring(4, 6), 16);
+  const luminance = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+
+  return luminance > 0.6 ? "#111827" : "#F9FAFB";
+};
+
 export function LongTermProgressChart({
   conversationId,
   sessionNumber = 4,
@@ -60,6 +102,7 @@ export function LongTermProgressChart({
   const [data, setData] = useState<ChartDataPoint[]>([]);
   // const [notes, setNotes] = useState<string[]>([]);
   const [dateFilter] = useState("all");
+  const [selectedEmotion, setSelectedEmotion] = useState<string>("all");
   const [isSummaryOpen, setIsSummaryOpen] = useState(false);
   const [summary, setSummary] = useState("");
   const {
@@ -67,7 +110,7 @@ export function LongTermProgressChart({
     isLoading,
     isError,
   } = useLongTermProgress(conversationId, sessionNumber ?? 1);
-  const { t } = useTranslation()
+  const { t } = useTranslation();
 
   const mapSessionToChartData = (
     sessionData: SessionData[]
@@ -180,6 +223,206 @@ export function LongTermProgressChart({
     setData(reindexedData);
   }, [allData, dateFilter]);
 
+  const emotionKeys = useMemo(() => {
+    if (!data.length) return [] as string[];
+
+    const keys = new Set<string>();
+    data.forEach((session) => {
+      Object.entries(session).forEach(([key, value]) => {
+        if (!BASE_CHART_FIELDS.has(key) && typeof value === "number") {
+          keys.add(key);
+        }
+      });
+    });
+
+    return Array.from(keys);
+  }, [data]);
+
+  const sortedEmotionKeys = useMemo(() => {
+    if (!emotionKeys.length || !data.length) return [] as string[];
+
+    const averageForKey = (key: string) =>
+      data.reduce((sum, session) => {
+        const raw = session[key];
+        return sum + (typeof raw === "number" ? Number(raw) : 0);
+      }, 0) / data.length;
+
+    return [...emotionKeys].sort((a, b) => averageForKey(a) - averageForKey(b));
+  }, [emotionKeys, data]);
+
+  useEffect(() => {
+    if (
+      selectedEmotion !== "all" &&
+      !sortedEmotionKeys.includes(selectedEmotion)
+    ) {
+      setSelectedEmotion("all");
+    }
+  }, [sortedEmotionKeys, selectedEmotion]);
+
+  const visibleEmotionKeys = useMemo(() => {
+    if (selectedEmotion === "all") {
+      return sortedEmotionKeys;
+    }
+    return sortedEmotionKeys.includes(selectedEmotion)
+      ? [selectedEmotion]
+      : [];
+  }, [sortedEmotionKeys, selectedEmotion]);
+
+  const emotionColorMap = useMemo(() => {
+    const map = new Map<string, string>();
+    sortedEmotionKeys.forEach((key, index) => {
+      map.set(key, EMOTION_COLORS[index % EMOTION_COLORS.length]);
+    });
+    return map;
+  }, [sortedEmotionKeys]);
+
+  const formatEmotionKey = (key: string) => {
+    const normalized = key.replace(/_/g, " ");
+    const titled = normalized.replace(
+      /\w\S*/g,
+      (word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase()
+    );
+    return t(`emotions.${key}`, titled);
+  };
+
+  type SegmentLabelProps = {
+    x?: number | string;
+    y?: number | string;
+    width?: number | string;
+    height?: number | string;
+    value?: number | string;
+    fill?: string;
+    payload?: ChartDataPoint;
+  };
+
+  const toNumber = (input?: number | string) => {
+    if (typeof input === "number") return input;
+    if (typeof input === "string") {
+      const parsed = Number(input);
+      return Number.isFinite(parsed) ? parsed : 0;
+    }
+    return 0;
+  };
+
+  const renderPercentageLabel = ({
+    x = 0,
+    y = 0,
+    width = 0,
+    height = 0,
+    value = 0,
+    fill = "#2563EB",
+  }: SegmentLabelProps) => {
+    const numericHeight = toNumber(height);
+    const numericWidth = toNumber(width);
+    const numericX = toNumber(x);
+    const numericY = toNumber(y);
+    const numericValue = toNumber(value);
+
+    if (numericValue <= 0 || numericHeight < 4) {
+      return null;
+    }
+
+    const textColor = getContrastingTextColor(fill);
+    const centerX = numericX + numericWidth / 2;
+    const centerY = numericY + numericHeight / 2;
+    const fontSize = Math.max(10, Math.min(12, numericHeight * 0.5));
+
+    return (
+      <text
+        x={centerX}
+        y={centerY}
+        fill={textColor}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontSize={fontSize}
+        fontWeight={600}
+      >
+        {`${Math.round(numericValue)}%`}
+      </text>
+    );
+  };
+
+  const renderDominantEmotionLabel = (barKey: string) => ({
+    x = 0,
+    y = 0,
+    width = 0,
+    height = 0,
+    value = 0,
+    fill = "#2563EB",
+    payload,
+  }: SegmentLabelProps) => {
+    const numericHeight = toNumber(height);
+    const numericWidth = toNumber(width);
+    const numericX = toNumber(x);
+    const numericY = toNumber(y);
+    const numericValue = toNumber(value);
+
+    if (!payload || numericValue <= 0 || numericHeight < 16) {
+      return null;
+    }
+
+    const dominantEmotionKey =
+      selectedEmotion === "all"
+        ? String(payload.peakEmotion ?? barKey)
+        : selectedEmotion;
+
+    if (dominantEmotionKey !== barKey) {
+      return null;
+    }
+
+    const textColor = getContrastingTextColor(fill);
+    const centerX = numericX + numericWidth / 2;
+    const textY = Math.max(numericY + 12, numericY + numericHeight * 0.35);
+
+    return (
+      <text
+        x={centerX}
+        y={textY}
+        fill={textColor}
+        textAnchor="middle"
+        dominantBaseline="middle"
+        fontSize={12}
+        fontWeight={600}
+      >
+        {formatEmotionKey(dominantEmotionKey)}
+      </text>
+    );
+  };
+
+  const allEmotionsLabel = t(
+    "workflows.therapy.sections.third.filters.allEmotions",
+    "All emotions"
+  );
+  const filterByEmotionLabel = t(
+    "workflows.therapy.sections.third.filters.filterByEmotion",
+    "Filter by emotion"
+  );
+
+  const filterControls = (
+    <div className="flex items-center gap-2">
+      <span className="hidden text-xs uppercase tracking-wide text-gray-300 md:block">
+        {filterByEmotionLabel}
+      </span>
+      <Select
+        value={selectedEmotion}
+        onValueChange={setSelectedEmotion}
+        disabled={!sortedEmotionKeys.length}
+      >
+        <SelectTrigger className="w-[160px] bg-white/10 border-white/20 text-white hover:bg-white/15">
+          <SelectValue placeholder={allEmotionsLabel} />
+        </SelectTrigger>
+        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md">
+          <SelectItem value="all">{allEmotionsLabel}</SelectItem>
+          {sortedEmotionKeys.map((key) => (
+            <SelectItem key={key} value={key} className="capitalize">
+              {formatEmotionKey(key)}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
+    </div>
+  );
+
   const CustomTooltip = ({
     active,
     payload,
@@ -192,6 +435,16 @@ export function LongTermProgressChart({
     if (active && payload && payload.length) {
       const dataPoint = data.find((d) => d.time === label);
       if (!dataPoint) return null;
+
+      const tooltipKeys =
+        selectedEmotion === "all" ? sortedEmotionKeys : visibleEmotionKeys;
+
+      const entries = tooltipKeys
+        .map((key) => ({
+          key,
+          value: Number(dataPoint[key] ?? 0),
+        }))
+        .filter((entry) => entry.value > 0);
 
       return (
         <div
@@ -207,11 +460,38 @@ export function LongTermProgressChart({
           <p className="font-medium text-white mb-2">
             Session {label} • {new Date(dataPoint.date).toLocaleDateString()}
           </p>
-          <div className="space-y-1 mb-2">
-            <div className="flex items-center justify-between">
-              <span className="text-gray-300">Avg confidence</span>
-              <span className="font-medium text-white">{dataPoint.avgConfidence}%</span>
-            </div>
+          <div className="space-y-2 mb-3">
+            {entries.length ? (
+              entries.map(({ key, value }) => (
+                <div
+                  key={key}
+                  className="flex items-center justify-between gap-3"
+                >
+                  <div className="flex items-center gap-2">
+                    <span
+                      className="inline-block h-2 w-2 rounded-full"
+                      style={{ backgroundColor: emotionColorMap.get(key) }}
+                    />
+                    <span className="text-gray-300 text-sm capitalize">
+                      {formatEmotionKey(key)}
+                    </span>
+                  </div>
+                  <span className="font-medium text-white text-sm">
+                    {value}%
+                  </span>
+                </div>
+              ))
+            ) : (
+              <span className="text-gray-400 text-sm">
+                {t("common.noData", "No data")}
+              </span>
+            )}
+          </div>
+          <div className="flex items-center justify-between pt-2 border-t border-white/10 text-xs">
+            <span className="text-gray-400">Avg confidence</span>
+            <span className="font-medium text-white">
+              {dataPoint.avgConfidence}%
+            </span>
           </div>
         </div>
       );
@@ -219,7 +499,13 @@ export function LongTermProgressChart({
     return null;
   };
 
-  const ChartWrapper = ({ children }: { children: React.ReactNode }) => (
+  const ChartWrapper = ({
+    children,
+    filterControls,
+  }: {
+    children: React.ReactNode;
+    filterControls?: React.ReactNode;
+  }) => (
     <Card className="backdrop-blur-md bg-white/10 border border-white/20 mb-6">
       <CardHeader>
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
@@ -233,6 +519,7 @@ export function LongTermProgressChart({
           </div>
 
           <div className="flex items-center gap-4">
+            {filterControls}
             <Dialog open={isSummaryOpen} onOpenChange={setIsSummaryOpen}>
               <DialogTrigger asChild>
                 <Button
@@ -278,7 +565,7 @@ export function LongTermProgressChart({
 
   if (isLoading) {
     return (
-      <ChartWrapper>
+      <ChartWrapper filterControls={filterControls}>
         <div className="h-64 flex items-center justify-center">
           <p className="text-gray-400 text-sm">
             <Loader className="animate-spin h-5 w-5" />
@@ -289,7 +576,7 @@ export function LongTermProgressChart({
   }
   if (isError && allData.length === 0) {
     return (
-      <ChartWrapper>
+      <ChartWrapper filterControls={filterControls}>
         <div className="h-64 flex flex-col items-center justify-center text-center p-4">
           <p className="text-red-400 font-medium">
             Failed to load data. Please try again later.
@@ -300,7 +587,7 @@ export function LongTermProgressChart({
   }
   if (data.length === 0) {
     return (
-      <ChartWrapper>
+      <ChartWrapper filterControls={filterControls}>
         <div className="h-96 flex items-center justify-center text-gray-400">
           No data available for the selected period.
         </div>
@@ -309,7 +596,7 @@ export function LongTermProgressChart({
   }
 
   return (
-    <ChartWrapper>
+    <ChartWrapper filterControls={filterControls}>
       <div className="h-[500px] w-full px-2">
         <ResponsiveContainer width="100%" height="100%" className="relative">
           <BarChart
@@ -344,7 +631,10 @@ export function LongTermProgressChart({
               allowDataOverflow={false}
               interval={0}
               label={{
-                value: `${t("workflows.therapy.sections.third.table.perSession", "Average confidence")} (%)`,
+                value: `${t(
+                  "workflows.therapy.sections.third.table.intensity",
+                  "Intensity"
+                )} (%)`,
                 angle: -90,
                 position: "insideLeft",
                 fill: "#9CA3AF",
@@ -368,13 +658,31 @@ export function LongTermProgressChart({
               isAnimationActive={false}
               offset={20}
             />
-            <Bar
-              dataKey="avgConfidence"
-              name="Avg confidence"
-              fill="hsl(var(--chart-1))"
-              isAnimationActive={false}
-              maxBarSize={40}
-            />
+            {visibleEmotionKeys.map((key, index) => {
+              const color =
+                emotionColorMap.get(key) ??
+                EMOTION_COLORS[index % EMOTION_COLORS.length];
+              const isTopSegment = index === visibleEmotionKeys.length - 1;
+
+              return (
+                <Bar
+                  key={key}
+                  dataKey={key}
+                  name={formatEmotionKey(key)}
+                  stackId="emotions"
+                  fill={color}
+                  isAnimationActive={false}
+                  maxBarSize={48}
+                  radius={isTopSegment ? [8, 8, 0, 0] : [0, 0, 0, 0]}
+                >
+                  <LabelList dataKey={key} content={renderPercentageLabel} />
+                  <LabelList
+                    dataKey={key}
+                    content={renderDominantEmotionLabel(key)}
+                  />
+                </Bar>
+              );
+            })}
           </BarChart>
         </ResponsiveContainer>
       </div>
