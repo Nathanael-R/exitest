@@ -8,9 +8,16 @@ import StudentEmotionalJourney from "@/components/student-dashboard/student-emot
 import StudentProgressEngagement from "@/components/student-dashboard/student-progress";
 import { StudentWeeklyEngagement } from "@/components/student-dashboard/student-weekly-engagement";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { Separator } from "@/components/ui/separator";
 import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
-import { User } from "lucide-react";
+import { ChevronDown, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -26,8 +33,9 @@ export default function StudentDashboard() {
     navigate("/login");
   };
 
-  const startCall = () => (window.location.href = "/call/new");
-
+  const startAdriCall = () => (window.location.href = "/call/new?avatar=adri");
+  const startSalesCall = () =>
+    (window.location.href = "/call/new?avatar=sales");
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -37,14 +45,37 @@ export default function StudentDashboard() {
           </div>
           <div className="flex flex-wrap gap-3">
             <LanguageSwitcher />
-            <Button
-              variant="outline"
-              className="bg-white/5 border-white/20 text-white rounded-full px-6"
-              onClick={startCall}
-            >
-              {t("student.testAvatar")}
-            </Button>
 
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex text-sm items-center gap-1 px-4  bg-white/5 border border-white/20 text-white rounded-full hover:bg-white/10">
+                {t("admin.seeAvatars")}
+                <ChevronDown />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md">
+                <p className="text-white/80 text-sm my-1">
+                  {t("admin.selectAvatars")}
+                </p>
+                <Separator className="bg-white/50" />
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/5 border-white/20 text-white px-6"
+                    onClick={startAdriCall}
+                  >
+                    {t("avatar.testAdriAvatar")}
+                  </Button>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/10 border-white/20 text-white px-6"
+                    onClick={startSalesCall}
+                  >
+                    {t("avatar.testSalesAvatar")}
+                  </Button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
             <Button
               variant="outline"
               className="bg-white text-black hover:bg-white/80 rounded-full px-6"

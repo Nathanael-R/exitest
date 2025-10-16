@@ -17,6 +17,10 @@ export const resources = {
         advanced: "Advanced",
         pro: "Pro",
       },
+      avatar: {
+        testAdriAvatar: "Test Adri's Avatar",
+        testSalesAvatar: "Test Sales Avatar"
+      },
       app: {
         brand: "KASTEL - XA",
         login: "Login",
@@ -1467,6 +1471,10 @@ export const resources = {
       overview: {
         title: "Resumen",
       },
+      avatar: { 
+testAdriAvatar: "Prueba el avatar de Adri", 
+testSalesAvatar: "Avatar de ventas de prueba" 
+},
       studentCard: {
         sessionSingular: "Sesión",
         sessionPlural: "Sesiones",

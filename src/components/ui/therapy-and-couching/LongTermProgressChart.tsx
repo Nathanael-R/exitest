@@ -139,7 +139,21 @@ type SegmentLabelProps = {
   payload?: ChartDataPoint;
 };
 
-// --- The Main Chart Component ---
+const dedupeEntriesByPercentage = <T extends { value: number }>(entries: T[]): T[] => {
+  const seen = new Set<number>();
+  const unique: T[] = [];
+
+  entries.forEach((entry) => {
+    const percentage = Math.round(entry.value);
+    if (!seen.has(percentage)) {
+      seen.add(percentage);
+      unique.push(entry);
+    }
+  });
+
+  return unique;
+};
+
 export function LongTermProgressChart({
   conversationId,
   sessionNumber = 4,
@@ -392,7 +406,10 @@ export function LongTermProgressChart({
         }))
         .filter((entry) => Number.isFinite(entry.value) && entry.value > 0);
 
-      const sortedEntries = [...entries].sort((a, b) => a.value - b.value);
+      const relevantEntries =
+        selectedEmotion === "all" ? dedupeEntriesByPercentage(entries) : entries;
+
+      const sortedEntries = [...relevantEntries].sort((a, b) => a.value - b.value);
       maxSegments = Math.max(maxSegments, sortedEntries.length);
 
       const segmentRecord: Record<string, number | string> = {
@@ -593,13 +610,18 @@ export function LongTermProgressChart({
       const tooltipKeys =
         selectedEmotion === "all" ? sortedEmotionKeys : visibleEmotionKeys;
 
-      const entries = tooltipKeys
+      const tooltipEntries = tooltipKeys
         .map((key) => ({
           key,
           value: Number(dataPoint[key] ?? 0),
         }))
         .filter((entry) => entry.value > 0)
         .sort((a, b) => b.value - a.value);
+
+      const entries =
+        selectedEmotion === "all"
+          ? dedupeEntriesByPercentage(tooltipEntries)
+          : tooltipEntries;
 
       return (
         <div
