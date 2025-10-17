@@ -44,7 +44,7 @@ export const FACIAL_EXPRESSION_DESCRIPTIONS: Record<string, string> = {
   contacto_visual: "Mirada directa hacia la otra persona, señal de compromiso o confianza.",
   mirando_afuera: "La mirada se dirige hacia otro lado, lo que puede mostrar distracción, incomodidad o reflexión.",
   parpadeando: "Parpadeo rápido o frecuente, a veces señal de estrés, fatiga o nerviosismo.",
-  determinación: "Mandíbula firme y mirada enfocada, mostrando resolución o compromiso.",
+  determinación: "Mandíbula firme y mirada enfocada, mostrando resolución o %2compromiso.",
   entusiasmo: "Ojos brillantes y expresiones animadas, reflejando emoción o entusiasmo.",
   emocion: "Ojos abiertos y boca sonriente, indicando alta energía y alegría.",
   interés: "Mirada enfocada y expresión atenta, mostrando curiosidad o compromiso.",

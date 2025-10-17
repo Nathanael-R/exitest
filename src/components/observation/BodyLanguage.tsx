@@ -53,7 +53,11 @@ export function BodyLanguageSection({
   const { t } = useTranslation();
   const [currentPage, setCurrentPage] = useState(1);
   const itemsPerPage = 5;
-  const { data: behaviorTimeline, isLoading, error } = useBehaviorTimeline(conversationId);
+  const {
+    data: behaviorTimeline,
+    isLoading,
+    error,
+  } = useBehaviorTimeline(conversationId);
   const timeline = useMemo(() => behaviorTimeline ?? [], [behaviorTimeline]);
   const totalItems = timeline.length;
   const totalPages = totalItems > 0 ? Math.ceil(totalItems / itemsPerPage) : 1;
@@ -81,8 +85,11 @@ export function BodyLanguageSection({
   const paginatedEntries = useMemo(
     () =>
       paginatedTimeline.map((item, idx) => {
-        const bodyLanguageKey = (item.body_lang_context ?? item.body_lang ?? "neutral") as BodyLanguageKey;
-        const facialExpressionKey = (item.facial_expression ?? "neutral") as FacialExpressionKey;
+        const bodyLanguageKey = (item.body_lang_context ??
+          item.body_lang ??
+          "neutral") as BodyLanguageKey;
+        const facialExpressionKey = (item.facial_expression ??
+          "neutral") as FacialExpressionKey;
 
         const bodyLanguageDescription = t(
           `workflows.observation.sections.1.1.descriptions.body.${bodyLanguageKey}`,
@@ -103,7 +110,9 @@ export function BodyLanguageSection({
           bodyLanguageTitle: bodyLanguageKey.replace(/_/g, " "),
           bodyLanguageDescription,
           facialExpressionKey,
-          facialExpressionTitle: String(item.facial_expression || "N/A").replace(/_/g, " "),
+          facialExpressionTitle: String(
+            item.facial_expression || "N/A"
+          ).replace(/_/g, " "),
           facialExpressionDescription,
           confidencePercentage,
         };
@@ -193,7 +202,10 @@ export function BodyLanguageSection({
   return (
     <div className="p-6 bg-white/10 border border-white/20 rounded-2xl">
       <h2 className="text-xl font-semibold mb-2">
-        {t("xtm.selection.sections.1.0.title", "1.1.1 Body language and facial expressions Table")}
+        {t(
+          "xtm.selection.sections.1.0.title",
+          "1.1.1 Body language and facial expressions Table"
+        )}
       </h2>
       <p className="text-gray-400 mb-6 text-sm">
         {t(
@@ -203,71 +215,71 @@ export function BodyLanguageSection({
       </p>
 
       <div className="hidden md:block">
-        <div className="border border-white/20 rounded-2xl p-4 md:p-6 bg-white/5">
-          {isLoading ? (
-            <div className="py-6 text-center text-gray-400 text-sm italic">
-              {t("common.loading", "Loading...")}
-            </div>
-          ) : error ? (
-            <div className="py-6 text-center text-red-400 text-sm">
-              {(error as Error).message ||
-                t(
-                  "workflows.observation.sections.1.1.error",
-                  "Failed to load behavior data"
-                )}
-            </div>
-          ) : totalItems === 0 ? (
-            <div className="py-6 text-center text-gray-400 text-sm italic">
-              {t(
-                "workflows.observation.sections.1.1.empty",
-                "No behavior data available"
+        {isLoading ? (
+          <div className="py-6 text-center text-gray-400 text-sm italic">
+            {t("common.loading", "Loading...")}
+          </div>
+        ) : error ? (
+          <div className="py-6 text-center text-red-400 text-sm">
+            {(error as Error).message ||
+              t(
+                "workflows.observation.sections.1.1.error",
+                "Failed to load behavior data"
               )}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              <InfoTable
-                columns={desktopColumns}
-                data={desktopRows}
-                rowKey={(row) => row.id}
-                className="bg-white/5 border-white/10"
-              />
-              {showPagination && (
-                <div className="flex items-center justify-between text-sm text-gray-300">
-                  <button
-                    onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
-                    disabled={!canGoPrev}
-                    className={`px-4 py-2 rounded-md transition ${
-                      !canGoPrev
-                        ? "text-gray-500 cursor-not-allowed"
-                        : "text-white hover:bg-white/10"
-                    }`}
-                  >
-                    {t("common.previous", "Previous")}
-                  </button>
-                  <span>
-                    {t("common.pageOf", "Page {{current}} of {{total}}", {
-                      current: currentPage,
-                      total: totalPages,
-                    })}
-                  </span>
-                  <button
-                    onClick={() =>
-                      setCurrentPage((page) => Math.min(totalPages, page + 1))
-                    }
-                    disabled={!canGoNext}
-                    className={`px-4 py-2 rounded-md transition ${
-                      !canGoNext
-                        ? "text-gray-500 cursor-not-allowed"
-                        : "text-white hover:bg-white/10"
-                    }`}
-                  >
-                    {t("common.next", "Next")}
-                  </button>
-                </div>
-              )}
-            </div>
-          )}
-        </div>
+          </div>
+        ) : totalItems === 0 ? (
+          <div className="py-6 text-center text-gray-400 text-sm italic">
+            {t(
+              "workflows.observation.sections.1.1.empty",
+              "No behavior data available"
+            )}
+          </div>
+        ) : (
+          <div className="space-y-4">
+            <InfoTable
+              columns={desktopColumns}
+              data={desktopRows}
+              rowKey={(row) => row.id}
+              className="bg-white/5 border-white/10"
+            />
+            {showPagination && (
+              <div className="flex items-center justify-between text-sm text-gray-300">
+                <button
+                  onClick={() =>
+                    setCurrentPage((page) => Math.max(1, page - 1))
+                  }
+                  disabled={!canGoPrev}
+                  className={`px-4 py-2 rounded-md transition ${
+                    !canGoPrev
+                      ? "text-gray-500 cursor-not-allowed"
+                      : "text-white hover:bg-white/10"
+                  }`}
+                >
+                  {t("common.previous", "Previous")}
+                </button>
+                <span>
+                  {t("common.pageOf", "Page {{current}} of {{total}}", {
+                    current: currentPage,
+                    total: totalPages,
+                  })}
+                </span>
+                <button
+                  onClick={() =>
+                    setCurrentPage((page) => Math.min(totalPages, page + 1))
+                  }
+                  disabled={!canGoNext}
+                  className={`px-4 py-2 rounded-md transition ${
+                    !canGoNext
+                      ? "text-gray-500 cursor-not-allowed"
+                      : "text-white hover:bg-white/10"
+                  }`}
+                >
+                  {t("common.next", "Next")}
+                </button>
+              </div>
+            )}
+          </div>
+        )}
       </div>
 
       <div className="md:hidden mt-6">
@@ -365,7 +377,9 @@ export function BodyLanguageSection({
             {showPagination && (
               <div className="flex justify-between items-center mt-4 text-sm text-gray-300">
                 <button
-                  onClick={() => setCurrentPage((page) => Math.max(1, page - 1))}
+                  onClick={() =>
+                    setCurrentPage((page) => Math.max(1, page - 1))
+                  }
                   disabled={!canGoPrev}
                   className={`px-4 py-2 rounded-md transition ${
                     !canGoPrev
@@ -382,7 +396,9 @@ export function BodyLanguageSection({
                   })}
                 </span>
                 <button
-                  onClick={() => setCurrentPage((page) => Math.min(totalPages, page + 1))}
+                  onClick={() =>
+                    setCurrentPage((page) => Math.min(totalPages, page + 1))
+                  }
                   disabled={!canGoNext}
                   className={`px-4 py-2 rounded-md transition ${
                     !canGoNext
