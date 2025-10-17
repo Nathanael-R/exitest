@@ -4,6 +4,7 @@ import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, Responsi
 
 import { useCrmPersonaMap } from "@/data/hooks/useCrm";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
+import { useTranslation } from "react-i18next";
 
 
 interface PersonaRadarChartProps {
@@ -13,7 +14,7 @@ interface PersonaRadarChartProps {
 
 export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
   const { data, isLoading, isError, error } = useCrmPersonaMap(conversationId);
-
+  const { t } = useTranslation();
   const radarData = React.useMemo(() => {
     const output: Record<string, unknown> = (data?.output as Record<string, unknown>) ?? {};
 
@@ -115,7 +116,7 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
     <div className="">
       <div className="flex justify-between items-start pt-5">
         <CardTitle className="text-white text-lg">
-          3.3 – Persona Mapping
+          3.3 – {t("workflows.crm.sections.3.3.title","Persona Mapping")}
         </CardTitle>
         {/* <Dialog>
             <DialogTrigger asChild>
@@ -219,7 +220,7 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
           className="h-full w-full"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <RadarChart data={radarData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+            <RadarChart data={radarData} margin={{ top: 20, right: 50, bottom: 20, left: 100 }}>
               <PolarGrid gridType="circle" />
               <PolarAngleAxis dataKey="metric" tick={{ fontSize: 14, fill: "white" }} className="capitalize"/>
               <PolarRadiusAxis
