@@ -1186,9 +1186,11 @@ export const resources = {
         },
         topTopics: {
           frequency: "Frequency: {{count}}",
+          mentions: "This topic was mentioned {{count}} times",
           date: "Date: {{value}}",
           topic: "Primary Topic: {{topic}}",
           title: "Top Topics Discussed",
+          common: "Common emotion"
         },
         viewSessions: "View Sessions",
         topTopicsSummary:
@@ -2961,9 +2963,11 @@ testSalesAvatar: "Avatar de ventas de prueba"
         },
         topTopics: {
           frequency: "Frecuencia: {{count}}",
+          mentions: "Este tema fue mencionado {{count}} veces",
           date: "Fecha: {{value}}",
           topic: "Tema Principal: {{topic}}",
           title: "Temas Principales Discutidos",
+          common: "Emoción Común"
         },
         topEmotions: {
           title: "Emociones Principales",

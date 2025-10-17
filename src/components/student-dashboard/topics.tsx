@@ -6,10 +6,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useTopChallenges } from "@/data/hooks/student-dashboard/useTopChallenges";
+import { useTopTopicsSessions } from "@/data/hooks/student-dashboard/useTopChallenges";
 import { useAuthStore } from "@/lib/authStore";
-import type { fetchStudentsTopChallengesResponse } from "@/types/data/student";
 import { BookOpenText, Clock } from "lucide-react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -19,13 +19,32 @@ export default function TopicsComp() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { t } = useTranslation();
-  const query = useTopChallenges(userId);
-  const data = query.data;
-  const first = (Array.isArray(data) ? data[0] : undefined) as
-    | fetchStudentsTopChallengesResponse
-    | undefined;
-  const topics: fetchStudentsTopChallengesResponse["output"]["topTopics"] =
-    first?.output?.topTopics ?? [];
+  const { data, isLoading, isError, error } = useTopTopicsSessions(userId);
+  const sessions = useMemo(() => data ?? [], [data]);
+  const filteredSessions = useMemo(
+    () =>
+      sessions.filter((session) => {
+        const frequency = Number(session?.Frequency ?? 0);
+        return Number.isFinite(frequency) && frequency >= 2;
+      }),
+    [sessions]
+  );
+
+    const getTopicTitle = (session: (typeof sessions)[number]) => {
+    const baseTitle = session.topic?.trim();
+    if (!session.topicKey) {
+      return baseTitle || t("student.topics.untitled", "Untitled topic");
+    }
+    const translated = t(
+      `student.topics.keys.${session.topicKey}`,
+      baseTitle || session.topicKey
+    );
+    return translated || baseTitle || session.topicKey;
+  };
+
+  if (isError) {
+    console.error("Error loading top topics sessions", error);
+  } 
   const startCall = () => (window.location.href = "/call/new");
 
   return (
@@ -42,24 +61,24 @@ export default function TopicsComp() {
               </Button>
             </CardHeader>
             <CardContent className="text-white/80">
-              {query.isLoading || query.isFetching ? (
+              {isLoading ? (
                 <div className="flex items-center justify-center h-24">
                   <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-green-400"></div>
                 </div>
-              ) : query.isError ? (
+              ) : isError ? (
                 <div className="text-sm text-red-400">Couldn't load topics</div>
               ) : (
                 <ul className="space-y-3">
-                  {topics.slice(0, 3).map((tpc, idx) => (
+                  {filteredSessions.map((session) => (
                     <li
-                      key={idx}
+                      key={session.conversationId}
                       className="bg-white/5 capitalize rounded-md p-3 border border-white/10"
                     >
                       <div className="flex items-center gap-2">
                         <div className="bg-blue-400/10 p-3">
                           <Clock className="text-white/70 w-4 h-4" />
                         </div>
-                        <p className="text-sm leading-snug">{tpc.topic}</p>
+                        <p className="text-sm leading-snug">{getTopicTitle(session)}</p>
                       </div>
                     </li>
                   ))}
@@ -76,11 +95,11 @@ export default function TopicsComp() {
             {t("student.topTopicsData.title", "Recent topics")}
           </DialogTitle>
         </DialogHeader>
-        {query.isLoading || query.isFetching ? (
+        {isLoading ? (
           <div className="p-6 text-center">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400 mx-auto" />
           </div>
-        ) : query.isError ? (
+        ) : isError ? (
           <div className="p-6 text-center text-red-400">
             Failed to load topics
           </div>

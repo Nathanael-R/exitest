@@ -1,131 +1,169 @@
 export const FACIAL_EXPRESSION_DESCRIPTIONS: Record<string, string> = {
   neutral: "No strong emotion detected; face is calm and relaxed.",
-  smiling:
-    "Mouth corners are raised, signaling friendliness, happiness, or agreement.",
-  anxiety:
-    "Eyes may be wide, with a tense mouth, indicating nervousness or unease.",
-  frowning:
-    "Mouth corners are turned down, suggesting sadness, displeasure, or disapproval.",
-  raised_eyebrows:
-    "Eyebrows lifted, indicating surprise, curiosity, or attentiveness.",
-  furrowed_brow:
-    "Eyebrows drawn together, often showing concern, confusion, or concentration.",
-  surprised:
-    "Wide eyes, raised brows, and open mouth, reflecting sudden shock or amazement.",
-  confused:
-    "A puzzled or uncertain look, possibly with tilted head or furrowed brow.",
+  smiling: "Mouth corners are raised, signaling friendliness, happiness, or agreement.",
+  anxiety: "Eyes may be wide, with a tense mouth, indicating nervousness or unease.",
+  frowning: "Mouth corners are turned down, suggesting sadness, displeasure, or disapproval.",
+  raised_eyebrows: "Eyebrows lifted, indicating surprise, curiosity, or attentiveness.",
+  furrowed_brow: "Eyebrows drawn together, often showing concern, confusion, or concentration.",
+  surprised: "Wide eyes, raised brows, and open mouth, reflecting sudden shock or amazement.",
+  confused: "A puzzled or uncertain look, possibly with tilted head or furrowed brow.",
   disgusted: "Wrinkled nose or curled lip, showing aversion or dislike.",
-  eye_contact:
-    "Direct gaze towards the other person, signaling engagement or confidence.",
-  looking_away:
-    "Gaze is directed away, which may show distraction, discomfort, or thoughtfulness.",
-  blinking:
-    "Rapid or frequent blinking, sometimes indicating stress, fatigue, or nervousness.",
-  determination:
-    "Firm set of the jaw and focused eyes, showing resolve or commitment.",
-  enthusiasm:
-    "Bright eyes and animated expressions, reflecting excitement or eagerness.",
-  excitement:
-    "Wide eyes and open mouth, often with a big smile, indicating high energy and joy.",
-  interest:
-    "Focused eyes and attentive expression, showing curiosity or engagement.",
+  eye_contact: "Direct gaze towards the other person, signaling engagement or confidence.",
+  looking_away: "Gaze is directed away, which may show distraction, discomfort, or thoughtfulness.",
+  blinking: "Rapid or frequent blinking, sometimes indicating stress, fatigue, or nervousness.",
+  determination: "Firm set of the jaw and focused eyes, showing resolve or commitment.",
+  enthusiasm: "Bright eyes and animated expressions, reflecting excitement or eagerness.",
+  excitement: "Wide eyes and open mouth, often with a big smile, indicating high energy and joy.",
+  interest: "Focused eyes and attentive expression, showing curiosity or engagement.",
+  interesar: "Mirada enfocada y expresión atenta, mostrando curiosidad o compromiso.",
   joy: "Genuine smile with crinkled eyes, expressing happiness and pleasure.",
-  sadness:
-    "Downturned mouth and drooping eyes, indicating sorrow or disappointment.",
-  anger:
-    "Tensed facial muscles, narrowed eyes, and pressed lips, showing frustration or hostility.",
+  sadness: "Downturned mouth and drooping eyes, indicating sorrow or disappointment.",
+  anger: "Tensed facial muscles, narrowed eyes, and pressed lips, showing frustration or hostility.",
   fear: "Wide eyes and raised eyebrows, often with a slightly open mouth, indicating anxiety or apprehension.",
-  contempt:
-    "One side of the mouth raised in a sneer, expressing disdain or disrespect.",
-  skeptical:
-    "Slightly raised eyebrow and tight-lipped expression, indicating doubt or disbelief.",
-  boredom:
-    "Lack of expression, drooping eyelids, or yawning, indicating disinterest or fatigue.",
-  surprise:
-    "Raised eyebrows, wide eyes, and open mouth, reflecting astonishment or amazement.",
-  tiredness:
-    "Drooping eyelids, yawning, or rubbing eyes, indicating fatigue or exhaustion.",
-  calmness:
-    "Relaxed facial muscles and soft gaze, showing tranquility and peace.",
-  amusement:
-    "Smiling or laughing, often with bright eyes, indicating enjoyment or entertainment.",
-  confusion:
-    "Furrowed brow and tilted head, showing puzzlement or lack of understanding.",
-  concern:
-    "Worried expression with furrowed brow and slightly parted lips, indicating anxiety or care.",
-  empathy:
-    "Soft eyes and gentle expression, showing understanding and compassion.",
-  frustration:
-    "Tensed jaw and furrowed brow, indicating irritation or annoyance.",
+  contempt: "One side of the mouth raised in a sneer, expressing disdain or disrespect.",
+  skeptical: "Slightly raised eyebrow and tight-lipped expression, indicating doubt or disbelief.",
+  boredom: "Lack of expression, drooping eyelids, or yawning, indicating disinterest or fatigue.",
+  surprise: "Raised eyebrows, wide eyes, and open mouth, reflecting astonishment or amazement.",
+  tiredness: "Drooping eyelids, yawning, or rubbing eyes, indicating fatigue or exhaustion.",
+  calmness: "Relaxed facial muscles and soft gaze, showing tranquility and peace.",
+  amusement: "Smiling or laughing, often with bright eyes, indicating enjoyment or entertainment.",
+  confusion: "Furrowed brow and tilted head, showing puzzlement or lack of understanding.",
+  concern: "Worried expression with furrowed brow and slightly parted lips, indicating anxiety or care.",
+  empathy: "Soft eyes and gentle expression, showing understanding and compassion.",
+  frustration: "Tensed jaw and furrowed brow, indicating irritation or annoyance.",
+
+  neutralidad: "No se detecta una emoción fuerte; el rostro está tranquilo y relajado.",
+  sonriente: "Las comisuras de los labios están levantadas, indicando amabilidad, felicidad o acuerdo.",
+  ansiedad: "Los ojos pueden estar muy abiertos y la boca tensa, lo que indica nerviosismo o inquietud.",
+  frunciendo_el_ceño: "Las comisuras de la boca hacia abajo, sugiriendo tristeza, desagrado o desaprobación.",
+  cejas_levantadas: "Cejas levantadas, indicando sorpresa, curiosidad o atención.",
+  ceño_fruncido: "Cejas juntas, a menudo mostrando preocupación, confusión o concentración.",
+  sorprendido: "Ojos muy abiertos, cejas levantadas y boca abierta, reflejando sorpresa o asombro repentino.",
+  confundido: "Mirada de duda o incertidumbre, posiblemente con la cabeza inclinada o el ceño fruncido.",
+  disgustado: "Nariz arrugada o labio levantado, mostrando aversión o desagrado.",
+  contacto_visual: "Mirada directa hacia la otra persona, señal de compromiso o confianza.",
+  mirando_afuera: "La mirada se dirige hacia otro lado, lo que puede mostrar distracción, incomodidad o reflexión.",
+  parpadeando: "Parpadeo rápido o frecuente, a veces señal de estrés, fatiga o nerviosismo.",
+  determinación: "Mandíbula firme y mirada enfocada, mostrando resolución o compromiso.",
+  entusiasmo: "Ojos brillantes y expresiones animadas, reflejando emoción o entusiasmo.",
+  emocion: "Ojos abiertos y boca sonriente, indicando alta energía y alegría.",
+  interés: "Mirada enfocada y expresión atenta, mostrando curiosidad o compromiso.",
+  alegría: "Sonrisa genuina con ojos entrecerrados, expresando felicidad y placer.",
+  tristeza: "Comisuras de la boca hacia abajo y ojos caídos, indicando pena o decepción.",
+  enojo: "Músculos faciales tensos, ojos entrecerrados y labios apretados, mostrando frustración u hostilidad.",
+  miedo: "Ojos abiertos y cejas levantadas, a menudo con la boca entreabierta, señal de ansiedad o temor.",
+  desprecio: "Un lado de la boca levantado en una mueca, expresando desdén o falta de respeto.",
+  escéptico: "Ceja ligeramente levantada y labios apretados, indicando duda o incredulidad.",
+  aburrimiento: "Falta de expresión, párpados caídos o bostezos, señalando desinterés o cansancio.",
+  sorpresa: "Cejas levantadas, ojos abiertos y boca abierta, reflejando asombro o sorpresa.",
+  cansancio: "Párpados caídos, bostezos o frotarse los ojos, indicando fatiga o agotamiento.",
+  calma: "Músculos faciales relajados y mirada suave, mostrando tranquilidad y paz.",
+  diversión: "Sonrisa o risa, a menudo con ojos brillantes, indicando disfrute o entretenimiento.",
+  confusión: "Ceño fruncido y cabeza inclinada, mostrando desconcierto o falta de comprensión.",
+  preocupación: "Expresión de preocupación con ceño fruncido y labios ligeramente separados, indicando ansiedad o cuidado.",
+  empatía: "Ojos suaves y expresión amable, mostrando comprensión y compasión.",
+  frustración: "Mandíbula tensa y ceño fruncido, indicando irritación o molestia.",
 };
 
 export const BODY_LANGUAGE_DESCRIPTIONS: Record<string, string> = {
   relaxed: "Body appears at ease, signaling comfort and openness.",
   tense: "Muscles are tight or stiff, often reflecting stress or discomfort.",
-  leaning_forward:
-    "Body is inclined forward, suggesting interest, engagement, or agreement.",
-  "leaning forward":
-    "Body is inclined forward, suggesting interest, engagement, or agreement.",
-  leaning_back:
-    "Body is leaned away, possibly signaling disinterest, defensiveness, or relaxation.",
-  crossed_arms:
-    "Arms folded across chest, often showing defensiveness, resistance, or self-protection.",
-  open_posture:
-    "Arms and body are open and expansive, signaling confidence and receptiveness.",
-  "open posture":
-    "Arms and body are open and expansive, signaling confidence and receptiveness.",
-  restless:
-    "Constant shifting or movement, indicating impatience, boredom, or nervous energy.",
-  fidgeting:
-    "Small repetitive movements, such as tapping or adjusting objects, often due to anxiety.",
-  nodding:
-    "Head moving up and down, typically signaling agreement, encouragement, or attentiveness.",
-  shaking_head:
-    "Head moving side to side, indicating disagreement, disapproval, or disbelief.",
-  "shaking head":
-    "Head moving side to side, indicating disagreement, disapproval, or disbelief.",
-  "rigid shoulders":
-    "Stiff or elevated shoulders, often reflecting tension, stress, or defensiveness.",
-  "slumped shoulders":
-    "Shoulders are drooped or hunched, indicating fatigue, sadness, or low confidence.",
-  rigid_shoulders:
-    "Stiff or elevated shoulders, often reflecting tension, stress, or defensiveness.",
-  neutral:
-    "No distinct movement or gesture; body is in a natural resting state.",
-  "upright posture":
-    "Straight back and squared shoulders, indicating confidence and attentiveness.",
-  "slouched posture":
-    "Rounded shoulders and curved back, often reflecting fatigue, disinterest, or low confidence.",
-  "crossed legs":
-    "Legs crossed at the knee or ankle, which can signal comfort or defensiveness.",
-  "tapping feet":
-    "Rhythmic foot movement, often indicating impatience or nervous energy.",
-  "hand gestures":
-    "Use of hands to emphasize points, indicating engagement and expressiveness.",
-  "touching face":
-    "Hands near or on the face, which can signal thinking, uncertainty, or self-soothing.",
-  mirroring:
-    "Subtle imitation of another person's gestures or expressions, indicating rapport or empathy.",
-  pointing:
-    "Using a finger or hand to indicate direction or emphasize a point, showing assertiveness or focus.",
-  pacing:
-    "Walking back and forth, often indicating nervousness, impatience, or deep thought.",
-  "clenching fists":
-    "Tightened hands, which can signal anger, determination, or stress.",
-  "scratching head":
-    "Touching or rubbing the head, often indicating confusion or uncertainty.",
-  yawning:
-    "Opening the mouth wide and inhaling deeply, indicating tiredness or boredom.",
-  "eye rolling":
-    "Moving the eyes upward, often signaling frustration, disbelief, or annoyance.",
-  smirking:
-    "A slight, often asymmetrical smile, indicating smugness, sarcasm, or amusement.",
-  shrugging:
-    "Raising the shoulders, typically indicating uncertainty, indifference, or lack of knowledge.",
-  "clasping hands":
-    "Holding hands together, which can signal nervousness, contemplation, or self-comfort.",
-  "looking away":
-    "Eyes directed away from the conversation partner, possibly indicating distraction or discomfort.",
-  "maintaining eye contact":
-    "Sustained gaze towards the other person, signaling confidence and engagement.",
+  leaning_forward: "Body is inclined forward, suggesting interest, engagement, or agreement.",
+  "leaning forward": "Body is inclined forward, suggesting interest, engagement, or agreement.",
+  leaning_back: "Body is leaned away, possibly signaling disinterest, defensiveness, or relaxation.",
+  crossed_arms: "Arms folded across chest, often showing defensiveness, resistance, or self-protection.",
+  open_posture: "Arms and body are open and expansive, signaling confidence and receptiveness.",
+  "upright posture": "Straight back and squared shoulders, indicating confidence and attentiveness.",
+  "postura erguida": "Espalda recta y hombros firmes, indicando confianza y atención.",
+  "open posture": "Arms and body are open and expansive, signaling confidence and receptiveness.",
+  restless: "Constant shifting or movement, indicating impatience, boredom, or nervous energy.",
+  fidgeting: "Small repetitive movements, such as tapping or adjusting objects, often due to anxiety.",
+  nodding: "Head moving up and down, typically signaling agreement, encouragement, or attentiveness.",
+  shaking_head: "Head moving side to side, indicating disagreement, disapproval, or disbelief.",
+  "shaking head": "Head moving side to side, indicating disagreement, disapproval, or disbelief.",
+  "cabeza temblando": "Cabeza moviéndose de lado a lado, indicando desacuerdo, desaprobación o incredulidad.",
+  "rigid shoulders": "Stiff or elevated shoulders, often reflecting tension, stress, or defensiveness.",
+  "slumped shoulders": "Shoulders are drooped or hunched, indicating fatigue, sadness, or low confidence.",
+  rigid_shoulders: "Stiff or elevated shoulders, often reflecting tension, stress, or defensiveness.",
+  neutral: "No distinct movement or gesture; body is in a natural resting state.",
+  "self touch chest": "Hand(s) placed on chest, often indicating sincerity, honesty, or emotional response.",
+  "tocarse el pecho": "Mano(s) colocada(s) sobre el pecho, a menudo indicando sinceridad, honestidad o una respuesta emocional.",
+  "drooping shoulders": "Shoulders are drooped or hunched, indicating fatigue, sadness, or low confidence.",
+  "hombros caídos": "Los hombros caídos o encorvados, señalando fatiga, tristeza o baja confianza.",
+  "postura encorvada": "Hombros redondeados y espalda curvada, reflejando cansancio o desinterés.",
+  "postura recta": "Espalda recta y hombros firmes, indicando confianza y atención.",
+  "covering the face": "Hand(s) partially or fully covering the face, indicating discomfort, embarrassment, or contemplation.",
+  "cubriendo la cara": "Mano(s) cubriendo parcial o totalmente el rostro, indicando incomodidad, vergüenza o contemplación.",
+  "raised hand": "Hand lifted, often signaling a desire to speak or ask a question.",
+  "covering face": "Hand(s) partially or fully covering the face, indicating discomfort, embarrassment, or contemplation.",
+  "cubriéndose la cara": "Mano(s) cubriendo parcial o totalmente el rostro, indicando incomodidad, vergüenza o contemplación.",
+  "leaning back": "Body is leaned away, possibly signaling disinterest, defensiveness, or relaxation.",
+  "inclinándose hacia atrás": "El cuerpo se inclina hacia atrás, posiblemente señalando desinterés, actitud defensiva o relajación.",
+  "inclinándose hacia adelante": "El cuerpo se inclina hacia adelante, sugiriendo interés, participación o acuerdo.",
+  "rubbing neck": "Hand(s) touching or massaging the neck area, which can indicate stress, discomfort, or contemplation.",
+  "frotándose el cuello": "Mano(s) tocando o masajeando el área del cuello, lo que puede indicar estrés, incomodidad o contemplación.",
+  "arms crossed": "Arms folded across chest, often showing defensiveness, resistance, or self-protection.",
+  "brazos cruzados": "Brazos cruzados sobre el pecho, mostrando defensa, resistencia o autoprotección.",
+  "self touch throat": "Hand(s) touching the throat area, which can indicate nervousness, uncertainty, or a need for reassurance.",
+  "tocarse la garganta": "Mano(s) tocando el área de la garganta, lo que puede indicar nerviosismo, incertidumbre o necesidad de seguridad.",
+  "pecho autotáctil": "Mano(s) tocando el área de la garganta, lo que puede indicar nerviosismo, incertidumbre o necesidad de seguridad.",
+  "hand raised": "Hand lifted, often signaling a desire to speak or ask a question.",
+  "stiff shoulders": "Shoulders tense or elevated, reflecting stress or defensiveness.",
+  "hombros rígidos": "Hombros tensos o elevados, reflejando estrés o defensa.",
+  "body leaning forward": "Body is inclined forward, suggesting interest, engagement, or agreement.",
+  "mano levantada": "Mano levantada, a menudo señalando el deseo de hablar o hacer una pregunta.",
+  "slouched posture": "Rounded shoulders and curved back, often reflecting fatigue, disinterest, or low confidence.",
+  "crossed legs": "Legs crossed at the knee or ankle, which can signal comfort or defensiveness.",
+  "tapping feet": "Rhythmic foot movement, often indicating impatience or nervous energy.",
+  "hand gestures": "Use of hands to emphasize points, indicating engagement and expressiveness.",
+  "touching face": "Hands near or on the face, which can signal thinking, uncertainty, or self-soothing.",
+  mirroring: "Subtle imitation of another person's gestures or expressions, indicating rapport or empathy.",
+  pointing: "Using a finger or hand to indicate direction or emphasize a point, showing assertiveness or focus.",
+  pacing: "Walking back and forth, often indicating nervousness, impatience, or deep thought.",
+  "clenching fists": "Tightened hands, which can signal anger, determination, or stress.",
+  "scratching head": "Touching or rubbing the head, often indicating confusion or uncertainty.",
+  yawning: "Opening the mouth wide and inhaling deeply, indicating tiredness or boredom.",
+  "eye rolling": "Moving the eyes upward, often signaling frustration, disbelief, or annoyance.",
+  smirking: "A slight, often asymmetrical smile, indicating smugness, sarcasm, or amusement.",
+  shrugging: "Raising the shoulders, typically indicating uncertainty, indifference, or lack of knowledge.",
+  "clasping hands": "Holding hands together, which can signal nervousness, contemplation, or self-comfort.",
+  "looking away": "Eyes directed away from the conversation partner, possibly indicating distraction or discomfort.",
+  "maintaining eye contact": "Sustained gaze towards the other person, signaling confidence and engagement.",
+
+  /* Spanish key names (natural Spanish words) */
+  relajado: "El cuerpo parece en calma, señalando comodidad y apertura.",
+  tenso: "Los músculos están rígidos o tensos, reflejando estrés o incomodidad.",
+  inclinado_hacia_adelante: "El cuerpo se inclina hacia adelante, sugiriendo interés, participación o acuerdo.",
+  "inclinado hacia adelante": "El cuerpo se inclina hacia adelante, sugiriendo interés, participación o acuerdo.",
+  inclinado_hacia_atras: "El cuerpo se inclina hacia atrás, posiblemente señalando desinterés, defensa o relajación.",
+  brazos_cruzados: "Los brazos cruzados sobre el pecho, mostrando defensa, resistencia o autoprotección.",
+  postura_abierta: "El cuerpo y los brazos están abiertos y expansivos, señalando confianza y receptividad.",
+  "postura abierta": "El cuerpo y los brazos están abiertos y expansivos, señalando confianza y receptividad.",
+  inquieto: "Movimiento constante o cambios de posición, indicando impaciencia, aburrimiento o energía nerviosa.",
+  jugueteando: "Pequeños movimientos repetitivos, como golpear o ajustar objetos, a menudo por ansiedad.",
+  asintiendo: "La cabeza se mueve arriba y abajo, señalando acuerdo o atención.",
+  negando_con_la_cabeza: "La cabeza se mueve de lado a lado, indicando desacuerdo o desaprobación.",
+  "negando con la cabeza": "La cabeza se mueve de lado a lado, indicando desacuerdo o desaprobación.",
+  hombros_rígidos: "Hombros tensos o elevados, reflejando estrés o defensa.",
+  hombros_caídos: "Hombros caídos o encorvados, señalando fatiga, tristeza o baja confianza.",
+  hombros_rigidos: "Hombros tensos o elevados, reflejando estrés o defensa.",
+  neutralidad: "Sin movimiento ni gesto distintivo; el cuerpo está en reposo natural.",
+  postura_recta: "Espalda recta y hombros firmes, indicando confianza y atención.",
+  postura_encorvada: "Hombros redondeados y espalda curvada, reflejando cansancio o desinterés.",
+  piernas_cruzadas: "Piernas cruzadas, lo que puede indicar comodidad o defensa.",
+  pies_golpeando: "Movimiento rítmico de los pies, indicando impaciencia o nerviosismo.",
+  gestos_con_las_manos: "Uso de las manos para enfatizar puntos, señal de compromiso y expresividad.",
+  tocándose_la_cara: "Manos cerca o sobre el rostro, indicando pensamiento, duda o autoconsuelo.",
+  reflejando: "Imitación sutil de los gestos de otra persona, mostrando empatía o conexión.",
+  señalando: "Usar el dedo o la mano para indicar dirección o enfatizar un punto, mostrando asertividad.",
+  caminando_de_un_lado_a_otro: "Desplazarse de un lado a otro, indicando nerviosismo o impaciencia.",
+  puños_apretados: "Manos cerradas con fuerza, señal de ira, determinación o estrés.",
+  rascándose_la_cabeza: "Tocarse o frotarse la cabeza, indicando confusión o incertidumbre.",
+  bostezando: "Abrir la boca ampliamente e inhalar profundamente, indicando cansancio o aburrimiento.",
+  poniendo_los_ojos_en_blanco: "Mover los ojos hacia arriba, señal de frustración o incredulidad.",
+  sonriendo_de_lado: "Una sonrisa leve y asimétrica, indicando sarcasmo o diversión.",
+  encogiéndose_de_hombros: "Levantar los hombros, señal de duda o indiferencia.",
+  manos_entrelazadas: "Manos unidas, señal de nerviosismo, contemplación o consuelo.",
+  mirando_hacia_afuera: "Mirar en otra dirección, indicando distracción o incomodidad.",
+  manteniendo_contacto_visual: "Mirada sostenida hacia otra persona, señalando confianza y atención.",
 };
