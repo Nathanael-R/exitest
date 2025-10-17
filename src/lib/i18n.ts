@@ -19,7 +19,7 @@ export const resources = {
       },
       avatar: {
         testAdriAvatar: "Test Adri's Avatar",
-        testSalesAvatar: "Test Sales Avatar"
+        testSalesAvatar: "Test Sales Avatar",
       },
       app: {
         brand: "KASTEL - XA",
@@ -284,6 +284,18 @@ export const resources = {
             },
             8.5: {
               title: "Sales Emotional Calibration",
+              headers: {
+                feedbackGiven: "Feedback Given",
+                correctionTaken: "Correction Taken",
+                total: "Total",
+              },
+                            table: {
+                headers: {
+                  Tone_adjustment: "Tone Adjustment",
+                  Eye_contact_fix: "Eye Contact Adjustment",
+                  Expression_change: "Expression Adjustment",
+                },
+              },
             },
           },
         },
@@ -1190,7 +1202,7 @@ export const resources = {
           date: "Date: {{value}}",
           topic: "Primary Topic: {{topic}}",
           title: "Top Topics Discussed",
-          common: "Common emotion"
+          common: "Common emotion",
         },
         viewSessions: "View Sessions",
         topTopicsSummary:
@@ -1473,10 +1485,10 @@ export const resources = {
       overview: {
         title: "Resumen",
       },
-      avatar: { 
-testAdriAvatar: "Prueba el avatar de Adri", 
-testSalesAvatar: "Avatar de ventas de prueba" 
-},
+      avatar: {
+        testAdriAvatar: "Prueba el avatar de Adri",
+        testSalesAvatar: "Avatar de ventas de prueba",
+      },
       studentCard: {
         sessionSingular: "Sesión",
         sessionPlural: "Sesiones",
@@ -2121,7 +2133,19 @@ testSalesAvatar: "Avatar de ventas de prueba"
               },
             },
             8.5: {
-              title: "Calibración Emocional en Ventas",
+              title: "Calibración emocional de ventas",
+              headers: {
+                feedbackGiven: "Retroalimentación proporcionada",
+                correctionTaken: "Corrección realizada",
+                total: "Total",
+              },
+              table: {
+                headers: {
+                  Tone_adjustment: "Ajuste de tono",
+                  Eye_contact_fix: "Ajuste de contacto visual",
+                  Expression_change: "Ajuste de expresión",
+                },
+              },
             },
           },
         },
@@ -2967,7 +2991,7 @@ testSalesAvatar: "Avatar de ventas de prueba"
           date: "Fecha: {{value}}",
           topic: "Tema Principal: {{topic}}",
           title: "Temas Principales Discutidos",
-          common: "Emoción Común"
+          common: "Emoción Común",
         },
         topEmotions: {
           title: "Emociones Principales",

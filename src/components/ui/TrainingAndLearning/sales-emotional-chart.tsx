@@ -1,13 +1,15 @@
 import { useSalesEmotional } from "@/data/hooks/useTraining";
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "../card";
 import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
+import { useTranslation } from "react-i18next";
 
 export const SalesEmotionalChart = ({
   conversationId,
 }: {
   conversationId: string;
 }) => {
+  const { t } = useTranslation();
   const [isMobile, setIsMobile] = useState(false);
   const { data, isLoading, isError, error } = useSalesEmotional(conversationId);
 
@@ -22,6 +24,29 @@ export const SalesEmotionalChart = ({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
+  const formatMetricLabel = useCallback(
+    (rawKey: string) => {
+      const fallbackLabel = rawKey
+        .split("_")
+        .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
+        .join(" ");
+      return t(
+        `workflows.training.sections.8.5.table.headers.${rawKey}`,
+        fallbackLabel
+      );
+    },
+    [t]
+  );
+
+  const feedbackGivenLabel = useMemo(
+    () => t("workflows.training.sections.8.5.headers.feedbackGiven", "Feedback Given"),
+    [t]
+  );
+  const correctionTakenLabel = useMemo(
+    () => t("workflows.training.sections.8.5.headers.correctionTaken", "Correction Taken"),
+    [t]
+  );
+
   // only internal for resize responsiveness retained
 
   // Transform the API data into the format expected by the chart
@@ -29,16 +54,14 @@ export const SalesEmotionalChart = ({
     () =>
       data?.output
         ? Object.entries(data.output).map(([key, value]) => ({
-            name: key
-              .split("_")
-              .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-              .join(" "),
+            rawKey: key,
+            name: formatMetricLabel(key),
             "Feedback Given": value.Feedback_given,
             "Correction Taken": value.Correction_taken,
             total: value.Feedback_given + value.Correction_taken,
           }))
         : [],
-    [data]
+    [data, formatMetricLabel]
   );
 
   if (isLoading) {
@@ -77,19 +100,19 @@ export const SalesEmotionalChart = ({
     <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden">
       <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-2 sm:pb-4">
         <CardTitle className="text-white text-lg sm:text-xl">
-          8.5 – Sales Emotional Calibratio
+          8.5 – {t("workflows.training.sections.8.5.title","Sales Emotional Calibration")}
         </CardTitle>
         <div className="flex flex-wrap gap-4 mt-2">
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-yellow-500 rounded-full shrink-0"></div>
             <span className="text-sm text-gray-300 whitespace-nowrap">
-              Feedback Given
+              {t("workflows.training.sections.8.5.headers.feedbackGiven","Feedback given")}
             </span>
           </div>
           <div className="flex items-center gap-2">
             <div className="w-3 h-3 bg-gray-500 rounded-full shrink-0"></div>
             <span className="text-sm text-gray-300 whitespace-nowrap">
-              Correction taken
+              {t("workflows.training.sections.8.5.headers.correctionTaken","Correction taken")}
             </span>
           </div>
         </div>
@@ -152,7 +175,7 @@ export const SalesEmotionalChart = ({
                 stackId="a"
                 fill="#F59E0B"
                 radius={[4, 0, 0, 4]}
-                name="Feedback Given"
+                name={feedbackGivenLabel}
                 onMouseEnter={() => {}}
                 onMouseLeave={() => {}}
               >
@@ -172,7 +195,7 @@ export const SalesEmotionalChart = ({
                 stackId="a"
                 fill="#6B7280"
                 radius={[0, 4, 4, 0]}
-                name="Correction Taken"
+                name={correctionTakenLabel}
                 onMouseEnter={() => {}}
                 onMouseLeave={() => {}}
               >
@@ -188,7 +211,15 @@ export const SalesEmotionalChart = ({
                 ))}
               </Bar>
               <Tooltip
-                formatter={(value, name) => [`${value}`, name]}
+                formatter={(value, name) => {
+                  const translatedName =
+                    name === "Feedback Given"
+                      ? feedbackGivenLabel
+                      : name === "Correction Taken"
+                      ? correctionTakenLabel
+                      : name;
+                  return [`${value}`, translatedName];
+                }}
                 labelFormatter={(label) => label}
                 contentStyle={{
                   backgroundColor: "rgba(31, 41, 55, 0.9)",
