@@ -399,24 +399,28 @@ export function LongTermProgressChart({
     let maxSegments = 0;
 
     const processed = data.map((session) => {
-      const entries = visibleEmotionKeys
+      const baseEntries = visibleEmotionKeys
         .map((key) => ({
           key,
           value: Number(session[key] ?? 0),
         }))
         .filter((entry) => Number.isFinite(entry.value) && entry.value > 0);
 
-      const relevantEntries =
-        selectedEmotion === "all" ? dedupeEntriesByPercentage(entries) : entries;
+      const sortedByValueDesc = [...baseEntries].sort((a, b) => b.value - a.value);
 
-      const sortedEntries = [...relevantEntries].sort((a, b) => a.value - b.value);
-      maxSegments = Math.max(maxSegments, sortedEntries.length);
+      const relevantEntries =
+        selectedEmotion === "all"
+          ? sortedByValueDesc.slice(0, 1)
+          : sortedByValueDesc.filter((entry) => entry.key === selectedEmotion);
+
+      const sortedEntriesAsc = [...relevantEntries].sort((a, b) => a.value - b.value);
+      maxSegments = Math.max(maxSegments, sortedEntriesAsc.length);
 
       const segmentRecord: Record<string, number | string> = {
-        __segmentCount: sortedEntries.length,
+        __segmentCount: sortedEntriesAsc.length,
       };
 
-      sortedEntries.forEach(({ key, value }, index) => {
+      sortedEntriesAsc.forEach(({ key, value }, index) => {
         segmentRecord[`segment_${index}`] = value;
         segmentRecord[`segment_${index}_emotion`] = key;
       });
@@ -582,7 +586,7 @@ export function LongTermProgressChart({
         <SelectTrigger className="w-[160px] bg-white/10 border-white/20 text-white hover:bg-white/15">
           <SelectValue placeholder={allEmotionsLabel} />
         </SelectTrigger>
-        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md">
+        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md max-h-96 overflow-y-auto">
           <SelectItem value="all">{allEmotionsLabel}</SelectItem>
           {sortedEmotionKeys.map((key) => (
             <SelectItem key={key} value={key} className="capitalize">
