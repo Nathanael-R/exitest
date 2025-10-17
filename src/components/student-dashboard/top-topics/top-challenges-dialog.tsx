@@ -64,11 +64,6 @@ function TopChallengesDialog() {
               <CardContent className="space-y-3 flex-1">
                 <p>{t("student.challenges.suggestionLabel", "Suggestion")}</p>
                 <p className="text-sm text-gray-300">{getSuggestion(session)}</p>
-                {/* {session.dateTime && (
-                  <p className="text-xs text-gray-400 mt-2">
-                    {new Date(session.dateTime).toLocaleString()}
-                  </p>
-                )} */}
               </CardContent>
               <CardFooter>
                 <Button

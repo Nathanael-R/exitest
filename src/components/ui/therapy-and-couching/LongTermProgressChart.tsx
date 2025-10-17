@@ -139,7 +139,21 @@ type SegmentLabelProps = {
   payload?: ChartDataPoint;
 };
 
-// --- The Main Chart Component ---
+const dedupeEntriesByPercentage = <T extends { value: number }>(entries: T[]): T[] => {
+  const seen = new Set<number>();
+  const unique: T[] = [];
+
+  entries.forEach((entry) => {
+    const percentage = Math.round(entry.value);
+    if (!seen.has(percentage)) {
+      seen.add(percentage);
+      unique.push(entry);
+    }
+  });
+
+  return unique;
+};
+
 export function LongTermProgressChart({
   conversationId,
   sessionNumber = 4,
@@ -385,21 +399,28 @@ export function LongTermProgressChart({
     let maxSegments = 0;
 
     const processed = data.map((session) => {
-      const entries = visibleEmotionKeys
+      const baseEntries = visibleEmotionKeys
         .map((key) => ({
           key,
           value: Number(session[key] ?? 0),
         }))
         .filter((entry) => Number.isFinite(entry.value) && entry.value > 0);
 
-      const sortedEntries = [...entries].sort((a, b) => a.value - b.value);
-      maxSegments = Math.max(maxSegments, sortedEntries.length);
+      const sortedByValueDesc = [...baseEntries].sort((a, b) => b.value - a.value);
+
+      const relevantEntries =
+        selectedEmotion === "all"
+          ? sortedByValueDesc.slice(0, 1)
+          : sortedByValueDesc.filter((entry) => entry.key === selectedEmotion);
+
+      const sortedEntriesAsc = [...relevantEntries].sort((a, b) => a.value - b.value);
+      maxSegments = Math.max(maxSegments, sortedEntriesAsc.length);
 
       const segmentRecord: Record<string, number | string> = {
-        __segmentCount: sortedEntries.length,
+        __segmentCount: sortedEntriesAsc.length,
       };
 
-      sortedEntries.forEach(({ key, value }, index) => {
+      sortedEntriesAsc.forEach(({ key, value }, index) => {
         segmentRecord[`segment_${index}`] = value;
         segmentRecord[`segment_${index}_emotion`] = key;
       });
@@ -565,7 +586,7 @@ export function LongTermProgressChart({
         <SelectTrigger className="w-[160px] bg-white/10 border-white/20 text-white hover:bg-white/15">
           <SelectValue placeholder={allEmotionsLabel} />
         </SelectTrigger>
-        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md">
+        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md max-h-96 overflow-y-auto">
           <SelectItem value="all">{allEmotionsLabel}</SelectItem>
           {sortedEmotionKeys.map((key) => (
             <SelectItem key={key} value={key} className="capitalize">
@@ -593,13 +614,18 @@ export function LongTermProgressChart({
       const tooltipKeys =
         selectedEmotion === "all" ? sortedEmotionKeys : visibleEmotionKeys;
 
-      const entries = tooltipKeys
+      const tooltipEntries = tooltipKeys
         .map((key) => ({
           key,
           value: Number(dataPoint[key] ?? 0),
         }))
         .filter((entry) => entry.value > 0)
         .sort((a, b) => b.value - a.value);
+
+      const entries =
+        selectedEmotion === "all"
+          ? dedupeEntriesByPercentage(tooltipEntries)
+          : tooltipEntries;
 
       return (
         <div

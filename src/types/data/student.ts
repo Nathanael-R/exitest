@@ -33,6 +33,7 @@ export interface StudentTopTopicsSessions {
   topic: string;
   Frequency: number;
   dateTime: string;
+  common_emotion: string;
 }
 
 export interface fetchStudentWeeklyEngagementResponse {

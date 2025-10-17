@@ -102,6 +102,7 @@ export async function fetchSalesEmotional(conversationId: string): Promise<Sales
   });
   if (!res.ok) throw new Error(`Sales emotional fetch failed: ${res.status}`);
   const data = await parseJsonSafe(res);
+  console.log('SalesEmotional data:', data);
   if (!data || !data.output) throw new Error("Invalid sales emotional response format");
   return data as SalesEmotionalResponse;
 }
