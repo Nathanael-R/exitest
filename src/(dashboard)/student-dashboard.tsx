@@ -59,7 +59,7 @@ export default function StudentDashboard() {
                 <DropdownMenuItem asChild>
                   <Button
                     variant="outline"
-                    className="bg-white/5 border-white/20 text-white px-6"
+                    className="bg-white/5 border-white/20 text-white px-6 w-full"
                     onClick={startAdriCall}
                   >
                     {t("avatar.testAdriAvatar")}
@@ -68,7 +68,7 @@ export default function StudentDashboard() {
                 <DropdownMenuItem asChild>
                   <Button
                     variant="outline"
-                    className="bg-white/10 border-white/20 text-white px-6"
+                    className="bg-white/10 border-white/20 text-white px-6 w-full"
                     onClick={startSalesCall}
                   >
                     {t("avatar.testSalesAvatar")}
