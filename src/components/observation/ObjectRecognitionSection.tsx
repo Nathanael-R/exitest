@@ -38,10 +38,10 @@ export function ObjectRecognitionSection({
   return (
     <div className="col-span-12 lg:col-span-6 border backdrop-blur-md bg-white/10 border-white/20 rounded-2xl p-6">
       <h2 className="text-xl font-semibold mb-1">
-        {t("observation.objectRecognition.title", "1.3 Object recognition to enrich context")}
+        {t("workflows.observation.sections.1.3.title", "1.3 Object recognition to enrich context")}
       </h2>
       <p className="text-gray-400 mb-6 text-sm">
-        {t("observation.objectRecognition.subtitle", "Highlights moments where objects are detected.")}
+        {t("workflows.observation.sections.1.3.desc", "Highlights moments where objects are detected.")}
       </p>
 
       <div className="max-h-[300px] border border-white/20 rounded-xl overflow-y-auto pr-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">

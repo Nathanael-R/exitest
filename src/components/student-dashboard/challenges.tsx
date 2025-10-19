@@ -94,7 +94,7 @@ export default function Challenges() {
           <div className="space-y-3">
             <div className="flex items-center gap-3">
               <BookOpenText size={15} />
-              <p className="text-sm">Insight</p>
+              <p className="text-sm">{t("common.insight", "Insight")}</p>
             </div>
             <div className="flex gap-6 pl-2">
               <div className="bg-gray-600 min-h-8 w-[1px]" />

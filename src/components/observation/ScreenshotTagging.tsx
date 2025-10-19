@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import { useFrames } from "@/data/hooks/useFrames";
+import { useTranslation } from "react-i18next";
 
 // Frame shape provided by useFrames hook
 
@@ -10,7 +11,7 @@ interface ScreenshotTaggingProps {
 export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const { frames, isLoading, error } = useFrames({ conversationId });
-
+  const { t } = useTranslation();
   // store refs for thumbnails
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -56,7 +57,7 @@ export function ScreenshotTagging({ conversationId }: ScreenshotTaggingProps) {
       <div className="p-4 md:p-6 rounded-2xl backdrop-blur-md bg-white/10 border border-white/10 h-full flex flex-col">
         <div className="mb-6">
           <h2 className="text-lg font-semibold text-white mb-2">
-            1.5 Screenshot Tagging
+            1.5 {t("workflows.observation.sections.1.5.title", "Screenshot Tagging")}
           </h2>
         </div>
 

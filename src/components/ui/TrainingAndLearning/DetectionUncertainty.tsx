@@ -13,6 +13,7 @@ import {
 // Types are provided via fetcher module hook
 
 import { useDetectionUncertainty } from "@/data/hooks/useTraining";
+import { useTranslation } from "react-i18next";
 // (response type imported via hook if needed)
 
 export const DetectionUncertainty = ({
@@ -22,7 +23,7 @@ export const DetectionUncertainty = ({
 }) => {
   const { data, isLoading, isError, error } = useDetectionUncertainty(conversationId);
   const output = useMemo(() => data?.output ?? [], [data]);
-
+  const { t } = useTranslation();
   if (isLoading) {
     return (
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl p-6 mb-6">
@@ -120,7 +121,7 @@ export const DetectionUncertainty = ({
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden lg:col-span-8">
         <CardHeader className="p-4 sm:p-6">
           <CardTitle className="text-white text-lg sm:text-xl">
-            8.3 – Detection of Uncertainty, Aggression, or Low Confidence
+            8.3 – {t("workflows.training.sections.8.3.title")}
           </CardTitle>
         </CardHeader>
         <CardContent className="p-0">
@@ -133,10 +134,10 @@ export const DetectionUncertainty = ({
                   detection: string;
                   suggestion: string;
                 }, "timestamp" | "score" | "detection" | "suggestion">[] = [
-                  { header: "Timestamp", accessor: "timestamp" },
-                  { header: "Score", accessor: "score" },
-                  { header: "Detection", accessor: "detection" },
-                  { header: "Suggestion", accessor: "suggestion" },
+                  { header: t("workflows.training.sections.8.3.table.headers.time"), accessor: "timestamp" },
+                  { header: t("workflows.training.sections.8.3.table.headers.score"), accessor: "score" },
+                  { header: t("workflows.training.sections.8.3.table.headers.detection"), accessor: "detection" },
+                  { header: t("workflows.training.sections.8.3.table.headers.suggestion"), accessor: "suggestion" },
                 ];
 
                 const rows = output.map((item) => ({
@@ -184,7 +185,7 @@ export const DetectionUncertainty = ({
       <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden lg:col-span-4">
         <CardHeader className="p-4 sm:p-6">
           <CardTitle className="text-white text-lg sm:text-xl">
-            Detection Summary
+            {t("workflows.training.sections.8.3.detection.title", "Detection Summary")}
           </CardTitle>
         </CardHeader>
         <CardContent className=" pt-0 px-0 p-0">
@@ -235,16 +236,6 @@ export const DetectionUncertainty = ({
               <div className="relative">
                 <div className="absolute inset-0 flex items-center">
                   <div className="w-full border-t border-gray-700"></div>
-                </div>
-              </div>
-
-              <div className=" flex justify-center p-4 ">
-                <div className="flex items-center">
-                  <div>
-                    <h3 className="text-sm font-semibold text-white text-center">
-
-                    Verbal hesitation and Closed body posture                    </h3>
-                  </div>
                 </div>
               </div>
             </div>

@@ -3,6 +3,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 
 import { useBodyLanguage } from "@/data/hooks/useTraining";
+import { useTranslation } from "react-i18next";
 
 export function BodyLanguageCoaching({
   conversationId,
@@ -11,7 +12,7 @@ export function BodyLanguageCoaching({
 }) {
   const { data, isLoading, isError, error } = useBodyLanguage(conversationId);
   const result = useMemo(() => data?.result ?? [], [data]);
-
+  const { t } = useTranslation();
   const formatTime = (timestamp: string) => {
     return timestamp;
   };
@@ -57,7 +58,7 @@ export function BodyLanguageCoaching({
     <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden mb-6">
       <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-2 sm:pb-4">
         <CardTitle className="text-white text-lg sm:text-xl">
-          8.1 – Body Language Coaching for Public Speaking
+          8.1 – {t("workflows.training.sections.8.1.title")}
         </CardTitle>
       </CardHeader>
       <CardContent className="p-0">
@@ -79,17 +80,25 @@ export function BodyLanguageCoaching({
               "timestamp" | "gesture" | "severity" | "tip"
             >[] = [
               {
-                header: "Timestamp",
+                header: t("workflows.training.sections.8.1.table.headers.timestamp"),
                 accessor: "timestamp",
                 className: "w-[15%]",
               },
-              { header: "Gesture", accessor: "gesture", className: "w-[20%]" },
               {
-                header: "Severity",
+                header: t("workflows.training.sections.8.1.table.headers.gesture"),
+                accessor: "gesture",
+                className: "w-[20%]",
+              },
+              {
+                header: t("workflows.training.sections.8.1.table.headers.severity"),
                 accessor: "severity",
                 className: "w-[15%]",
               },
-              { header: "Tip", accessor: "tip", className: "50%" },
+              {
+                header: t("workflows.training.sections.8.1.table.headers.tip"),
+                accessor: "tip",
+                className: "50%",
+              },
             ];
 
             const rows = result.map((item) => ({

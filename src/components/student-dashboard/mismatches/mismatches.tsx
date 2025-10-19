@@ -36,8 +36,9 @@ export default function CoreSkills() {
   const user = useAuthStore((s) => s.user);
   const { t } = useTranslation();
   const userId = user?.uid || "";
-  type RangeOption = "two" | "three" | "four" | "five" | "ten";
+  type RangeOption = "one" | "two" | "three" | "four" | "five" | "ten";
   const sortLimitMap: Record<RangeOption, number | undefined> = {
+    one: 1,
     two: 2,
     three: 3,
     four: 4,
@@ -47,7 +48,7 @@ export default function CoreSkills() {
 
   const rangeOptions = useMemo(
     () =>
-      (["two", "three", "four", "five", "ten"] as RangeOption[]).map(
+      (["one", "two", "three", "four", "five", "ten"] as RangeOption[]).map(
         (value) => ({
           value,
           label: t(`student.mismatch.select.${value}`),

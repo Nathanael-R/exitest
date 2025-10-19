@@ -11,6 +11,10 @@ export interface StressAnxietyData {
   }[];
   recommendation?: string;
   chart_insight?: string;
+  body_language?: string;
+  posture?: string;
+  presence?: string;
+  wording?: string;
 }
 
 export interface EmotionalMapItem {

@@ -14,6 +14,7 @@ import {
 import SemiCircularGauge from "../gauge";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent } from "../ui/dialog";
+import { useTranslation } from "react-i18next";
 
 interface LeadScoringDashboardProps {
   conversationId: string;
@@ -23,21 +24,27 @@ export function LeadScoringDashboard({
   conversationId,
 }: LeadScoringDashboardProps) {
   const { data, isLoading, isError, error } = useCrmLeadScores(conversationId);
-  
-  const [openDialog, setOpenDialog] = useState(false);
 
+  const [openDialog, setOpenDialog] = useState(false);
+  const { t } = useTranslation();
   const barData = React.useMemo(() => {
     return [
-      { name: "Body Language", value: data?.output.components.bodyLanguage },
       {
-        name: "Emotional Score",
+        name: t("workflows.crm.sections.3.1.table.headers.bodyLanguage", "Body Language"),
+        value: data?.output.components.bodyLanguage,
+      },
+      {
+        name: t("workflows.crm.sections.3.1.table.headers.emotionalScore", "Emotional Score"),
         value: data?.output.components.emotionalScore,
       },
       {
-        name: "Objection Penalty",
+        name: t("workflows.crm.sections.3.1.table.headers.objectionPenalty", "Objection Penalty"),
         value: data?.output.components.objectionPenalty,
       },
-      { name: "Verbal Intent", value: data?.output.components.verbalIntent },
+      {
+        name: t("workflows.crm.sections.3.1.table.headers.verbalIntent", "Verbal Intent"),
+        value: data?.output.components.verbalIntent,
+      },
     ];
   }, [data]);
 
@@ -58,11 +65,11 @@ export function LeadScoringDashboard({
   }
 
   return (
-    <div className="flex flex-col md:flex-row md:space-x-4 bg-white/5 border border-white/20 rounded-2xl w-full py-5">
+    <div className="flex flex-col lg:flex-row lg:space-x-4 bg-white/5 border border-white/20 rounded-2xl w-full py-5">
       <div className="px-10 flex flex-col py-5 items-center">
         <div className="max-w-3xl space-y-5">
           <h2 className="text-lg font-medium text-white mb-5">
-            3.1 – Lead Scoring
+            3.1 – {t("workflows.crm.sections.3.1.title", "Lead Scoring")}
           </h2>
 
           <SemiCircularGauge
@@ -70,28 +77,18 @@ export function LeadScoringDashboard({
             label={data?.output.scoreLabel ?? ""}
             showClassification={false}
           />
-
-          <p className="text-gray-300 text-center">
-            {data?.output.score_explain ?? "No details about this client"}
-          </p>
         </div>
 
-        <Button className="mt-6 bg-white/20 w-fit">Needs Human Review</Button>
+        <p className="mt-6 p-2 bg-white/20 w-fit">{t("workflows.crm.sections.3.1.review", "Needs Human Review")}</p>
       </div>
-      <div className="w-0.5 bg-white/20" />
+      <div className="w-0.5 bg-white/20 hidden lg:flex" />
       <div className="w-full">
         <Dialog open={openDialog} onOpenChange={setOpenDialog}>
           <DialogContent className="bg-black/90 text-white border-none">
             <div className="">
-              <p>3.1 Lead Scoring Based on Emotions and Content</p>
-              <p className="text-xs text-gray-400">
-                Depends on 6 other workflows
-              </p>
-            </div>
-            <div className="">
               <div className="space-y-3 flex gap-3">
                 <BookOpen size={20} />
-                <p>What it does</p>
+                <p> {t("common.insight", "Lead Scoring Details")}</p>
               </div>
               <div className="flex gap-6 pl-2">
                 <div className="bg-gray-400 h-8 w-[1px]" />
@@ -99,36 +96,6 @@ export function LeadScoringDashboard({
                   View how emotional tone, objections, and verbal cues
                   contribute to a contact's lead score and readiness label
                 </p>
-              </div>
-            </div>
-            <div className="space-y-2">
-              <div className="flex gap-3">
-                <Component size={20} />
-                <p>Key dependencies</p>
-              </div>
-              <div className="flex gap-6 pl-2">
-                <div className="bg-gray-400 min-h-2 w-[1px]" />
-                <div className="space-y-2">
-                  <p className="text-xs text-gray-400">
-                    Workflow 1.1 - Body Language
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Workflow 1.2 - Emotion
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Workflow 2.1 - Summary of spoken + observed (Visual
-                    Summaries)
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Workflow 2.2 - Detection of Emotional Highlights and Shifts
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Workflow 2.3 - Extraction of Needs, Objectives, Ideas
-                  </p>
-                  <p className="text-xs text-gray-400">
-                    Workflow 2.4 - Behavioral-Based Action Recommendations
-                  </p>
-                </div>
               </div>
             </div>
           </DialogContent>
