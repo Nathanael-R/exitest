@@ -27,7 +27,7 @@ export function SectionSelectionModal({
   const sectionsData: SectionItem[] = [
     {
       id: "1.1",
-      title: t("xtm.selection.sections.1.1.title"),
+      title: t("xtm.selection.sections.1.1.title", "Body Language Interpretation"),
       description: t(
         "xtm.selection.sections.1.1.description",
         "Analyze posture, gestures, and movement patterns to infer levels of engagement, tension, or openness."
@@ -112,9 +112,9 @@ export function SectionSelectionModal({
       onCancel={onClose}
       onConfirm={handleViewSelected}
       confirmDisabled={selectedSections.length === 0}
-      confirmLabel={`View Selected Sections(${selectedSections.length})`}
-      title="Conversation Analysis and Summary"
-      subtitle="Select sections to display, You can add more later"
+      confirmLabel={t("admin.xtm.selection.confirmLabel", `View Selected Sections(${selectedSections.length})`, { count: selectedSections.length })}
+      title={t("admin.xtm.selection.title", "Conversation Analysis and Summary")}
+      subtitle={t("admin.xtm.selection.subtitle", "Select sections to display, You can add more later")}
       dialogClassName="sm:max-w-[900px]"
     />
   );

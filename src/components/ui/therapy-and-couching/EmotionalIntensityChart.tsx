@@ -205,7 +205,7 @@ export function EmotionalIntensityChart({
         </CardHeader>
         <CardContent>
           <div className="h-64 flex items-center justify-center text-gray-400">
-            {t("workflows.therapy.sections.noData")}
+            {t("common.noData")}
           </div>
         </CardContent>
       </Card>

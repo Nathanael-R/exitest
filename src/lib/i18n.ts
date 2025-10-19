@@ -232,6 +232,15 @@ export const resources = {
             3.1: {
               title: "Lead Scoring",
               desc: "Lead Scoring Based on Emotions and Content",
+              review: "Needs Human Review",
+              table: {
+                headers: {
+                  bodyLanguage: "Body Language",
+                  emotionalScore: "Emotional Score",
+                  objectionPenalty: "Objection Penalty",
+                  verbalIntent: "Verbal Intent",
+                },
+              },
             },
             3.2: {
               title: "CRM Tag Assignment",
@@ -260,6 +269,14 @@ export const resources = {
             8.1: {
               title: "Body Language Coaching for Public Speaking",
               desc: "Lead Scoring Based on Emotions and Content",
+              table: {
+                headers: {
+                  timestamp: "Timestamp",
+                  gesture: "Gesture",
+                  severity: "Severity",
+                  tip: "Tip",
+                },
+              },
             },
             8.3: {
               title: "Detection of Uncertainty, Aggression, or Low Confidence",
@@ -271,7 +288,10 @@ export const resources = {
                   suggestion: "Suggestion",
                 },
               },
-            },
+              detection: {
+                title: "Detection summary"
+            }
+          },
             8.4: {
               title: "Personalized Learning Flow Based on Mood",
               table: {
@@ -289,7 +309,7 @@ export const resources = {
                 correctionTaken: "Correction Taken",
                 total: "Total",
               },
-                            table: {
+              table: {
                 headers: {
                   Tone_adjustment: "Tone Adjustment",
                   Eye_contact_fix: "Eye Contact Adjustment",
@@ -405,6 +425,13 @@ export const resources = {
                 defensive: "Defensive Behaviour",
                 intensity: "Intensity",
               },
+              insightBlock: {
+                bodyLanguage: "Body Language",
+                posture: "Posture",
+                presence: "Presence",
+                wording: "Wording",
+                summary: "Summary",
+              }
             },
             second: {
               title: "Mapping Emotional Patterns Throughout a Session",
@@ -1243,6 +1270,7 @@ export const resources = {
         topChallengesData: {
           title: "Top Challenges",
           subtitle: "Occurrence",
+          suggestion: "Suggestion",
         },
         topTopicsData: {
           title: "Top Topics",
@@ -1273,6 +1301,7 @@ export const resources = {
             four: "Last 4 calls",
             three: "Last 3 calls",
             two: "Last 2 calls",
+            one: "Last call",
           },
           footer:
             "Max Value = 50, Click on 'More Info' to see full details in the Extended Full Matrix",
@@ -1333,6 +1362,10 @@ export const resources = {
         showPassword: "Show password",
         hidePassword: "Hide password",
         placeholderEmail: "you@company.com",
+        insight: "Insight",
+        noData: "No data available",
+        loading: "Loading...",
+        save: "Save",
       },
       account: {
         tabs: {
@@ -1929,7 +1962,8 @@ export const resources = {
                 title: "Técnicas para suavizar objeciones",
                 description:
                   "Frases prácticas y ajustes de comportamiento para reducir la resistencia y avanzar las conversaciones.",
-              },
+              
+                },
               "8.4": {
                 title: "Cierres y prompts de prueba",
                 description:
@@ -2081,6 +2115,15 @@ export const resources = {
             3.1: {
               title: "Puntuación de Leads",
               desc: "Puntuación de leads basada en emociones y contenido",
+              review: "Necesita revisión humana",
+              table: {
+                headers: {
+                  bodyLanguage: "Lenguaje corporal",
+                  emotionalScore: "Puntuación emocional",
+                  objectionPenalty: "Penalización por objeción",
+                  verbalIntent: "Intención verbal",
+                },
+              }
             },
             3.2: {
               title: "Asignación de etiquetas CRM",
@@ -2090,6 +2133,7 @@ export const resources = {
             },
             3.3: {
               title: "Mapeo de Personas",
+
             },
             3.4: {
               title: "Activadores de automatización de seguimiento",
@@ -2110,6 +2154,14 @@ export const resources = {
             8.1: {
               title: "Coaching de Lenguaje Corporal para Oratoria",
               desc: "Puntuación de leads basada en emociones y contenido",
+              table: {
+                headers: {
+                  timestamp: "Marca de tiempo",
+                  gesture: "Gestura",
+                  severity: "Severidad",
+                  tip: "Consejo",
+                },
+              },
             },
             8.3: {
               title: "Detección de Incertidumbre, Agresión o Baja Confianza",
@@ -2120,6 +2172,9 @@ export const resources = {
                   detection: "Detección",
                   suggestion: "Sugerencia",
                 },
+              },
+              detection: {
+                title: "Resumen de detección"
               },
             },
             8.4: {
@@ -2259,6 +2314,13 @@ export const resources = {
                 defensive: "Comportamiento defensivo",
                 intensity: "Intensidad",
               },
+              insightBlock: {
+                bodyLanguage: "Lenguaje corporal",
+                posture: "Postura",
+                presence: "Presencia",
+                wording: "Redacción",
+                summary: "Resumen",
+              }
             },
             second: {
               title: "Mapeo de patrones emocionales a lo largo de una sesión",
@@ -3066,6 +3128,7 @@ export const resources = {
         topChallengesData: {
           title: "Principales desafíos",
           subtitle: "Ocurrencia",
+          suggestion: "Sugerencia",
         },
         topTopicsData: {
           title: "Principales temas",
@@ -3098,6 +3161,7 @@ export const resources = {
             four: "Últimas 4 llamadas",
             three: "Últimas 3 llamadas",
             two: "Últimas 2 llamadas",
+            one: "Última llamada",
           },
           footer:
             "Valor máximo = 50. Haz clic en 'Más información' para ver los detalles completos en la Matriz Extendida Completa",
@@ -3158,11 +3222,15 @@ export const resources = {
       common: {
         email: "Correo electrónico",
         password: "Contraseña",
+        insight: "Información",
         displayName: "Nombre para mostrar",
         confirmPassword: "Confirmar contraseña",
         showPassword: "Mostrar contraseña",
         hidePassword: "Ocultar contraseña",
         placeholderEmail: "tu@empresa.com",
+        loading: "Cargando...",
+        noData: "No hay datos disponibles",
+        save: "Guardar",
       },
       account: {
         tabs: {

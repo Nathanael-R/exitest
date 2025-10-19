@@ -13,7 +13,13 @@ import { useStressAnxiety } from "@/data/hooks/useTherapy";
 import { Loader, BookOpenText } from "lucide-react";
 import { t } from "i18next";
 import { Button } from "../button";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "../dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../dialog";
 
 interface StressAnxietyChartProps {
   conversationId: string;
@@ -90,32 +96,89 @@ export function StressAnxietyChart({
           <CardTitle className="text-white text-lg md:text-xl">
             7.1 – {t("workflows.therapy.sections.first.title")}
           </CardTitle>
-            <Dialog>
-              <DialogTrigger asChild>
-                <Button className="self-start bg-transparent text-white" variant="outline">{t("student.moreInfo")}</Button>
-              </DialogTrigger>
-              <DialogContent className="bg-[#111827] border-white/10 text-white sm:max-w-2xl md:max-w-3xl">
-                <DialogHeader>
-                  <DialogTitle className="text-white text-xl md:text-2xl">
-                    7.1 – {t("workflows.therapy.sections.first.title")}
-                  </DialogTitle>
-                </DialogHeader>
-                <div className="mt-2">
-                  <div className="rounded-xl border border-white/10 bg-white/5 p-4 md:p-6">
-                    <div className="flex items-center gap-2 text-white/90 mb-3 md:mb-4">
-                      <BookOpenText className="w-4 h-4" />
-                      <span className="font-medium">{t("table.insight")}</span>
-                    </div>
-                    <p className="text-sm text-gray-300 leading-relaxed mb-3">
-                      {t("workflows.therapy.sections.info")}
-                    </p>
-                    <p>
-                      {data?.chart_insight || t("workflows.therapy.sections.first.insightFallback", "No insights available for this session.")}
-                    </p>
-                  </div>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button
+                className="self-start bg-transparent text-white"
+                variant="outline"
+              >
+                {t("student.moreInfo")}
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-[#111827] border-white/10 text-white sm:max-w-2xl md:max-w-3xl">
+              <DialogHeader>
+                <DialogTitle className="text-white text-xl md:text-2xl">
+                  7.1 – {t("workflows.therapy.sections.first.title")}
+                </DialogTitle>
+              </DialogHeader>
+              <div className="rounded-xl border border-white/10 bg-white/5 p-4 md:p-6">
+                <div className="flex items-center gap-2 text-white/90 mb-3 md:mb-4">
+                  <BookOpenText className="w-4 h-4" />
+                  <span className="font-medium">{t("table.insight")}</span>
                 </div>
-              </DialogContent>
-            </Dialog>
+                <p className="text-sm text-gray-300 leading-relaxed mb-3">
+                  {t("workflows.therapy.sections.info")}
+                </p>
+                <ul className="space-y-2">
+                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
+                    <div className="flex items-center gap-1 md:gap-2">
+                      <span>
+                        {t(
+                          "workflows.therapy.sections.first.insightBlock.bodyLanguage"
+                        )}
+                      </span>
+                      <div className="w-2 h-2 md:w-3 md:h-3 bg-yellow-300 rounded-full"></div>
+                      <p>:</p>
+                      <span>{data?.body_language}</span>
+                    </div>
+                  </li>
+                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
+                    <div className="flex items-center gap-1 md:gap-2">
+                      <span>
+                        {t(
+                          "workflows.therapy.sections.first.insightBlock.posture"
+                        )}
+                      </span>
+                      <div className="w-2 h-2 md:w-3 md:h-3 bg-blue-500 rounded-full"></div>
+                      <p>:</p>
+                      <span>{data?.posture}</span>
+                    </div>
+                  </li>
+                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
+                    <div className="flex items-center gap-1 md:gap-2">
+                      <span>
+                        {t(
+                          "workflows.therapy.sections.first.insightBlock.presence"
+                        )}
+                      </span>
+                      <div className="w-2 h-2 md:w-3 md:h-3 bg-green-500 rounded-full"></div>
+                      <p>:</p>
+                      <span>{data?.presence}</span>
+                    </div>
+                  </li>
+                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
+                    <div className="flex items-center gap-1 md:gap-2">
+                      <span>
+                        {t(
+                          "workflows.therapy.sections.first.insightBlock.wording"
+                        )}
+                      </span>
+                      <div className="w-2 h-2 md:w-3 md:h-3 bg-purple-500 rounded-full"></div>
+                      <p>:</p>
+                      <span>{data?.wording}</span>
+                    </div>
+                  </li>
+                </ul>
+                <p className="text-sm text-gray-300 leading-relaxed mt-4">
+                  {data?.chart_insight ||
+                    t(
+                      "workflows.therapy.sections.first.insightFallback",
+                      "No insights available for this session."
+                    )}
+                </p>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
         <div className="flex flex-wrap gap-2 md:gap-4 md:text-sm">
           <span className="flex items-center text-white gap-1 md:gap-2">
