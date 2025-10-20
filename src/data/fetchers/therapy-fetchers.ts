@@ -15,6 +15,18 @@ export interface StressAnxietyData {
   posture?: string;
   presence?: string;
   wording?: string;
+  /** Spanish-localized insight fields (lang=es) */
+  ["lenguaje corporal"]?: string;
+  ["Lenguaje corporal"]?: string;
+  ["Lenguaje Corporal"]?: string;
+  lenguaje_corporal?: string;
+  lenguajeCorporal?: string;
+  postura_es?: string;
+  postura?: string;
+  presencia?: string;
+  opresencia?: string;
+  o_presencia?: string;
+  palabras?: string;
 }
 
 export interface EmotionalMapItem {

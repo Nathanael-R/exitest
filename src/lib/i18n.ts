@@ -225,7 +225,22 @@ export const resources = {
         backToDashboard: "Back to dashboard",
       },
       workflows: {
-        conversationAnalysis: { title: "Conversation Analysis and Summary" },
+        conversationAnalysis: { title: "Conversation Analysis and Summary", sections: {
+            2.5: {
+              title: "Auto-generated protocol with annotations",
+              desc: "Suggests next steps based on user tone, reactions, and objections.",
+              table: {
+                headers: {
+                  timestamp: "Timestamp",
+                  emotion: "Emotion",
+                  bodyPosture: "Body Posture",
+                  highlight: "Highlight",
+                  recommendation: "Recommendation",
+                },
+              },
+            },
+        } 
+      },
         crm: {
           title: "CRM Integration & Qualification",
           sections: {
@@ -2108,7 +2123,24 @@ export const resources = {
         backToDashboard: "Volver al panel",
       },
       workflows: {
-        conversationAnalysis: { title: "Análisis y Resumen de Conversación" },
+        conversationAnalysis: { title: "Análisis y Resumen de Conversación",
+          sections: {
+            2.5: {
+  title: "Protocolo autogenerado con anotaciones",
+  desc: "Sugiere los siguientes pasos basándose en el tono del usuario, sus reacciones y objeciones.",
+  table: {
+    headers: {
+      timestamp: "Marca de tiempo",
+      emotion: "Emoción",
+      bodyPosture: "Postura corporal",
+      highlight: "Destacado",
+      recommendation: "Recomendación",
+    },
+  },
+}
+
+        }
+         },
         crm: {
           title: "Integración de CRM y Calificación",
           sections: {
