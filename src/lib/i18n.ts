@@ -1519,8 +1519,8 @@ export const resources = {
         title: "Resumen",
       },
       avatar: {
-        testAdriAvatar: "Prueba el avatar de Adri",
-        testSalesAvatar: "Avatar de ventas de prueba",
+        testAdriAvatar: "Probar avatar de Adri",
+        testSalesAvatar: "Probar avatar de Ventas",
       },
       studentCard: {
         sessionSingular: "Sesión",
