@@ -53,6 +53,70 @@ export function StressAnxietyChart({
       defensive: item.defensive_behaviour,
     })) || [];
 
+  const fallbackInsightText = t(
+    "workflows.therapy.sections.first.insightBlock.noData",
+    "No insight available."
+  );
+
+  const resolveInsightValue = (keys: string[]) => {
+    if (!data) return undefined;
+  const record = data as unknown as Record<string, unknown>;
+    for (const key of keys) {
+      const value = record[key];
+      if (typeof value === "string" && value.trim().length > 0) {
+        return value;
+      }
+    }
+    return undefined;
+  };
+
+  const insightItems = [
+    {
+      key: "body_language",
+      label: t("workflows.therapy.sections.first.insightBlock.bodyLanguage"),
+      colorClass: "bg-yellow-300",
+      value: resolveInsightValue([
+        "body_language",
+        "bodyLanguage",
+        "lenguaje corporal",
+        "Lenguaje corporal",
+        "Lenguaje Corporal",
+        "lenguaje_corporal",
+        "lenguajeCorporal",
+      ]),
+    },
+    {
+      key: "posture",
+      label: t("workflows.therapy.sections.first.insightBlock.posture"),
+      colorClass: "bg-blue-500",
+      value: resolveInsightValue([
+        "posture",
+        "postura",
+        "postura_es",
+      ]),
+    },
+    {
+      key: "presence",
+      label: t("workflows.therapy.sections.first.insightBlock.presence"),
+      colorClass: "bg-green-500",
+      value: resolveInsightValue([
+        "presence",
+        "presencia",
+        "opresencia",
+        "o_presencia",
+      ]),
+    },
+    {
+      key: "wording",
+      label: t("workflows.therapy.sections.first.insightBlock.wording"),
+      colorClass: "bg-purple-500",
+      value: resolveInsightValue([
+        "wording",
+        "palabras",
+      ]),
+    },
+  ];
+
   const getVisibleTicks = (data: typeof chartData) => {
     if (data.length <= 5) return data.map((d) => d.time);
 
@@ -120,54 +184,26 @@ export function StressAnxietyChart({
                   {t("workflows.therapy.sections.info")}
                 </p>
                 <ul className="space-y-2">
-                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
-                    <div className="flex items-center gap-1 md:gap-2">
-                      <span>
-                        {t(
-                          "workflows.therapy.sections.first.insightBlock.bodyLanguage"
-                        )}
-                      </span>
-                      <div className="w-2 h-2 md:w-3 md:h-3 bg-yellow-300 rounded-full"></div>
-                      <p>:</p>
-                      <span>{data?.body_language}</span>
-                    </div>
-                  </li>
-                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
-                    <div className="flex items-center gap-1 md:gap-2">
-                      <span>
-                        {t(
-                          "workflows.therapy.sections.first.insightBlock.posture"
-                        )}
-                      </span>
-                      <div className="w-2 h-2 md:w-3 md:h-3 bg-blue-500 rounded-full"></div>
-                      <p>:</p>
-                      <span>{data?.posture}</span>
-                    </div>
-                  </li>
-                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
-                    <div className="flex items-center gap-1 md:gap-2">
-                      <span>
-                        {t(
-                          "workflows.therapy.sections.first.insightBlock.presence"
-                        )}
-                      </span>
-                      <div className="w-2 h-2 md:w-3 md:h-3 bg-green-500 rounded-full"></div>
-                      <p>:</p>
-                      <span>{data?.presence}</span>
-                    </div>
-                  </li>
-                  <li className="text-white list-disc pl-6 md:pl-8 marker:text-white">
-                    <div className="flex items-center gap-1 md:gap-2">
-                      <span>
-                        {t(
-                          "workflows.therapy.sections.first.insightBlock.wording"
-                        )}
-                      </span>
-                      <div className="w-2 h-2 md:w-3 md:h-3 bg-purple-500 rounded-full"></div>
-                      <p>:</p>
-                      <span>{data?.wording}</span>
-                    </div>
-                  </li>
+                  {insightItems.map(({ key, label, colorClass, value }) => (
+                    <li
+                      key={key}
+                      className="text-white list-disc pl-6 md:pl-8 marker:text-white"
+                    >
+                      <p className="text-sm leading-relaxed text-gray-200">
+                        <span className="font-semibold text-white align-middle">
+                          {label}
+                        </span>
+                        <span
+                          className={`mx-2 inline-block align-middle w-2 h-2 md:w-3 md:h-3 ${colorClass} rounded-full`}
+                          aria-hidden="true"
+                        ></span>
+                        <span className="align-middle">
+                          {": "}
+                          {value ?? fallbackInsightText}
+                        </span>
+                      </p>
+                    </li>
+                  ))}
                 </ul>
                 <p className="text-sm text-gray-300 leading-relaxed mt-4">
                   {data?.chart_insight ||
