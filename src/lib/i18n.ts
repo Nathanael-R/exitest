@@ -225,7 +225,9 @@ export const resources = {
         backToDashboard: "Back to dashboard",
       },
       workflows: {
-        conversationAnalysis: { title: "Conversation Analysis and Summary", sections: {
+        conversationAnalysis: {
+          title: "Conversation Analysis and Summary",
+          sections: {
             2.5: {
               title: "Auto-generated protocol with annotations",
               desc: "Suggests next steps based on user tone, reactions, and objections.",
@@ -239,8 +241,8 @@ export const resources = {
                 },
               },
             },
-        } 
-      },
+          },
+        },
         crm: {
           title: "CRM Integration & Qualification",
           sections: {
@@ -304,9 +306,9 @@ export const resources = {
                 },
               },
               detection: {
-                title: "Detection summary"
-            }
-          },
+                title: "Detection summary",
+              },
+            },
             8.4: {
               title: "Personalized Learning Flow Based on Mood",
               table: {
@@ -446,7 +448,7 @@ export const resources = {
                 presence: "Presence",
                 wording: "Wording",
                 summary: "Summary",
-              }
+              },
             },
             second: {
               title: "Mapping Emotional Patterns Throughout a Session",
@@ -1977,8 +1979,7 @@ export const resources = {
                 title: "Técnicas para suavizar objeciones",
                 description:
                   "Frases prácticas y ajustes de comportamiento para reducir la resistencia y avanzar las conversaciones.",
-              
-                },
+              },
               "8.4": {
                 title: "Cierres y prompts de prueba",
                 description:
@@ -2123,24 +2124,24 @@ export const resources = {
         backToDashboard: "Volver al panel",
       },
       workflows: {
-        conversationAnalysis: { title: "Análisis y Resumen de Conversación",
+        conversationAnalysis: {
+          title: "Análisis y Resumen de Conversación",
           sections: {
             2.5: {
-  title: "Protocolo autogenerado con anotaciones",
-  desc: "Sugiere los siguientes pasos basándose en el tono del usuario, sus reacciones y objeciones.",
-  table: {
-    headers: {
-      timestamp: "Marca de tiempo",
-      emotion: "Emoción",
-      bodyPosture: "Postura corporal",
-      highlight: "Destacado",
-      recommendation: "Recomendación",
-    },
-  },
-}
-
-        }
-         },
+              title: "Protocolo autogenerado con anotaciones",
+              desc: "Sugiere los siguientes pasos basándose en el tono del usuario, sus reacciones y objeciones.",
+              table: {
+                headers: {
+                  timestamp: "Marca de tiempo",
+                  emotion: "Emoción",
+                  bodyPosture: "Postura corporal",
+                  highlight: "Destacado",
+                  recommendation: "Recomendación",
+                },
+              },
+            },
+          },
+        },
         crm: {
           title: "Integración de CRM y Calificación",
           sections: {
@@ -2155,7 +2156,7 @@ export const resources = {
                   objectionPenalty: "Penalización por objeción",
                   verbalIntent: "Intención verbal",
                 },
-              }
+              },
             },
             3.2: {
               title: "Asignación de etiquetas CRM",
@@ -2165,7 +2166,6 @@ export const resources = {
             },
             3.3: {
               title: "Mapeo de Personas",
-
             },
             3.4: {
               title: "Activadores de automatización de seguimiento",
@@ -2206,7 +2206,7 @@ export const resources = {
                 },
               },
               detection: {
-                title: "Resumen de detección"
+                title: "Resumen de detección",
               },
             },
             8.4: {
@@ -2352,7 +2352,7 @@ export const resources = {
                 presence: "Presencia",
                 wording: "Redacción",
                 summary: "Resumen",
-              }
+              },
             },
             second: {
               title: "Mapeo de patrones emocionales a lo largo de una sesión",
@@ -3349,6 +3349,1886 @@ export const resources = {
           "El enlace de la conversación se ha copiado en su portapapeles.",
         failedToLoadDesc:
           "No se pudo cargar la conversación. Verifique el enlace e inténtelo de nuevo.",
+      },
+    },
+  },
+  de: {
+    translation: {
+      crm: {
+        followup: {
+          noTriggers: "Noch keine Follow-up-Auslöser vorhanden",
+          triggersDesc:
+            "Automatisierungsregeln werden hier angezeigt, sobald sie verfügbar sind.",
+        },
+        table: {
+          headers: {
+            bodyLanguage: "Körpersprache",
+            emotionalScore: "Emotionaler Score",
+            objectionPenalty: "Einwand-Malus",
+            verbalIntent: "Verbale Absicht",
+          },
+        },
+        trigger: {
+          objection: "Einwand",
+          persona: "Persona",
+        },
+        automation: {
+          trigger: "Auslöser",
+          action: "Aktion",
+        },
+        persona: {
+          title: "Persona-Analyse",
+          loading: "Persona-Daten werden geladen...",
+          traitsTitle: "Analyse der Persona-Merkmale",
+          noData: "Keine Persona-Daten verfügbar",
+          usingDefault: "Standard-Merkmalanzeige wird verwendet",
+          tone: "Ton",
+          emotion: "Emotion",
+          sentiment: "Stimmung",
+          engagement: "Engagement",
+          risk: "Risikoaversion",
+        },
+        leadScoring: {
+          loadError: "Fehler beim Laden der Lead-Scoring-Daten",
+          noDetails: "Keine Details zu diesem Kunden",
+          needsReview: "Erfordert menschliche Überprüfung",
+          moreInfo: "Mehr Informationen",
+          noComponentScores: "Noch keine Komponenten-Scores",
+          barBreakdownComing:
+            "Die Aufschlüsselung der Balken wird angezeigt, sobald sie verfügbar ist.",
+          dialogTitle: "3.1 Lead-Scoring basierend auf Emotion und Inhalt",
+          dialogSubtitle: "Hängt von 6 zusätzlichen Workflows ab",
+          whatItDoes: "Was es leistet",
+          whatItDoesDesc:
+            "Zeigt, wie der emotionale Ton, Einwände und verbale Hinweise zur Bewertung und Bereitschaftskennzeichnung eines Leads beitragen",
+          keyDependencies: "Schlüsselabhängigkeiten",
+          dep: {
+            workflow1: "Workflow 1.1 - Körpersprache",
+            workflow2: "Workflow 1.2 - Emotion",
+            workflow3:
+              "Workflow 2.1 - Zusammenfassung des Besprochenen und Beobachteten (visuelle Zusammenfassungen)",
+            workflow4:
+              "Workflow 2.2 - Erkennung relevanter Punkte und emotionaler Veränderungen",
+            workflow5:
+              "Workflow 2.3 - Extraktion von Bedürfnissen, Einwänden und Erkenntnissen",
+            workflow6:
+              "Workflow 2.4 - Handlungsempfehlungen basierend auf Verhalten",
+          },
+        },
+      },
+      overview: {
+        title: "Übersicht",
+      },
+      avatar: {
+        testAdriAvatar: "Adri Avatar testen",
+        testSalesAvatar: "Verkaufs-Avatar testen",
+      },
+      studentCard: {
+        sessionSingular: "Sitzung",
+        sessionPlural: "Sitzungen",
+        completed: "abgeschlossen",
+        beginner: "Anfänger",
+        advanced: "Fortgeschritten",
+        pro: "Pro",
+      },
+      app: {
+        brand: "OCULUS",
+        login: "Anmelden",
+        signup: "Registrieren",
+        signout: "Abmelden",
+      },
+      expressions: {
+        facial: {
+          neutral:
+            "Keine starke Emotion erkannt; das Gesicht ist ruhig und entspannt.",
+          smiling:
+            "Mundwinkel sind angehoben, signalisieren Freundlichkeit, Glück oder Zustimmung.",
+          frowning:
+            "Mundwinkel sind nach unten gezogen, was Traurigkeit, Missfallen oder Ablehnung suggeriert.",
+          raisedEyebrows:
+            "Augenbrauen sind angehoben, deuten auf Überraschung, Neugier oder Aufmerksamkeit hin.",
+          furrowedBrow:
+            "Stirn ist gerunzelt, oft ein Zeichen von Besorgnis, Verwirrung oder Konzentration.",
+          surprised:
+            "Weit geöffnete Augen, angehobene Augenbrauen und offener Mund, spiegelt Überraschung oder Erstaunen wider.",
+          confused:
+            "Ausdruck von Zweifel oder Unsicherheit, möglicherweise mit geneigtem Kopf oder gerunzelter Stirn.",
+          disgusted:
+            "Gekräuselte Nase oder nach oben gezogene Lippe, zeigt Abneigung oder Ekel.",
+          eyeContact:
+            "Direkter Blick zur anderen Person, signalisiert Interesse oder Zuversicht.",
+          lookingAway:
+            "Der Blick weicht ab, was Ablenkung, Unbehagen oder Nachdenken signalisieren kann.",
+          blinking:
+            "Schnelles oder häufiges Blinzeln, manchmal ein Zeichen von Stress, Müdigkeit oder Nervosität.",
+        },
+        body: {
+          relaxed:
+            "Der Körper erscheint entspannt, signalisiert Bequemlichkeit und Offenheit.",
+          tense:
+            "Muskeln sind angespannt oder steif, spiegelt Stress oder Unbehagen wider.",
+          leaningForward:
+            "Der Körper lehnt sich nach vorne, suggeriert Interesse, Beteiligung oder Zustimmung.",
+          leaningBack:
+            "Der Körper lehnt sich zurück, was Desinteresse, Abwehrhaltung oder Entspannung anzeigen kann.",
+          crossedArms:
+            "Arme sind vor der Brust verschränkt, oft ein Zeichen von Abwehr, Widerstand oder Selbstschutz.",
+          openPosture:
+            "Offene und ausladende Arme und Körperhaltung, signalisiert Zuversicht und Aufgeschlossenheit.",
+          restless:
+            "Konstante Bewegung, deutet auf Ungeduld, Langeweile oder nervöse Energie hin.",
+          fidgeting:
+            "Kleine, repetitive Bewegungen, wie Klopfen oder Anpassen von Gegenständen, oft aufgrund von Angst.",
+          nodding:
+            "Kopf bewegt sich auf und ab, signalisiert normalerweise Zustimmung, Ermutigung oder Aufmerksamkeit.",
+          shakingHead:
+            "Kopf bewegt sich von Seite zu Seite, deutet auf Ablehnung, Missbilligung oder Unglauben hin.",
+          neutral:
+            "Keine ausgeprägte Bewegung oder Geste; der Körper befindet sich in einer natürlichen Ruheposition.",
+        },
+      },
+
+      home: {
+        pageTitle: "Übersicht",
+        breadcrumb: "Übersicht",
+        sections: {
+          observation: {
+            title: "Beobachtung und Transkription",
+            subtitle: "VISUELLE DATEN ERFASSEN UND STRUKTURIEREN",
+            workflows: {
+              t1: "Live-Transkription von Körpersprache und Mimik",
+              t2: "Erkennung von Emotionen, abgebildet auf die Konversations-Timeline",
+              t3: "Objekterkennung zur Kontextanreicherung",
+              t4: "Visuelle Zusammenfassungen",
+              t5: "Feedback-Markierung basierend auf Screenshots",
+            },
+          },
+          conversation: {
+            title: "Analyse und Zusammenfassung der Konversation",
+            subtitle:
+              "INSIGHTS NACH DER SITZUNG UND STRUKTURIERTES VERSTÄNDNIS",
+            workflows: {
+              t1: "Zusammenfassung des gesprochenen + beobachteten Verhaltens",
+              t2: "Erkennung von emotionalen und Veränderungspunkten",
+              t3: "Extraktion von Bedürfnissen, Einwänden, Erkenntnissen",
+              t4: "Verhaltensbasierte Empfehlungen",
+              t5: "Automatisch generiertes Protokoll mit visuellen/emotionalen Anmerkungen",
+            },
+          },
+          crm: {
+            title: "CRM-Integration und -Qualifizierung",
+            subtitle: "SENDET BENUTZERDATEN FÜR DAS FOLLOW-UP AN DAS CRM",
+            workflows: {
+              t1: "Lead-Qualifizierung basierend auf Emotionen und Inhalt",
+              t2: "CRM-Tag-Zuweisung basierend auf Gesten, Ton oder Schlüsselwörtern",
+              t3: "Persona-Mapping durch visuelle und verbale Hinweise",
+              t4: "Aktualisierung des Kontaktstatus basierend auf dem Sitzungsverhalten",
+              t5: "Auslöser für verhaltensbasierte Follow-up-Automatisierungen",
+            },
+          },
+          sales: {
+            title: "Vertrieb und Einwandbehandlung",
+            subtitle: "STEIGERT DIE KONVERSION MIT EMOTIONALER INTELLIGENZ",
+            workflows: {
+              t1: "Echtzeit-Erkennung von Kaufsignalen",
+              t2: "Analyse von Einwänden nach dem Anruf",
+              t3: "Personalisierte Follow-up-Workflows",
+              t4: "Einwandbehandlung mit Live-Avatar",
+            },
+          },
+          training: {
+            title: "Schulungs- und Lernumgebungen",
+            subtitle: "FEEDBACK UND ANPASSUNG FÜR BESSERE LERNERGEBNISSE.",
+            workflows: {
+              t1: "Protokollierung der Körpersprache",
+              t2: "Erkennung von Ton/Emotionen",
+              t3: "Extraktion von Phrasen (für Ton-/Wortwahl-Analyse)",
+              t4: "Echtzeit-Avatar-Anpassung",
+            },
+          },
+        },
+        viewButton: "Ansehen",
+      },
+      landing: {
+        exportData: "Daten exportieren",
+        hero: {
+          badge: "Neu: Erweiterte Wahrheitsmatrix",
+          title: "Triff Adri's erweiterten Avatar",
+          subtitle:
+            "Ein KI-gesteuerter Avatar von Adri, der dich in Marketing, Vertrieb und Leistung mit Erkenntnissen coacht, die das Lernen lebendig machen.",
+          altInterface: "Benutzeroberfläche des Adri KI-Avatars",
+        },
+        features: {
+          title: "Warum den Adri Avatar wählen?",
+          subtitle:
+            "Studenten von Adri's Akademie nutzen den Avatar bereits, um ihr Selbstvertrauen zu stärken, mehr Verkäufe abzuschließen und motiviert zu bleiben. Das sagen sie:",
+          loveTitle: "Warum Studenten ihn lieben",
+          testimonial1:
+            "'Das Selbstvertrauen und die Erkenntnisse haben mir geholfen, einen Kunden zu gewinnen.'",
+          testimonial2:
+            "'Ich hätte nie gedacht, dass ich dieses Erfolgsniveau erreichen könnte.'",
+          items: {
+            personalized: {
+              title: "Personalisiertes Vertriebscoaching",
+              desc: "Verhandle, spiele Rollenspiele und übe den Abschluss von Geschäften.",
+            },
+            emotional: {
+              title: "Emotionale Intelligenz",
+              desc: "Erkennt Vertrauensabfälle, Zweifel und Wachstumsmuster",
+            },
+            dashboard: {
+              title: "Wachstums-Dashboard",
+              desc: "Wellenformen, Fortschrittsringe, Abzeichen und Leistungserkenntnisse.",
+            },
+            always: {
+              title: "Immer verfügbar",
+              desc: "Ein 24/7 Coach, der deine Fragen nie vergisst.",
+            },
+            gamified: {
+              title: "Gamifiziertes Lernen",
+              desc: "Verdiene Abzeichen, verfolge Level und bleib motiviert.",
+            },
+          },
+        },
+        how: {
+          pill: "WERDEGANG",
+          title: "So funktioniert es",
+          subtitle: "3 wichtige Schritte",
+          steps: {
+            "1": {
+              step: "SCHRITT 1",
+              title: "Sprich mit Adri's Avatar",
+              desc: "Frage jederzeit, 24/7, nach Strategie, Verkauf oder persönlichem Wachstum",
+            },
+            "2": {
+              step: "SCHRITT 2",
+              title: "Erhalte fortgeschrittenes Feedback",
+              desc: "Der Avatar analysiert dein Selbstvertrauen, deinen Fokus und deine Finanzen",
+            },
+            "3": {
+              step: "SCHRITT 3",
+              title: "Verfolge dein Wachstum",
+              desc: "Visuelle Dashboards zeigen Fortschritt, Erkenntnisse und neue Meilensteine",
+            },
+          },
+        },
+        newsletter: {
+          title: "Tritt unserem Newsletter bei",
+          subtitle: "Bleibe über alles von Adri auf dem Laufenden",
+          placeholder: "Gib deine E-Mail-Adresse ein",
+          subscribe: "Abonnieren",
+        },
+        footer: {
+          privacy: "Datenschutzerklärung",
+          terms: "Allgemeine Geschäftsbedingungen",
+          copyright: "© {{year}} Exideus • Alle Rechte vorbehalten",
+        },
+        academy: {
+          pill: "Akademie",
+          title:
+            "Lerne, wie du großartige Verkäufe in unserer Akademie tätigst",
+          subtitle:
+            "Schließe dich den Pionieren der personalisierten Beziehung und der KI-gesteuerten Akademie an",
+          cta: "TRITT ADRI'S AKADEMIE BEI",
+        },
+      },
+      header: {
+        welcome: "WILLKOMMEN {{name}}",
+        ahi: "Akademie-Gesundheitsindex: {{val}}%",
+      },
+      sidebar: {
+        overview: "Übersicht",
+        observation_and_transcription: "Beobachtung und Transkription",
+        conversation_analysis: "Konversationsanalyse",
+        crm_integration: "CRM-Integration und -Qualifizierung",
+        sales_objection_handling: "Vertrieb und Einwandbehandlung",
+        training_and_learning: "Schulung und Lernen",
+        therapy_and_coaching: "Therapie und Coaching",
+        extended_truth_matrix: "Erweiterte Wahrheitsmatrix",
+      },
+      xtm: {
+        title: "Erweiterte Wahrheitsmatrix",
+        flagsTitle: "Erweiterte Wahrheits-Flags",
+        flagsDescription:
+          "% von Übereinstimmungen und Diskrepanzen zwischen Sitzungen",
+        flagsNote:
+          "Dieses Diagramm zeigt die Verteilung von Übereinstimmungen im Vergleich zu Diskrepanzen in den analysierten Sitzungen.",
+        matches: "Übereinstimmungen",
+        mismatches: "Diskrepanzen",
+        date: "Datum",
+        clearDates: "Daten löschen",
+        filter: "Filter",
+        filters: "Filter",
+        clearAll: "Alles löschen",
+        status: "Status",
+        duration: "Dauer",
+        statusOptions: {
+          all: "Alle",
+          completed: "Abgeschlossen",
+          inProgress: "In Bearbeitung",
+        },
+        durationOptions: {
+          all: "Alle",
+          lt1: "< 1 Min.",
+          m1_5: "1-5 Min.",
+          m5_15: "5-15 Min.",
+          gt15: "> 15 Min.",
+        },
+        searchPlaceholder: "Gespräche suchen...",
+        applyFilters: "Filter anwenden",
+        viewExtendedMatrix: "Erweiterte Wahrheitsmatrix anzeigen",
+        errorLoading: "Fehler beim Laden der Sitzungen",
+        sessionLabel: "Sitzung",
+        selectSections:
+          "Wählen Sie Abschnitte zur Anzeige aus. Sie können später weitere hinzufügen",
+        viewSelected: "Ausgewählte Abschnitte anzeigen ({{count}})",
+        sales: {
+          title: "Vertrieb und Einwandbehandlung",
+          subtitle:
+            "Wählen Sie Abschnitte zur Anzeige aus. Sie können später weitere hinzufügen",
+        },
+        selection: {
+          title: "Analyse und Zusammenfassung der Konversation",
+          subtitle:
+            "Wählen Sie die anzuzeigenden Abschnitte aus, Sie können später weitere hinzufügen",
+          confirmLabel: "Ausgewählte Abschnitte anzeigen ({{count}})",
+          sections: {
+            "1.1": {
+              title: "Interpretation der Körpersprache",
+              description:
+                "Analysiert Haltung, Gesten und Bewegungsmuster, um Rückschlüsse auf Engagement, Anspannung oder Offenheit zu ziehen.",
+            },
+            "1.0": {
+              title: "Tabelle der Körpersprache und Mimik",
+              description:
+                "Verfolgt emotionale Intensität und Veränderungen im Zeitverlauf und markiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
+            },
+            "1.2": {
+              title: "Emotionserkennung",
+              description:
+                "Erkennt emotionale Zustände anhand von Mimik wie Freude, Frustration oder Verwirrung im Zeitverlauf.",
+            },
+            "1.3": {
+              title: "Objekt- und Umgebungswahrnehmung",
+              description:
+                "Identifiziert Schlüsselobjekte, Werkzeuge oder Umgebungselemente, die während der Sitzung vorhanden oder verwendet wurden.",
+            },
+            "1.4": {
+              title: "Visuelle Zusammenfassungen",
+              description:
+                "Erstellt eine kurze, lesbare Zusammenfassung des nonverbalen Verhaltens des Benutzers anhand von Emotionssignalen, Haltung und Objekten aus der Sitzung.",
+            },
+            "1.5": {
+              title: "Feedback-Markierung basierend auf Screenshots",
+              description:
+                "Speichert markierte Screenshots von emotionalen oder verhaltensbezogenen Schlüsselmomenten zur schnellen Überprüfung oder Analyse.",
+            },
+            "2.2": {
+              title: "Erkennung von Höhepunkten und emotionalen Veränderungen",
+              description:
+                "Verfolgt die emotionale Intensität und ihre Variationen im Zeitverlauf und markiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
+            },
+            "2.3": {
+              title: "Extraktion von Bedürfnissen, Einwänden und Erkenntnissen",
+              description:
+                "Analysiert die Transkription, um Benutzerbedürfnisse, Einwände und Erkenntnisse zu identifizieren und zu kategorisieren, verknüpft mit dem Zeitpunkt ihrer Äußerung.",
+            },
+            "2.4": {
+              title: "Verhaltensbasierte Handlungsempfehlungen",
+              description:
+                "Verwendet verhaltensbezogene und emotionale Hinweise, um umsetzbare Vorschläge zu generieren, die bei den nächsten Schritten oder Antworten helfen.",
+            },
+            "2.5": {
+              title: "Automatisch generiertes Protokoll mit Anmerkungen",
+              description:
+                "Erstellt ein strukturiertes Protokoll der Sitzung mit Ebenen von Emotionen, Verhalten, Höhepunkten und Empfehlungen für eine detaillierte Überprüfung.",
+            },
+            "3.1": {
+              title: "Lead-Scoring",
+              description:
+                "Qualifizierung von Leads basierend auf Verhaltenshinweisen, Emotionen und Inhalt.",
+            },
+            "3.2": {
+              title: "CRM-Tag-Zuweisung",
+              description:
+                "Weist CRM-Tags basierend auf erkannten Gesten, Ton und Schlüsselwörtern zu.",
+            },
+            "3.3": {
+              title: "Persona-Mapping",
+              description:
+                "Mappt Persona-Merkmale anhand von visuellen und verbalen Hinweisen.",
+            },
+            "3.4": {
+              title: "Aktualisierung des Kontaktstatus",
+              description:
+                "Aktualisiert den Kontaktstatus basierend auf dem Sitzungsverhalten und Ereignissen.",
+            },
+            "3.5": {
+              title: "Auslöser für Follow-up-Automatisierung",
+              description:
+                "Regeln und Auslöser für verhaltensbasierte Follow-up-Automatisierungen.",
+            },
+            "4.1": {
+              title: "Echtzeit-Erkennung von Kaufsignalen",
+              description:
+                "Zeigt eine Zeitleiste von Signalen wie Lächeln, Nicken oder Tonwechsel, die auf Kaufinteresse während des Gesprächs hinweisen.",
+            },
+            "4.3": {
+              title: "Analyse von Einwänden nach dem Anruf",
+              description:
+                "Erforscht Reibungspunkte durch den Vergleich dessen, was gesagt wurde, mit der Art und Weise, wie es gesagt wurde, unter Verwendung der Erkennung von Diskrepanzen zwischen Ton und Mimik.",
+            },
+            "4.4": {
+              title: "Personalisierte Follow-up-Workflows",
+              description:
+                "Zeigt vorgeschlagene Follow-up-Sequenzen an, die auf die Persona, die Einwände und das emotionale Profil jedes Kontakts zugeschnitten sind.",
+            },
+            "7.1": {
+              title: "Erkennung von Stress, Angst oder Defensivverhalten",
+              description:
+                "Identifiziert Anzeichen von Stress, Angst oder defensiven Reaktionen während einer Sitzung anhand von Körperhaltung, Ausdruck, Tonfall und sprachlichen Hinweisen.",
+            },
+            "7.2": {
+              title: "Kartierung emotionaler Muster während der Sitzung",
+              description:
+                "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+            },
+            "7.3": {
+              title: "Langfristige visuell-emotionale Nachverfolgung",
+              description:
+                "Analysiert Trends über mehrere Sitzungen hinweg, um Veränderungen in der emotionalen Stabilität, der Ausdrucksfähigkeit und der themenbezogenen Intensität zu messen.",
+            },
+            "7.4.2": {
+              title: "Auswahl von Hinweisen für Therapeuten nach der Sitzung",
+              description:
+                "Generiert spezifische Hinweise und Anschlussfragen für Therapeuten, basierend auf den während der Sitzung aufgezeichneten emotionalen und verhaltensbezogenen Ereignissen.",
+            },
+            "7.5": {
+              title:
+                "Gruppierung der emotionalen Intensität nach verschiedenen Themen",
+              description:
+                "Berechnet die durchschnittliche emotionale Intensität jedes Themas und hebt diejenigen hervor, die wiederkehrend starke emotionale Reaktionen hervorrufen.",
+            },
+          },
+        },
+        sections: {
+          deceptionProbability: "Täuschungswahrscheinlichkeit",
+          deceptionProbabilityDesc:
+            "Identifiziert Anzeichen von Stress, Angst oder defensiven Reaktionen während einer Sitzung anhand von Körperhaltung, Ausdruck, Tonfall und sprachlichen Hinweisen.",
+          hiddenEmotions: {
+            title: "Versteckte Emotionen",
+            table: {
+              type: "Typ",
+              timestamp: "Zeitstempel",
+              speech: "Gesprochenes",
+              facialExpression: "Mimik",
+              bodyLanguage: "Körpersprache",
+              note: "Beobachtung",
+              highlightedWords: "Hervorgehobene Wörter",
+              seeSpeech: "Gesprochenes anzeigen",
+              leakage: "Leckage (%)",
+            },
+            leakageScore: "Leckage-Score",
+            peak: {
+              title: "Karte der Spitzen-Inkompatibilität",
+              desc: "Hebt Momente hervor, in denen verbale und nonverbale Signale nicht übereinstimmen.",
+            },
+          },
+          hiddenEmotionsDesc:
+            "Verfolgt die Intensität und Art der Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+          stressConfidence: "Stress-/Zuversichtsdynamik",
+          stressConfidenceDesc:
+            "Analysiert Trends über mehrere Sitzungen hinweg, um Veränderungen in der emotionalen Stabilität, der Ausdrucksfähigkeit und der themenbezogenen Intensität zu messen.",
+          objectionAuthenticity: "Authentizität von Einwänden",
+          objectionAuthenticityDesc:
+            "Bewertet die Authentizität von Einwänden durch die Analyse verbaler und nonverbaler Hinweise während der gesamten Konversation.",
+        },
+        training: {
+          title: "Schulung und Lernen",
+          selectSections:
+            "Wählen Sie Abschnitte zur Anzeige aus. Sie können später weitere hinzufügen",
+          selection: {
+            confirmLabel: "Ausgewählte Abschnitte anzeigen ({{count}})",
+            sections: {
+              "8.1": {
+                title: "Echtzeit-Erkennung von Kaufsignalen",
+                description:
+                  "Erkennt subtile verbale und nonverbale Hinweise, die oft mit Kaufabsicht einhergehen, damit Sie im Moment handeln können.",
+              },
+              "8.2": {
+                title: "Verstärkung positiver Signale",
+                description:
+                  "Hebt positive Engagement-Signale hervor und verstärkt sie, um zu erkennen, wann die Beziehung am stärksten ist.",
+              },
+              "8.3": {
+                title: "Techniken zur Abschwächung von Einwänden",
+                description:
+                  "Praktische Formulierungen und Verhaltensanpassungen, um Widerstände abzubauen und Gespräche voranzubringen.",
+              },
+              "8.4": {
+                title: "Abschlüsse und Test-Prompts",
+                description:
+                  "Vorschläge für Prompts und Timing-Signale, um einen natürlichen Abschluss oder eine Zusage zu steuern.",
+              },
+              "8.5": {
+                title: "Verkaufsorientierte emotionale Kalibrierung",
+                description:
+                  "Empfehlungen zur Anpassung von Tonalität und Tempo, um den emotionalen Zuständen des Käufers zu entsprechen und die Ergebnisse zu verbessern.",
+              },
+            },
+          },
+        },
+        objection: {
+          loadError: "Fehler beim Laden der Einwand-Authentizität",
+          table: {
+            type: "Typ",
+            timestamp: "Zeitstempel",
+            speech: "Gesprochenes",
+            facialExpression: "Mimik",
+            bodyLanguage: "Körpersprache",
+            note: "Anmerkung",
+          },
+        },
+        stress: {
+          title: "Tabelle zur Stress-/Zuversichtserkennung",
+          desc: "Hervorgehobene Momente der Unsicherheit in der Sprache vs. Unsicherheit im Gesicht",
+          loadError: "Fehler beim Laden der Stressanalyse",
+          legend: {
+            stress: "Stress",
+            confidence: "Zuversicht",
+          },
+          table: {
+            type: "Typ",
+            timestamp: "Zeitstempel",
+            speech: "Gesprochenes",
+            facialExpression: "Mimik",
+            bodyLanguage: "Körpersprache",
+            intensity: "Intensität",
+          },
+          chartTitle: "Stress-/Zuversichtserkennung",
+        },
+        deception: {
+          loadError: "Fehler beim Laden der Täuschungswahrscheinlichkeitsdaten",
+          noData: "Es wurden keine Täuschungsereignisse gefunden.",
+          matchTitle: "Übereinstimmendes Vorkommen",
+          highlightedWords: "Hervorgehobene Wörter",
+          matchDesc:
+            "Die Worte des Sprechers wurden durch konstanten Augenkontakt, Nicken, eine aufrechte Haltung und einen festen Ton untermauert, wodurch eine Kohärenz zwischen verbalen und nonverbalen Signalen geschaffen wurde, was Glaubwürdigkeit bei relativ geringem Risiko nahelegt.",
+          mismatchTitle: "Abweichendes Vorkommen",
+          mismatchDesc:
+            "Einige Momente zeigten leichte Anspannung, wie verschränkte Arme, aber dies sind eher natürliche Gesten unter Gesprächsdruck als Verheimlichung, wodurch das allgemeine Maß an Abweichung relativ niedrig bleibt.",
+          mismatch: "Fehlanpassung",
+          table: {
+            type: "Typ",
+            note: "Anmerkung",
+            actions: "Aktionen",
+            timestamp: "Zeitstempel",
+            speech: "Gesprochenes",
+            reasoning: "Begründung",
+            seeReasoning: "Begründung anzeigen",
+            highlightedWords: "Hervorgehobene Wörter",
+            seeSpeech: "Gesprochenes anzeigen",
+            facialExpression: "Mimik",
+            bodyLanguage: "Körpersprache",
+            confidenceGauge: "Zuversichtsanzeige",
+          },
+        },
+        authenticity: {
+          title: "Authentizität des Einwands",
+          desc: "Hervorgehobene Momente des verbalen Einwands vs. Gesichts-/Körpersprache",
+          loadError: "Fehler beim Laden der Authentizitätsdaten",
+          noData: "Es wurden keine Authentizitätsereignisse gefunden.",
+          table: {
+            type: "Typ",
+            timestamp: "Zeitstempel",
+            speech: "Sprache",
+            facialExpression: "Mimik",
+            bodyLanguage: "Körpersprache",
+            note: "Beobachtung",
+          },
+        },
+        therapy: {
+          title: "Therapie, Coaching und mentale Prozesse",
+          subtitle:
+            "Wählen Sie die anzuzeigenden Abschnitte aus, Sie können später weitere hinzufügen",
+          sections: {
+            "7.1": {
+              title: "Erkennung von Stress, Angst oder Defensivverhalten",
+              graph: {
+                stress: "Stress",
+                anxiety: "Angst",
+                defensive: "Defensivverhalten",
+                intensity: "Intensität",
+              },
+              info: {},
+            },
+            "7.2": {
+              title: "Kartierung emotionaler Muster im Verlauf einer Sitzung",
+              subtitle:
+                "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+            },
+            "7.3": {
+              title: "Langfristiges Feedback zu Emotionen und Vertrauen",
+              subtitle:
+                "Zeigt die Verteilung der Emotionen über die Sitzungen hinweg",
+              view: "Weitere Details anzeigen",
+              summary: "Sitzungszusammenfassung",
+            },
+            "7.4": {
+              title:
+                "Echtzeit-Avatar-Reaktionen während emotionaler Höhepunkte",
+              table: {
+                timestamp: "Zeitstempel",
+                trigger: "Auslöser",
+                intensity: "Intensität",
+                response: "Reaktion",
+              },
+            },
+            "7.0": {
+              title: "Vorgeschlagene Prompts nach der Sitzung",
+              table: {
+                timestamp: "Zeitstempel",
+                emotion: "Emotion",
+                prompt: "Vorgeschlagener Prompt",
+              },
+            },
+            "7.5": {
+              title: "Gruppierung emotionaler Intensität nach Themen",
+              topic: "Thema",
+              emotions: {
+                sad: "Traurig",
+                excited: "Aufgeregt",
+                confused: "Verwirrt",
+                dissapointed: "Enttäuscht",
+                scared: "Verängstigt",
+              },
+            },
+          },
+        },
+      },
+      breadcrumb: {
+        backToDashboard: "Zurück zum Dashboard",
+      },
+      workflows: {
+        conversationAnalysis: {
+          title: "Analyse und Zusammenfassung der Konversation",
+          sections: {
+            "2.5": {
+              title: "Automatisch generiertes Protokoll mit Anmerkungen",
+              desc: "Schlägt nächste Schritte basierend auf dem Tonfall, den Reaktionen und Einwänden des Benutzers vor.",
+              table: {
+                headers: {
+                  timestamp: "Zeitstempel",
+                  emotion: "Emotion",
+                  bodyPosture: "Körperhaltung",
+                  highlight: "Highlight",
+                  recommendation: "Empfehlung",
+                },
+              },
+            },
+          },
+        },
+        crm: {
+          title: "CRM-Integration und Qualifizierung",
+          sections: {
+            "3.1": {
+              title: "Lead-Scoring",
+              desc: "Lead-Scoring basierend auf Emotionen und Inhalt",
+              review: "Erfordert menschliche Überprüfung",
+              table: {
+                headers: {
+                  bodyLanguage: "Körpersprache",
+                  emotionalScore: "Emotionaler Score",
+                  objectionPenalty: "Einwand-Malus",
+                  verbalIntent: "Verbale Absicht",
+                },
+              },
+            },
+            "3.2": {
+              title: "CRM-Tag-Zuweisung",
+              desc: "CRM-Tag-Zuweisung basierend auf Gesten, Ton oder Schlüsselwörtern",
+              empty: "Keine CRM-Tag-Daten für diese Sitzung verfügbar.",
+            },
+            "3.3": {
+              title: "Persona-Mapping",
+            },
+            "3.4": {
+              title: "Auslöser für Follow-up-Automatisierung",
+              items: {
+                trigger: "Auslöser",
+                objection: "Einwand",
+                persona: "Persona",
+                action: "Aktion",
+                status: "Status",
+              },
+            },
+          },
+        },
+        training: {
+          title: "Schulung und Lernen",
+          header: "Intelligentes Feedback und Sitzungsoptimierung",
+          sections: {
+            "8.1": {
+              title: "Körpersprachen-Coaching für Reden",
+              desc: "Lead-Scoring basierend auf Emotionen und Inhalt",
+              table: {
+                headers: {
+                  timestamp: "Zeitstempel",
+                  gesture: "Geste",
+                  severity: "Schweregrad",
+                  tip: "Tipp",
+                },
+              },
+            },
+            "8.3": {
+              title:
+                "Erkennung von Unsicherheit, Aggression oder geringem Selbstvertrauen",
+              table: {
+                headers: {
+                  time: "Zeitstempel",
+                  score: "Score",
+                  detection: "Erkennung",
+                  suggestion: "Vorschlag",
+                },
+              },
+              detection: {
+                title: "Zusammenfassung der Erkennung",
+              },
+            },
+            "8.4": {
+              title: "Stimmungsbasierter personalisierter Lernpfad",
+              table: {
+                headers: {
+                  time: "Zeitstempel",
+                  mood: "Stimmung des Benutzers",
+                  action: "Vorgeschlagene Aktion",
+                },
+              },
+            },
+            "8.5": {
+              title: "Emotionale Vertriebskalibrierung",
+              headers: {
+                feedbackGiven: "Gegebenes Feedback",
+                correctionTaken: "Vorgenommene Korrektur",
+                total: "Gesamt",
+              },
+              table: {
+                headers: {
+                  Tone_adjustment: "Tonanpassung",
+                  Eye_contact_fix: "Anpassung des Augenkontakts",
+                  Expression_change: "Ausdrucksanpassung",
+                },
+              },
+            },
+          },
+        },
+        observation: {
+          title: "Beobachtung und Transkription",
+          sections: {
+            "1.1": {
+              title: "Live-Transkription von Körpersprache und Mimik",
+              desc: "Identifiziert die Hauptanliegen und Vorschläge der Benutzer aus Transkriptionen.",
+              table: {
+                headers: {
+                  timestamp: "Zeitstempel",
+                  facialExpression: "Mimik",
+                  bodyLanguage: "Körpersprache",
+                },
+              },
+            },
+            "1.2": {
+              title: "Highlights und emotionale Veränderungen",
+              desc: "Überwacht emotionale Veränderungen, um die wichtigsten Engagement-Momente zu identifizieren.",
+              table: {
+                headers: {
+                  time: "Zeit",
+                  emotion: "Emotionaler Zustand",
+                  confidence: "Zuversicht",
+                },
+              },
+            },
+            "1.3": {
+              title: "Objekterkennung zur Kontextanreicherung",
+              desc: "Hebt Momente hervor, in denen Objekte erkannt werden.",
+            },
+            "1.4": {
+              title: "Visuelle Zusammenfassungen",
+              desc: "Erstellt eine kurze, lesbare Zusammenfassung aus Signalen.",
+            },
+            "1.5": {
+              title: "Screenshot-Markierung",
+            },
+          },
+        },
+        "1.1.1": {
+          title: "Tabelle der Körpersprache und Mimik",
+          desc: "Analysiert Haltung, Gesten und Bewegungsmuster, um Rückschlüsse auf Engagement, Anspannung oder Offenheit zu ziehen.",
+          table: {
+            headers: {
+              timestamp: "Zeitstempel",
+              bodyLanguage: "Körpersprache",
+              facialExpression: "Mimik",
+            },
+          },
+        },
+        sales: {
+          title: "Vertrieb und Einwandbehandlung",
+          sections: {
+            "4.1": {
+              title: "Echtzeit-Erkennung von Kaufsignalen",
+              desc: "Überwacht Benutzerreaktionen live während der Sitzung und erkennt positive Kaufsignale",
+              table: {
+                headers: {
+                  action: "Aktion",
+                  timestamp: "Zeitstempel",
+                  context: "Kontext-Anmerkung",
+                  trigger: "Ausgelöst durch",
+                },
+              },
+            },
+            "4.3": {
+              title: "Analyse von Einwänden nach dem Anruf",
+              desc: "Hebt Momente hervor, in denen verbale und nonverbale Signale nicht übereinstimmen.",
+              table: {
+                headers: {
+                  agreementType: "Art der Übereinstimmung",
+                  confidencePercent: "Zuversicht",
+                  reason: "Begründung",
+                  followUpAction: "Follow-up",
+                },
+              },
+            },
+            "4.4": {
+              title: "Personalisierte Follow-up-Workflows",
+              table: {
+                title: "Persona-Analyse",
+                items: {
+                  persona: "Persona",
+                  engagement: "Engagement",
+                },
+                recommended: "Empfohlene Aktion",
+                type: "Typ",
+                template: "Vorlage",
+                channel: "Kanal",
+                notes: "Aktionsnotizen",
+                emotional_state: "Emotionaler Zustand",
+              },
+            },
+          },
+        },
+        strategicDecision: {
+          title: "Strategische Entscheidungsunterstützung",
+        },
+        therapy: {
+          title: "Therapie, Coaching und mentale Prozesse",
+          sections: {
+            first: {
+              title: "Erkennung von Stress, Angst oder Defensivverhalten",
+              graph: {
+                stress: "Stress",
+                anxiety: "Angst",
+                defensive: "Defensivverhalten",
+                intensity: "Intensität",
+              },
+              insightBlock: {
+                bodyLanguage: "Körpersprache",
+                posture: "Haltung",
+                presence: "Präsenz",
+                wording: "Formulierung",
+                summary: "Zusammenfassung",
+              },
+            },
+            second: {
+              title: "Kartierung emotionaler Muster im Verlauf einer Sitzung",
+              subtitle:
+                "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+            },
+            third: {
+              title: "Langfristiges Feedback zu Emotionen und Vertrauen",
+              subtitle:
+                "Zeigt die Verteilung der Emotionen über die Sitzungen hinweg",
+              view: "Weitere Details anzeigen",
+              summary: "Sitzungszusammenfassung",
+              table: {
+                sessions: "Sitzungen",
+                date: "Datum",
+                duration: "Dauer",
+                peakEmotion: "Hauptemotion",
+                avgConfidence: "Durchschnittliche Zuversicht",
+                perSession: "Durchschnittliche Zuversicht pro Sitzung",
+                intensity: "Intensität",
+              },
+              filters: {
+                lastSessions: "Letzte {{count}} Sitzungen",
+                allEmotions: "Alle Emotionen",
+                filterByEmotions: "Nach Emotionen filtern",
+              },
+            },
+            fourth: {
+              title:
+                "Echtzeit-Avatar-Reaktionen während emotionaler Höhepunkte",
+              table: {
+                timestamp: "Zeitstempel",
+                trigger: "Auslöser",
+                intensity: "Intensität",
+                response: "Reaktion",
+              },
+            },
+            fifth: {
+              title: "Vorgeschlagene Prompts nach der Sitzung",
+              table: {
+                timestamp: "Zeitstempel",
+                emotion: "Emotion",
+                prompt: "Vorgeschlagener Prompt",
+              },
+            },
+            sixth: {
+              title: "Gruppierung emotionaler Intensität nach Themen",
+              topic: "Thema",
+              emotions: {
+                sad: "Traurig",
+                excited: "Aufgeregt",
+                confused: "Verwirrt",
+                disappointed: "Enttäuscht",
+                scared: "Verängstigt",
+              },
+            },
+            info: "Dieses Diagramm zeigt, wie sich Stress, Angst und Defensivverhalten über mehrere Sitzungen hinweg verändern. Ziel ist es, langfristige Fortschritte zu beobachten, nicht nur das, was in einem einzelnen Meeting passiert.",
+          },
+        },
+        ux: {
+          title: "UX und Produkt-Feedback",
+        },
+        manageSections: "Abschnitte verwalten",
+        sessionLabel: "Sitzung",
+      },
+      admin: {
+        view: "Anzeigen",
+        backToDashboard: "Zurück zum Dashboard",
+        viewAria: "{{name}} anzeigen",
+        selectValueAria: "Wählen Sie einen Wert",
+        viewSelectedSections: "Ausgewählte Abschnitte anzeigen ({{count}})",
+        keyInsights: "Wichtige Erkenntnisse",
+        emotionalJourneyLabel: "Emotionale Reise",
+        welcomeBack: "Willkommen zurück {{name}}",
+        initializing: "SYSTEME WERDEN INITIALISIERT",
+        testAdriAvatar: "Adri-Avatar testen",
+        testSalesAvatar: "Verkaufs-Avatar testen",
+        selectAvatars: "Einen Avatar auswählen",
+        seeAvatars: "Avatare anzeigen",
+        exportData: "Daten exportieren",
+        exportCSV: "CSV exportieren",
+        exporting: "Wird exportiert...",
+        viewSessions: "Sitzungen anzeigen",
+        viewStudents: "Studenten anzeigen",
+        dateJoined: "Beitrittsdatum",
+        lastSeen: "Zuletzt gesehen",
+        viewActiveStudents: "Aktive Studenten anzeigen",
+        activeStudentsDesc:
+          "Dies sind Studenten, die in den letzten 7 Tagen Anrufe getätigt haben.",
+        studentInsight: "Studenten-Einblick",
+        reviewSubmittedTitle: "Bewertung eingereicht",
+        reviewSubmittedDesc:
+          "Ihre Bewertung wurde erfolgreich eingereicht. Vielen Dank für das Update.",
+        callEndedTitle: "Ihr Anruf ist beendet.",
+        callEndedDesc:
+          "Bitte bewerten Sie die Qualität des Anrufs und geben Sie uns Ihr Feedback.",
+        reviewPlaceholder: "Erzählen Sie uns von Ihrer Erfahrung...",
+        reviewMaxChars: "Max. 500 Zeichen.",
+        submit: "Senden",
+        totalStudents: "Gesamtzahl Studenten",
+        totalStudentsExplanation:
+          "Gesamtzahl der registrierten Studenten im Laufe der Zeit. Dies hilft Ihnen, das Wachstum der Einschreibungen und die Bindung in den letzten Monaten zu verfolgen.",
+        totalSessions: "Gesamtzahl Sitzungen",
+        totalSessionsExplanation:
+          "Gesamtzahl der von Studenten durchgeführten Übungssitzungen. Verwenden Sie dies, um das Engagement und die Nutzungstrends der Plattform zu bewerten.",
+        activeStudents: "Aktive Studenten",
+        activeStudentsExplanation:
+          "Anzahl der Studenten, die sich im letzten Monat angemeldet und an Sitzungen teilgenommen haben. Dies hilft bei der Messung der Benutzerbindung und des Engagements.",
+        studentsFound_one: "{{count}} Student gefunden",
+        studentsFound_other: "{{count}} Studenten gefunden",
+        studentActivityWeek: "Studentenaktivität über die Woche",
+        weeklyEngagement: {
+          note: "Gesamtminuten der Studentenaktivität pro Tag in der letzten Woche.",
+          labels: {
+            sessions: "Anzahl der Studenten-Anrufe",
+            activity: "Gesamtaktivität",
+          },
+          title: "Wöchentliches Engagement",
+          activity: "Aktivität",
+          dialog: "Anzahl der in den letzten 7 Tagen getätigten Anrufe",
+          table: {
+            day: "Tag",
+            session: "Sitzung",
+            avgDuration: "Durchschn. Dauer",
+            summary: "Zusammenfassung",
+          },
+        },
+        occurrence: "Vorkommen",
+        midCallLackFocus: "Mangelnde Konzentration mitten im Anruf",
+        topicsDiscussed: "Diskutierte Themen",
+        topTopicsDiscussed: "Top diskutierte Themen",
+        viewDetails: "Details anzeigen",
+        noEmotionData: "Keine Emotionsdaten gefunden.",
+        frequency: "Häufigkeit",
+        search: "Suchen",
+        filters: {
+          level: "Level",
+          growthLevel: "Wachstums-Level",
+          confidence: "Zuversicht",
+          dateJoined: "Beitrittsdatum",
+          lastSeen: "Zuletzt gesehen",
+          last24Hours: "Letzte 24 Stunden",
+          today: "Heute",
+          yesterday: "Gestern",
+          last7: "Letzte 7 Tage",
+          last30: "Letzte 30 Tage",
+          last90: "Letzte 90 Tage",
+          last12mo: "Letzte 12 Monate",
+          anyTime: "Jederzeit",
+          moreThan12: "Vor mehr als 12 Monaten",
+          custom: "Benutzerdefiniert",
+          range0_19: "0 - 19",
+          range20_39: "20 - 39",
+          range40_59: "40 - 59",
+          range60_79: "60 - 79",
+          range80_100: "80 - 100",
+        },
+        proUser: "Pro-Benutzer",
+        sessionsLabel: "Sitzungen:",
+        lastCallLabel: "Letzter Anruf:",
+        viewInsight: "Einblick anzeigen",
+        breadcrumbs: {
+          dashboard: "Dashboard",
+        },
+        emotionalStatesPageTitle: "Häufigste emotionale Zustände",
+        emotionalStatesTableTitle: "Häufige emotionale Zustände",
+        avgEmotionalTrend:
+          "Durchschnittlicher emotionaler Trend im Zeitverlauf",
+        allTime: "Gesamtzeit",
+        trendLoadError: "Emotionaler Trend konnte nicht geladen werden.",
+        noTrendData: "Keine Trenddaten verfügbar.",
+        metrics: {
+          confidence: "Zuversicht",
+          focus: "Fokus",
+          stress: "Stress",
+          explanation: {
+            confidence: "Zuversicht gemessen in den letzten Sitzungen.",
+            focus: "Fokuslevel aggregiert aus Aufmerksamkeitssignalen.",
+            stress: "Stressindikatoren aggregiert aus Stimme und Ausdrücken.",
+          },
+        },
+        trendSuggestions: {
+          studentsBreak: "20 Studenten in der Pause",
+          peakConfidence: "Maximale Zuversicht freigeschaltet",
+          topEmotion: "Top-Emotion: Angst",
+        },
+        table: {
+          noResults: "Keine Ergebnisse für die ausgewählten Filter gefunden.",
+          actions: "Aktionen",
+          viewRow: "Zeile anzeigen",
+          studentName: "Name des Studenten",
+          studentEmail: "E-Mail des Studenten",
+          dominantEmotion: "Dominierende Emotion",
+          frequency: "Häufigkeit",
+          topic: "Thema",
+          topTopic: "Top-Thema",
+          name: "Name",
+          userType: "Benutzertyp",
+          emotion: "Emotion",
+          allLevels: "Alle",
+          sessions: "Sitzungen",
+          lastCall: "Letzter Anruf",
+          userId: "Benutzer-ID",
+          dateJoined: "Beitrittsdatum",
+          lastSeen: "Zuletzt gesehen",
+          totalCalls: "Gesamtzahl Anrufe",
+          email: "E-Mail",
+          percentStudents: "% Studenten",
+          relatedEmotion: "Verwandte Emotion",
+          lastDetected: "Zuletzt erkannt",
+          studentLevel: "Studenten-Level",
+          levelProgress: "Level-Fortschritt",
+          lastSession: "Letzte Sitzung",
+          viewStudent: "Student anzeigen",
+          filters: {
+            emotion: "Emotion",
+            level: "Level",
+            dateRange: "Datumsbereich",
+            high: "Hoch",
+            medium: "Mittel",
+            low: "Niedrig",
+            all: "Alle",
+          },
+        },
+        deception: {
+          loadError:
+            "Fehler beim Laden der Daten zur Täuschungswahrscheinlichkeit",
+          noData: "Keine Täuschungsereignisse gefunden.",
+          matchTitle: "Übereinstimmungs-Vorkommen",
+          matchDesc:
+            "Die Worte des Sprechers wurden durch ständigen Augenkontakt, Nicken, aufrechte Haltung und einen festen Ton unterstützt, was eine Kohärenz zwischen verbalen und nonverbalen Signalen schuf und Glaubwürdigkeit bei relativ geringem Risiko suggerierte.",
+          mismatchTitle: "Diskrepanz-Vorkommen",
+          mismatchDesc:
+            "Einige Momente zeigten leichte Anspannung, wie verschränkte Arme, aber es sind eher natürliche Gesten unter Konversationsdruck als Verheimlichung, wodurch das allgemeine Diskrepanz-Niveau relativ niedrig gehalten wird.",
+          table: {
+            type: "Typ",
+            timestamp: "Zeitstempel",
+            speech: "Sprache",
+            facialExpression: "Mimik",
+            bodyLanguage: "Körpersprache",
+            confidenceGauge: "Zuversichtsanzeige",
+          },
+        },
+        levels: {
+          beginner: "Anfänger",
+          intermediate: "Mittelstufe",
+          advanced: "Fortgeschritten",
+          pro: "Profi",
+          beginnerPlural: "Anfänger",
+        },
+        progressDistribution: "Verteilung des Studentenfortschritts",
+        progressBasedOnSessions:
+          "Studentenfortschritt basierend auf abgeschlossenen Sitzungen",
+        sessionsGt10: ">10 Sitzungen",
+        sessionsGt100: ">100 Sitzungen",
+        sessionsGt500: ">500 Sitzungen",
+        deactivateDialog: {
+          trigger: "Deaktivieren",
+          title: "Bestätigen Sie die Deaktivierung",
+          description:
+            "Dies bedeutet, dass der Benutzer keinen Zugang zur Akademie oder zum Avatar hat, bis er reaktiviert wird",
+          cancel: "Nein, Aktion abbrechen",
+          confirm: "Ja, deaktivieren",
+          success: "Benutzer deaktiviert",
+          failed: "Fehler beim Deaktivieren des Benutzers",
+        },
+        deleteDialog: {
+          trigger: "Löschen",
+          title: "Bestätigen Sie das Löschen",
+          description:
+            "Dies bedeutet, dass alle Benutzerdaten dauerhaft gelöscht und nicht wiederhergestellt werden können.",
+          cancel: "Nein, Aktion abbrechen",
+          confirm: "Ja, löschen",
+          success: "Benutzer gelöscht",
+          failed: "Fehler beim Löschen des Benutzers",
+        },
+        xtm: {
+          title: "Erweiterte Wahrheitsmatrix",
+          flagsTitle: "Erweiterte Wahrheits-Flags",
+          flagsDescription:
+            "% der Übereinstimmungen und Diskrepanzen über Sitzungen hinweg",
+          flagsNote:
+            "Dieses Diagramm zeigt die Verteilung von Übereinstimmungen im Vergleich zu Diskrepanzen in den analysierten Sitzungen.",
+          matches: "Übereinstimmungen",
+          mismatches: "Diskrepanzen",
+          date: "Datum",
+          clearDates: "Daten löschen",
+          filter: "Filter",
+          filters: "Filter",
+          clearAll: "Alles löschen",
+          status: "Status",
+          duration: "Dauer",
+          statusOptions: {
+            all: "Alle",
+            completed: "Abgeschlossen",
+            inProgress: "In Bearbeitung",
+          },
+          durationOptions: {
+            all: "Alle",
+            lt1: "< 1 Min.",
+            m1_5: "1-5 Min.",
+            m5_15: "5-15 Min.",
+            gt15: "> 15 Min.",
+          },
+          searchPlaceholder: "Gespräche suchen...",
+          applyFilters: "Filter anwenden",
+          viewExtendedMatrix: "Erweiterte Wahrheitsmatrix anzeigen",
+          errorLoading: "Fehler beim Laden der Sitzungen",
+          sessionLabel: "Sitzung",
+          insight: {
+            viewInsight: "Einblick anzeigen",
+            speechTranscript: "Sprachtranskription",
+            insightTitle: "Titel des Einblicks",
+            insight: "Beschreibung des Einblicks",
+          },
+          selectSections:
+            "Wählen Sie Abschnitte zur Anzeige aus. Sie können später weitere hinzufügen",
+          viewSelected: "Ausgewählte Abschnitte anzeigen ({{count}})",
+          sales: {
+            title: "Vertrieb und Einwandbehandlung",
+            subtitle:
+              "Wählen Sie Abschnitte zur Anzeige aus. Sie können später weitere hinzufügen",
+          },
+          selection: {
+            title: "Analyse und Zusammenfassung der Konversation",
+            subtitle:
+              "Wählen Sie die anzuzeigenden Abschnitte aus, Sie können später weitere hinzufügen",
+            confirmLabel: "Ausgewählte Abschnitte anzeigen ({{count}})",
+            sections: {
+              "1.1": {
+                title: "Körpersprachen-Interpretation",
+                description:
+                  "Analysiert Haltung, Gesten und Bewegungsmuster, um Rückschlüsse auf Engagement, Anspannung oder Offenheit zu ziehen.",
+              },
+              "1.0": {
+                title: "Tabelle der Körpersprache und Mimik",
+                description:
+                  "Verfolgt emotionale Intensität und Veränderungen im Zeitverlauf und signalisiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
+              },
+              "1.2": {
+                title: "Emotionserkennung",
+                description:
+                  "Erkennt emotionale Zustände anhand von Mimik wie Freude, Frustration oder Verwirrung im Zeitverlauf.",
+              },
+              "1.3": {
+                title: "Objekt- und Umgebungsbewusstsein",
+                description:
+                  "Identifiziert Schlüsselobjekte, Werkzeuge oder Umgebungselemente, die während der Sitzung vorhanden oder verwendet wurden.",
+              },
+              "1.4": {
+                title: "Visuelle Zusammenfassungen",
+                description:
+                  "Erstellt eine kurze, lesbare Zusammenfassung des nonverbalen Verhaltens des Benutzers anhand von Emotionen, Haltung und Objektsignalen aus der Sitzung.",
+              },
+              "1.5": {
+                title: "Screenshot-basierte Feedback-Markierung",
+                description:
+                  "Speichert markierte Screenshots wichtiger emotionaler oder verhaltensbezogener Momente für eine schnelle Überprüfung oder Analyse.",
+              },
+              "2.2": {
+                title: "Erkennung von Highlights und emotionalen Veränderungen",
+                description:
+                  "Verfolgt die emotionale Intensität und ihre Variationen im Zeitverlauf und markiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
+              },
+              "2.3": {
+                title: "Extraktion von Bedürfnissen, Einwänden und Ideen",
+                description:
+                  "Analysiert die Transkription, um Benutzerbedürfnisse, Einwände und Ideen zu identifizieren und zu kategorisieren, verknüpft mit dem Zeitpunkt ihrer Äußerung.",
+              },
+              "2.4": {
+                title: "Verhaltensbasierte Handlungsempfehlungen",
+                description:
+                  "Verwendet Verhaltens- und Emotionssignale, um umsetzbare Vorschläge zu generieren, die bei der Orientierung der nächsten Schritte oder Antworten helfen.",
+              },
+              "2.5": {
+                title: "Automatisch generiertes Protokoll mit Anmerkungen",
+                description:
+                  "Erstellt eine strukturierte Aufzeichnung der Sitzung mit Schichten von Emotionen, Verhalten, Highlights und Empfehlungen für eine detaillierte Überprüfung.",
+              },
+              "3.1": {
+                title: "Lead-Scoring",
+                description:
+                  "Lead-Qualifizierung basierend auf Verhaltenshinweisen, Emotionen und Inhalt.",
+              },
+              "3.2": {
+                title: "CRM-Tag-Zuweisung",
+                description:
+                  "Weist CRM-Tags basierend auf erkannten Gesten, Ton und Schlüsselwörtern zu.",
+              },
+              "3.3": {
+                title: "Persona-Mapping",
+                description:
+                  "Ordnet Persona-Merkmale visuellen und verbalen Hinweisen zu.",
+              },
+              "3.4": {
+                title: "Kontaktstatus-Aktualisierung",
+                description:
+                  "Aktualisiert den Kontaktstatus basierend auf dem Verhalten und den Ereignissen der Sitzung.",
+              },
+              "3.5": {
+                title: "Auslöser für Follow-up-Automatisierung",
+                description:
+                  "Regeln und Auslöser für Follow-up-Automatisierungen basierend auf dem Verhalten.",
+              },
+              "4.1": {
+                title: "Echtzeit-Erkennung von Kaufsignalen",
+                description:
+                  "Zeigt eine Zeitleiste von Signalen wie Lächeln, Nicken oder Tonwechseln an, die auf Kaufinteresse während der Konversation hinweisen.",
+              },
+              "4.3": {
+                title: "Analyse von Einwänden nach dem Anruf",
+                description:
+                  "Erforscht Reibungspunkte durch den Vergleich dessen, was gesagt wurde, mit der Art und Weise, wie es gesagt wurde, unter Verwendung der Diskrepanzerkennung zwischen Ton und Mimik.",
+              },
+              "4.4": {
+                title: "Personalisierte Follow-up-Workflows",
+                description:
+                  "Zeigt vorgeschlagene Follow-up-Sequenzen an, die auf die Persona, Einwände und das emotionale Profil jedes Kontakts zugeschnitten sind.",
+              },
+              "7.1": {
+                title: "Erkennung von Stress, Angst oder Defensivverhalten",
+                description:
+                  "Identifiziert Anzeichen von Stress, Angst oder defensiven Reaktionen während einer Sitzung mithilfe von Haltung, Ausdruck, Tonfall und Sprachhinweisen.",
+              },
+              "7.2": {
+                title: "Kartierung emotionaler Muster während der Sitzung",
+                description:
+                  "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+              },
+              "7.3": {
+                title: "Langfristiges visuell-emotionales Tracking",
+                description:
+                  "Analysiert Trends über mehrere Sitzungen hinweg, um Veränderungen der emotionalen Stabilität, Ausdruckskraft und Intensität in Bezug auf Themen zu messen.",
+              },
+              "7.4.2": {
+                title: "Auswahl von Prompts nach der Sitzung für Therapeuten",
+                description:
+                  "Generiert spezifische Prompts und Folgefragen für Therapeuten, basierend auf emotionalen und verhaltensbezogenen Ereignissen, die in der Sitzung aufgezeichnet wurden.",
+              },
+              "7.5": {
+                title:
+                  "Gruppierung emotionaler Intensität über verschiedene Themen hinweg",
+                description:
+                  "Berechnet die durchschnittliche emotionale Intensität für jedes Thema und hebt diejenigen hervor, die konsequent starke emotionale Reaktionen hervorrufen.",
+              },
+            },
+          },
+          sections: {
+            deceptionProbability: "Täuschungswahrscheinlichkeit",
+            deceptionProbabilityDesc:
+              "Identifiziert Anzeichen von Stress, Angst oder defensiven Reaktionen während einer Sitzung mithilfe von Haltung, Ausdruck, Tonfall und Sprachhinweisen.",
+            hiddenEmotions: {
+              title: "Verborgene Emotionen",
+              table: {
+                type: "Typ",
+                timestamp: "Zeitstempel",
+                speech: "Sprache",
+                facialExpression: "Mimik",
+                bodyLanguage: "Körpersprache",
+                note: "Beobachtung",
+                highlightedWords: "Hervorgehobene Wörter",
+                seeSpeech: "Sprache anzeigen",
+                leakage: "Leckage (%)",
+              },
+              leakageScore: "Leckage-Score",
+              peak: {
+                title: "Peak-Diskrepanz-Karte",
+                desc: "Hebt Momente hervor, in denen verbale und nonverbale Hinweise nicht übereinstimmen.",
+              },
+            },
+            hiddenEmotionsDesc:
+              "Verfolgt die Intensität und Art der Emotion im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+            stressConfidence: "Stress/Zuversichts-Dynamik",
+            stressConfidenceDesc:
+              "Analysiert Trends über mehrere Sitzungen hinweg, um Veränderungen der emotionalen Stabilität, Ausdruckskraft und Intensität in Bezug auf Themen zu messen.",
+            objectionAuthenticity: "Authentizität von Einwänden",
+            objectionAuthenticityDesc:
+              "Bewertet die Authentizität von Einwänden durch die Analyse verbaler und nonverbaler Hinweise während der gesamten Konversation.",
+          },
+          training: {
+            title: "Schulung und Lernen",
+            selectSections:
+              "Wählen Sie Abschnitte zur Anzeige aus. Sie können später weitere hinzufügen",
+            selection: {
+              confirmLabel: "Ausgewählte Abschnitte anzeigen ({{count}})",
+              sections: {
+                "8.1": {
+                  title: "Echtzeit-Erkennung von Kaufsignalen",
+                  description:
+                    "Erkennt subtile verbale und nonverbale Hinweise, die oft mit der Kaufabsicht einhergehen, damit Sie im Moment handeln können.",
+                },
+                "8.2": {
+                  title: "Verstärkung positiver Signale",
+                  description:
+                    "Hebt positive Engagement-Signale hervor und verstärkt sie, um zu erkennen, wann die Beziehung am stärksten ist.",
+                },
+                "8.3": {
+                  title: "Techniken zur Abschwächung von Einwänden",
+                  description:
+                    "Praktische Phrasen und Verhaltensanpassungen, um Widerstand zu reduzieren und Gespräche voranzutreiben.",
+                },
+                "8.4": {
+                  title: "Abschlüsse und Test-Prompts",
+                  description:
+                    "Vorschläge für Prompts und Timing-Hinweise, die helfen, einen natürlichen Abschluss oder eine Zusage zu steuern.",
+                },
+                "8.5": {
+                  title: "Verkaufsfokussierte emotionale Kalibrierung",
+                  description:
+                    "Empfehlungen zur Anpassung des Tonfalls und des Tempos, um den emotionalen Zuständen des Käufers zu entsprechen und die Ergebnisse zu verbessern.",
+                },
+              },
+            },
+          },
+          objection: {
+            loadError: "Fehler beim Laden der Einwand-Authentizität",
+            table: {
+              type: "Typ",
+              timestamp: "Zeitstempel",
+              speech: "Sprache",
+              facialExpression: "Mimik",
+              bodyLanguage: "Körpersprache",
+              note: "Hinweis",
+            },
+          },
+          stress: {
+            title: "Tabelle zur Stress/Zuversichts-Erkennung",
+            desc: "Hervorgehobene Momente der Unsicherheit beim Sprechen vs. Mimik-Unsicherheit",
+            loadError: "Fehler beim Laden der Stressanalyse",
+            legend: {
+              stress: "Stress",
+              confidence: "Zuversicht",
+            },
+            table: {
+              type: "Typ",
+              timestamp: "Zeitstempel",
+              speech: "Sprache",
+              facialExpression: "Mimik",
+              bodyLanguage: "Körpersprache",
+              intensity: "Intensität",
+            },
+            chartTitle: "Stress/Zuversichts-Erkennung",
+          },
+          deception: {
+            loadError:
+              "Fehler beim Laden der Daten zur Täuschungswahrscheinlichkeit",
+            noData: "Keine Täuschungsereignisse gefunden.",
+            matchTitle: "Übereinstimmungs-Vorkommen",
+            highlightedWords: "Hervorgehobene Wörter",
+            matchDesc:
+              "Die Worte des Sprechers wurden durch ständigen Augenkontakt, Nicken, aufrechte Haltung und einen festen Ton unterstützt, was eine Kohärenz zwischen verbalen und nonverbalen Signalen schuf und Glaubwürdigkeit bei relativ geringem Risiko suggerierte.",
+            mismatchTitle: "Diskrepanz-Vorkommen",
+            mismatchDesc:
+              "Einige Momente zeigten leichte Anspannung, wie verschränkte Arme, aber es sind eher natürliche Gesten unter Konversationsdruck als Verheimlichung, wodurch das allgemeine Diskrepanz-Niveau relativ niedrig gehalten wird.",
+            mismatch: "Diskrepanz",
+            table: {
+              type: "Typ",
+              note: "Hinweis",
+              actions: "Aktionen",
+              timestamp: "Zeitstempel",
+              speech: "Sprache",
+              reasoning: "Begründung",
+              seeReasoning: "Begründung anzeigen",
+              highlightedWords: "Hervorgehobene Wörter",
+              seeSpeech: "Sprache anzeigen",
+              facialExpression: "Mimik",
+              bodyLanguage: "Körpersprache",
+              confidenceGauge: "Zuversichtsanzeige",
+            },
+          },
+          authenticity: {
+            title: "Authentizität des Einwands",
+            desc: "Hervorgehobene Momente des verbalen Einwands vs. Gesichts-/Körpersprache",
+            loadError: "Fehler beim Laden der Authentizitätsdaten",
+            noData: "Keine Authentizitätsereignisse gefunden.",
+            table: {
+              type: "Typ",
+              timestamp: "Zeitstempel",
+              speech: "Sprache",
+              facialExpression: "Mimik",
+              bodyLanguage: "Körpersprache",
+              note: "Beobachtung",
+            },
+          },
+          therapy: {
+            title: "Therapie, Coaching und mentale Prozesse",
+            subtitle:
+              "Wählen Sie die anzuzeigenden Abschnitte aus, Sie können später weitere hinzufügen",
+            sections: {
+              "7.1": {
+                title: "Erkennung von Stress, Angst oder Defensivverhalten",
+                graph: {
+                  stress: "Stress",
+                  anxiety: "Angst",
+                  defensive: "Defensivverhalten",
+                  intensity: "Intensität",
+                },
+              },
+              "7.2": {
+                title: "Kartierung emotionaler Muster im Verlauf einer Sitzung",
+                subtitle:
+                  "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+              },
+              "7.3": {
+                title: "Langfristiges Feedback zu Emotionen und Zuversicht",
+                subtitle:
+                  "Zeigt die Verteilung der Emotionen über die Sitzungen hinweg",
+                view: "Weitere Details anzeigen",
+                summary: "Sitzungszusammenfassung",
+              },
+              "7.4": {
+                title: "Echtzeit-Avatar-Reaktionen bei emotionalen Höhepunkten",
+                table: {
+                  timestamp: "Zeitstempel",
+                  trigger: "Auslöser",
+                  intensity: "Intensität",
+                  response: "Reaktion",
+                },
+              },
+              "7.0": {
+                title: "Vorgeschlagene Prompts nach der Sitzung",
+                table: {
+                  timestamp: "Zeitstempel",
+                  emotion: "Emotion",
+                  prompt: "Vorgeschlagener Prompt",
+                },
+              },
+              "7.5": {
+                title: "Gruppierung emotionaler Intensität nach Themen",
+                topic: "Thema",
+                emotions: {
+                  sad: "Traurig",
+                  excited: "Aufgeregt",
+                  confused: "Verwirrt",
+                  dissapointed: "Enttäuscht",
+                  scared: "Verängstigt",
+                },
+              },
+            },
+          },
+        },
+      },
+      conversation: {
+        detail: {
+          emotional: {
+            title: "2.2 Emotionale Höhepunkte und Veränderungen",
+            desc: "Verfolgt emotionale Veränderungen, um Schlüsselmomente des Engagements zu identifizieren.",
+            error: "Fehler beim Laden der emotionalen Höhepunkte",
+            noData: "Keine Daten zu emotionalen Höhepunkten verfügbar",
+          },
+          needs: {
+            title: "2.3 Extraktion von Bedürfnissen, Einwänden, Ideen",
+            desc: "Klassifiziert und priorisiert wichtige Punkte aus der Konversation.",
+            loading: "Daten werden geladen...",
+            error: "Fehler beim Laden der Daten",
+            table: {
+              needs: "Bedürfnisse",
+              objections: "Einwände",
+              ideas: "Ideen",
+            },
+            noData: "Keine Daten verfügbar",
+            mobile: {
+              needs: "Bedürfnisse",
+              noNeeds: "Keine Bedürfnisse identifiziert",
+              objections: "Einwände",
+              noObjections: "Keine Einwände identifiziert",
+              ideas: "Ideen",
+              noIdeas: "Keine Ideen identifiziert",
+            },
+          },
+          followup: {
+            title: "2.4 Empfehlungen für das Follow-up",
+            loading: "Follow-up-Empfehlungen werden geladen...",
+            error: "Fehler beim Laden der Follow-up-Empfehlungen",
+            finalSentiment: "Endgültige Stimmung",
+            bodyLanguage: "Zusammenfassung der Körpersprache",
+            recommendedAction: "Empfohlene Aktion",
+            detailedRecommendation: "Detaillierte Empfehlung",
+          },
+          protocol: {
+            loading: "Protokolldaten werden geladen...",
+            error: "Fehler beim Laden der Protokolldaten",
+          },
+        },
+      },
+      table: {
+        summary: "Zusammenfassung",
+        timestamp: "Zeitstempel",
+        objectDetected: "Erkanntes Objekt",
+        behaviorTag: "Verhaltens-Tag",
+        loading: "Wird geladen...",
+        failedToLoadBehavior: "Verhaltensdaten konnten nicht geladen werden",
+        noBehaviorData: "Keine Verhaltensdaten verfügbar",
+        insight: "Einblick",
+      },
+      pagination: {
+        previous: "Zurück",
+        next: "Weiter",
+        showing: "Wird angezeigt",
+        to: "bis",
+        of: "von",
+        result: "Ergebnis",
+        results: "Ergebnissen",
+        first: "Erste",
+        last: "Letzte",
+      },
+      mobile: {
+        page: "Seite",
+      },
+      student: {
+        endCall: {
+          title: "Ihr Anruf ist beendet",
+          subtitle:
+            "Bitte bewerten Sie die Qualität des Anrufs und geben Sie uns Ihr Feedback",
+          backToDashboard: "Zurück zum Dashboard",
+          placeholder: "Erzählen Sie uns von Ihrer Erfahrung...",
+          maxChars: "Max. 500 Zeichen.",
+          submit: "Senden",
+        },
+        weeklyEngagement: {
+          title: "Ihre Aktivität im Laufe der Woche",
+          yAxisLabel: "Gesamtzahl der Sitzungen",
+          chartArea: "Ihre Sitzungen an diesem Tag",
+        },
+        topTopics: {
+          frequency: "Häufigkeit: {{count}}",
+          mentions: "Dieses Thema wurde {{count}}-mal erwähnt",
+          date: "Datum: {{value}}",
+          topic: "Hauptthema: {{topic}}",
+          title: "Am häufigsten diskutierte Themen",
+          common: "Häufige Emotion",
+        },
+        topEmotions: {
+          title: "Top-Emotionen",
+          subtitle: "Häufigkeit",
+          last7: "Letzte 7 Sitzungen",
+          last14: "Letzte 14 Sitzungen",
+          hover:
+            "Fahren Sie mit der Maus über eine Sitzung, um Details anzuzeigen",
+          emotions: "Erlebte Emotionen",
+          data: "Daten der letzten {{count}} Sitzungen",
+          noData: "Keine Sitzungen gefunden",
+          chartSubtitle:
+            "Hier finden Sie eine Reihe von 2 bis 5 Emotionen, die während der Sitzung erlebt wurden.",
+          noSessionOption:
+            "Nicht genügend Sitzungsdaten für die Anzeige dieses Zeitraums vorhanden.",
+          lastCount: "Letzte {{count}} Sitzungen",
+          default: {
+            happy: "Glücklich",
+            calm: "Ruhig",
+            confused: "Verwirrt",
+          },
+        },
+        deactivated: {
+          title: "Ihr Konto wurde deaktiviert",
+          subtitle:
+            "Diese Aktion wurde vom Administrator Ihrer Akademie durchgeführt",
+          list: {
+            title: "Was Sie tun können:",
+            contact:
+              "Kontaktieren Sie den Administrator Ihrer Akademie für weitere Informationen",
+            appeal:
+              "Wenn Sie glauben, dass dies ein Fehler ist, können Sie beim Administrator Ihrer Akademie Berufung einlegen",
+          },
+          button: "Administrator kontaktieren",
+          login: "Zum Login gehen",
+        },
+        viewWhistleBlower: "Erweiterten Whistleblower anzeigen",
+        topTopicsSummary:
+          "Dieser Abschnitt hebt Ihre am häufigsten diskutierten Themen hervor, jene, die mehr als einmal erscheinen.",
+        viewSessions: "Sitzungen anzeigen",
+        viewSession: "Sitzung anzeigen",
+        testAvatar: "Avatar testen",
+        close: "Schließen",
+        moreInfo: "Mehr Informationen",
+        startSession: "Neue Sitzung starten",
+        topChallenges: "Größte Herausforderungen",
+        difficultyDeadlines: "Schwierigkeiten mit Fristen",
+        focusTimeManagement: "Fokus: Zeitmanagement",
+        highStressLevels: "Hohes Stresslevel",
+        focusStressManagement: "Fokus: Stressbewältigung",
+        avgConfidence: "Durchschnittliche Zuversicht",
+        moreThan10Sessions: ">10 Sitzungen",
+        avgFocus: "Durchschnittlicher Fokus",
+        distracted: "Abgelenkt",
+        milestoneBadges: "Meilenstein-Abzeichen",
+        strongOpener: "Starker\nEröffner",
+        confidenceThreshold: ">70% Zuversicht",
+        effectiveNegotiator: "Effektiver\nVerhandler",
+        negotiationThreshold: ">70% Verhandlungsgeschick",
+        emotionalJourneyTitle: "Emotionale Reise über die Sitzungen hinweg",
+        emotionalJourneyError:
+          "Wir konnten die emotionale Reise nicht laden. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
+        topChallengesError:
+          "Wir konnten die größten Herausforderungen und Themen nicht laden. Bitte versuchen Sie es erneut.",
+        weeklyEngagementError:
+          "Wir konnten die wöchentliche Beteiligung nicht laden. Bitte versuchen Sie es erneut.",
+        milestonesError:
+          "Wir konnten die Meilenstein-Abzeichen nicht laden. Bitte versuchen Sie es erneut.",
+        retry: "Erneut versuchen",
+        noDataFound: "Keine Daten gefunden",
+        focus: "Fokus",
+        topChallengesData: {
+          title: "Größte Herausforderungen",
+          subtitle: "Vorkommen",
+          suggestion: "Vorschlag",
+        },
+        topTopicsData: {
+          title: "Top-Themen",
+          subtitle: "Häufigkeit",
+        },
+        emotionalJourneySummary:
+          "Dieses Diagramm zeigt, wie sich Ihr Fokus oder Engagement im Laufe der Sitzungen entwickelt hat.",
+        milestonesSummary:
+          "Abzeichen heben Meilensteine hervor, die durch konsequenten Fortschritt und Leistung erreicht wurden.",
+        weeklyEngagementSummary:
+          "Ihre wöchentliche Beteiligung fasst die Sitzungsaktivität und die Erfolgsserie zusammen, um Sie motiviert zu halten.",
+        weeklyStreak: "Sie sind seit 7 Tagen in Folge aktiv",
+        topChallengesSummary:
+          "Ihre häufigsten Herausforderungen aus Ihren letzten Sitzungen, zusammen mit Vorschlägen, die Ihnen helfen, diese zu verbessern und zu überwinden.",
+        averageEmotionsTitle: "Top-Emotionen",
+        averageEmotionsSummary:
+          "Diese Diagramme heben Ihre drei häufigsten Emotionen im Laufe der Sitzungen hervor.",
+        mismatch: {
+          title: "Inkongruenzen",
+          headers: {
+            deception: "Täuschungswahrscheinlichkeit",
+            stress: "Stress / Zuversicht",
+            authenticity: "Authentizität von Einwänden",
+            hidden: "Verborgene Emotionen",
+          },
+          select: {
+            five: "Letzte 5 Anrufe",
+            ten: "Letzte 10 Anrufe",
+            all: "Alle Anrufe",
+            four: "Letzte 4 Anrufe",
+            three: "Letzte 3 Anrufe",
+            two: "Letzte 2 Anrufe",
+            one: "Letzter Anruf",
+          },
+          footer:
+            "Maximalwert = 50. Klicken Sie auf 'Mehr Informationen', um alle Details in der vollständigen Erweiterten Matrix anzuzeigen",
+        },
+      },
+      auth: {
+        creating: "Konto wird erstellt...",
+        signup: "Registrieren",
+        starting: "Wird gestartet...",
+        login: {
+          title: "Neural Link Login",
+          signingIn: "Anmeldung läuft...",
+          submit: "Anmelden",
+          noAccount: "Sie haben noch kein Konto?",
+        },
+        forgotPassword: {
+          title: "Passwort vergessen?",
+          sending: "Wird gesendet...",
+          sent: "Der Link zum Zurücksetzen des Passworts wurde an Ihre E-Mail gesendet",
+          failed:
+            "Anweisungen zum Zurücksetzen konnten nicht gesendet werden, bitte versuchen Sie es erneut",
+        },
+        signupPage: {
+          title: "Neural Link erstellen",
+          haveAccount: "Sie haben bereits ein Konto?",
+        },
+        verify: {
+          title: "E-Mail verifizieren",
+          titleVerified: "E-Mail verifiziert",
+          verifiedRedirecting: "E-Mail verifiziert. Weiterleitung...",
+          invalidLink:
+            "Ungültiger oder abgelaufener Verifizierungslink. Bitte fordern Sie einen neuen an.",
+          resent:
+            "Verifizierungs-E-Mail gesendet. Bitte überprüfen Sie Ihren Posteingang.",
+          resendFailed:
+            "Verifizierungs-E-Mail konnte nicht gesendet werden. Bitte versuchen Sie es später erneut.",
+          sentIntro: "Wir haben einen Verifizierungslink an",
+          openToActivate: "Öffnen Sie ihn, um Ihr Konto zu aktivieren.",
+          resend: "E-Mail erneut senden",
+          refreshButton: "Bereits verifiziert – Aktualisieren",
+          wrongEmailQuestion: "Falsche E-Mail?",
+          createAgain: "Neu erstellen",
+          signIn: "Anmelden",
+          verifiedDesc: "Ihre E-Mail ist verifiziert. Sie können fortfahren.",
+          goDashboard: "Zum Dashboard gehen",
+        },
+        redirect: {
+          admin:
+            "Hallo, es sieht so aus, als würden Sie versuchen, sich mit einer als Administrator registrierten E-Mail anzumelden. Sie befinden sich derzeit auf der für Studenten vorgesehenen Website. Bitte verwenden Sie das Admin-Dashboard, um auf Administratorfunktionen zuzugreifen.",
+          student:
+            "Hallo, es sieht so aus, als würden Sie versuchen, sich mit einer als Student registrierten E-Mail anzumelden. Sie befinden sich derzeit auf der für Administratoren vorgesehenen Website. Bitte verwenden Sie das Studentenportal, um auf Studentfunktionen zuzugreifen.",
+          studentButton: "Zum Studentenportal gehen",
+          adminButton: "Zum Admin-Dashboard gehen",
+        },
+      },
+      common: {
+        email: "E-Mail-Adresse",
+        password: "Passwort",
+        insight: "Einblick",
+        displayName: "Anzeigename",
+        confirmPassword: "Passwort bestätigen",
+        showPassword: "Passwort anzeigen",
+        hidePassword: "Passwort verbergen",
+        placeholderEmail: "ihre@firma.de",
+        loading: "Wird geladen...",
+        noData: "Keine Daten verfügbar",
+        save: "Speichern",
+      },
+      account: {
+        tabs: {
+          account: "Konto",
+          security: "Sicherheit",
+        },
+        logout: "Abmelden",
+        dialogTitle: "Konto",
+        firstName: {
+          label: "Vorname",
+          placeholder: "Ihr Name",
+        },
+        email: {
+          label: "E-Mail-Adresse",
+          placeholder: "hans@beispiel.de",
+        },
+        profilePicture: {
+          title: "Profilbild",
+          maxSize: "Maximal 5 MB",
+          acceptedTypes: "Akzeptierte Typen: JPG, PNG, JPEG.",
+          uploading: "Wird hochgeladen...",
+          uploadProgress: "{{progress}}%",
+          uploadSuccess: "Profilbild aktualisiert",
+          uploadFailed: "Fehler beim Hochladen des Bildes",
+          unsupportedTypeTitle: "Nicht unterstützter Dateityp",
+          unsupportedTypeDesc: "Bitte laden Sie ein JPG- oder PNG-Bild hoch.",
+          fileTooLargeTitle: "Datei zu groß",
+          fileTooLargeDesc: "Die maximal zulässige Größe beträgt 5 MB.",
+        },
+        save: {
+          saving: "Wird gespeichert...",
+          uploading: "Wird hochgeladen {{progress}}%...",
+          saveChanges: "Änderungen speichern",
+          accountUpdated: "Konto aktualisiert",
+          saveFailed: "Änderungen konnten nicht gespeichert werden",
+        },
+        security: {
+          title: "Sicherheit",
+          prevPasswordLabel: "Geben Sie Ihr altes Passwort ein",
+          newPasswordLabel: "Geben Sie Ihr neues Passwort ein",
+          confirmPasswordLabel: "Bestätigen Sie Ihr neues Passwort",
+          showPassword: "Passwort anzeigen",
+          hidePassword: "Passwort verbergen",
+          passwordsMismatch: "Passwörter stimmen nicht überein.",
+          enterPrevPasswordToast: "Geben Sie Ihr altes Passwort ein",
+          fillNewConfirmToast:
+            "Füllen Sie das neue Passwort und die Bestätigung aus",
+          mismatchToast: "Neues Passwort und Bestätigung stimmen nicht überein",
+          noEmailToast: "Der E-Mail-Adresse ist kein Konto zugeordnet",
+          resetEmailSent: "E-Mail zum Zurücksetzen gesendet",
+          resetEmailDesc:
+            "Überprüfen Sie Ihren Posteingang, um die Änderung zu bestätigen.",
+          resetFailed: "Fehler beim Senden der E-Mail",
+          confirmButton: "Passwortänderung bestätigen",
+        },
+      },
+      card: {
+        title: "Wachstumslevel",
+        session: "Neue Sitzung starten",
+      },
+      call: {
+        meetingFailed: "Fehler beim Laden des Meetings",
+        goHome: "Zur Startseite gehen",
+        retry: "Erneut versuchen",
+        ended: "Gespräch beendet",
+        goXTM: "Zur Erweiterten Wahrheitsmatrix gehen",
+        leaveConfirm:
+          "Sie haben ein aktives Meeting. Möchten Sie wirklich gehen? Das Meeting wird beendet.",
+        endErrorTitle: "Fehler beim Beenden des Gesprächs",
+        endErrorDesc:
+          "Es gab ein Problem beim Beenden des Gesprächs. Bitte versuchen Sie es erneut.",
+        joiningAs: "Tritt bei als {{name}}",
+        extendedAvatarAwaits: "ADRIS ERWEITERTER AVATAR WARTET",
+        readyToJoin: "Bereit zum Beitreten?",
+        joinNow: "Jetzt beitreten",
+        changeLayout: "Layout ändern",
+        layout: {
+          spotlight: "Spotlight",
+          sideBySide: "Nebeneinander",
+          grid: "Raster",
+        },
+        linkCopiedTitle: "Link kopiert!",
+        linkCopiedDesc:
+          "Der Gesprächslink wurde in Ihre Zwischenablage kopiert.",
+        failedToLoadDesc:
+          "Das Gespräch konnte nicht geladen werden. Überprüfen Sie den Link und versuchen Sie es erneut.",
       },
     },
   },
