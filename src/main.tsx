@@ -28,7 +28,6 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
     <div className="min-h-screen bg-zinc-950 text-white">
       <QueryClientProvider client={queryClient}>
         <TooltipProvider>
-          <CVIProvider>
             <ConversationProvider>
               <AuthProvider>
                 <BrowserRouter>
@@ -36,7 +35,15 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
                 </BrowserRouter>
               </AuthProvider>
             </ConversationProvider>
-          </CVIProvider>
+          {/* <CVIProvider>
+            <ConversationProvider>
+              <AuthProvider>
+                <BrowserRouter>
+                  <App />
+                </BrowserRouter>
+              </AuthProvider>
+            </ConversationProvider>
+          </CVIProvider> */}
         </TooltipProvider>
       </QueryClientProvider>
     </div>
