@@ -8,9 +8,9 @@ export default function TherapyAndCoaching() {
   return (
     <WorkflowSessionsPage
       title={t("workflows.therapy.title")}
-      mobileTitle={t("workflows.therapyAndCoaching.title")}
+      mobileTitle={t("workflows.therapy.title")}
       breadcrumb={{
-        pageName: t("workflows.therapyAndCoaching.title"),
+        pageName: t("workflows.therapy.title"),
         pageHref: "/workflows/therapy-and-coaching",
         sessionLabel: t("admin.xtm.sessionLabel"),
       }}

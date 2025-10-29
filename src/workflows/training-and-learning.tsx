@@ -8,9 +8,9 @@ export default function TrainingAndLearning() {
   return (
     <WorkflowSessionsPage
       title={t("workflows.training.title")}
-      mobileTitle={t("workflows.trainingAndLearning.title")}
+      mobileTitle={t("workflows.training.title")}
       breadcrumb={{
-        pageName: t("workflows.trainingAndLearning.title"),
+        pageName: t("workflows.training.title"),
         pageHref: "/workflows/training-and-learning",
         sessionLabel: t("admin.xtm.sessionLabel"),
       }}

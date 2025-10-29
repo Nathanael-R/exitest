@@ -267,7 +267,7 @@ export function VideoComp({ conversationId }: VideoCompProps) {
                 playsInline
                 className="w-full aspect-video bg-black object-contain"
               />
-              {!loadingData && videos.length > 0 && (
+              {/* {!loadingData && videos.length > 0 && (
                 <div className="flex overflow-x-auto space-x-3 scrollbar-hide mt-5">
                   {videos.map((video, idx) => (
                     <div
@@ -294,7 +294,7 @@ export function VideoComp({ conversationId }: VideoCompProps) {
                     </div>
                   ))}
                 </div>
-              )}
+              )} */}
               <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center space-x-1">
                 <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
                 <span>REC</span>

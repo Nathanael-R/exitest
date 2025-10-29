@@ -1,6 +1,7 @@
 import { useCrmLeadScores } from "@/data/hooks/useCrm";
-import { BookOpen, Component } from "lucide-react";
+import { BookOpen } from "lucide-react";
 import React, { useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Bar,
   BarChart,
@@ -14,7 +15,6 @@ import {
 import SemiCircularGauge from "../gauge";
 import { Button } from "../ui/button";
 import { Dialog, DialogContent } from "../ui/dialog";
-import { useTranslation } from "react-i18next";
 
 interface LeadScoringDashboardProps {
   conversationId: string;

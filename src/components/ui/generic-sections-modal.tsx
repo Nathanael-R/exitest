@@ -9,6 +9,8 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { useTranslation } from "react-i18next";
+import { ScrollArea } from "./scroll-area";
 
 export type SectionItem = {
   id: string;
@@ -45,15 +47,16 @@ export default function GenericSectionsModal({
   subtitle,
   dialogClassName,
 }: GenericSectionsModalProps) {
+  const { t } = useTranslation();
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent
         className={cn(
-          "sm:max-w-[1200px] max-h-[90vh] overflow-y-auto text-white border border-white/20 mx-2 my-4 md:my-0 w-[calc(100%-1rem)] max-w-full backdrop-blur-xl shadow-2xl rounded-xl bg-brand-primary",
+          "sm:max-w-[1200px] max-h-[90vh] text-white border border-white/20  max-w-full backdrop-blur-xl shadow-2xl rounded-xl bg-brand-primary",
           dialogClassName
         )}
       >
-        <DialogHeader className="sticky top-0 z-10 pt-6 pb-4 px-6 rounded-t-xl">
+        <DialogHeader className="">
           {(title || subtitle) && (
             <div className="flex justify-between items-start mb-2">
               <div>
@@ -70,49 +73,51 @@ export default function GenericSectionsModal({
           )}
         </DialogHeader>
 
-        <div className="px-6 py-4">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            {sections.map((section) => (
-              <div
-                key={section.id}
-                className={`flex flex-col items-start space-y-3 border rounded-xl p-4 cursor-pointer transition-all backdrop-blur-xs ${
-                  selected.includes(section.id)
-                    ? "border-white/30 bg-white/5 shadow-lg"
-                    : "border-white/20 hover:border-white/40 hover:bg-white/5"
-                }`}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onToggle(section.id, !selected.includes(section.id));
-                }}
-              >
-                <div className="flex items-start justify-between w-full">
-                  <div className="flex-1 pr-3">
-                    <Label
-                      htmlFor={`section-${section.id}`}
-                      className="text-base font-medium cursor-pointer text-white leading-tight"
-                    >
-                      {section.id} – {section.title}
-                    </Label>
-                    {section.description && (
-                      <p className="text-sm text-gray-400 mt-2 leading-relaxed">
-                        {section.description}
-                      </p>
-                    )}
+        <ScrollArea className="max-h-128">
+          <div className="px-3 py-4">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {sections.map((section) => (
+                <div
+                  key={section.id}
+                  className={`flex flex-col items-start space-y-3 border rounded-xl p-4 cursor-pointer transition-all backdrop-blur-xs ${
+                    selected.includes(section.id)
+                      ? "border-white/30 bg-white/5 shadow-lg"
+                      : "border-white/20 hover:border-white/40 hover:bg-white/5"
+                  }`}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onToggle(section.id, !selected.includes(section.id));
+                  }}
+                >
+                  <div className="flex items-start justify-between w-full">
+                    <div className="flex-1 pr-3">
+                      <Label
+                        htmlFor={`section-${section.id}`}
+                        className="text-base font-medium cursor-pointer text-white leading-tight"
+                      >
+                        {section.id} – {section.title}
+                      </Label>
+                      {section.description && (
+                        <p className="text-sm text-gray-400 mt-2 leading-relaxed">
+                          {section.description}
+                        </p>
+                      )}
+                    </div>
+                    <Checkbox
+                      id={`section-${section.id}`}
+                      checked={selected.includes(section.id)}
+                      onCheckedChange={(checked) =>
+                        onToggle(section.id, !!checked)
+                      }
+                      className="w-6 h-6 border-gray-500  data-[state=checked]:text-white mt-1 rounded-md"
+                      onClick={(e) => e.stopPropagation()}
+                    />
                   </div>
-                  <Checkbox
-                    id={`section-${section.id}`}
-                    checked={selected.includes(section.id)}
-                    onCheckedChange={(checked) =>
-                      onToggle(section.id, !!checked)
-                    }
-                    className="w-6 h-6 border-gray-500  data-[state=checked]:text-white mt-1 rounded-md"
-                    onClick={(e) => e.stopPropagation()}
-                  />
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
-        </div>
+        </ScrollArea>
 
         <DialogFooter className="px-6 py-4">
           <div className="w-full flex flex-col sm:flex-row gap-3 justify-end">
@@ -121,7 +126,7 @@ export default function GenericSectionsModal({
               onClick={onCancel}
               className="border border-gray-500 flex-1 sm:flex-none"
             >
-              Cancel
+              {t("common.cancel", "Cancel")}
             </Button>
             <Button
               onClick={onConfirm}

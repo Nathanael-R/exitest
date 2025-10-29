@@ -9,12 +9,12 @@ export default function ObservationTranscription() {
     <WorkflowSessionsPage
       title={t("workflows.observation.title", "Observation")}
       mobileTitle={t(
-        "workflows.observationTranscription.title",
+        "workflows.observation.title",
         "Observation & Transcription"
       )}
       breadcrumb={{
         pageName: t(
-          "workflows.observationTranscription.title",
+          "workflows.observation.title",
           "Observation & Transcription"
         ),
         pageHref: "/workflows/observation-transcription",

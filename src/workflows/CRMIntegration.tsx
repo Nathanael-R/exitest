@@ -7,9 +7,9 @@ export default function CRMIntegration() {
 
   return (
     <WorkflowSessionsPage
-      title={t("workflows.crmIntegration.title")}
+      title={t("workflows.crm.title")}
       breadcrumb={{
-        pageName: t("workflows.crmIntegration.title"),
+        pageName: t("workflows.crm.title"),
         pageHref: "/workflows/crm-integration",
         sessionLabel: t("admin.xtm.sessionLabel"),
       }}

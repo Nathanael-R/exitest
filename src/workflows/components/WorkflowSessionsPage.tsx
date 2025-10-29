@@ -643,7 +643,7 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
 
     return (
       <div className="md:hidden flex flex-col flex-1 overflow-hidden">
-        <div className="px-4 pt-4">
+        <div>
           <div className="flex justify-between items-center mb-4">
             <CardTitle className="text-white text-xl font-bold">
               {mobileTitle ?? title}

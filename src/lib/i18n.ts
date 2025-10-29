@@ -1383,6 +1383,9 @@ export const resources = {
         noData: "No data available",
         loading: "Loading...",
         save: "Save",
+        cancel: "Cancel",
+        close: "Close",
+        delete: "Delete",
       },
       account: {
         tabs: {
@@ -3263,6 +3266,9 @@ export const resources = {
         loading: "Cargando...",
         noData: "No hay datos disponibles",
         save: "Guardar",
+                cancel: "Cancelar",
+        close: "Cerrar",
+        delete: "Eliminar",
       },
       account: {
         tabs: {
@@ -3432,7 +3438,7 @@ export const resources = {
         pro: "Pro",
       },
       app: {
-        brand: "OCULUS",
+        brand: "KASTEL - XA",
         login: "Anmelden",
         signup: "Registrieren",
         signout: "Abmelden",
@@ -5143,6 +5149,9 @@ export const resources = {
         loading: "Wird geladen...",
         noData: "Keine Daten verfügbar",
         save: "Speichern",
+                cancel: "Abbrechen",
+        close: "Schließen",
+        delete: "Löschen",
       },
       account: {
         tabs: {

@@ -8,9 +8,9 @@ export default function SaleObjection() {
   return (
     <WorkflowSessionsPage
       title={t("workflows.sales.title")}
-      mobileTitle={t("workflows.salesAndObjection.title")}
+      mobileTitle={t("workflows.sales.title")}
       breadcrumb={{
-        pageName: t("workflows.salesAndObjection.title"),
+        pageName: t("workflows.sales.title"),
         pageHref: "/workflows/sales-objections",
         sessionLabel: t("admin.xtm.sessionLabel"),
       }}

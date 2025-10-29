@@ -37,11 +37,11 @@ const MobileSessionsList: React.FC<Props> = ({
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
   return (
-    <div className="flex-1 overflow-y-auto pb-4 px-2 space-y-3">
+    <div className="">
       {items.map((session) => (
         <Card
           key={session.id}
-          className="mb-3 mx-3 backdrop-blur-md bg-white/5 border-white/20 text-white"
+          className="backdrop-blur-md bg-white/5 mb-4 border-white/20 text-white"
         >
           <CardContent className="p-4">
             <div className="flex justify-between items-start">
@@ -83,9 +83,8 @@ const MobileSessionsList: React.FC<Props> = ({
         </Card>
       ))}
 
-      {/* Mobile Pagination */}
-      <div className="mt-4 px-2">
-        <div className="flex items-center justify-between p-4 rounded-lg">
+      <div className="mt-4">
+        <div className="flex items-center justify-between py-2 rounded-lg">
           <Button
             variant="outline"
             size="sm"
