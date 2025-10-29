@@ -4,14 +4,15 @@ import { useTranslation } from "react-i18next";
 
 interface VisualSummariesSectionProps {
   conversationId: string;
+  className?: string;
 }
 
-export function VisualSummariesSection({ conversationId }: VisualSummariesSectionProps) {
+export function VisualSummariesSection({ conversationId, className }: VisualSummariesSectionProps) {
   const { t } = useTranslation();
   const { data, isLoading, error } = useVisualSummaries(conversationId);
 
   return (
-    <div className="col-span-12 md:col-span-6 lg:col-span-8 border border-white/20 p-6 rounded-2xl backdrop-blur-md bg-white/10">
+    <div className={`col-span-12  border border-white/20 p-6 rounded-2xl backdrop-blur-md bg-white/10 ${className ? className : "md:col-span-6 lg:col-span-8"}`}>
       <h2 className="text-xl font-semibold mb-4">
         {t("xtm.selection.sections.1.4.title", "1.4 Visual Summaries")}
       </h2>

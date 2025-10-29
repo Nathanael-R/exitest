@@ -30,7 +30,7 @@ export default function SaleObjectionDetailsPage() {
 
   return (
     <div className="relative w-full min-h-screen">
-      <div className="p-6 md:p-10 space-y-6">
+      <div className="p-3 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
           pageName={t("workflows.salesAndObjection.title")}

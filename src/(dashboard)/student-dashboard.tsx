@@ -17,7 +17,8 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
-import { ChevronDown, User } from "lucide-react";
+import { ChevronDown, Menu, User } from "lucide-react";
+import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -39,11 +40,11 @@ export default function StudentDashboard() {
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between">
+        <div className="flex items-center justify-between">
           <div className="text-lg font-semibold tracking-wider font-orbitron">
             {t("app.brand")}
           </div>
-          <div className="flex flex-wrap gap-3">
+          <div className="hidden md:flex flex-wrap gap-3">
             <LanguageSwitcher />
 
             <DropdownMenu>
@@ -96,16 +97,92 @@ export default function StudentDashboard() {
               }
             />
           </div>
+
+          <div className="md:hidden flex items-center gap-2">
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white/10 border border-white/20 text-white text-xs hover:bg-white/20">
+                {t("admin.seeAvatars")}
+                <ChevronDown className="size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md">
+                <p className="text-white/80 text-sm my-1">
+                  {t("admin.selectAvatars")}
+                </p>
+                <Separator className="bg-white/50" />
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/5 border-white/20 text-white px-6 w-full"
+                    onClick={startAdriCall}
+                  >
+                    {t("avatar.testAdriAvatar")}
+                  </Button>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/10 border-white/20 text-white px-6 w-full"
+                    onClick={startSalesCall}
+                  >
+                    {t("avatar.testSalesAvatar")}
+                  </Button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* Hamburger sheet */}
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="size-10 rounded-full bg-white/10 border border-white/20 text-white hover:bg-white/20"
+                >
+                  <Menu />
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="right"
+                className="bg-black/90 text-white border-white/20 backdrop-blur-md"
+              >
+                <SheetHeader>
+                  <SheetTitle className="font-orbitron tracking-wider">
+                    {t("app.brand")}
+                  </SheetTitle>
+                </SheetHeader>
+                <div className="mt-4 grid gap-3 p-2">
+                  <LanguageSwitcher />
+
+                  <Button
+                    variant="default"
+                    className="bg-white text-black hover:bg-white/80 w-full"
+                    onClick={() => navigate("/student-dashboard/workflows")}
+                  >
+                    {t("student.viewWhistleBlower")}
+                  </Button>
+
+                  <AccountDialog
+                    onLogout={signUserOut}
+                    trigger={
+                      <Button
+                        variant="outline"
+                        className="bg-white/5 border-white/20 text-white w-full"
+                      >
+                        <span className="inline-flex items-center gap-2"><User className="size-4" /> Account</span>
+                      </Button>
+                    }
+                  />
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
 
         <WelcomeHeader progressPercentage={progressPercentage} />
-        {/* <WelcomeScreen /> */}
-
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-8">
           <div className="col-span-1 lg:col-span-5">
             <StudentEmotionalJourney />
           </div>
-          <div className="col-span-1 lg:col-span-3 grid grid-cols-2 gap-4 h-full items-stretch">
+          <div className="col-span-1 lg:col-span-3 grid md:grid-cols-2 gap-4 h-full items-stretch">
             <div className="h-full">
               <StudentCard />
             </div>
@@ -121,9 +198,6 @@ export default function StudentDashboard() {
           <div className="lg:col-span-4 h-full md:min-h-[120px]">
             <StudentWeeklyEngagement />
           </div>
-          {/* <div className="md:col-span-3 lg:col-span-3 h-full md:min-h-[120px]">
-            <TruthFlag />
-          </div> */}
         </div>
         <StudentProgressEngagement />
       </div>

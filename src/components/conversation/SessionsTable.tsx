@@ -154,7 +154,6 @@ export const SessionsTable: React.FC<Props> = ({
         </Table>
       </div>
 
-      {/* Pagination */}
       <div className="flex items-center justify-between px-4 py-3 border-t border-gray-700">
         <div className="flex-1 flex justify-between sm:hidden">
           <button
