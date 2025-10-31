@@ -14,7 +14,7 @@ export function LiveTranscriptionSection({
   const { t } = useTranslation();
 
   return (
-    <div className="md:p-6 p-2 bg-white/10 border border-white/20 rounded-2xl">
+    <div className="p-6 bg-white/10 border border-white/20 rounded-2xl">
       <h2 className="text-xl font-semibold mb-2">
         {t("xtm.selection.sections.1.1.title", "1.1 Live transcription of body language & facial expressions")}
       </h2>

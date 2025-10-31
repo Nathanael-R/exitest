@@ -35,7 +35,7 @@ export default function TherapyDetailPage() {
       <div className="p-3 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName={t("workflows.therapyAndCoaching.title")}
+          pageName={t("workflows.therapy.title")}
           pageHref="/workflows/therapy-and-coaching"
           sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />

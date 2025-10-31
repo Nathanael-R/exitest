@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { ProtocolTable } from "./protocol-table";
 import { EmotionalHighlightsChart } from "../chart/emotional-highlights-chart";
@@ -9,6 +9,7 @@ import {
   useFollowUpRecommendations,
 } from "@/data/hooks/useConversationAnalysis";
 import { Card, CardContent } from "../ui/card";
+import InfoTable from "@/components/ui/info-table";
 import { VideoComp } from "../video-comp";
 
 // --- EmotionalDataPoint type for the chart ---
@@ -49,6 +50,21 @@ export function ConversationDetailContent({
     conversationId,
     selectedSections.includes("2.4")
   );
+
+  const needsRows = useMemo(() => {
+    const d = needsQuery.data;
+    if (!d) return [];
+    const max = Math.max(
+      d.needs?.length || 0,
+      d.objections?.length || 0,
+      d.ideas?.length || 0
+    );
+    return Array.from({ length: max }).map((_, i) => ({
+      needs: d.needs?.[i] || "",
+      objections: d.objections?.[i] || "",
+      ideas: d.ideas?.[i] || "",
+    }));
+  }, [needsQuery.data]);
 
   return (
     <div className="space-y-4 md:space-y-6 w-full">
@@ -130,201 +146,35 @@ export function ConversationDetailContent({
             )}
             {needsQuery.isSuccess && needsQuery.data && (
               <div className="border border-white/20 rounded-2xl overflow-hidden">
-                {/* Desktop Table (hidden on mobile) */}
-                <div className="hidden sm:block overflow-x-auto">
-                  <table className="w-full min-w-[600px]">
-                    <thead className=" border-b border-white/20">
-                      <tr>
-                        <th className="px-6 py-4 text-left text-sm font-medium">
-                          {t("conversation.detail.needs.table.needs", "Needs")}
-                        </th>
-                        <th className="px-6 py-4 text-left text-sm font-medium ">
-                          {t(
-                            "conversation.detail.needs.table.objections",
-                            "Objections"
-                          )}
-                        </th>
-                        <th className="px-6 py-4 text-left text-sm font-medium ">
-                          {t("conversation.detail.needs.table.ideas", "Ideas")}
-                        </th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-white/5">
-                      {Array.from({
-                        length: Math.max(
-                          needsQuery.data?.needs?.length || 0,
-                          needsQuery.data?.objections?.length || 0,
-                          needsQuery.data?.ideas?.length || 0
-                        ),
-                      }).map((_, i) => (
-                        <tr key={`desktop-${i}`} className="hover:bg-white/5">
-                          <td className="px-6 py-3 text-sm text-gray-300">
-                            {needsQuery.data?.needs?.[i] || ""}
-                          </td>
-                          <td className="px-6 py-3 text-sm text-gray-300">
-                            {needsQuery.data?.objections?.[i] || ""}
-                          </td>
-                          <td className="px-6 py-3 text-sm text-gray-300">
-                            {needsQuery.data?.ideas?.[i] || ""}
-                          </td>
-                        </tr>
-                      ))}
-                      {needsQuery.data?.needs?.length === 0 &&
-                        needsQuery.data?.objections?.length === 0 &&
-                        needsQuery.data?.ideas?.length === 0 && (
-                          <tr>
-                            <td
-                              colSpan={3}
-                              className="px-6 py-4 text-center text-gray-500"
-                            >
-                              {t(
-                                "conversation.detail.needs.noData",
-                                "No data available"
-                              )}
-                            </td>
-                          </tr>
-                        )}
-                    </tbody>
-                  </table>
-                </div>
-
-                {/* Mobile View (shown on small screens) */}
-                <div className="sm:hidden">
-                  {/* Needs Card */}
-                  <div className="border-b border-gray-700 p-4">
-                    <div className="flex items-center mb-3">
-                      <div className="bg-green-900/30 p-2 rounded-lg mr-3">
-                        <svg
-                          className="w-5 h-5 text-green-400"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                          />
-                        </svg>
-                      </div>
-                      <h3 className="text-lg font-medium text-green-400">
-                        {t("conversation.detail.needs.mobile.needs", "Needs")}
-                      </h3>
-                    </div>
-                    <div className="pl-11 space-y-2">
-                      {needsQuery.data?.needs?.length > 0 ? (
-                        needsQuery.data.needs.map((item, i) => (
-                          <div
-                            key={`mobile-need-${i}`}
-                            className="text-gray-300 text-sm"
-                          >
-                            {item}
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-gray-500 text-sm">
-                          {t(
-                            "conversation.detail.needs.mobile.noNeeds",
-                            "No needs identified"
-                          )}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Objections Card */}
-                  <div className="border-b border-gray-700 p-4">
-                    <div className="flex items-center mb-3">
-                      <div className="bg-red-900/30 p-2 rounded-lg mr-3">
-                        <svg
-                          className="w-5 h-5 text-red-400"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M6 18L18 6M6 6l12 12"
-                          />
-                        </svg>
-                      </div>
-                      <h3 className="text-lg font-medium text-red-400">
-                        {t(
-                          "conversation.detail.needs.mobile.objections",
-                          "Objections"
-                        )}
-                      </h3>
-                    </div>
-                    <div className="pl-11 space-y-2">
-                      {needsQuery.data?.objections?.length > 0 ? (
-                        needsQuery.data.objections.map((item, i) => (
-                          <div
-                            key={`mobile-objection-${i}`}
-                            className="text-gray-300 text-sm"
-                          >
-                            {item}
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-gray-500 text-sm">
-                          {t(
-                            "conversation.detail.needs.mobile.noObjections",
-                            "No objections identified"
-                          )}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-
-                  {/* Ideas Card */}
-                  <div className="p-4">
-                    <div className="flex items-center mb-3">
-                      <div className="bg-blue-900/30 p-2 rounded-lg mr-3">
-                        <svg
-                          className="w-5 h-5 text-blue-400"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                          xmlns="http://www.w3.org/2000/svg"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M13 10V3L4 14h7v7l9-11h-7z"
-                          />
-                        </svg>
-                      </div>
-                      <h3 className="text-lg font-medium text-blue-400">
-                        {t("conversation.detail.needs.mobile.ideas", "Ideas")}
-                      </h3>
-                    </div>
-                    <div className="pl-11 space-y-2">
-                      {needsQuery.data?.ideas?.length > 0 ? (
-                        needsQuery.data.ideas.map((item, i) => (
-                          <div
-                            key={`mobile-idea-${i}`}
-                            className="text-gray-300 text-sm"
-                          >
-                            {item}
-                          </div>
-                        ))
-                      ) : (
-                        <p className="text-gray-500 text-sm">
-                          {t(
-                            "conversation.detail.needs.mobile.noIdeas",
-                            "No ideas identified"
-                          )}
-                        </p>
-                      )}
-                    </div>
-                  </div>
-                </div>
+                {/* Use InfoTable which handles desktop table and responsive mobile view */}
+                <InfoTable
+                  className="bg-transparent"
+                  rowKey={(r, i) => i}
+                  columns={[
+                    {
+                      header: t(
+                        "conversation.detail.needs.table.needs",
+                        "Needs"
+                      ),
+                      accessor: "needs",
+                    },
+                    {
+                      header: t(
+                        "conversation.detail.needs.table.objections",
+                        "Objections"
+                      ),
+                      accessor: "objections",
+                    },
+                    {
+                      header: t(
+                        "conversation.detail.needs.table.ideas",
+                        "Ideas"
+                      ),
+                      accessor: "ideas",
+                    },
+                  ]}
+                  data={needsRows}
+                />
               </div>
             )}
           </div>

@@ -35,7 +35,7 @@ export default function ObservationDetailPage() {
       <div className="p-3 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName={t("workflows.observationTranscription.title")}
+          pageName={t("workflows.observation.title")}
           pageHref="/workflows/observation-transcription"
           sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />

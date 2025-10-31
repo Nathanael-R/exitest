@@ -33,7 +33,7 @@ export default function SaleObjectionDetailsPage() {
       <div className="p-3 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName={t("workflows.salesAndObjection.title")}
+          pageName={t("workflows.sales.title")}
           pageHref="/workflows/sales-objections"
           sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />

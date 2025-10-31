@@ -23,7 +23,7 @@ export default function ExtendedTruthMatrixDetails() {
   const [activeTab, setActiveTab] = useState("deception-probability");
 
   return (
-    <div className="p-5 md:py-12 space-y-6">
+    <div className="p-2 md:py-12 space-y-6">
       <PageBreadcrumb
         conversationId={conversationId}
         pageName={t("admin.xtm.title")}
@@ -37,7 +37,7 @@ export default function ExtendedTruthMatrixDetails() {
         onValueChange={setActiveTab}
         className="space-y-6"
       >
-        <div className="sm:hidden">
+        <div className="md:hidden">
           <Select value={activeTab} onValueChange={setActiveTab}>
             <SelectTrigger className="w-full">
               <SelectValue
@@ -47,7 +47,7 @@ export default function ExtendedTruthMatrixDetails() {
                 )}
               />
             </SelectTrigger>
-            <SelectContent>
+            <SelectContent className="bg-black text-white">
               <SelectItem value="deception-probability">
                 {t(
                   "admin.xtm.sections.deceptionProbability",
@@ -75,7 +75,7 @@ export default function ExtendedTruthMatrixDetails() {
             </SelectContent>
           </Select>
         </div>
-        <TabsList className="hidden bg-transparent rounded-none border-b w-full justify-start px-0 pb-5 gap-5 sm:flex">
+        <TabsList className="hidden bg-transparent rounded-none border-b w-full justify-start px-0 pb-5 gap-5 md:flex">
           <TabsTrigger
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
             value="deception-probability"

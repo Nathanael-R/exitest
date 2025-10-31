@@ -265,7 +265,7 @@ export function VideoComp({ conversationId }: VideoCompProps) {
                 src={selected.url}
                 controls
                 playsInline
-                className="w-full aspect-video bg-black object-contain"
+                className="w-full min-h-64 aspect-video bg-black object-contain"
               />
               {/* {!loadingData && videos.length > 0 && (
                 <div className="flex overflow-x-auto space-x-3 scrollbar-hide mt-5">

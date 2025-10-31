@@ -32,10 +32,10 @@ export default function TrainingAndLearningDetailsPage() {
     <div
       className="relative w-full min-h-screen"
     >
-      <div className="p-3 md:p-10 space-y-6">
+      <div className="p-2 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName={t("workflows.trainingAndLearning.title")}
+          pageName={t("workflows.training.title")}
           pageHref="/workflows/training-and-learning"
           sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         

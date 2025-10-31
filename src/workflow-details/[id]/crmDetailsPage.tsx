@@ -33,7 +33,7 @@ export default function CrmDetailsPage() {
       <div className="p-3 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName={t("workflows.crmIntegration.title")}
+          pageName={t("workflows.crm.title")}
           pageHref="/workflows/crm-integration"
           sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />
