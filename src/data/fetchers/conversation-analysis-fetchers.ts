@@ -62,7 +62,7 @@ async function postJson(url: string, body: unknown): Promise<string> {
 }
 
 export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise<NeedsObjectionsIdeas | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/42cd3c84-73c5-4116-915f-9548b24ca757'), { conversationId });
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK2.3'), { conversationId });
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for needs/objections/ideas'); }
   // Expected either direct object or array wrapper
@@ -79,7 +79,7 @@ export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise
 }
 
 export async function fetchEmotionalHighlights(conversationId: string): Promise<EmotionalHighlightsData | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/28e71c6e-f812-424a-a5ee-9b353cdbc95c'), { conversationId });
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK2.2'), { conversationId });
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for emotional highlights'); }
   // Could be the object itself or an array with one element
@@ -108,7 +108,7 @@ export async function fetchEmotionalHighlights(conversationId: string): Promise<
 }
 
 export async function fetchProtocolData(conversationId: string): Promise<ProtocolData | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/a02048e2-d8f6-40e5-b232-834ca9329c4f'), { conversationId });
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK2.5'), { conversationId });
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for protocol'); }
   const obj = Array.isArray(parsed) ? parsed[0] : parsed;
@@ -137,7 +137,7 @@ export async function fetchProtocolData(conversationId: string): Promise<Protoco
 }
 
 export async function fetchFollowUpRecommendations(conversationId: string): Promise<FollowUpData | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/bf4eba88-e7e0-4993-91ae-e6cfcf344d5b'), { conversationId });
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK2.4'), { conversationId });
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for follow-up'); }
   const obj = Array.isArray(parsed) ? parsed[0] : parsed;

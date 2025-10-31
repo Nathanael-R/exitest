@@ -29,7 +29,7 @@ function TopChallengesDialog() {
   };
   return (
     <ScrollArea className="max-h-[60vh] pr-3">
-      <div className="grid grid-cols-2 lg:grid-cols-3 gap-4">
+      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* If data is not yet available, show skeleton placeholders */}
         {!data || sessions.length === 0
           ? Array.from({ length: 2 }).map((_, i) => (

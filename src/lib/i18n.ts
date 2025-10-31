@@ -18,11 +18,14 @@ export const resources = {
         pro: "Pro",
       },
       avatar: {
+        heading: "Select an Avatar",
+        experimental: "Experimental Avatar",
+        testSilentObserver: "Turn on Silent Observer",
         testAdriAvatar: "Test Adri's Avatar",
         testSalesAvatar: "Test Sales Avatar",
       },
       app: {
-        brand: "KASTEL - XA",
+        brand: "OCULUS",
         login: "Login",
         signup: "Sign Up",
         signout: "Sign out",
@@ -136,85 +139,226 @@ export const resources = {
         viewButton: "View",
       },
       landing: {
-        exportData: "Export Data",
         hero: {
-          badge: "Now: Extended Truth Matrix",
-          title: "Meet Extended-Adri Avatar",
+          badge: "Silent AI observer for your meetings",
+          title: "Turn your speaking into measurable skills",
           subtitle:
-            "An AI-powered avatar of Adri that coaches you in marketing, sales, and performance with extensive insights that make learning feel alive.",
-          altInterface: "Adri AI Avatar Interface",
-        },
-        features: {
-          title: "Why choose Adri Avatar",
-          subtitle:
-            "Students across Adri’s academy are already using the avatar to boost confidence, close more sales, and stay motivated. Here’s what they’re saying about their experience.",
-          loveTitle: "Why Students Love It",
-          testimonial1:
-            "'The confidence and insights helped me land a client.'",
-          testimonial2:
-            "'I never thought I could achieve this level of success.'",
-          items: {
-            personalized: {
-              title: "Personalized Sales Coaching",
-              desc: "Negotiate, role-play, and practice closing deals.",
+            "Connect Zoom or Google Meet and we’ll join as a silent observer. After your call, get a private dashboard with body expressions, hidden emotions, and stress–confidence dynamics — plus the usual pace, fillers and talk ratio.",
+          highlights: [
+            "No credit card required",
+            "Free 14-day trial",
+            "Cancel anytime",
+          ],
+          ctas: {
+            primary: {
+              label: "Try free — observer or upload",
             },
-            emotional: {
-              title: "Emotional Awareness",
-              desc: "Detects confidence dips, hesitation, and growth patterns",
-            },
-            dashboard: {
-              title: "Growth Dashboard",
-              desc: "Waveforms, progress rings, badges, and performance insights.",
-            },
-            always: {
-              title: "Always Available",
-              desc: "A 24/7 coach that never misses your questions.",
-            },
-            gamified: {
-              title: "Gamified Learning",
-              desc: "Earn badges, track levels, and stay motivated.",
+            secondary: {
+              label: "Watch product tour",
             },
           },
         },
-        how: {
-          pill: "JOURNEY",
+        primaryFeatures: {
+          title: "Built to coach, designed for simplicity",
+          subtitle:
+            "Everything you need to turn any video into structured, coachable speaking insights — no extra setup.",
+          items: [
+            {
+              title: "Silent Observer for Zoom & Meet",
+              description:
+                "We quietly attend your call as a non‑speaking observer — zero interruptions, zero coaching mid‑call.",
+            },
+            {
+              title: "Post‑call Analytics",
+              description:
+                "After the meeting ends, we generate precise insights and share a private dashboard with highlights.",
+            },
+            {
+              title: "Private & Secure",
+              description:
+                "Bank‑level encryption and SOC 2–ready workflows keep your recordings protected.",
+            },
+          ],
+        },
+        howItWorks: {
           title: "How it works",
-          subtitle: "3 Key Steps",
-          steps: {
-            1: {
-              step: "STEP 1",
-              title: "Talk to Adri's Avatar",
-              desc: "Ask about strategy, sales, or personal growth anytime, 24/7",
+          subtitle:
+            "A simple, interruption-free flow designed for real meetings.",
+          steps: [
+            {
+              title: "Connect your meeting",
+              description:
+                "Link Zoom or Google Meet — or just share an invite. We’ll auto-join as a silent attendee.",
             },
-            2: {
-              step: "STEP 2",
-              title: "Get Advanced Feedback",
-              desc: "The Avatar analyzes your confidence, focus, and financialities",
+            {
+              title: "We silently observe",
+              description:
+                "Run your meeting normally. No in-call prompts. We capture speaking and nonverbal signals in the background.",
             },
-            3: {
-              step: "STEP 3",
-              title: "Track Your Growth",
-              desc: "Visual dashboards show progress, insights, and new milestones",
+            {
+              title: "Get your dashboard",
+              description:
+                "After the call, review body expressions, hidden emotions, stress–confidence dynamics, pace, fillers and talk ratio.",
             },
-          },
+          ],
         },
-        newsletter: {
-          title: "Join our newsletter",
-          subtitle: "Keep up to date with everything from Adri",
-          placeholder: "Enter your email",
-          subscribe: "Subscribe",
+        metrics: {
+          title: "Proven at scale, ready for your next talk",
+          subtitle:
+            "Trusted by teams and individuals to deliver reliable, enterprise‑ready video coaching.",
+          items: [
+            { label: "coaching uptime", value: "99.9%" },
+            { label: "videos analyzed", value: "1M+" },
+            { label: "teams coached", value: "500+" },
+            { label: "skills tracked", value: "150+" },
+          ],
+        },
+        testimonials: {
+          title: "What speakers and teams are saying",
+          subtitle:
+            "Join thousands improving interviews, meetings and presentations with AI coaching.",
+          items: [
+            {
+              quote:
+                "I uploaded a sales call and got instant feedback on pace, talk time, and filler words. My team’s win rate improved within weeks.",
+              author: "Sarah Johnson",
+              role: "Head of Sales • TechCorp",
+            },
+            {
+              quote:
+                "For interview prep, the AI coach surfaced specific, actionable tips. It feels like having a personal speaking trainer on demand.",
+              author: "Michael Chen",
+              role: "Graduate Candidate • CloudStream University",
+            },
+            {
+              quote:
+                "The body‑language beta is a game changer. Eye contact and sentiment charts helped our leaders present with confidence.",
+              author: "Priya Patel",
+              role: "VP People • Horizon Labs",
+            },
+            {
+              quote:
+                "Secure, reliable, and ridiculously fast. We analyze every coaching session without any extra workflow.",
+              author: "Luis Romero",
+              role: "Operations Lead • NovaVoice",
+            },
+          ],
+        },
+        pricing: {
+          title: "Flexible Plans for Every Need and Budget",
+          subtitle:
+            "Choose the plan that fits your requirements and scale with confidence.",
+          highlightTag: "Most Popular",
+          plans: [
+            {
+              name: "Starter",
+              price: "Free",
+              description: "Perfect to try video coaching on a few talks",
+              features: [
+                "60 minutes/month",
+                "Core insights (pace, fillers)",
+                "Email support",
+                "1 user",
+                "Standard processing",
+              ],
+              cta: "Get Started",
+            },
+            {
+              name: "Pro Plan",
+              price: "$1,200",
+              cadence: "/month",
+              description: "For teams who coach at scale",
+              features: [
+                "5,000 minutes/month",
+                "Advanced analytics (talk ratio, sentiment)",
+                "Priority support",
+                "Multi‑user access",
+                "Fast processing",
+                "Integrations & exports",
+                "API access",
+              ],
+              cta: "Get Started",
+            },
+            {
+              name: "Enterprise",
+              price: "$3,600",
+              cadence: "/month",
+              description: "For large organizations with strict compliance",
+              features: [
+                "Unlimited minutes",
+                "Enterprise analytics & SSO",
+                "24/7 dedicated support",
+                "Unlimited users",
+                "Ultra‑fast processing",
+                "Custom integrations",
+                "White‑glove onboarding",
+                "SLA guarantee",
+              ],
+              cta: "Talk to Sales",
+            },
+          ],
+        },
+        faq: {
+          title: "Your Questions Answered — Everything You Need",
+          subtitle:
+            "Common questions about our platform, pricing, and support.",
+          items: [
+            {
+              question: "How does the free trial work?",
+              answer:
+                "Sign up in minutes and analyze up to 60 minutes of video with full insight access. No credit card required.",
+            },
+            {
+              question: "What video formats do you support?",
+              answer:
+                "MP4, WebM, and MOV are fully supported. We also provide a built‑in recorder for browser‑based uploads.",
+            },
+            {
+              question: "How secure is my data?",
+              answer:
+                "Recordings are encrypted in transit and at rest, support SOC 2 Type II controls, and can run in dedicated environments for compliance.",
+            },
+            {
+              question: "Can I upgrade or downgrade my plan?",
+              answer:
+                "Yes. Plans can be adjusted anytime and usage automatically prorates across the billing cycle.",
+            },
+            {
+              question: "What kind of support do you offer?",
+              answer:
+                "Starter includes email support. Pro and Enterprise unlock priority channels, dedicated onboarding and 24/7 coverage.",
+            },
+          ],
         },
         footer: {
-          privacy: "Privacy Policy",
-          terms: "Terms and Conditions",
-          copyright: "© {{year}} Exideus • All rights reserved",
-        },
-        academy: {
-          pill: "Academy",
-          title: "Learn how to make great sales at our academy",
-          subtitle:
-            "Join the pioneers of personalized relationship & AI-driven academy",
-          cta: "JOIN ADRI'S ACADEMY",
+          brand: "Oculus",
+          tagline:
+            "Transform audio into actionable insights with enterprise-grade AI processing. Built for reliability, security, and speed.",
+          cta: "Get Started",
+          columns: [
+            {
+              heading: "Product",
+              links: ["Features", "Pricing", "API", "Documentation"],
+            },
+            {
+              heading: "Company",
+              links: ["About", "Blog", "Careers", "Contact"],
+            },
+            {
+              heading: "Resources",
+              links: ["Community", "Help Center", "Status", "Security"],
+            },
+            {
+              heading: "Legal",
+              links: ["Privacy", "Terms", "Cookies"],
+            },
+          ],
+          legal: {
+            privacy: "Privacy",
+            terms: "Terms",
+            cookies: "Cookies",
+          },
+          copyright: "© {{year}} Oculus. All rights reserved.",
         },
       },
       header: {
@@ -1539,6 +1683,9 @@ export const resources = {
         title: "Resumen",
       },
       avatar: {
+        heading: "Selecciona un avatar",
+        experimental: "Avatar experimental",
+        testSilentObserver: "Activar observador silencioso",
         testAdriAvatar: "Probar avatar de Adri",
         testSalesAvatar: "Probar avatar de Ventas",
       },
@@ -1551,7 +1698,7 @@ export const resources = {
         pro: "Pro",
       },
       app: {
-        brand: "KASTEL - XA",
+        brand: "OCULUS",
         login: "Iniciar sesión",
         signup: "Registrarse",
         signout: "Cerrar sesión",
@@ -1669,86 +1816,231 @@ export const resources = {
         viewButton: "Ver",
       },
       landing: {
-        exportData: "Exportar datos",
         hero: {
-          badge: "Ahora: Matriz de Verdad Extendida",
-          title: "Conoce el Avatar Extendido de Adri",
+          badge: "Observador de IA silencioso para tus reuniones",
+          title: "Convierte tu forma de hablar en habilidades medibles",
           subtitle:
-            "Un avatar impulsado por IA de Adri que te entrena en marketing, ventas y rendimiento con ideas que hacen que el aprendizaje se sienta vivo.",
-          altInterface: "Interfaz del Avatar de IA de Adri",
-        },
-        features: {
-          title: "¿Por qué elegir el Avatar de Adri?",
-          subtitle:
-            "Los estudiantes de la academia de Adri ya están usando el avatar para aumentar la confianza, cerrar más ventas y mantenerse motivados. Esto es lo que dicen.",
-          loveTitle: "Por qué les encanta a los estudiantes",
-          testimonial1:
-            "'La confianza y las ideas me ayudaron a conseguir un cliente.'",
-          testimonial2: "'Nunca pensé que podría lograr este nivel de éxito.'",
-          items: {
-            personalized: {
-              title: "Coaching de ventas personalizado",
-              desc: "Negocia, haz role-play y practica el cierre de acuerdos.",
+            "Conecta Zoom o Google Meet y nos uniremos como observadores silenciosos. Después de tu llamada, obtén un panel privado con expresiones corporales, emociones ocultas y dinámicas de estrés–confianza, además del ritmo, muletillas y proporción de habla habituales.",
+          highlights: [
+            "No se requiere tarjeta de crédito",
+            "Prueba gratuita de 14 días",
+            "Cancela en cualquier momento",
+          ],
+          ctas: {
+            primary: {
+              label: "Pruébalo gratis — observador o subida de video",
             },
-            emotional: {
-              title: "Conciencia emocional",
-              desc: "Detecta caídas de confianza, dudas y patrones de crecimiento",
-            },
-            dashboard: {
-              title: "Panel de crecimiento",
-              desc: "Formas de onda, anillos de progreso, insignias y perspectivas de rendimiento.",
-            },
-            always: {
-              title: "Siempre disponible",
-              desc: "Un entrenador 24/7 que nunca pierde tus preguntas.",
-            },
-            gamified: {
-              title: "Aprendizaje gamificado",
-              desc: "Gana insignias, sigue niveles y mantente motivado.",
+            secondary: {
+              label: "Ver recorrido del producto",
             },
           },
         },
-        how: {
-          pill: "TRAYECTORIA",
+        primaryFeatures: {
+          title: "Creado para entrenar, diseñado para la simplicidad",
+          subtitle:
+            "Todo lo que necesitas para convertir cualquier video en información estructurada y entrenable — sin configuraciones adicionales.",
+          items: [
+            {
+              title: "Observador silencioso para Zoom y Meet",
+              description:
+                "Asistimos a tu llamada como observador sin hablar — cero interrupciones, cero entrenamiento durante la llamada.",
+            },
+            {
+              title: "Analítica posterior a la llamada",
+              description:
+                "Después de la reunión, generamos información precisa y compartimos un panel privado con los aspectos destacados.",
+            },
+            {
+              title: "Privado y seguro",
+              description:
+                "Cifrado a nivel bancario y flujos de trabajo compatibles con SOC 2 mantienen tus grabaciones protegidas.",
+            },
+          ],
+        },
+        howItWorks: {
           title: "Cómo funciona",
-          subtitle: "3 pasos clave",
-          steps: {
-            1: {
-              step: "PASO 1",
-              title: "Habla con el Avatar de Adri",
-              desc: "Pregunta sobre estrategia, ventas o crecimiento personal en cualquier momento, 24/7",
+          subtitle:
+            "Un flujo simple y sin interrupciones diseñado para reuniones reales.",
+          steps: [
+            {
+              title: "Conecta tu reunión",
+              description:
+                "Vincula Zoom o Google Meet — o simplemente comparte una invitación. Nos uniremos automáticamente como asistentes silenciosos.",
             },
-            2: {
-              step: "PASO 2",
-              title: "Obtén retroalimentación avanzada",
-              desc: "El avatar analiza tu confianza, enfoque y aspectos financieros",
+            {
+              title: "Observamos en silencio",
+              description:
+                "Realiza tu reunión con normalidad. Sin avisos durante la llamada. Capturamos las señales verbales y no verbales en segundo plano.",
             },
-            3: {
-              step: "PASO 3",
-              title: "Sigue tu crecimiento",
-              desc: "Los paneles visuales muestran progreso, perspectivas y nuevos hitos",
+            {
+              title: "Obtén tu panel",
+              description:
+                "Después de la llamada, revisa expresiones corporales, emociones ocultas, dinámicas de estrés–confianza, ritmo, muletillas y proporción de habla.",
             },
-          },
+          ],
         },
-        newsletter: {
-          title: "Únete a nuestro boletín",
-          subtitle: "Mantente al día con todo de Adri",
-          placeholder: "Ingresa tu correo electrónico",
-          subscribe: "Suscribirse",
+        metrics: {
+          title: "Probado a gran escala, listo para tu próxima charla",
+          subtitle:
+            "Equipos e individuos confían en nosotros para ofrecer entrenamiento en video confiable y preparado para empresas.",
+          items: [
+            { label: "disponibilidad de entrenamiento", value: "99.9%" },
+            { label: "videos analizados", value: "1M+" },
+            { label: "equipos entrenados", value: "500+" },
+            { label: "habilidades rastreadas", value: "150+" },
+          ],
+        },
+        testimonials: {
+          title: "Lo que dicen los oradores y equipos",
+          subtitle:
+            "Únete a miles que mejoran entrevistas, reuniones y presentaciones con entrenamiento de IA.",
+          items: [
+            {
+              quote:
+                "Subí una llamada de ventas y obtuve comentarios instantáneos sobre el ritmo, el tiempo de habla y las muletillas. La tasa de éxito de mi equipo mejoró en semanas.",
+              author: "Sarah Johnson",
+              role: "Jefa de Ventas • TechCorp",
+            },
+            {
+              quote:
+                "Para preparar entrevistas, el entrenador de IA ofreció consejos específicos y prácticos. Es como tener un entrenador personal de oratoria disponible al instante.",
+              author: "Michael Chen",
+              role: "Candidato de Posgrado • CloudStream University",
+            },
+            {
+              quote:
+                "La versión beta de lenguaje corporal es un cambio total. Los gráficos de contacto visual y sentimientos ayudaron a nuestros líderes a presentar con confianza.",
+              author: "Priya Patel",
+              role: "VP de Personas • Horizon Labs",
+            },
+            {
+              quote:
+                "Seguro, confiable y extremadamente rápido. Analizamos cada sesión de entrenamiento sin ningún flujo adicional.",
+              author: "Luis Romero",
+              role: "Líder de Operaciones • NovaVoice",
+            },
+          ],
+        },
+        pricing: {
+          title: "Planes flexibles para cada necesidad y presupuesto",
+          subtitle:
+            "Elige el plan que se adapte a tus necesidades y crece con confianza.",
+          highlightTag: "Más Popular",
+          plans: [
+            {
+              name: "Inicio",
+              price: "Gratis",
+              description:
+                "Perfecto para probar el entrenamiento en video en algunas charlas",
+              features: [
+                "60 minutos/mes",
+                "Información básica (ritmo, muletillas)",
+                "Soporte por correo electrónico",
+                "1 usuario",
+                "Procesamiento estándar",
+              ],
+              cta: "Comenzar",
+            },
+            {
+              name: "Plan Pro",
+              price: "$1,200",
+              cadence: "/mes",
+              description: "Para equipos que entrenan a gran escala",
+              features: [
+                "5,000 minutos/mes",
+                "Analítica avanzada (proporción de habla, sentimiento)",
+                "Soporte prioritario",
+                "Acceso multiusuario",
+                "Procesamiento rápido",
+                "Integraciones y exportaciones",
+                "Acceso a API",
+              ],
+              cta: "Comenzar",
+            },
+            {
+              name: "Empresarial",
+              price: "$3,600",
+              cadence: "/mes",
+              description:
+                "Para grandes organizaciones con requisitos de cumplimiento estrictos",
+              features: [
+                "Minutos ilimitados",
+                "Analítica empresarial y SSO",
+                "Soporte dedicado 24/7",
+                "Usuarios ilimitados",
+                "Procesamiento ultrarrápido",
+                "Integraciones personalizadas",
+                "Incorporación personalizada",
+                "Garantía SLA",
+              ],
+              cta: "Hablar con Ventas",
+            },
+          ],
+        },
+        faq: {
+          title: "Tus preguntas respondidas — Todo lo que necesitas saber",
+          subtitle:
+            "Preguntas frecuentes sobre nuestra plataforma, precios y soporte.",
+          items: [
+            {
+              question: "¿Cómo funciona la prueba gratuita?",
+              answer:
+                "Regístrate en minutos y analiza hasta 60 minutos de video con acceso completo a los resultados. No se requiere tarjeta de crédito.",
+            },
+            {
+              question: "¿Qué formatos de video son compatibles?",
+              answer:
+                "MP4, WebM y MOV están totalmente soportados. También ofrecemos un grabador integrado para cargas desde el navegador.",
+            },
+            {
+              question: "¿Qué tan segura está mi información?",
+              answer:
+                "Las grabaciones están cifradas en tránsito y en reposo, compatibles con SOC 2 Tipo II y pueden ejecutarse en entornos dedicados.",
+            },
+            {
+              question: "¿Puedo actualizar o degradar mi plan?",
+              answer:
+                "Sí. Los planes pueden ajustarse en cualquier momento y el uso se prorratea automáticamente según el ciclo de facturación.",
+            },
+            {
+              question: "¿Qué tipo de soporte ofrecen?",
+              answer:
+                "El plan Inicio incluye soporte por correo electrónico. Pro y Empresarial ofrecen canales prioritarios, incorporación dedicada y cobertura 24/7.",
+            },
+          ],
         },
         footer: {
-          privacy: "Política de privacidad",
-          terms: "Términos y condiciones",
-          copyright: "© {{year}} Exideus • Todos los derechos reservados",
-        },
-        academy: {
-          pill: "Academia",
-          title: "Aprende a realizar grandes ventas en nuestra academia",
-          subtitle:
-            "Únete a los pioneros de la relación personalizada y la academia impulsada por IA",
-          cta: "ÚNETE A LA ACADEMIA DE ADRI",
+          brand: "Oculus",
+          tagline:
+            "Transforma el audio en información práctica con procesamiento de IA de nivel empresarial. Diseñado para fiabilidad, seguridad y velocidad.",
+          cta: "Comenzar",
+          columns: [
+            {
+              heading: "Producto",
+              links: ["Funciones", "Precios", "API", "Documentación"],
+            },
+            {
+              heading: "Compañía",
+              links: ["Acerca de", "Blog", "Carreras", "Contacto"],
+            },
+            {
+              heading: "Recursos",
+              links: ["Comunidad", "Centro de ayuda", "Estado", "Seguridad"],
+            },
+            {
+              heading: "Legal",
+              links: ["Privacidad", "Términos", "Cookies"],
+            },
+          ],
+          legal: {
+            privacy: "Privacidad",
+            terms: "Términos",
+            cookies: "Cookies",
+          },
+          copyright: "© {{year}} Oculus. Todos los derechos reservados.",
         },
       },
+
       header: {
         welcome: "BIENVENIDO {{name}}",
         ahi: "Índice de salud de la academia: {{val}}%",
@@ -3266,7 +3558,7 @@ export const resources = {
         loading: "Cargando...",
         noData: "No hay datos disponibles",
         save: "Guardar",
-                cancel: "Cancelar",
+        cancel: "Cancelar",
         close: "Cerrar",
         delete: "Eliminar",
       },
@@ -3426,6 +3718,9 @@ export const resources = {
         title: "Übersicht",
       },
       avatar: {
+        heading: "Avatar auswählen",
+        experimental: "Experimenteller Avatar",
+        testSilentObserver: "Stillen Beobachter aktivieren",
         testAdriAvatar: "Adri Avatar testen",
         testSalesAvatar: "Verkaufs-Avatar testen",
       },
@@ -3438,7 +3733,7 @@ export const resources = {
         pro: "Pro",
       },
       app: {
-        brand: "KASTEL - XA",
+        brand: "OCULUS",
         login: "Anmelden",
         signup: "Registrieren",
         signout: "Abmelden",
@@ -3556,86 +3851,228 @@ export const resources = {
         viewButton: "Ansehen",
       },
       landing: {
-        exportData: "Daten exportieren",
         hero: {
-          badge: "Neu: Erweiterte Wahrheitsmatrix",
-          title: "Triff Adri's erweiterten Avatar",
+          badge: "Stiller KI-Beobachter für deine Meetings",
+          title: "Verwandle dein Sprechen in messbare Fähigkeiten",
           subtitle:
-            "Ein KI-gesteuerter Avatar von Adri, der dich in Marketing, Vertrieb und Leistung mit Erkenntnissen coacht, die das Lernen lebendig machen.",
-          altInterface: "Benutzeroberfläche des Adri KI-Avatars",
-        },
-        features: {
-          title: "Warum den Adri Avatar wählen?",
-          subtitle:
-            "Studenten von Adri's Akademie nutzen den Avatar bereits, um ihr Selbstvertrauen zu stärken, mehr Verkäufe abzuschließen und motiviert zu bleiben. Das sagen sie:",
-          loveTitle: "Warum Studenten ihn lieben",
-          testimonial1:
-            "'Das Selbstvertrauen und die Erkenntnisse haben mir geholfen, einen Kunden zu gewinnen.'",
-          testimonial2:
-            "'Ich hätte nie gedacht, dass ich dieses Erfolgsniveau erreichen könnte.'",
-          items: {
-            personalized: {
-              title: "Personalisiertes Vertriebscoaching",
-              desc: "Verhandle, spiele Rollenspiele und übe den Abschluss von Geschäften.",
+            "Verbinde Zoom oder Google Meet und wir nehmen als stille Beobachter teil. Nach deinem Anruf erhältst du ein privates Dashboard mit Körpersprache, versteckten Emotionen und Stress–Selbstvertrauens-Dynamiken — sowie Tempo, Füllwörtern und Gesprächsanteil.",
+          highlights: [
+            "Keine Kreditkarte erforderlich",
+            "Kostenlose 14-tägige Testversion",
+            "Jederzeit kündbar",
+          ],
+          ctas: {
+            primary: {
+              label: "Kostenlos testen — Beobachter oder Upload",
             },
-            emotional: {
-              title: "Emotionale Intelligenz",
-              desc: "Erkennt Vertrauensabfälle, Zweifel und Wachstumsmuster",
-            },
-            dashboard: {
-              title: "Wachstums-Dashboard",
-              desc: "Wellenformen, Fortschrittsringe, Abzeichen und Leistungserkenntnisse.",
-            },
-            always: {
-              title: "Immer verfügbar",
-              desc: "Ein 24/7 Coach, der deine Fragen nie vergisst.",
-            },
-            gamified: {
-              title: "Gamifiziertes Lernen",
-              desc: "Verdiene Abzeichen, verfolge Level und bleib motiviert.",
+            secondary: {
+              label: "Produkt-Tour ansehen",
             },
           },
         },
-        how: {
-          pill: "WERDEGANG",
-          title: "So funktioniert es",
-          subtitle: "3 wichtige Schritte",
-          steps: {
-            "1": {
-              step: "SCHRITT 1",
-              title: "Sprich mit Adri's Avatar",
-              desc: "Frage jederzeit, 24/7, nach Strategie, Verkauf oder persönlichem Wachstum",
+        primaryFeatures: {
+          title: "Für Coaching entwickelt, für Einfachheit gestaltet",
+          subtitle:
+            "Alles, was du brauchst, um jedes Video in strukturierte, coachbare Sprach-Insights zu verwandeln — ganz ohne zusätzlichen Aufwand.",
+          items: [
+            {
+              title: "Stiller Beobachter für Zoom & Meet",
+              description:
+                "Wir nehmen leise an deinem Anruf teil — keine Unterbrechungen, kein Coaching während des Gesprächs.",
             },
-            "2": {
-              step: "SCHRITT 2",
-              title: "Erhalte fortgeschrittenes Feedback",
-              desc: "Der Avatar analysiert dein Selbstvertrauen, deinen Fokus und deine Finanzen",
+            {
+              title: "Analyse nach dem Gespräch",
+              description:
+                "Nach dem Meeting erstellen wir präzise Einblicke und teilen ein privates Dashboard mit Highlights.",
             },
-            "3": {
-              step: "SCHRITT 3",
-              title: "Verfolge dein Wachstum",
-              desc: "Visuelle Dashboards zeigen Fortschritt, Erkenntnisse und neue Meilensteine",
+            {
+              title: "Privat & Sicher",
+              description:
+                "Verschlüsselung auf Bankniveau und SOC-2-konforme Prozesse schützen deine Aufnahmen.",
             },
-          },
+          ],
         },
-        newsletter: {
-          title: "Tritt unserem Newsletter bei",
-          subtitle: "Bleibe über alles von Adri auf dem Laufenden",
-          placeholder: "Gib deine E-Mail-Adresse ein",
-          subscribe: "Abonnieren",
+        howItWorks: {
+          title: "So funktioniert’s",
+          subtitle:
+            "Ein einfacher, unterbrechungsfreier Ablauf für echte Meetings.",
+          steps: [
+            {
+              title: "Verbinde dein Meeting",
+              description:
+                "Verknüpfe Zoom oder Google Meet — oder teile einfach eine Einladung. Wir treten automatisch als stille Teilnehmer bei.",
+            },
+            {
+              title: "Wir beobachten still",
+              description:
+                "Führe dein Meeting normal durch. Keine Hinweise im Gespräch. Wir erfassen verbale und nonverbale Signale im Hintergrund.",
+            },
+            {
+              title: "Erhalte dein Dashboard",
+              description:
+                "Nach dem Anruf siehst du Körperausdrücke, versteckte Emotionen, Stress–Selbstvertrauens-Dynamiken, Tempo, Füllwörter und Gesprächsanteile.",
+            },
+          ],
+        },
+        metrics: {
+          title:
+            "Bewährt im großen Maßstab, bereit für deinen nächsten Vortrag",
+          subtitle:
+            "Vertraut von Teams und Einzelpersonen für zuverlässiges, unternehmensreifes Video-Coaching.",
+          items: [
+            { label: "Coaching-Verfügbarkeit", value: "99.9%" },
+            { label: "analysierte Videos", value: "1M+" },
+            { label: "gecoachte Teams", value: "500+" },
+            { label: "verfolgte Fähigkeiten", value: "150+" },
+          ],
+        },
+        testimonials: {
+          title: "Was Sprecher und Teams sagen",
+          subtitle:
+            "Schließe dich Tausenden an, die Interviews, Meetings und Präsentationen mit KI-Coaching verbessern.",
+          items: [
+            {
+              quote:
+                "Ich habe einen Verkaufsanruf hochgeladen und sofort Feedback zu Tempo, Redezeit und Füllwörtern erhalten. Unsere Erfolgsquote stieg innerhalb weniger Wochen.",
+              author: "Sarah Johnson",
+              role: "Leiterin Vertrieb • TechCorp",
+            },
+            {
+              quote:
+                "Für Interviewvorbereitung liefert der KI-Coach spezifische, umsetzbare Tipps. Es fühlt sich an, als hätte man einen persönlichen Sprachtrainer auf Abruf.",
+              author: "Michael Chen",
+              role: "Absolvent • CloudStream University",
+            },
+            {
+              quote:
+                "Die Körpersprachen-Beta ist ein Game Changer. Blickkontakt- und Stimmungsdiagramme halfen unseren Führungskräften, selbstbewusster zu präsentieren.",
+              author: "Priya Patel",
+              role: "VP Personal • Horizon Labs",
+            },
+            {
+              quote:
+                "Sicher, zuverlässig und unglaublich schnell. Wir analysieren jede Coaching-Sitzung ohne zusätzlichen Aufwand.",
+              author: "Luis Romero",
+              role: "Leiter Betrieb • NovaVoice",
+            },
+          ],
+        },
+        pricing: {
+          title: "Flexible Pläne für jeden Bedarf und jedes Budget",
+          subtitle:
+            "Wähle den Plan, der zu dir passt, und wachse mit Vertrauen.",
+          highlightTag: "Am beliebtesten",
+          plans: [
+            {
+              name: "Starter",
+              price: "Kostenlos",
+              description:
+                "Perfekt, um Video-Coaching in ein paar Gesprächen auszuprobieren",
+              features: [
+                "60 Minuten/Monat",
+                "Kern-Einblicke (Tempo, Füllwörter)",
+                "E-Mail-Support",
+                "1 Benutzer",
+                "Standardverarbeitung",
+              ],
+              cta: "Jetzt starten",
+            },
+            {
+              name: "Pro-Plan",
+              price: "$1.200",
+              cadence: "/Monat",
+              description: "Für Teams, die Coaching im großen Stil durchführen",
+              features: [
+                "5.000 Minuten/Monat",
+                "Erweiterte Analysen (Gesprächsanteil, Stimmung)",
+                "Priorisierter Support",
+                "Mehrbenutzerzugriff",
+                "Schnelle Verarbeitung",
+                "Integrationen & Exporte",
+                "API-Zugriff",
+              ],
+              cta: "Jetzt starten",
+            },
+            {
+              name: "Enterprise",
+              price: "$3.600",
+              cadence: "/Monat",
+              description:
+                "Für große Unternehmen mit hohen Compliance-Anforderungen",
+              features: [
+                "Unbegrenzte Minuten",
+                "Unternehmensanalysen & SSO",
+                "24/7 dedizierter Support",
+                "Unbegrenzte Benutzer",
+                "Ultraschnelle Verarbeitung",
+                "Individuelle Integrationen",
+                "Premium-Onboarding",
+                "SLA-Garantie",
+              ],
+              cta: "Kontakt Vertrieb",
+            },
+          ],
+        },
+        faq: {
+          title: "Deine Fragen beantwortet — Alles, was du wissen musst",
+          subtitle: "Häufige Fragen zu unserer Plattform, Preisen und Support.",
+          items: [
+            {
+              question: "Wie funktioniert die kostenlose Testversion?",
+              answer:
+                "Registriere dich in wenigen Minuten und analysiere bis zu 60 Minuten Video mit vollem Zugriff auf alle Einblicke. Keine Kreditkarte erforderlich.",
+            },
+            {
+              question: "Welche Videoformate werden unterstützt?",
+              answer:
+                "MP4, WebM und MOV werden vollständig unterstützt. Außerdem bieten wir einen integrierten Recorder für Browser-Uploads.",
+            },
+            {
+              question: "Wie sicher sind meine Daten?",
+              answer:
+                "Aufnahmen werden während der Übertragung und im Ruhezustand verschlüsselt, sind SOC 2 Typ II-konform und können in dedizierten Umgebungen betrieben werden.",
+            },
+            {
+              question: "Kann ich meinen Plan upgraden oder downgraden?",
+              answer:
+                "Ja. Pläne können jederzeit angepasst werden, und die Nutzung wird automatisch anteilig verrechnet.",
+            },
+            {
+              question: "Welche Art von Support bietet ihr?",
+              answer:
+                "Starter enthält E-Mail-Support. Pro und Enterprise bieten Prioritätskanäle, dediziertes Onboarding und 24/7-Support.",
+            },
+          ],
         },
         footer: {
-          privacy: "Datenschutzerklärung",
-          terms: "Allgemeine Geschäftsbedingungen",
-          copyright: "© {{year}} Exideus • Alle Rechte vorbehalten",
-        },
-        academy: {
-          pill: "Akademie",
-          title:
-            "Lerne, wie du großartige Verkäufe in unserer Akademie tätigst",
-          subtitle:
-            "Schließe dich den Pionieren der personalisierten Beziehung und der KI-gesteuerten Akademie an",
-          cta: "TRITT ADRI'S AKADEMIE BEI",
+          brand: "Oculus",
+          tagline:
+            "Verwandle Audio in umsetzbare Erkenntnisse mit KI-Verarbeitung auf Unternehmensniveau. Entwickelt für Zuverlässigkeit, Sicherheit und Geschwindigkeit.",
+          cta: "Jetzt starten",
+          columns: [
+            {
+              heading: "Produkt",
+              links: ["Funktionen", "Preise", "API", "Dokumentation"],
+            },
+            {
+              heading: "Unternehmen",
+              links: ["Über uns", "Blog", "Karriere", "Kontakt"],
+            },
+            {
+              heading: "Ressourcen",
+              links: ["Community", "Hilfezentrum", "Status", "Sicherheit"],
+            },
+            {
+              heading: "Rechtliches",
+              links: ["Datenschutz", "Bedingungen", "Cookies"],
+            },
+          ],
+          legal: {
+            privacy: "Datenschutz",
+            terms: "Bedingungen",
+            cookies: "Cookies",
+          },
+          copyright: "© {{year}} Oculus. Alle Rechte vorbehalten.",
         },
       },
       header: {
@@ -5149,7 +5586,7 @@ export const resources = {
         loading: "Wird geladen...",
         noData: "Keine Daten verfügbar",
         save: "Speichern",
-                cancel: "Abbrechen",
+        cancel: "Abbrechen",
         close: "Schließen",
         delete: "Löschen",
       },

@@ -118,7 +118,6 @@ export function ConversationDetailContent({
           </div>
         )}
 
-        {/* Section 2.3: Extraction of needs, objections, ideas */}
         {selectedSections.includes("2.3") && (
           <div className="w-full border border-white/20 p-4 md:p-6 rounded-2xl backdrop-blur-md bg-white/10">
             <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
@@ -180,7 +179,6 @@ export function ConversationDetailContent({
           </div>
         )}
 
-        {/* Section 2.4: Follow-up Recommendations */}
         {selectedSections.includes("2.4") && (
           <div className="space-y-4 lg:col-span-12 border border-white/20 p-6 rounded-2xl backdrop-blur-md bg-white/10">
             <h2 className="text-xl font-semibold">

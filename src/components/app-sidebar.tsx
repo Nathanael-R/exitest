@@ -1,7 +1,7 @@
 import {
-  Crown,
   HeartHandshake,
   MessageSquareText,
+  ScanEye,
   Workflow
 } from "lucide-react";
 import * as React from "react";
@@ -84,10 +84,10 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     <Sidebar collapsible="icon" {...props} className="">
       <SidebarHeader className="flex flex-row space-x-2 bg-[#09090b] text-white border">
         <div className="flex aspect-square items-center justify-center rounded-lg bg-sidebar-primary text-white">
-          <Crown className="size-5" fill="white"/>
+          <ScanEye className="size-5"/>
         </div>
         <div className="grid flex-1 text-left text-sm leading-tight">
-          <span className="truncate text-2xl font-semibold">KASTEL - XA</span>
+          <span className="truncate text-2xl font-semibold">{t("app.brand")}</span>
         </div>
       </SidebarHeader>
       <SidebarContent className="bg-black text-white">

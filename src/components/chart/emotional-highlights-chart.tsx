@@ -54,19 +54,19 @@ interface DataPoint {
   [key: string]: number | string;
 }
 
-interface TooltipPayload {
-  dataKey: string;
-  value: number;
-  color: string;
-  payload: DataPoint;
-}
+// interface TooltipPayload {
+//   dataKey: string;
+//   value: number;
+//   color: string;
+//   payload: DataPoint;
+// }
 
-interface ProcessedEmotion {
-  emotion: string;
-  confidence: number;
-  color: string;
-  percentage: number;
-}
+// interface ProcessedEmotion {
+//   emotion: string;
+//   confidence: number;
+//   color: string;
+//   percentage: number;
+// }
 
 const CustomTooltip = ({
   active,
@@ -114,7 +114,7 @@ const CustomTooltip = ({
   return (
     <div className="bg-gray-800 border border-gray-600 p-2 sm:p-3 rounded-lg shadow-lg text-xs sm:text-sm min-w-[180px]">
       <p className="text-white font-medium mb-1">Emotional state at {label}</p>
-      {sortedEntries.map(({ emotion, confidence, color, percentage }) => (
+      {sortedEntries.map(({ emotion, color, percentage }) => (
         <div key={emotion} className="flex justify-between items-center py-1">
           <div className="flex items-center">
             <div
@@ -130,22 +130,18 @@ const CustomTooltip = ({
   );
 };
 
-// Process emotional data with proper normalization
 function processData(inputData: EmotionalDataPoint[]): {
   chartData: DataPoint[];
   emotions: string[];
   overall: Record<string, number>;
 } {
-  // First, group data by timestamp
   interface TimePoint {
     emotions: Record<string, number>;
   }
   const timeMap: Record<string, TimePoint> = {};
   const emotionTotals: Record<string, number> = {};
 
-  // Process each data point
   inputData.forEach((item) => {
-    // Skip invalid or body language entries
     if (!item || item.emotional_state === null || "body_lang_context" in item) {
       return;
     }
@@ -160,7 +156,6 @@ function processData(inputData: EmotionalDataPoint[]): {
       timeMap[time] = { emotions: {} };
     }
 
-    // Keep track of the highest confidence for each emotion at this timestamp
     if (
       !timeMap[time].emotions[emotion] ||
       confidence > timeMap[time].emotions[emotion]
@@ -209,14 +204,14 @@ function processData(inputData: EmotionalDataPoint[]): {
     const emotionsAtTime = timePoint.emotions;
 
     // Sum of all emotions at this timestamp
-    const totalAtTime = Object.values(emotionsAtTime).reduce(
-      (sum, val) => sum + val,
-      0
-    );
+    // const totalAtTime = Object.values(emotionsAtTime).reduce(
+    //   (sum, val) => sum + val,
+    //   0
+    // );
 
     emotions.forEach((emotion) => {
       const raw = emotionsAtTime[emotion] || 0;
-      const normalized = totalAtTime > 0 ? raw / totalAtTime : 0;
+      //const normalized = totalAtTime > 0 ? raw / totalAtTime : 0;
       // point[emotion] = parseFloat(normalized.toFixed(4));
       point[emotion] = parseFloat((raw * 100).toFixed(1));
     });
@@ -229,7 +224,6 @@ function processData(inputData: EmotionalDataPoint[]): {
 
 export function EmotionalHighlightsChart({
   data = [],
-  sessionDuration = "04:00",
 }: {
   data: EmotionalDataPoint[];
   sessionDuration?: string;
@@ -258,7 +252,7 @@ export function EmotionalHighlightsChart({
     return time;
   };
 
-  const { chartData, emotions, overall } = useMemo(
+  const { chartData, emotions } = useMemo(
     () => processData(data),
     [data]
   );

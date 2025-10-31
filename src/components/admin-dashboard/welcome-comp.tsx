@@ -1,6 +1,6 @@
 import { useAuth } from "@/lib/useAuth";
 import { useTranslation } from "react-i18next";
-import { Card, CardDescription, CardHeader, CardTitle } from "../ui/card";
+import { Card, CardHeader, CardTitle } from "../ui/card";
 
 function WelcomeHeader({progressPercentage}: {progressPercentage: number}) {
   const { user } = useAuth();
@@ -12,9 +12,9 @@ function WelcomeHeader({progressPercentage}: {progressPercentage: number}) {
         <CardTitle className="font-zendot text-2xl tracking-[0.2em] text-white mb-2">
           {t("header.welcome", { name: name?.toUpperCase?.() || name })}
         </CardTitle>
-        <CardDescription className="text-white/70">
+        {/* <CardDescription className="text-white/70">
           {t("header.ahi", { val: progressPercentage })}
-        </CardDescription>
+        </CardDescription> */}
       </CardHeader>
     </Card>
   );
