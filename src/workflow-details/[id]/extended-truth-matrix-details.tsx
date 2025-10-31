@@ -6,12 +6,21 @@ import { Card, CardContent } from "@/components/ui/card";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { VideoComp } from "@/components/video-comp";
+import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams } from "react-router-dom";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 
 export default function ExtendedTruthMatrixDetails() {
   const { conversationId } = useParams<{ conversationId: string }>();
   const { t } = useTranslation();
+  const [activeTab, setActiveTab] = useState("deception-probability");
 
   return (
     <div className="p-5 md:py-12 space-y-6">
@@ -23,8 +32,50 @@ export default function ExtendedTruthMatrixDetails() {
       />
       <h1 className="text-2xl">{t("admin.xtm.title")}</h1>
       
-      <Tabs defaultValue="deception-probability" className="space-y-6">
-        <TabsList className="bg-transparent rounded-none border-b w-full flex justify-start px-0 pb-5 gap-5">
+      <Tabs
+        value={activeTab}
+        onValueChange={setActiveTab}
+        className="space-y-6"
+      >
+        <div className="sm:hidden">
+          <Select value={activeTab} onValueChange={setActiveTab}>
+            <SelectTrigger className="w-full">
+              <SelectValue
+                placeholder={t(
+                  "admin.xtm.sections.selectSection",
+                  "Select section"
+                )}
+              />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="deception-probability">
+                {t(
+                  "admin.xtm.sections.deceptionProbability",
+                  "Deception Probability"
+                )}
+              </SelectItem>
+              <SelectItem value="hidden-emotions">
+                {t(
+                  "admin.xtm.sections.hiddenEmotions.title",
+                  "Hidden Emotions"
+                )}
+              </SelectItem>
+              <SelectItem value="stress-confidence-dynamics">
+                {t(
+                  "admin.xtm.sections.stressConfidence",
+                  "Stress/Confidence Dynamics"
+                )}
+              </SelectItem>
+              <SelectItem value="objection-authenticity">
+                {t(
+                  "admin.xtm.sections.objectionAuthenticity",
+                  "Objection Authenticity"
+                )}
+              </SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+        <TabsList className="hidden bg-transparent rounded-none border-b w-full justify-start px-0 pb-5 gap-5 sm:flex">
           <TabsTrigger
             className="p-4 data-[state=active]:border-b-2 data-[state=active]:bg-transparent data-[state=active]:rounded-none data-[state=active]:text-amber-400 data-[state=active]:border-b-amber-400 text-sm px-0 font-semibold"
             value="deception-probability"

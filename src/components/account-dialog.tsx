@@ -155,19 +155,22 @@ export default function AccountDialog({
   return (
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
-      <DialogContent className="sm:max-w-2xl bg-black text-white border-border/30 p-0">
-        <Tabs defaultValue="account" orientation="vertical" className="flex">
-          <div className="w-48 border-r border-white/10 p-4 flex flex-col">
-            <TabsList className="flex flex-col bg-transparent gap-2 min-h-32">
+      <DialogContent className="w-[95vw] max-w-2xl bg-black text-white border-border/30 p-0 max-h-[90vh] overflow-y-auto">
+        <Tabs
+          defaultValue="account"
+          className="flex flex-col sm:flex-row"
+        >
+          <div className="w-full border-b border-white/10 p-4 flex flex-col gap-4 sm:w-48 sm:border-b-0 sm:border-r">
+            <TabsList className="flex w-full flex-row items-center justify-center gap-2 bg-transparent sm:flex-col sm:items-stretch sm:justify-start sm:min-h-32">
               <TabsTrigger
                 value="account"
-                className="justify-start w-full data-[state=active]:bg-white/10 data-[state=active]:text-white p-2"
+                className="flex-1 whitespace-nowrap text-center data-[state=active]:bg-white/10 data-[state=active]:text-white p-2 sm:flex-none sm:w-full sm:justify-start sm:text-left"
               >
                 {t("account.tabs.account")}
               </TabsTrigger>
               <TabsTrigger
                 value="security"
-                className="justify-start w-full data-[state=active]:bg-white/10 data-[state=active]:text-white p-2"
+                className="flex-1 whitespace-nowrap text-center data-[state=active]:bg-white/10 data-[state=active]:text-white p-2 sm:flex-none sm:w-full sm:justify-start sm:text-left"
               >
                 {t("account.tabs.security")}
               </TabsTrigger>
@@ -175,19 +178,27 @@ export default function AccountDialog({
             <Button
               onClick={() => onLogout()}
               variant="ghost"
-              className="text-red-400 hover:text-red-300"
+              className="hidden w-full text-red-400 hover:text-red-300 sm:mt-auto sm:flex sm:w-auto"
               type="button"
             >
               <LogOut className="h-4 w-4 mr-2" /> {t("account.logout")}
             </Button>
           </div>
 
-          <div className="flex-1 p-6">
-            <TabsContent value="account" className="mt-6">
-              <DialogHeader>
-                <DialogTitle className="text-2xl font-semibold">
+          <div className="flex-1 p-4 sm:p-6">
+            <TabsContent value="account" className="mt-4 sm:mt-6">
+              <DialogHeader className="flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:gap-2">
+                <DialogTitle className="text-xl font-semibold text-left sm:text-2xl">
                   {t("account.dialogTitle")}
                 </DialogTitle>
+                <Button
+                  onClick={() => onLogout()}
+                  variant="ghost"
+                  type="button"
+                  className="flex items-center gap-2 rounded-full border border-red-400/30 bg-red-500/10 px-4 py-1.5 text-sm text-red-200 hover:bg-red-500/20 sm:hidden"
+                >
+                  <LogOut className="h-4 w-4" /> {t("account.logout")}
+                </Button>
               </DialogHeader>
               <div className="mt-6">
                 <div>
@@ -327,7 +338,7 @@ export default function AccountDialog({
                   </div> */}
                 </div>
 
-                <div className="flex justify-end mt-8">
+                <div className="flex flex-col gap-3 mt-8 sm:flex-row sm:items-center sm:justify-end">
                   <Button
                     onClick={onSave}
                     disabled={saving || uploading}
@@ -344,11 +355,19 @@ export default function AccountDialog({
                 </div>
               </div>
             </TabsContent>
-            <TabsContent value="security" className="mt-6">
-              <DialogHeader>
-                <DialogTitle className="text-2xl font-semibold">
+            <TabsContent value="security" className="mt-4 sm:mt-6">
+              <DialogHeader className="flex items-center justify-between gap-3 sm:flex-col sm:items-start sm:gap-2">
+                <DialogTitle className="text-xl font-semibold text-left sm:text-2xl">
                   {t("account.security.title")}
                 </DialogTitle>
+                <Button
+                  onClick={() => onLogout()}
+                  variant="ghost"
+                  type="button"
+                  className="flex items-center gap-2 rounded-full border border-red-400/30 bg-red-500/10 px-4 py-1.5 text-sm text-red-200 hover:bg-red-500/20 sm:hidden"
+                >
+                  <LogOut className="h-4 w-4" /> {t("account.logout")}
+                </Button>
               </DialogHeader>
               <div className="mt-6">
                 <div className="space-y-6">
@@ -436,7 +455,7 @@ export default function AccountDialog({
                   </div>
                 </div>
 
-                <div className="flex justify-end mt-6">
+                <div className="flex flex-col gap-3 mt-6 sm:flex-row sm:items-center sm:justify-end">
                   <Button
                     type="button"
                     aria-disabled={!canConfirm}

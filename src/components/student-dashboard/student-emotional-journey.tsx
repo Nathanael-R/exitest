@@ -179,19 +179,19 @@ export default function StudentEmotionalJourney() {
       <DialogTrigger asChild>
         <Card className="border-white/10 bg-transparent backdrop-blur-xl cursor-pointer h-full">
           <CardHeader>
-            <CardTitle className="text-white text-xl font-orbitron justify-between flex items-center">
+            <CardTitle className="text-white text-xl font-orbitron flex flex-col gap-3 text-center sm:flex-row sm:items-center sm:justify-between sm:text-left">
               {t("student.emotionalJourneyTitle")}
-              <Button className="bg-white/5 border border-white/20 text-white">
+              <Button className="bg-white/5 border border-white/20 text-white w-full sm:w-auto">
                 {t("student.moreInfo", "More info")}
               </Button>
             </CardTitle>
           </CardHeader>
-          <CardContent className="p-0 pr-10">
+          <CardContent className="p-0 pr-4 sm:pr-10">
             <Content />
           </CardContent>
         </Card>
       </DialogTrigger>
-      <DialogContent className="max-w-3xl bg-white/5 backdrop-blur-md border border-white/20">
+      <DialogContent className="w-[95vw] max-w-3xl bg-white/5 backdrop-blur-md border border-white/20">
         <div className="mt-2">
           <TopEmotionsDialog />
         </div>
@@ -203,24 +203,24 @@ export default function StudentEmotionalJourney() {
                 {t("table.insight", "Summarized Insight")}
               </p>
             </div>
-            <div className="flex gap-6 pl-2">
+            <div className="flex gap-4 pl-2 sm:gap-6">
               <div className="bg-gray-600 min-h-8 w-[1px]" />
-              <p className="text-xs text-gray-300 leading-4 max-w-xl">
+              <p className="text-xs text-gray-300 leading-4 max-w-xl text-left">
                 {query.data?.[0]?.summary}
               </p>
             </div>
           </div>
-          <div className="flex justify-between">
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <DialogClose asChild>
               <Button
                 variant="outline"
-                className="bg-transparent rounded-full text-white"
+                className="bg-transparent rounded-full text-white w-full sm:w-auto"
               >
                 {t("student.close", "Close")}
               </Button>
             </DialogClose>
             <Button
-              className="rounded-full bg-white text-black"
+              className="rounded-full bg-white text-black w-full sm:w-auto"
               onClick={() => startCall()}
             >
               {t("student.startSession", "Start a new session")}

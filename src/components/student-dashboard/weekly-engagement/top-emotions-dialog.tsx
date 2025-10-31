@@ -101,11 +101,11 @@ export default function TopEmotionsDialog() {
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between">
-        <h3 className="text-white text-lg font-semibold">
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <h3 className="text-white text-lg font-semibold text-center sm:text-left">
           {t("student.topEmotions.title", "Top Emotions")}
         </h3>
-        <div className="w-44">
+        <div className="w-full sm:w-44 sm:self-end">
           <Select
             value={
               effectiveSessionCount ? String(effectiveSessionCount) : undefined
@@ -118,7 +118,7 @@ export default function TopEmotionsDialog() {
             }}
             disabled={!effectiveSessionCount}
           >
-            <SelectTrigger className="h-8 bg-white/5 text-white border-white/10">
+            <SelectTrigger className="h-8 w-full bg-white/5 text-white border-white/10">
               <SelectValue placeholder={filterLabel} />
             </SelectTrigger>
             <SelectContent className="bg-neutral-900 text-white border-white/10">
@@ -137,7 +137,7 @@ export default function TopEmotionsDialog() {
       </div>
 
       {/* Timeline */}
-      <div className="rounded-xl border border-white/10 bg-black/20 py-4 px-7">
+      <div className="rounded-xl border border-white/10 bg-black/20 py-4 px-4 sm:px-7">
         {query.isLoading || query.isFetching ? (
           <div className="flex items-center justify-center h-28">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
@@ -148,121 +148,127 @@ export default function TopEmotionsDialog() {
           </div>
         ) : (
           <div className="space-y-4">
-            <p className="text-white text-center">
+            <p className="text-white text-center sm:text-left">
               {t(
                 "student.topEmotions.hover",
                 "Hover over a session to see details"
               )}
             </p>
-            <div className="relative h-5">
-              <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-white/20" />
-              <div className="absolute inset-0 flex justify-between">
-                {sessionPairs.map(({ s, hi, i }) => {
-                  const isActive = i === selectedIndex;
-                  return (
-                    <Tooltip key={s.conversationId}>
-                      <TooltipTrigger asChild>
-                        <div className="relative flex items-center justify-center cursor-pointer">
-                          <span
-                            className={`absolute -top-4 text-xs ${
-                              isActive ? "text-green-400" : "text-white/80"
-                            }`}
+            <div className="space-y-3">
+              <div className="overflow-x-auto pb-2">
+                <div className="relative h-5 min-w-[420px] sm:min-w-0">
+                  <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-white/20" />
+                  <div className="absolute inset-0 flex justify-between">
+                    {sessionPairs.map(({ s, hi, i }) => {
+                      const isActive = i === selectedIndex;
+                      return (
+                        <Tooltip key={s.conversationId}>
+                          <TooltipTrigger asChild>
+                            <div className="relative flex items-center justify-center cursor-pointer">
+                              <span
+                                className={`absolute -top-4 text-xs ${
+                                  isActive ? "text-green-400" : "text-white/80"
+                                }`}
+                              >
+                                S_{i + 1}
+                              </span>
+                              <button
+                                aria-label={`Session ${i + 1}`}
+                                onClick={() => setSelectedIndex(i)}
+                                className={`absolute top-1/2 -translate-y-1/2 size-3 rounded-full transition-colors ${
+                                  isActive ? "bg-green-400" : "bg-white"
+                                }`}
+                              />
+                            </div>
+                          </TooltipTrigger>
+                          <TooltipContent
+                            className="bg-white/10 text-white border-white/20 backdrop-blur-md max-w-xs"
+                            align="start"
                           >
-                            S_{i + 1}
-                          </span>
-                          <button
-                            aria-label={`Session ${i + 1}`}
-                            onClick={() => setSelectedIndex(i)}
-                            className={`absolute top-1/2 -translate-y-1/2 size-3 rounded-full transition-colors ${
-                              isActive ? "bg-green-400" : "bg-white"
-                            }`}
-                          />
-                        </div>
-                      </TooltipTrigger>
-                      <TooltipContent
-                        className="bg-white/10 text-white border-white/20 backdrop-blur-md max-w-xs"
-                        align="start"
-                      >
-                        <div className="">
-                          <p className="">Session {i + 1}</p>
-                          <Separator className="my-3" />
-                        </div>
-                        <div className="font-semibold mb-2 text-sm">
-                          {Math.round(hi?.percentage ?? 0)}% {hi?.emotion}
-                        </div>
-                        <p className="text-sm text-white/80">
-                          {s.analysis
-                            ? s.analysis.length > 500
-                              ? s.analysis.slice(0, 500) + "..."
-                              : s.analysis
-                            : t(
-                                "student.topEmotions.noAnalysis",
-                                "No analysis available"
-                              )}
-                        </p>
-                        <Button
-                          className="mt-3 border bg-white/10"
-                          onClick={() =>
-                            navigate(
-                              `/student-dashboard/workflows/extended-truth-matrix/session/${s.conversationId}`
-                            )
-                          }
-                        >
-                          {t("student.viewSession", "View Session")}
-                        </Button>
-                      </TooltipContent>
-                    </Tooltip>
-                  );
-                })}
-              </div>
-            </div>
-            <div className="flex justify-between">
-              {sessionPairs.map(({ hi, i }) => (
-                <div
-                  key={`elab-${i}`}
-                  className="capitalize text-center truncate"
-                >
-                  <p
-                    className={`text-sm ${
-                      hi && hi.emotion
-                        ? Math.round(hi.percentage) >= 50
-                          ? "text-green-400"
-                          : "text-red-400"
-                        : "text-slate-400"
-                    }`}
-                  >
-                    {hi?.emotion ? `${Math.round(hi.percentage)}%` : "-"}
-                  </p>
-                  <p
-                    className={`text-sm ${
-                      hi && hi.emotion
-                        ? Math.round(hi.percentage) >= 50
-                          ? "text-green-400"
-                          : "text-red-400"
-                        : "text-white/80"
-                    }`}
-                  >
-                    {hi?.emotion}
-                  </p>
+                            <div className="">
+                              <p className="">Session {i + 1}</p>
+                              <Separator className="my-3" />
+                            </div>
+                            <div className="font-semibold mb-2 text-sm">
+                              {Math.round(hi?.percentage ?? 0)}% {hi?.emotion}
+                            </div>
+                            <p className="text-sm text-white/80">
+                              {s.analysis
+                                ? s.analysis.length > 500
+                                  ? s.analysis.slice(0, 500) + "..."
+                                  : s.analysis
+                                : t(
+                                    "student.topEmotions.noAnalysis",
+                                    "No analysis available"
+                                  )}
+                            </p>
+                            <Button
+                              className="mt-3 border bg-white/10"
+                              onClick={() =>
+                                navigate(
+                                  `/student-dashboard/workflows/extended-truth-matrix/session/${s.conversationId}`
+                                )
+                              }
+                            >
+                              {t("student.viewSession", "View Session")}
+                            </Button>
+                          </TooltipContent>
+                        </Tooltip>
+                      );
+                    })}
+                  </div>
                 </div>
-              ))}
+              </div>
+              <div className="overflow-x-auto">
+                <div className="flex min-w-[420px] justify-between gap-4 sm:min-w-0">
+                  {sessionPairs.map(({ hi, i }) => (
+                    <div
+                      key={`elab-${i}`}
+                      className="flex-1 min-w-[80px] capitalize text-center"
+                    >
+                      <p
+                        className={`text-sm ${
+                          hi && hi.emotion
+                            ? Math.round(hi.percentage) >= 50
+                              ? "text-green-400"
+                              : "text-red-400"
+                            : "text-slate-400"
+                        }`}
+                      >
+                        {hi?.emotion ? `${Math.round(hi.percentage)}%` : "-"}
+                      </p>
+                      <p
+                        className={`text-sm ${
+                          hi && hi.emotion
+                            ? Math.round(hi.percentage) >= 50
+                              ? "text-green-400"
+                              : "text-red-400"
+                            : "text-white/80"
+                        }`}
+                      >
+                        {hi?.emotion}
+                      </p>
+                    </div>
+                  ))}
+                </div>
+              </div>
             </div>
           </div>
         )}
       </div>
-      <ScrollArea className="h-[40vh] max-h-[40vh] pr-2">
-        <Card className="bg-transparent w-fit mx-auto border-white/20 pb-0">
+      <ScrollArea className="h-[40vh] max-h-[40vh] overflow-x-hidden pr-2 sm:pr-6">
+        <Card className="bg-transparent w-full mx-auto overflow-hidden border-white/20 pb-0 sm:w-fit sm:overflow-visible">
           <CardHeader>
-            <CardTitle className="text-white">
+            <CardTitle className="text-white text-center sm:text-left">
               {t("student.topEmotions.emotions", "Emotions experienced")}
             </CardTitle>
-            <p className="text-white/80 text-sm">
+            <p className="text-white/80 text-sm text-center sm:text-left">
               {t("student.topEmotions.chartSubtitle", "Here, you'll find a range of 2-5 emotions experienced during the session.")}
             </p>
           </CardHeader>
           <ChartContainer
             config={{ value: { color: "#3B82F6" } }}
-            className="h-64 w-full capitalize"
+            className="h-56 w-full max-w-full overflow-hidden rounded-lg capitalize aspect-auto sm:h-64 sm:aspect-video"
           >
             <RadarChart data={radarData} cx="50%" cy="50%" outerRadius="70%">
               <PolarGrid stroke="#ffffff" gridType="circle" />
