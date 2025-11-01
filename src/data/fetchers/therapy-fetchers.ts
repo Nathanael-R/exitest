@@ -95,7 +95,7 @@ export const fetchStressAnxiety = async (
   conversationId: string
 ): Promise<StressAnxietyData> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/408247a3-4593-48a5-9a02-4ad730648f86"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.1"
   );
   const res = await fetch(url, {
     method: "POST",
@@ -115,7 +115,7 @@ export const fetchEmotionalPatterns = async (
   conversationId: string
 ): Promise<EmotionalPatternsData> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/9364d713-8c1f-40c1-a4f6-b337b627044b"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.2"
   );
   const res = await fetch(url, {
     method: "POST",
@@ -136,7 +136,7 @@ export const fetchLongTermProgress = async (
   sessionNumber: number
 ): Promise<LongTermProgressApiResponse> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/276e2383-212f-4cdc-b236-7f200c49461e"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.3"
   );
   const res = await fetch(url, {
     method: "POST",
@@ -158,7 +158,7 @@ export const fetchPromptSuggestions = async (
   conversationId: string
 ): Promise<PromptSuggestion[]> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/a3087b29-df67-4c70-a1d3-db8bb0cd59c6"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.4.2"
   );
   const res = await fetch(url, {
     method: "POST",

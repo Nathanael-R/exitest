@@ -2,7 +2,7 @@ import { useAuth } from "@/lib/useAuth";
 import { useTranslation } from "react-i18next";
 import { Card, CardHeader, CardTitle } from "../ui/card";
 
-function WelcomeHeader({progressPercentage}: {progressPercentage: number}) {
+function WelcomeHeader() {
   const { user } = useAuth();
   const { t } = useTranslation();
   const name = (user?.displayName?.trim() || (user?.email ? user.email.split("@")[0] : "User"));

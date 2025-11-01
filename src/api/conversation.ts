@@ -26,7 +26,7 @@ export const fetchSessions = async (): Promise<ApiSession[]> => {
 export const fetchStudentSessions = async (
   user_id: string
 ): Promise<StudentSessionResponse> => {
-  const res = await fetch(withLang(`${BASE_URL}/get-all-conversation`), {
+  const res = await fetch(withLang(`${BASE_URL}/oculus-conversations`), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ user_id }),

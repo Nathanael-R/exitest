@@ -28,8 +28,6 @@ import {
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
-const progressPercentage = 1;
-
 export default function StudentDashboard() {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -42,7 +40,7 @@ export default function StudentDashboard() {
 
   //const startAdriCall = () => (window.location.href = "/call/new?avatar=adri");
   const startSilentObserver = () =>
-    (window.location.href = "/call/new?for=oculus");
+    (window.location.href = "/call/new?use_silent_observer=true");
   const startSalesCall = () =>
     (window.location.href = "/call/new?avatar=sales");
   return (
@@ -60,7 +58,7 @@ export default function StudentDashboard() {
                 {t("admin.seeAvatars")}
                 <ChevronDown className="size-4" />
               </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md">
+              <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md p-3">
                 <p className="text-white/80 text-sm mt-2">
                   {t("avatar.heading")}
                 </p>
@@ -194,7 +192,7 @@ export default function StudentDashboard() {
           </div>
         </div>
 
-        <WelcomeHeader progressPercentage={progressPercentage} />
+        <WelcomeHeader />
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-8">
           <div className="col-span-1 lg:col-span-5">
             <StudentEmotionalJourney />
