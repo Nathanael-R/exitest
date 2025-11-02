@@ -1,7 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { withLang } from "@/lib/withLang";
+import { useEmotionalIntensity } from "@/data/hooks/useTherapy";
 import { Loader } from "lucide-react";
-import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   PolarAngleAxis,
@@ -12,22 +11,7 @@ import {
   ResponsiveContainer,
   Tooltip,
 } from "recharts";
-
-interface TopicData {
-  topic: string;
-  sad: number;
-  excited: string | number;
-  confused: string | number;
-  disappointed: string | number;
-  scared: string | number;
-}
-
-interface ApiResponse {
-  _id: string;
-  conversationId: string;
-  topicClusters: TopicData[];
-  recommendation: string;
-}
+import type { EmotionalIntensityTopic } from "@/data/fetchers/therapy-fetchers";
 
 interface EmotionalIntensityChartProps {
   conversationId: string;
@@ -42,45 +26,32 @@ const COLORS = [
 export function EmotionalIntensityChart({
   conversationId,
 }: EmotionalIntensityChartProps) {
-  const [data, setData] = useState<TopicData[]>([]);
-  const [recommendation, setRecommendation] = useState("");
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
   const { t } = useTranslation();
-  useEffect(() => {
-    const fetchData = async () => {
-      try {
-        setLoading(true);
-        const response = await fetch(
-          withLang(
-            "https://n8n-nzgas-u27047.vm.elestio.app/webhook/d39a44c4-c79e-4ef2-980b-43017c9d23a8"
-          ),
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ conversationId }),
-          }
-        );
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+  } = useEmotionalIntensity(conversationId);
 
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-
-        const result: ApiResponse = await response.json();
-        setData(result.topicClusters || []);
-        setRecommendation(result.recommendation || "");
-      } catch (err) {
-        console.error("Error fetching emotional intensity data:", err);
-        setError("Failed to load emotional intensity data");
-      } finally {
-        setLoading(false);
-      }
-    };
-
-    fetchData();
-  }, [conversationId]);
+  const topicClusters = data?.topicClusters ?? [];
+  const recommendation = data?.recommendation ?? "";
+  const errorMessage = isError
+    ? error instanceof Error
+      ? error.message
+      : t("common.error")
+    : null;
 
   // Custom tick formatter to add percentage sign
+  interface PolarTickProps {
+    x: number;
+    y: number;
+    cx: number;
+    cy: number;
+    payload: { value: string | number };
+    [key: string]: unknown;
+  }
+
   const renderPolarAngleAxisTick = ({
     x,
     y,
@@ -88,7 +59,7 @@ export function EmotionalIntensityChart({
     cx,
     cy,
     ...rest
-  }: any) => {
+  }: PolarTickProps) => {
     return (
       <text
         {...rest}
@@ -105,7 +76,7 @@ export function EmotionalIntensityChart({
   };
 
   // Custom radial axis tick with percentage
-  const renderPolarRadiusAxisTick = (props: any) => {
+  const renderPolarRadiusAxisTick = (props: PolarTickProps) => {
     const { x, y, payload, cx, cy, ...rest } = props;
 
     return (
@@ -124,7 +95,17 @@ export function EmotionalIntensityChart({
   };
 
   // Custom tooltip
-  const CustomTooltip = ({ active, payload }: any) => {
+  interface TooltipPayloadItem {
+    value: number;
+    payload: { emotion: string };
+  }
+
+  interface TooltipProps {
+    active?: boolean;
+    payload?: TooltipPayloadItem[];
+  }
+
+  const CustomTooltip = ({ active, payload }: TooltipProps) => {
     if (!active || !payload || !payload.length) return null;
 
     return (
@@ -136,7 +117,7 @@ export function EmotionalIntensityChart({
   };
 
   // Transform data for radar chart
-  const getRadarData = (topic: TopicData) => {
+  const getRadarData = (topic: EmotionalIntensityTopic) => {
     return [
       {
         emotion: t("workflows.therapy.sections.sixth.emotions.sad"),
@@ -161,7 +142,7 @@ export function EmotionalIntensityChart({
     ];
   };
 
-  if (loading) {
+  if (isLoading) {
     return (
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
@@ -178,7 +159,7 @@ export function EmotionalIntensityChart({
     );
   }
 
-  if (error) {
+  if (isError) {
     return (
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
@@ -188,14 +169,14 @@ export function EmotionalIntensityChart({
         </CardHeader>
         <CardContent>
           <div className="h-64 flex items-center justify-center text-red-400">
-            {error}
+            {errorMessage}
           </div>
         </CardContent>
       </Card>
     );
   }
 
-  if (data.length === 0) {
+  if (topicClusters.length === 0) {
     return (
       <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
         <CardHeader>
@@ -221,7 +202,7 @@ export function EmotionalIntensityChart({
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
-          {data.map((topic, index) => (
+          {topicClusters.map((topic, index) => (
             <div key={index} className="text-center">
               <div className=" bg-white/10 border mb-3 border-white/10 rounded-xl p-3">
                 <h3 className="text-lg font-medium text-white ">
@@ -276,12 +257,17 @@ export function EmotionalIntensityChart({
           ))}
         </div>
 
-        {/* {recommendation && (
+        {recommendation && (
           <div className="mt-6 p-4 bg-white/5 rounded-lg">
-            <h4 className="text-sm font-medium text-blue-400 mb-2">Recommendation</h4>
+            <h4 className="text-sm font-medium text-blue-400 mb-2">
+              {t(
+                "workflows.therapy.sections.sixth.recommendationTitle",
+                "Recommendation"
+              )}
+            </h4>
             <p className="text-sm text-gray-300">{recommendation}</p>
           </div>
-        )} */}
+        )}
       </CardContent>
     </Card>
   );

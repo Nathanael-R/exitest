@@ -5,11 +5,13 @@ import {
   fetchLongTermProgress,
   fetchPromptSuggestions,
   fetchAvatarReactions,
+  fetchEmotionalIntensity,
   type StressAnxietyData,
   type EmotionalPatternsData,
   type LongTermProgressApiResponse,
   type PromptSuggestion,
   type AvatarReactionRow,
+  type EmotionalIntensityResponse,
 } from "../fetchers/therapy-fetchers";
 
 export const useStressAnxiety = (conversationId?: string) =>
@@ -24,6 +26,14 @@ export const useEmotionalPatterns = (conversationId?: string) =>
   useQuery<EmotionalPatternsData>({
     queryKey: ["therapy", "emotional-patterns", conversationId],
     queryFn: () => fetchEmotionalPatterns(conversationId as string),
+    enabled: !!conversationId,
+    staleTime: 5 * 60 * 1000,
+  });
+
+export const useEmotionalIntensity = (conversationId?: string) =>
+  useQuery<EmotionalIntensityResponse>({
+    queryKey: ["therapy", "emotional-intensity", conversationId],
+    queryFn: () => fetchEmotionalIntensity(conversationId as string),
     enabled: !!conversationId,
     staleTime: 5 * 60 * 1000,
   });

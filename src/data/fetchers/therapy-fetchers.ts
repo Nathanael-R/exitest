@@ -43,6 +43,22 @@ export interface EmotionalPatternsData {
   id: string;
 }
 
+export interface EmotionalIntensityTopic {
+  topic: string;
+  sad: number;
+  excited: number;
+  confused: number;
+  disappointed: number;
+  scared: number;
+}
+
+export interface EmotionalIntensityResponse {
+  _id: string;
+  conversationId: string;
+  topicClusters: EmotionalIntensityTopic[];
+  recommendation?: string;
+}
+
 export interface LongTermSessionData {
   conversationId: string;
   user_id: string;
@@ -129,6 +145,28 @@ export const fetchEmotionalPatterns = async (
   const data = await parseJsonSafe(res);
   if (!data) throw new Error("Empty response from emotional patterns endpoint");
   return data as EmotionalPatternsData;
+};
+
+export const fetchEmotionalIntensity = async (
+  conversationId: string
+): Promise<EmotionalIntensityResponse> => {
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/d39a44c4-c79e-4ef2-980b-43017c9d23a8"
+  );
+  const res = await fetch(url, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId }),
+  });
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(
+      `Emotional intensity fetch failed: ${res.status} ${res.statusText} - ${body}`
+    );
+  }
+  const data = await parseJsonSafe(res);
+  if (!data) throw new Error("Empty response from emotional intensity endpoint");
+  return data as EmotionalIntensityResponse;
 };
 
 export const fetchLongTermProgress = async (
