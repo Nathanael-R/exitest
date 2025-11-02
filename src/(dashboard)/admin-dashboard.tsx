@@ -15,8 +15,6 @@ import { User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Navigate, useNavigate } from "react-router-dom";
 
-const progressPercentage = 62;
-
 export default function AdminDashboard() {
   const navigate = useNavigate();
   const { t } = useTranslation();
@@ -90,7 +88,7 @@ export default function AdminDashboard() {
           </div>
         </div>
 
-        <WelcomeHeader progressPercentage={progressPercentage} />
+        <WelcomeHeader />
         <StudentMetrics />
 
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
