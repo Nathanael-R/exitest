@@ -90,6 +90,7 @@ export interface StudentSessionEmotionsItem {
     percentage: number | string | null; // 0..100
   }[];
   analysis?: string;
+  summary_insights?: string;
 }
 
 export type FetchStudentSessionsEmotionsResponse = StudentSessionEmotionsItem[];

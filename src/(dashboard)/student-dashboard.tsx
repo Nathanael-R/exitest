@@ -14,10 +14,6 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Separator } from "@/components/ui/separator";
-import { useEnforceDashboardRole } from "@/lib/authRole";
-import { useAuthStore } from "@/lib/authStore";
-import { ChevronDown, Menu, User } from "lucide-react";
 import {
   Sheet,
   SheetContent,
@@ -25,6 +21,9 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useEnforceDashboardRole } from "@/lib/authRole";
+import { useAuthStore } from "@/lib/authStore";
+import { ChevronDown, Menu, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 
@@ -41,8 +40,8 @@ export default function StudentDashboard() {
   //const startAdriCall = () => (window.location.href = "/call/new?avatar=adri");
   const startSilentObserver = () =>
     (window.location.href = "/call/new?use_silent_observer=true");
-  const startSalesCall = () =>
-    (window.location.href = "/call/new?avatar=sales");
+  //const startSalesCall = () =>
+    //(window.location.href = "/call/new?avatar=sales");
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -59,10 +58,10 @@ export default function StudentDashboard() {
                 <ChevronDown className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md p-3">
-                <p className="text-white/80 text-sm mt-2">
+                {/* <p className="text-white/80 text-sm mt-2">
                   {t("avatar.heading")}
                 </p>
-                <Separator className="bg-white/40 my-3" />
+                <Separator className="bg-white/40 my-3" /> */}
                 <DropdownMenuItem asChild>
                   <Button
                     variant="outline"
@@ -72,7 +71,7 @@ export default function StudentDashboard() {
                     {t("avatar.testSilentObserver")}
                   </Button>
                 </DropdownMenuItem>
-                <div className="flex items-center gap-2">
+                {/* <div className="flex items-center gap-2">
                   <p className="text-white/70 text-sm my-1">{t("avatar.experimental")}</p>
                   <Separator className="bg-white/40" />
                 </div>
@@ -84,7 +83,7 @@ export default function StudentDashboard() {
                   >
                     {t("avatar.testSalesAvatar")}
                   </Button>
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
               </DropdownMenuContent>
             </DropdownMenu>
             <Button
@@ -115,10 +114,10 @@ export default function StudentDashboard() {
                 <ChevronDown className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md">
-                <p className="text-white/80 text-sm mt-2">
+                {/* <p className="text-white/80 text-sm mt-2">
                   {t("admin.selectAvatars")}
                 </p>
-                <Separator className="bg-white/40 my-3" />
+                <Separator className="bg-white/40 my-3" /> */}
                 <DropdownMenuItem asChild>
                   <Button
                     variant="outline"
@@ -128,7 +127,7 @@ export default function StudentDashboard() {
                     {t("avatar.testSilentObserver")}
                   </Button>
                 </DropdownMenuItem>
-                <div className="flex items-center gap-2">
+                {/* <div className="flex items-center gap-2">
                   <p className="text-white/70 text-sm my-1">Experimental</p>
                   <Separator className="bg-white/40" />
                 </div>
@@ -140,7 +139,7 @@ export default function StudentDashboard() {
                   >
                     {t("avatar.testSalesAvatar")}
                   </Button>
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
               </DropdownMenuContent>
             </DropdownMenu>
 

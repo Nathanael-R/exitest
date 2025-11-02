@@ -25,7 +25,7 @@ export default function StudentEmotionalJourney() {
   const userId = user?.uid || "";
   const query = useEmotionalJourney(userId);
   const { t } = useTranslation();
-  const startCall = () => (window.location.href = "/call/new");
+  const startCall = () => (window.location.href = "/call/new?use_silent_observer=true");
   const data = useMemo(() => {
     if (!query.isSuccess || !query.data) return [];
     const list = query.data as fetchStudentEmotionalJourneyResponse[];

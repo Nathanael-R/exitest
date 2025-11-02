@@ -41,7 +41,7 @@ const Navbar = () => {
           <Link to="/login">{t("app.login")}</Link>
         </Button>
         <Button asChild className="py-2 text-sm font-semibold hover:text-pink-200">
-          <Link to="/signup" className="border">{t("app.signup")}</Link>
+          <Link to="/signup" className="border text-black">{t("app.signup")}</Link>
         </Button>
       </div>
     </header>
