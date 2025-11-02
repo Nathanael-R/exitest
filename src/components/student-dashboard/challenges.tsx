@@ -25,7 +25,6 @@ export default function Challenges() {
   const sessions = useMemo(() => data ?? [], [data]);
 
   const getChallengeTitle = (s: (typeof sessions)[number]) => {
-    // new API uses `challenge` directly
     return s?.challenge || s?.challengeKey || "";
   };
   const startCall = () => (window.location.href = "/call/new");
