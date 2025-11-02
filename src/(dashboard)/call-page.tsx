@@ -16,17 +16,23 @@ const CALL_DOMAIN = "https://awaken.exideus.de/portal";
 const CODE_TO_LANGUAGE: Record<string, string> = {
   en: "english",
   es: "spanish",
+  de: "german",
 };
 
 const navigate = (to: string) => {
   window.location.href = to;
 };
 
+const resolveLanguage = (code?: string | null) => {
+  const normalizedCode = code?.split("-")[0] ?? "";
+  return CODE_TO_LANGUAGE[normalizedCode] ?? CODE_TO_LANGUAGE.en;
+};
+
 function NewCallPage() {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
   const [user, setUser] = useState<User | null>(null);
 
-  const [language, setLanguage] = useState("spanish");
+  const [language, setLanguage] = useState(() => resolveLanguage(i18n.language));
   const [showEndDialog, setShowEndDialog] = useState(false);
 
   const role = useAuthStore.getState()?.role || "unknown";
@@ -52,9 +58,12 @@ function NewCallPage() {
     return () => window.removeEventListener("message", handlePostMessage);
   }, []);
 
+  useEffect(() => {
+    setLanguage(resolveLanguage(i18n.language));
+  }, [i18n.language]);
+
   const handleLanguageChange = useCallback((code: string) => {
-    const language = CODE_TO_LANGUAGE[code];
-    setLanguage(language);
+    setLanguage(resolveLanguage(code));
   }, []);
 
   if (!user) {
@@ -78,7 +87,7 @@ function NewCallPage() {
 
       <iframe
         id="portal-iframe"
-        src={`${CALL_DOMAIN}?domain=${window.location.origin}&user_id=${user.uid}&user_email=${user.email}&user_name=${user.displayName}&language=${language}&portalType=adri&role=${role}`}
+        src={`${CALL_DOMAIN}?domain=${window.location.origin}&user_id=${user.uid}&user_email=${user.email}&user_name=${user.displayName}&language=${language}&portalType=adri&role=${role}&use_silent_observer=true`}
         title="Adri Portal Iframe"
         className="min-h-screen"
         style={{ width: "100%", height: "100%", border: "none" }}
