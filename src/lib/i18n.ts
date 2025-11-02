@@ -25,7 +25,7 @@ export const resources = {
         testSalesAvatar: "Test Sales Avatar",
       },
       app: {
-        brand: "OCULUS",
+        brand: "ONIOKO",
         login: "Login",
         signup: "Sign Up",
         signout: "Sign out",
@@ -331,7 +331,7 @@ export const resources = {
           ],
         },
         footer: {
-          brand: "Oculus",
+          brand: "Onioko",
           tagline:
             "Transform audio into actionable insights with enterprise-grade AI processing. Built for reliability, security, and speed.",
           cta: "Get Started",
@@ -358,7 +358,7 @@ export const resources = {
             terms: "Terms",
             cookies: "Cookies",
           },
-          copyright: "© {{year}} Oculus. All rights reserved.",
+          copyright: "© {{year}} Onioko. All rights reserved.",
         },
       },
       header: {
@@ -1698,7 +1698,7 @@ export const resources = {
         pro: "Pro",
       },
       app: {
-        brand: "OCULUS",
+        brand: "ONIOKO",
         login: "Iniciar sesión",
         signup: "Registrarse",
         signout: "Cerrar sesión",
@@ -2010,7 +2010,7 @@ export const resources = {
           ],
         },
         footer: {
-          brand: "Oculus",
+          brand: "Onioko",
           tagline:
             "Transforma el audio en información práctica con procesamiento de IA de nivel empresarial. Diseñado para fiabilidad, seguridad y velocidad.",
           cta: "Comenzar",
@@ -2037,7 +2037,7 @@ export const resources = {
             terms: "Términos",
             cookies: "Cookies",
           },
-          copyright: "© {{year}} Oculus. Todos los derechos reservados.",
+          copyright: "© {{year}} Onioko. Todos los derechos reservados.",
         },
       },
 
@@ -3733,7 +3733,7 @@ export const resources = {
         pro: "Pro",
       },
       app: {
-        brand: "OCULUS",
+        brand: "ONIOKO",
         login: "Anmelden",
         signup: "Registrieren",
         signout: "Abmelden",
@@ -4045,7 +4045,7 @@ export const resources = {
           ],
         },
         footer: {
-          brand: "Oculus",
+          brand: "Onioko",
           tagline:
             "Verwandle Audio in umsetzbare Erkenntnisse mit KI-Verarbeitung auf Unternehmensniveau. Entwickelt für Zuverlässigkeit, Sicherheit und Geschwindigkeit.",
           cta: "Jetzt starten",
@@ -4072,7 +4072,7 @@ export const resources = {
             terms: "Bedingungen",
             cookies: "Cookies",
           },
-          copyright: "© {{year}} Oculus. Alle Rechte vorbehalten.",
+          copyright: "© {{year}} Onioko. Alle Rechte vorbehalten.",
         },
       },
       header: {
