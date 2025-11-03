@@ -158,12 +158,9 @@ export function LongTermProgressChart({
   conversationId,
   sessionNumber = 4,
 }: LongTermProgressChartProps) {
-  const [allData, setAllData] = useState<ChartDataPoint[]>([]);
-  const [data, setData] = useState<ChartDataPoint[]>([]);
-  const [dateFilter] = useState("all");
+  // State for user-controlled filters
   const [selectedEmotion, setSelectedEmotion] = useState<string>("all");
   const [hasUserSelectedSessions, setHasUserSelectedSessions] = useState(false);
-  const [maxObservedSessions, setMaxObservedSessions] = useState(0);
   const parsedSessionProp = Number(sessionNumber ?? 0);
   const initialSessionCount = SESSION_OPTIONS.some((option) => option === parsedSessionProp)
     ? parsedSessionProp
@@ -178,24 +175,17 @@ export function LongTermProgressChart({
   const currentSessionCount = apiData?.data?.length ?? 0;
 
   useEffect(() => {
-    setMaxObservedSessions(0);
     setHasUserSelectedSessions(false);
   }, [conversationId]);
 
-  useEffect(() => {
-    if (currentSessionCount > 0) {
-      setMaxObservedSessions((prev) => (currentSessionCount > prev ? currentSessionCount : prev));
-    }
-  }, [currentSessionCount]);
-
   const sessionOptions = useMemo(() => {
-    if (maxObservedSessions > 0 && maxObservedSessions < DEFAULT_MAX_SESSION_OPTION) {
-      const options = SESSION_OPTIONS.filter((option) => option < maxObservedSessions);
-      options.push(maxObservedSessions);
+    if (currentSessionCount > 0 && currentSessionCount < DEFAULT_MAX_SESSION_OPTION) {
+      const options = SESSION_OPTIONS.filter((option) => option < currentSessionCount);
+      options.push(currentSessionCount);
       return Array.from(new Set(options)).sort((a, b) => a - b);
     }
     return [...SESSION_OPTIONS];
-  }, [maxObservedSessions]);
+  }, [currentSessionCount]);
 
   useEffect(() => {
     if (hasUserSelectedSessions) {
@@ -279,74 +269,23 @@ export function LongTermProgressChart({
       .filter(Boolean) as ChartDataPoint[];
   };
 
-  useEffect(() => {
-    if (!apiData) return;
-
-    if (apiData.data?.length) {
-      const mapped = mapSessionToChartData(apiData.data);
-      const limited = mapped.slice(
-        Math.max(0, mapped.length - selectedSessionCount)
-      );
-      setAllData(limited);
-    } else {
-      setAllData([]);
-    }
+  // Derive chart data directly from API data and user selections
+  const allData = useMemo<ChartDataPoint[]>(() => {
+    const mapped = mapSessionToChartData(apiData?.data ?? []);
+    if (!mapped.length) return [];
+    return mapped.slice(Math.max(0, mapped.length - selectedSessionCount));
   }, [apiData, selectedSessionCount]);
 
-  useEffect(() => {
-    const now = new Date();
-    const startOfToday = new Date(
-      now.getFullYear(),
-      now.getMonth(),
-      now.getDate()
-    );
-
-    const filtered = allData.filter((session) => {
-      const sessionDate = new Date(session.date);
-      if (isNaN(sessionDate.getTime())) return false;
-
-      switch (dateFilter) {
-        case "today":
-          return sessionDate >= startOfToday;
-        case "yesterday": {
-          const startOfYesterday = new Date(startOfToday);
-          startOfYesterday.setDate(startOfToday.getDate() - 1);
-          return sessionDate >= startOfYesterday && sessionDate < startOfToday;
-        }
-        case "last7": {
-          const sevenDaysAgo = new Date(startOfToday);
-          sevenDaysAgo.setDate(startOfToday.getDate() - 7);
-          return sessionDate >= sevenDaysAgo;
-        }
-        case "last30": {
-          const thirtyDaysAgo = new Date(startOfToday);
-          thirtyDaysAgo.setDate(startOfToday.getDate() - 30);
-          return sessionDate >= thirtyDaysAgo;
-        }
-        case "last365": {
-          const yearAgo = new Date(startOfToday);
-          yearAgo.setFullYear(startOfToday.getFullYear() - 1);
-          return sessionDate >= yearAgo;
-        }
-        case "all":
-        default:
-          return true;
-      }
-    });
-
-    const reindexedData = filtered.map((item, index) => ({
-      ...item,
-      time: index + 1,
-    }));
-
-    setData(reindexedData);
-  }, [allData, dateFilter]);
+  const chartData = useMemo<ChartDataPoint[]>(() => {
+    // Reindex the time after slicing
+    return allData.map((item, index) => ({ ...item, time: index + 1 }));
+  }, [allData]);
 
   const emotionKeys = useMemo(() => {
-    if (!data.length) return [] as string[];
+    if (!chartData.length) return [] as string[];
 
     const keys = new Set<string>();
-    data.forEach((session) => {
+    chartData.forEach((session) => {
       Object.entries(session).forEach(([key, value]) => {
         if (!BASE_CHART_FIELDS.has(key) && typeof value === "number") {
           keys.add(key);
@@ -355,37 +294,33 @@ export function LongTermProgressChart({
     });
 
     return Array.from(keys);
-  }, [data]);
+  }, [chartData]);
 
   const sortedEmotionKeys = useMemo(() => {
-    if (!emotionKeys.length || !data.length) return [] as string[];
+    if (!emotionKeys.length || !chartData.length) return [] as string[];
 
     const averageForKey = (key: string) =>
-      data.reduce((sum, session) => {
+      chartData.reduce((sum, session) => {
         const raw = session[key];
         return sum + (typeof raw === "number" ? Number(raw) : 0);
-      }, 0) / data.length;
+      }, 0) / chartData.length;
 
     return [...emotionKeys].sort((a, b) => averageForKey(a) - averageForKey(b));
-  }, [emotionKeys, data]);
+  }, [emotionKeys, chartData]);
 
-  useEffect(() => {
-    if (
-      selectedEmotion !== "all" &&
-      !sortedEmotionKeys.includes(selectedEmotion)
-    ) {
-      setSelectedEmotion("all");
-    }
+  // Derive a valid selected emotion for rendering, avoiding state sync
+  const computedSelectedEmotion = useMemo(() => {
+    return sortedEmotionKeys.includes(selectedEmotion) ? selectedEmotion : "all";
   }, [sortedEmotionKeys, selectedEmotion]);
 
   const visibleEmotionKeys = useMemo(() => {
-    if (selectedEmotion === "all") {
+    if (computedSelectedEmotion === "all") {
       return sortedEmotionKeys;
     }
-    return sortedEmotionKeys.includes(selectedEmotion)
-      ? [selectedEmotion]
+    return sortedEmotionKeys.includes(computedSelectedEmotion)
+      ? [computedSelectedEmotion]
       : [];
-  }, [sortedEmotionKeys, selectedEmotion]);
+  }, [sortedEmotionKeys, computedSelectedEmotion]);
 
   const emotionColorMap = useMemo(() => {
     const map = new Map<string, string>();
@@ -398,7 +333,7 @@ export function LongTermProgressChart({
   const { stackedChartData, maxSegmentCount } = useMemo(() => {
     let maxSegments = 0;
 
-    const processed = data.map((session) => {
+    const processed = chartData.map((session) => {
       const baseEntries = visibleEmotionKeys
         .map((key) => ({
           key,
@@ -409,9 +344,9 @@ export function LongTermProgressChart({
       const sortedByValueDesc = [...baseEntries].sort((a, b) => b.value - a.value);
 
       const relevantEntries =
-        selectedEmotion === "all"
+        computedSelectedEmotion ==="all"
           ? sortedByValueDesc.slice(0, 1)
-          : sortedByValueDesc.filter((entry) => entry.key === selectedEmotion);
+          : sortedByValueDesc.filter((entry) => entry.key === computedSelectedEmotion);
 
       const sortedEntriesAsc = [...relevantEntries].sort((a, b) => a.value - b.value);
       maxSegments = Math.max(maxSegments, sortedEntriesAsc.length);
@@ -428,13 +363,13 @@ export function LongTermProgressChart({
       return { ...session, ...segmentRecord };
     });
 
-    const minimumSegments = selectedEmotion === "all" ? 0 : 1;
+    const minimumSegments = computedSelectedEmotion === "all" ? 0 : 1;
 
     return {
       stackedChartData: processed,
       maxSegmentCount: Math.max(maxSegments, minimumSegments),
     };
-  }, [data, visibleEmotionKeys, selectedEmotion]);
+  }, [chartData, visibleEmotionKeys, computedSelectedEmotion]);
 
   const formatEmotionKey = (key: string) => {
     const normalized = key.replace(/_/g, " ");
@@ -518,11 +453,11 @@ export function LongTermProgressChart({
     const isTopSegment =
       segmentCount > 0 ? segmentIndex === segmentCount - 1 : true;
 
-    if (selectedEmotion === "all" && !isTopSegment) {
+    if (computedSelectedEmotion === "all" && !isTopSegment) {
       return null;
     }
 
-    if (selectedEmotion !== "all" && emotionKey !== selectedEmotion) {
+    if (computedSelectedEmotion !== "all" && emotionKey !== computedSelectedEmotion) {
       return null;
     }
 
@@ -579,7 +514,7 @@ export function LongTermProgressChart({
         </SelectContent>
       </Select>
       <Select
-        value={selectedEmotion}
+        value={computedSelectedEmotion}
         onValueChange={setSelectedEmotion}
         disabled={!sortedEmotionKeys.length}
       >
@@ -608,11 +543,11 @@ export function LongTermProgressChart({
     label?: number;
   }) => {
     if (active && payload && payload.length) {
-      const dataPoint = data.find((d) => d.time === label);
+  const dataPoint = chartData.find((d) => d.time === label);
       if (!dataPoint) return null;
 
       const tooltipKeys =
-        selectedEmotion === "all" ? sortedEmotionKeys : visibleEmotionKeys;
+        computedSelectedEmotion === "all" ? sortedEmotionKeys : visibleEmotionKeys;
 
       const tooltipEntries = tooltipKeys
         .map((key) => ({
@@ -623,7 +558,7 @@ export function LongTermProgressChart({
         .sort((a, b) => b.value - a.value);
 
       const entries =
-        selectedEmotion === "all"
+        computedSelectedEmotion === "all"
           ? dedupeEntriesByPercentage(tooltipEntries)
           : tooltipEntries;
 
@@ -744,7 +679,7 @@ export function LongTermProgressChart({
       </ChartWrapper>
     );
   }
-  if (data.length === 0) {
+  if (chartData.length === 0) {
     return (
       <ChartWrapper
         filters={filterControls}
