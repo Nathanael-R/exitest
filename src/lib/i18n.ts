@@ -23,6 +23,13 @@ export const resources = {
         testSilentObserver: "Turn on Silent Observer",
         testAdriAvatar: "Test Adri's Avatar",
         testSalesAvatar: "Test Sales Avatar",
+        silentDialog: {
+          title: "Silent Observer",
+          description:
+            "You're about to use the Silent Observer. Just speak naturally — you won't see visual feedback during the call, but your audio is being recorded. After you end the call, your insights, data, and details will appear in your dashboard.",
+          timerTitle: "Starting in",
+          confirmButton: "Start Call Now",
+        },
       },
       app: {
         brand: "ONIOKO",
@@ -1688,6 +1695,13 @@ export const resources = {
         testSilentObserver: "Activar observador silencioso",
         testAdriAvatar: "Probar avatar de Adri",
         testSalesAvatar: "Probar avatar de Ventas",
+        silentDialog: {
+          title: "Observador silencioso",
+          description:
+            "Estás a punto de usar el Observador silencioso. Habla con naturalidad: no verás retroalimentación visual durante la llamada, pero tu audio se está grabando. Cuando termines la llamada, tus análisis, datos y detalles aparecerán en tu panel de control.",
+          timerTitle: "Comienza en",
+          confirmButton: "Iniciar llamada ahora",
+        },
       },
       studentCard: {
         sessionSingular: "Sesión",
@@ -3723,6 +3737,13 @@ export const resources = {
         testSilentObserver: "Stillen Beobachter aktivieren",
         testAdriAvatar: "Adri Avatar testen",
         testSalesAvatar: "Verkaufs-Avatar testen",
+        silentDialog: {
+          title: "Stiller Beobachter",
+          description:
+            "Du bist dabei, den Stillen Beobachter zu verwenden. Sprich ganz natürlich – während des Anrufs siehst du kein visuelles Feedback, aber dein Audio wird aufgezeichnet. Nach dem Ende des Anrufs erscheinen deine Erkenntnisse, Daten und Details in deinem Dashboard.",
+          timerTitle: "Startet in",
+          confirmButton: "Anruf jetzt starten",
+        },
       },
       studentCard: {
         sessionSingular: "Sitzung",

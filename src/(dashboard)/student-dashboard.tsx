@@ -26,20 +26,25 @@ import { useAuthStore } from "@/lib/authStore";
 import { ChevronDown, Menu, User } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { useState, useCallback } from "react";
+import SilentObserverDialog from "@/components/silent-observer-dialog";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
   const { t } = useTranslation();
   useEnforceDashboardRole("student");
   const signOut = useAuthStore((s) => s.signOut);
+  const [showSilentDialog, setShowSilentDialog] = useState(false);
+  const goToSilentCall = useCallback(() => {
+    navigate("/call/new?use_silent_observer=true");
+  }, [navigate]);
   const signUserOut = async () => {
     await signOut();
     navigate("/login");
   };
 
   //const startAdriCall = () => (window.location.href = "/call/new?avatar=adri");
-  const startSilentObserver = () =>
-    (window.location.href = "/call/new?use_silent_observer=true");
+  const startSilentObserver = () => setShowSilentDialog(true);
   //const startSalesCall = () =>
     //(window.location.href = "/call/new?avatar=sales");
   return (
@@ -215,6 +220,7 @@ export default function StudentDashboard() {
         </div>
         <StudentProgressEngagement />
       </div>
+      <SilentObserverDialog open={showSilentDialog} onConfirm={goToSilentCall} seconds={10} />
     </div>
   );
 }
