@@ -28,6 +28,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useState, useCallback } from "react";
 import SilentObserverDialog from "@/components/silent-observer-dialog";
+import { Separator } from "@/components/ui/separator";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
@@ -38,6 +39,10 @@ export default function StudentDashboard() {
   const goToSilentCall = useCallback(() => {
     navigate("/call/new?use_silent_observer=true");
   }, [navigate]);
+  const handleSilentConfirm = useCallback(() => {
+    setShowSilentDialog(false);
+    goToSilentCall();
+  }, [goToSilentCall]);
   const signUserOut = async () => {
     await signOut();
     navigate("/login");
@@ -45,8 +50,8 @@ export default function StudentDashboard() {
 
   //const startAdriCall = () => (window.location.href = "/call/new?avatar=adri");
   const startSilentObserver = () => setShowSilentDialog(true);
-  //const startSalesCall = () =>
-    //(window.location.href = "/call/new?avatar=sales");
+  const startSalesCall = () =>
+    (window.location.href = "/call/new?avatar=sales");
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -59,7 +64,7 @@ export default function StudentDashboard() {
 
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white/10 border border-white/20 text-white text-xs hover:bg-white/20">
-                {t("admin.seeAvatars")}
+                {t("avatar.newHeading")}
                 <ChevronDown className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md p-3">
@@ -76,8 +81,10 @@ export default function StudentDashboard() {
                     {t("avatar.testSilentObserver")}
                   </Button>
                 </DropdownMenuItem>
-                {/* <div className="flex items-center gap-2">
-                  <p className="text-white/70 text-sm my-1">{t("avatar.experimental")}</p>
+                <div className="flex items-center gap-2">
+                  <p className="text-white/70 text-sm my-1 whitespace-nowrap">
+                    {t("avatar.experimental")}
+                  </p>
                   <Separator className="bg-white/40" />
                 </div>
                 <DropdownMenuItem asChild>
@@ -88,16 +95,36 @@ export default function StudentDashboard() {
                   >
                     {t("avatar.testSalesAvatar")}
                   </Button>
-                </DropdownMenuItem> */}
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-            <Button
-              variant="outline"
-              className="bg-white text-black hover:bg-white/80 rounded-full px-6"
-              onClick={() => navigate("/student-dashboard/workflows")}
-            >
-              {t("student.viewWhistleBlower")}
-            </Button>
+            {/* Insights dropdown replacing single Whistleblower button */}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white text-black hover:bg-white/80 text-xs">
+                {t("student.viewYourInsights", "View your insights")}
+                <ChevronDown className="size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md p-3">
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/5 border-white/20 text-white px-6 w-full"
+                    onClick={() => navigate("/student-dashboard/workflows")}
+                  >
+                    {t("student.viewWhistleBlower")}
+                  </Button>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/10 border-white/20 text-white px-6 w-full"
+                    onClick={() => navigate("/student-dashboard/workflows/extended-truth-matrix")}
+                  >
+                    {t("student.viewExtendedTruthMatrix", "View Extended Truth Matrix")}
+                  </Button>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
 
             <AccountDialog
               onLogout={signUserOut}
@@ -113,7 +140,7 @@ export default function StudentDashboard() {
           </div>
 
           <div className="md:hidden flex items-center gap-2">
-            <DropdownMenu>
+            {/* <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white/10 border border-white/20 text-white text-xs hover:bg-white/20">
                 {t("admin.seeAvatars")}
                 <ChevronDown className="size-4" />
@@ -122,7 +149,7 @@ export default function StudentDashboard() {
                 {/* <p className="text-white/80 text-sm mt-2">
                   {t("admin.selectAvatars")}
                 </p>
-                <Separator className="bg-white/40 my-3" /> */}
+                <Separator className="bg-white/40 my-3" />
                 <DropdownMenuItem asChild>
                   <Button
                     variant="outline"
@@ -144,10 +171,44 @@ export default function StudentDashboard() {
                   >
                     {t("avatar.testSalesAvatar")}
                   </Button>
-                </DropdownMenuItem> */}
+                </DropdownMenuItem>              </DropdownMenuContent>
+            </DropdownMenu> */}
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white/10 border border-white/20 text-white text-xs hover:bg-white/20">
+                {t("avatar.newHeading")}
+                <ChevronDown className="size-4" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md p-3">
+                {/* <p className="text-white/80 text-sm mt-2">
+                  {t("avatar.heading")}
+                </p>
+                <Separator className="bg-white/40 my-3" /> */}
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/5 border-white/20 text-white px-6 w-full"
+                    onClick={startSilentObserver}
+                  >
+                    {t("avatar.testSilentObserver")}
+                  </Button>
+                </DropdownMenuItem>
+                <div className="flex items-center gap-2">
+                  <p className="text-white/70 text-sm my-1 whitespace-nowrap">
+                    {t("avatar.experimental")}
+                  </p>
+                  <Separator className="bg-white/40" />
+                </div>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/10 border-white/20 text-white px-6 w-full"
+                    onClick={startSalesCall}
+                  >
+                    {t("avatar.testSalesAvatar")}
+                  </Button>
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
-
             <Sheet>
               <SheetTrigger asChild>
                 <Button
@@ -169,13 +230,33 @@ export default function StudentDashboard() {
                 <div className="mt-4 grid gap-3 p-2">
                   <LanguageSwitcher />
 
-                  <Button
-                    variant="default"
-                    className="bg-white text-black hover:bg-white/80 w-full"
-                    onClick={() => navigate("/student-dashboard/workflows")}
-                  >
-                    {t("student.viewWhistleBlower")}
-                  </Button>
+                  {/* Mobile insights dropdown */}
+                  <DropdownMenu>
+                    <DropdownMenuTrigger className="flex items-center justify-between gap-1 h-10 px-3 rounded-md bg-white text-black hover:bg-white/80 text-xs w-full">
+                      {t("student.viewYourInsights", "View your insights")}
+                      <ChevronDown className="size-4" />
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md p-3">
+                      <DropdownMenuItem asChild>
+                        <Button
+                          variant="outline"
+                          className="bg-white/5 border-white/20 text-white px-6 w-full"
+                          onClick={() => navigate("/student-dashboard/workflows")}
+                        >
+                          {t("student.viewWhistleBlower")}
+                        </Button>
+                      </DropdownMenuItem>
+                      <DropdownMenuItem asChild>
+                        <Button
+                          variant="outline"
+                          className="bg-white/10 border-white/20 text-white px-6 w-full"
+                          onClick={() => navigate("/student-dashboard/workflows/extended-truth-matrix")}
+                        >
+                          {t("student.viewExtendedTruthMatrix", "View Extended Truth Matrix")}
+                        </Button>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
 
                   <AccountDialog
                     onLogout={signUserOut}
@@ -220,7 +301,11 @@ export default function StudentDashboard() {
         </div>
         <StudentProgressEngagement />
       </div>
-      <SilentObserverDialog open={showSilentDialog} onConfirm={goToSilentCall} seconds={10} />
+      <SilentObserverDialog
+        open={showSilentDialog}
+        onOpenChange={(next) => setShowSilentDialog(next)}
+        onConfirm={handleSilentConfirm}
+      />
     </div>
   );
 }

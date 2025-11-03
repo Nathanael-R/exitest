@@ -2,7 +2,7 @@ import { withLang } from "@/lib/withLang";
 
 export const fetchStudentMilestones = async (user_id: string) => {
   const response = await fetch(
-    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/milestone-bages`),
+    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-milestone-badge`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

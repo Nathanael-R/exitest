@@ -1,28 +1,27 @@
-import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 
 import { Button } from "@/components/ui/button";
-import PageBreadcrumb from "./components/ui/page-breadcrumb";
 import { useTranslation } from "react-i18next";
+import PageBreadcrumb from "./components/ui/page-breadcrumb";
 
 export default function OverviewDashboardPage() {
   const { t } = useTranslation();
-  const ObservationTranscription = [
-    {
-      id: "observation-transcription",
-      title: t("home.sections.observation.title"),
-      subtitle: t("home.sections.observation.subtitle"),
-      workflows: [
-        { id: "1.1", text: t("home.sections.observation.workflows.t1") },
-        { id: "1.2", text: t("home.sections.observation.workflows.t2") },
-        { id: "1.3", text: t("home.sections.observation.workflows.t3") },
-        { id: "1.4", text: t("home.sections.observation.workflows.t4") },
-        { id: "1.5", text: t("home.sections.observation.workflows.t5") }
-      ],
-      imageSrc: "/one.png",
-      viewLink: "/admin-dashboard/workflows/observation-transcription"
-    }
-  ];
+  // const ObservationTranscription = [
+  //   {
+  //     id: "observation-transcription",
+  //     title: t("home.sections.observation.title"),
+  //     subtitle: t("home.sections.observation.subtitle"),
+  //     workflows: [
+  //       { id: "1.1", text: t("home.sections.observation.workflows.t1") },
+  //       { id: "1.2", text: t("home.sections.observation.workflows.t2") },
+  //       { id: "1.3", text: t("home.sections.observation.workflows.t3") },
+  //       { id: "1.4", text: t("home.sections.observation.workflows.t4") },
+  //       { id: "1.5", text: t("home.sections.observation.workflows.t5") }
+  //     ],
+  //     imageSrc: "/one.png",
+  //     viewLink: "/admin-dashboard/workflows/observation-transcription"
+  //   }
+  // ];
   const ConversationAnalysis = [
     {
       id: "conversation-analysis",
@@ -36,40 +35,40 @@ export default function OverviewDashboardPage() {
         { id: "2.5", text: t("home.sections.conversation.workflows.t5") }
       ],
       imageSrc: "/two.png",
-      viewLink: "/admin-dashboard/workflows/conversation-analysis"
+      viewLink: "/student-dashboard/workflows/conversation-analysis"
     }
   ];
-  const CrmIntegration = [
-    {
-      id: "crm-integration",
-      title: t("home.sections.crm.title"),
-      subtitle: t("home.sections.crm.subtitle"),
-      workflows: [
-        { id: "3.1", text: t("home.sections.crm.workflows.t1") },
-        { id: "3.2", text: t("home.sections.crm.workflows.t2") },
-        { id: "3.3", text: t("home.sections.crm.workflows.t3") },
-        { id: "3.4", text: t("home.sections.crm.workflows.t4") },
-        { id: "3.5", text: t("home.sections.crm.workflows.t5") }
-      ],
-      imageSrc: "/one.png",
-      viewLink: "/admin-dashboard/workflows/crm-integration"
-    }
-  ];
-  const SalesObjection = [
-    {
-      id: "sales-objection",
-      title: t("home.sections.sales.title"),
-      subtitle: t("home.sections.sales.subtitle"),
-      workflows: [
-        { id: "4.1", text: t("home.sections.sales.workflows.t1") },
-        { id: "4.2", text: t("home.sections.sales.workflows.t2") },
-        { id: "4.3", text: t("home.sections.sales.workflows.t3") },
-        { id: "4.4", text: t("home.sections.sales.workflows.t4") }
-      ],
-      imageSrc: "/one.png",
-      viewLink: "/admin-dashboard/workflows/sales-objections"
-    }
-  ];
+  // const CrmIntegration = [
+  //   {
+  //     id: "crm-integration",
+  //     title: t("home.sections.crm.title"),
+  //     subtitle: t("home.sections.crm.subtitle"),
+  //     workflows: [
+  //       { id: "3.1", text: t("home.sections.crm.workflows.t1") },
+  //       { id: "3.2", text: t("home.sections.crm.workflows.t2") },
+  //       { id: "3.3", text: t("home.sections.crm.workflows.t3") },
+  //       { id: "3.4", text: t("home.sections.crm.workflows.t4") },
+  //       { id: "3.5", text: t("home.sections.crm.workflows.t5") }
+  //     ],
+  //     imageSrc: "/one.png",
+  //     viewLink: "/student-dashboard/workflows/crm-integration"
+  //   }
+  // ];
+  // const SalesObjection = [
+  //   {
+  //     id: "sales-objection",
+  //     title: t("home.sections.sales.title"),
+  //     subtitle: t("home.sections.sales.subtitle"),
+  //     workflows: [
+  //       { id: "4.1", text: t("home.sections.sales.workflows.t1") },
+  //       { id: "4.2", text: t("home.sections.sales.workflows.t2") },
+  //       { id: "4.3", text: t("home.sections.sales.workflows.t3") },
+  //       { id: "4.4", text: t("home.sections.sales.workflows.t4") }
+  //     ],
+  //     imageSrc: "/one.png",
+  //     viewLink: "/student-dashboard/workflows/sales-objections"
+  //   }
+  // ];
   // TrainingLearning section is defined above with translations
   // const StrategicDecision = [
   //   {
@@ -106,43 +105,43 @@ export default function OverviewDashboardPage() {
   // viewLink: "/admin-dashboard/workflows/ux-product-feedback",
   //   },
   // ];
-  // const TherapyCoaching = [
-  //   {
-  //     id: "therapy-coaching",
-  //     subtitle: "Emotional tracking and reflection for personal growth.",
-  //     workflows: [
-  //       { id: "1.2", text: "Emotion Timeline" },
-  //       { id: "2.4", text: "Behavior-Based Recommendations" },
-  //       { id: "2.5", text: "Session Protocol (can aid in progress tracking)" },
-  //       { id: "4.5", text: "Avatar Objection Handling" },
-  //     ],
-  //     imageSrc: "/one.png",
-  // viewLink: "/admin-dashboard/workflows/therapy-and-coaching",
-  //   },
-  // ];
-
-  // (original TrainingLearning block removed — translations used above)
-  const TrainingLearning = [
+  const TherapyCoaching = [
     {
-      id: "training-learning",
-      title: t("home.sections.training.title"),
-      subtitle: t("home.sections.training.subtitle"),
+      id: "therapy-coaching",
+      title: t("workflows.therapy.title"),
+      subtitle: t("workflows.therapy.subtitle"),
       workflows: [
-        { id: "1.1", text: t("home.sections.training.workflows.t1") },
-        { id: "1.2", text: t("home.sections.training.workflows.t2") },
-        { id: "2.3", text: t("home.sections.training.workflows.t3") },
-        { id: "4.5", text: t("home.sections.training.workflows.t4") }
+        { id: "7.1", text: t("workflows.therapy.sections.first.title") },
+        { id: "7.2", text: t("workflows.therapy.sections.second.title") },
+        { id: "7.3", text: t("workflows.therapy.sections.third.title") },
+        { id: "7.4.2", text: t("workflows.therapy.sections.fourth.title") },
       ],
-      imageSrc: "/two.png",
-      viewLink: "/admin-dashboard/workflows/training-and-learning"
-    }
+      imageSrc: "/one.png",
+  viewLink: "/student-dashboard/workflows/therapy-and-coaching",
+    },
   ];
+
+  // const TrainingLearning = [
+  //   {
+  //     id: "training-learning",
+  //     title: t("home.sections.training.title"),
+  //     subtitle: t("home.sections.training.subtitle"),
+  //     workflows: [
+  //       { id: "1.1", text: t("home.sections.training.workflows.t1") },
+  //       { id: "1.2", text: t("home.sections.training.workflows.t2") },
+  //       { id: "2.3", text: t("home.sections.training.workflows.t3") },
+  //       { id: "4.5", text: t("home.sections.training.workflows.t4") }
+  //     ],
+  //     imageSrc: "/two.png",
+  //     viewLink: "/student-dashboard/workflows/training-and-learning"
+  //   }
+  // ];
   const allSections = [
-    ...ObservationTranscription,
     ...ConversationAnalysis,
-    ...CrmIntegration,
-    ...SalesObjection,
-    ...TrainingLearning,
+    //...CrmIntegration,
+    //...SalesObjection,
+    ...TherapyCoaching,
+    //...TrainingLearning,
   ];
 
   return (
@@ -156,16 +155,14 @@ export default function OverviewDashboardPage() {
         {allSections.map((section, index) => (
           <div
             key={section.id}
-            className={`grid md:grid-cols-2 gap-12 md:gap-16 items-center ${index % 2 === 1 ? "md:grid-flow-col-dense" : "py-8 md:py-12"
-              }`}
+            // className={`grid grid-cols-1 md:grid-cols-2 gap-12 md:gap-16 items-center ${index % 2 === 1 ? "md:grid-flow-col-dense" : "py-8 md:py-12"
+            //   }`}
           >
             <div
               className={`relative rounded-xl overflow-hidden ${index % 2 === 1 ? "md:order-2" : ""
                 }`}
             >
-              {" "}
-              {/* Conditional order for image */}
-              <motion.img
+              {/* <motion.img
                 src={section.imageSrc || "/placeholder.svg"}
                 alt={section.title}
                 width={600} // Increased width for better display
@@ -187,7 +184,7 @@ export default function OverviewDashboardPage() {
                   ease: "easeInOut",
                 }}
                 whileHover={{ scale: 1.05 }}
-              />
+              /> */}
             </div>
             <div
               className={`space-y-5 pb-6 sm:pb-8 ${index % 2 === 1 ? "md:order-1" : ""

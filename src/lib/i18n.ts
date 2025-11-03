@@ -19,7 +19,8 @@ export const resources = {
       },
       avatar: {
         heading: "Select an Avatar",
-        experimental: "Experimental Avatar",
+        newHeading: "Start your silent oculus",
+        experimental: "Non silent",
         testSilentObserver: "Turn on Silent Observer",
         testAdriAvatar: "Test Adri's Avatar",
         testSalesAvatar: "Test Sales Avatar",
@@ -1346,6 +1347,8 @@ export const resources = {
         },
       },
       student: {
+        viewYourInsights: "View your insights",
+        viewExtendedTruthMatrix: "View Extended Truth Matrix",
         endCall: {
           title: "Your call has ended",
           subtitle:
@@ -1691,8 +1694,9 @@ export const resources = {
       },
       avatar: {
         heading: "Selecciona un avatar",
-        experimental: "Avatar experimental",
+        experimental: "No silencioso",
         testSilentObserver: "Activar observador silencioso",
+        newHeading: "Inicia tu óculo silencioso",
         testAdriAvatar: "Probar avatar de Adri",
         testSalesAvatar: "Probar avatar de Ventas",
         silentDialog: {
@@ -3374,6 +3378,8 @@ export const resources = {
         page: "Página",
       },
       student: {
+        viewYourInsights: "Ver tus análisis",
+                viewExtendedTruthMatrix: "Ver Matriz de Verdad Extendida",
         endCall: {
           title: "Tu llamada ha terminado",
           subtitle:
@@ -3733,10 +3739,11 @@ export const resources = {
       },
       avatar: {
         heading: "Avatar auswählen",
-        experimental: "Experimenteller Avatar",
+        experimental: "Nicht still",
         testSilentObserver: "Stillen Beobachter aktivieren",
         testAdriAvatar: "Adri Avatar testen",
         testSalesAvatar: "Verkaufs-Avatar testen",
+        newHeading: "Starte dein stilles Oculus",
         silentDialog: {
           title: "Stiller Beobachter",
           description:
@@ -5411,6 +5418,8 @@ export const resources = {
         page: "Seite",
       },
       student: {
+        viewYourInsights: "Ihre Einblicke anzeigen",
+                viewExtendedTruthMatrix: "Erweiterte Wahrheitsmatrix anzeigen",
         endCall: {
           title: "Ihr Anruf ist beendet",
           subtitle:
