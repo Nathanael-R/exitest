@@ -17,7 +17,7 @@ export const fetchStudentsTopChallenges = async (user_id: string) => {
 };
 export const fetchStudentsTopChallengesSessions = async (user_id: string) => {
   const response = await fetch(
-    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/84b12926-f18d-449d-a6ae-aea862c29695`),
+    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-top-challenges`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -32,7 +32,7 @@ export const fetchStudentsTopChallengesSessions = async (user_id: string) => {
 };
 export const fetchStudentsTopTopicsSessions = async (user_id: string) => {
   const response = await fetch(
-    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/00b93e4b-5d2a-4963-b143-4fc541186117`),
+    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-top-topics`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },

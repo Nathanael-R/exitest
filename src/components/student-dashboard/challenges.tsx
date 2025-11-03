@@ -22,10 +22,9 @@ export default function Challenges() {
   const userId = user?.uid || "";
   const { t } = useTranslation();
   const { data, isLoading, isError } = useTopChallengesSessions(userId);
-  const sessions = useMemo(() => data ?? [], [data]);
+  const sessions = useMemo(() => Array.isArray(data) ? data : [], [data]);
 
   const getChallengeTitle = (s: (typeof sessions)[number]) => {
-    // new API uses `challenge` directly
     return s?.challenge || s?.challengeKey || "";
   };
   const startCall = () => (window.location.href = "/call/new");

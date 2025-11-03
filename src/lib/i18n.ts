@@ -255,7 +255,7 @@ export const resources = {
               price: "Free",
               description: "Perfect to try video coaching on a few talks",
               features: [
-                "60 minutes/month",
+                "10 minutes/month",
                 "Core insights (pace, fillers)",
                 "Email support",
                 "1 user",
@@ -1933,7 +1933,7 @@ export const resources = {
               description:
                 "Perfecto para probar el entrenamiento en video en algunas charlas",
               features: [
-                "60 minutos/mes",
+                "10 minutos/mes",
                 "Información básica (ritmo, muletillas)",
                 "Soporte por correo electrónico",
                 "1 usuario",
@@ -3969,7 +3969,7 @@ export const resources = {
               description:
                 "Perfekt, um Video-Coaching in ein paar Gesprächen auszuprobieren",
               features: [
-                "60 Minuten/Monat",
+                "10 Minuten/Monat",
                 "Kern-Einblicke (Tempo, Füllwörter)",
                 "E-Mail-Support",
                 "1 Benutzer",

@@ -18,7 +18,7 @@ function TopTopicsDialog() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { data, isLoading, isError } = useTopTopicsSessions(userId);
-  const sessions = useMemo(() => data ?? [], [data]);
+  const sessions = useMemo(() => Array.isArray(data) ? data : [], [data]);
   const filteredSessions = useMemo(
     () =>
       sessions.filter((session) => {

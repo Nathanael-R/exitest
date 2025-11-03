@@ -2,7 +2,7 @@ import { withLang } from "@/lib/withLang";
 
 export const fetchStudentWeekEngagement = async (user_id: string) => {
   const response = await fetch(
-  withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/11bf53e3-b418-4802-919f-1818f929aebf`),
+  withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-student-weekly-engagement`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -12,7 +12,7 @@ export const fetchStudentWeekEngagement = async (user_id: string) => {
   const data = await response.json();
   console.log("Weekly Engagement Data:", data);
   if (!response.ok) {
-    throw new Error("Failed to fetch emotional trend data");
+    throw new Error("Failed to fetch weekly engagement data");
   }
   return data;
 };
@@ -28,7 +28,7 @@ export const fetchStudentWeekEngagementDetails = async (user_id: string) => {
   );
   const data = await response.json();
   if (!response.ok) {
-    throw new Error("Failed to fetch emotional trend data");
+    throw new Error("Failed to fetch weekly engagement details");
   }
   return data;
 };
