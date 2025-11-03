@@ -105,8 +105,8 @@ export default function EndCallScreen() {
           </Button>
         </div>
 
-        <Card className=" max-w-full bg-white/5 text-white border-white/20 flex-grow backdrop-blur-xl items-center justify-center">
-          <CardHeader className="min-w-xl">
+        <Card className="max-w-full bg-white/5 text-white border-white/20 flex-grow backdrop-blur-xl w-full justify-center ">
+          <CardHeader className="w-full text-center">
             <h2 className="text-2xl text-center font-orbitron text-white/90">
               {t("student.endCall.title")}
             </h2>
@@ -114,11 +114,11 @@ export default function EndCallScreen() {
               {t("student.endCall.subtitle")}
             </p>
           </CardHeader>
-          <CardContent>
+          <CardContent className="flex justify-center">
             <Form {...form}>
               <form
                 onSubmit={form.handleSubmit(onSubmit)}
-                className="min-w-xl space-y-6"
+                  className="w-full max-w-xl space-y-6"
               >
                 <FormField
                   control={form.control}
@@ -141,7 +141,7 @@ export default function EndCallScreen() {
                       <FormControl>
                         <Textarea
                           placeholder={t("student.endCall.placeholder")}
-                          className="resize-none min-h-32"
+                          className="resize-none min-h-32 w-full"
                           {...field}
                           maxLength={500}
                         />
