@@ -120,7 +120,7 @@ export default function StudentDashboard() {
                     className="bg-white/10 border-white/20 text-white px-6 w-full"
                     onClick={() => navigate("/student-dashboard/workflows/extended-truth-matrix")}
                   >
-                    {t("student.viewExtendedMatrix", "View Extended Truth Matrix")}
+                    {t("student.viewExtendedTruthMatrix", "View Extended Truth Matrix")}
                   </Button>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -252,7 +252,7 @@ export default function StudentDashboard() {
                           className="bg-white/10 border-white/20 text-white px-6 w-full"
                           onClick={() => navigate("/student-dashboard/workflows/extended-truth-matrix")}
                         >
-                          {t("student.viewExtendedMatrix", "View Extended Truth Matrix")}
+                          {t("student.viewExtendedTruthMatrix", "View Extended Truth Matrix")}
                         </Button>
                       </DropdownMenuItem>
                     </DropdownMenuContent>

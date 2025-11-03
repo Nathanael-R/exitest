@@ -1348,6 +1348,7 @@ export const resources = {
       },
       student: {
         viewYourInsights: "View your insights",
+        viewExtendedTruthMatrix: "View Extended Truth Matrix",
         endCall: {
           title: "Your call has ended",
           subtitle:
@@ -3378,6 +3379,7 @@ export const resources = {
       },
       student: {
         viewYourInsights: "Ver tus análisis",
+                viewExtendedTruthMatrix: "Ver Matriz de Verdad Extendida",
         endCall: {
           title: "Tu llamada ha terminado",
           subtitle:
@@ -5417,6 +5419,7 @@ export const resources = {
       },
       student: {
         viewYourInsights: "Ihre Einblicke anzeigen",
+                viewExtendedTruthMatrix: "Erweiterte Wahrheitsmatrix anzeigen",
         endCall: {
           title: "Ihr Anruf ist beendet",
           subtitle:
