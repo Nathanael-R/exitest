@@ -62,7 +62,7 @@ export function LanguageSwitcher({
   return (
     <Select value={current} onValueChange={applyLanguage}>
       <SelectTrigger
-        className={`w-fit bg-white/5 border border-white/20 text-white rounded-full h-9 px-3 ${
+        className={`w-fit bg-white/5 border border-white/20 text-white rounded-full h-9 px-3 [&>span]:line-clamp-none ${
           className ?? ""
         }`}
       >

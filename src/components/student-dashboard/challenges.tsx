@@ -22,7 +22,7 @@ export default function Challenges() {
   const userId = user?.uid || "";
   const { t } = useTranslation();
   const { data, isLoading, isError } = useTopChallengesSessions(userId);
-  const sessions = useMemo(() => data ?? [], [data]);
+  const sessions = useMemo(() => Array.isArray(data) ? data : [], [data]);
 
   const getChallengeTitle = (s: (typeof sessions)[number]) => {
     return s?.challenge || s?.challengeKey || "";

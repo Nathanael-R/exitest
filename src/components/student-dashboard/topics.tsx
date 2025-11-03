@@ -20,7 +20,7 @@ export default function TopicsComp() {
   const userId = user?.uid || "";
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useTopTopicsSessions(userId);
-  const sessions = useMemo(() => data ?? [], [data]);
+  const sessions = useMemo(() => Array.isArray(data) ? data : [], [data]);
   const filteredSessions = useMemo(
     () =>
       sessions.filter((session) => {

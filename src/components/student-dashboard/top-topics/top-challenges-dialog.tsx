@@ -18,7 +18,7 @@ function TopChallengesDialog() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const { data } = useTopChallengesSessions(userId);
-  const sessions = useMemo(() => data ?? [], [data]);
+  const sessions = useMemo(() => Array.isArray(data) ? data : [], [data]);
   const navigate = useNavigate();
   const getChallengeTitle = (s: (typeof sessions)[number]) => {
     // new API uses `challenge` directly
