@@ -1,10 +1,8 @@
 import { Button } from "@/components/ui/button";
-import {
-  AlertDialog,
-  AlertDialogContent,
-} from "@/components/ui/alert-dialog";
+import { AlertDialog, AlertDialogContent } from "@/components/ui/alert-dialog";
 import { cn } from "@/lib/utils";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 type SilentObserverDialogProps = {
   open: boolean;
@@ -20,19 +18,16 @@ export default function SilentObserverDialog({
   className,
 }: SilentObserverDialogProps) {
   const [remaining, setRemaining] = useState(seconds);
-
-  // Single effect: when opened, reset and start countdown; auto-confirm at 0.
+  const { t } = useTranslation();
   useEffect(() => {
     if (!open) return;
 
-    // Reset countdown at open
     setRemaining(seconds);
 
     const id = window.setInterval(() => {
       setRemaining((prev) => {
         if (prev <= 1) {
           window.clearInterval(id);
-          // Navigate to call page when countdown ends
           onConfirm();
           return 0;
         }
@@ -46,7 +41,6 @@ export default function SilentObserverDialog({
   return (
     <AlertDialog open={open}>
       <AlertDialogContent
-        // Keep it non-dismissible by controlling `open`; also block Escape
         onEscapeKeyDown={(e) => e.preventDefault()}
         className={cn(
           "fixed left-[50%] top-[50%] z-50 grid w-full max-w-lg translate-x-[-50%] translate-y-[-50%] gap-5",
@@ -58,14 +52,16 @@ export default function SilentObserverDialog({
         )}
       >
         <div className="space-y-2">
-          <h2 className="text-2xl font-semibold">Silent Observer</h2>
+          <h2 className="text-2xl font-semibold">{t("avatar.silentDialog.title")}</h2>
           <p className="text-sm text-white/70 leading-relaxed">
-            {"You're about to use the Silent Observer. Just speak naturally — you won't see visual feedback during the call, but your audio is being recorded. After you end the call, your insights, data, and details will appear in your dashboard."}
+            {
+              t("avatar.silentDialog.description")
+            }
           </p>
         </div>
 
         <div className="flex items-center justify-between rounded-lg border border-white/15 bg-white/5 px-4 py-3">
-          <div className="text-sm text-white/80">Starting in</div>
+          <div className="text-sm text-white/80">{t("avatar.silentDialog.timerTitle")}</div>
           <div className="font-mono text-xl tabular-nums">{remaining}s</div>
         </div>
 
@@ -74,7 +70,7 @@ export default function SilentObserverDialog({
             onClick={onConfirm}
             className="bg-white text-black hover:bg-white/90 min-w-32"
           >
-            Call now
+            {t("avatar.silentDialog.confirmButton")}
           </Button>
         </div>
       </AlertDialogContent>
