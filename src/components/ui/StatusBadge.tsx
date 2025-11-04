@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React from "react";
 
 type Props = {
   status: "In progress" | "Completed" | string;
@@ -6,9 +6,6 @@ type Props = {
 };
 
 export const StatusBadge: React.FC<Props> = ({ status, className = "" }) => {
-  useEffect(() => {
-    console.log("StatusBadge rendered with status:", status);
-  }, [status]);
   const cls =
     status === "In progress"
       ? "bg-orange-500/20 text-orange-400"

@@ -33,7 +33,6 @@ export const fetchStudentSessions = async (
   });
   if (!res.ok) throw new Error("Failed to fetch sessions");
   const data = await res.json();
-  console.log("Student Sessions Response:", data);
   return data as StudentSessionResponse;
 };
 
