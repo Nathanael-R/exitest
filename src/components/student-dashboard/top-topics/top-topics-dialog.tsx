@@ -28,6 +28,25 @@ function TopTopicsDialog() {
     [sessions]
   );
 
+  const lowFrequencyFallback = useMemo(() => {
+    if (sessions.length !== 1) {
+      return [];
+    }
+    const [singleSession] = sessions;
+    const frequency = Number(singleSession?.Frequency ?? 0);
+    if (Number.isFinite(frequency) && frequency < 2) {
+      return [singleSession];
+    }
+    return [];
+  }, [sessions]);
+
+  const displaySessions = useMemo(() => {
+    if (filteredSessions.length > 0) {
+      return filteredSessions;
+    }
+    return lowFrequencyFallback;
+  }, [filteredSessions, lowFrequencyFallback]);
+
   const getTopicTitle = (session: (typeof sessions)[number]) => {
     const baseTitle = session.topic?.trim();
     if (!session.topicKey) {
@@ -85,13 +104,13 @@ function TopTopicsDialog() {
               ))}
             </div>
           </div>
-        ) : filteredSessions.length === 0 ? (
+        ) : displaySessions.length === 0 ? (
           <div className="p-4 text-center text-white/60">
             {t("student.noDataFound", "No data found")}
           </div>
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filteredSessions.map((session) => {
+            {displaySessions.map((session) => {
               const frequencyText = formatFrequency(session.Frequency);
               //const dateText = formatDate(session.dateTime);
               return (

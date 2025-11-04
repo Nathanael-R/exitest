@@ -109,7 +109,6 @@ export default function Login() {
         } catch (e) {
           console.warn("role cache clear failed", e);
         }
-        console.log("User role:", userData.role);
         if (userData.role === "student") {
           const target = "/student-dashboard";
           navigate(target, { replace: true });

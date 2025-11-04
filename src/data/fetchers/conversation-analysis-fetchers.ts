@@ -70,7 +70,6 @@ export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise
   if (!obj || typeof obj !== 'object') return null;
   const rec = obj as Record<string, unknown>;
   const arr = (v: unknown): string[] => Array.isArray(v) ? v.filter(x => typeof x === 'string') as string[] : [];
-  console.log('NeedsObjectionsIdeas fetched:', rec);
   return {
     needs: arr(rec.needs),
     objections: arr(rec.objections),

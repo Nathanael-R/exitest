@@ -111,7 +111,6 @@ const TavusConversationWithTranscription = () => {
 
     if (event.event_type === "conversation.perception_tool_call") {
       let perceptionData = event.properties || ({} as any);
-      // console.log("perception_tool_call:", perceptionData);
 
       let updatedPerceptions = { ...currentPerceptions };
 
