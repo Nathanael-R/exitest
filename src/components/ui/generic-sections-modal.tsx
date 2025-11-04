@@ -73,7 +73,7 @@ export default function GenericSectionsModal({
           )}
         </DialogHeader>
 
-        <ScrollArea className="max-h-96">
+        <ScrollArea className="max-h-72 md:max-h-none">
           <div className="px-3 py-4">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               {sections.map((section) => (

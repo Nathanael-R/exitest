@@ -3,7 +3,8 @@ import {
   SidebarGroup,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem
+  SidebarMenuItem,
+  useSidebar
 } from "@/components/ui/sidebar";
 import { type LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -23,6 +24,7 @@ type NavMainProps = {
 
 export function NavMain({ items }: NavMainProps) {
   const location = useLocation();
+  const { isMobile, setOpenMobile } = useSidebar();
   const pathname = location.pathname;
   const matchPath = (itemUrl: string, path: string) => {
     if (!itemUrl) return false;
@@ -41,7 +43,15 @@ export function NavMain({ items }: NavMainProps) {
       <SidebarMenu>
         {navItems.map((item) => (
           <SidebarMenuItem key={item.title}>
-            <SidebarMenuButton asChild tooltip={item.title} >
+            <SidebarMenuButton
+              asChild
+              tooltip={item.title}
+              onClick={() => {
+                if (isMobile) {
+                  setOpenMobile(false);
+                }
+              }}
+            >
               <Link
                 to={item.url}
                 aria-current={item.isActive ? "page" : undefined}
