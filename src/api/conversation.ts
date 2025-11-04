@@ -32,7 +32,8 @@ export const fetchStudentSessions = async (
     body: JSON.stringify({ user_id }),
   });
   if (!res.ok) throw new Error("Failed to fetch sessions");
-  return (await res.json()) as StudentSessionResponse;
+  const data = await res.json();
+  return data as StudentSessionResponse;
 };
 
 export const fetchTranscriptions = async () => {

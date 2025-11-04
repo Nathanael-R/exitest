@@ -31,7 +31,7 @@ const mapToSession = (session: ApiSession): Session => {
     ? format(parseISO(session.timeOfStart), "yyyy-MM-dd")
     : format(new Date(), "yyyy-MM-dd");
 
-  const status: Session["status"] = session.hasConversationEnded
+  const status: Session["status"] = session.timeOfEnd
     ? "Completed"
     : "In progress";
 
