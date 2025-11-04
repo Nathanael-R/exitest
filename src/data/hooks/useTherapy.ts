@@ -15,7 +15,7 @@ import {
 } from "../fetchers/therapy-fetchers";
 
 export const useStressAnxiety = (conversationId?: string) =>
-  useQuery<StressAnxietyData>({
+  useQuery<StressAnxietyData[]>({
     queryKey: ["therapy", "stress-anxiety", conversationId],
     queryFn: () => fetchStressAnxiety(conversationId as string),
     enabled: !!conversationId,
@@ -23,7 +23,7 @@ export const useStressAnxiety = (conversationId?: string) =>
   });
 
 export const useEmotionalPatterns = (conversationId?: string) =>
-  useQuery<EmotionalPatternsData>({
+  useQuery<EmotionalPatternsData[]>({
     queryKey: ["therapy", "emotional-patterns", conversationId],
     queryFn: () => fetchEmotionalPatterns(conversationId as string),
     enabled: !!conversationId,
@@ -31,7 +31,7 @@ export const useEmotionalPatterns = (conversationId?: string) =>
   });
 
 export const useEmotionalIntensity = (conversationId?: string) =>
-  useQuery<EmotionalIntensityResponse>({
+  useQuery<EmotionalIntensityResponse[]>({
     queryKey: ["therapy", "emotional-intensity", conversationId],
     queryFn: () => fetchEmotionalIntensity(conversationId as string),
     enabled: !!conversationId,

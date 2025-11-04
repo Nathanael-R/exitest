@@ -45,7 +45,7 @@ export function StressAnxietyChart({
   };
 
   const chartData =
-    data?.analysisTimeline?.map((item) => ({
+    data?.[0]?.analysisTimeline?.map((item) => ({
       time: formatTimestamp(item.timestamp),
       fullTime: item.timestamp,
       stress: item.stress,
@@ -60,7 +60,7 @@ export function StressAnxietyChart({
 
   const resolveInsightValue = (keys: string[]) => {
     if (!data) return undefined;
-  const record = data as unknown as Record<string, unknown>;
+  const record = data[0] as unknown as Record<string, unknown>;
     for (const key of keys) {
       const value = record[key];
       if (typeof value === "string" && value.trim().length > 0) {
@@ -206,7 +206,7 @@ export function StressAnxietyChart({
                   ))}
                 </ul>
                 <p className="text-sm text-gray-300 leading-relaxed mt-4">
-                  {data?.chart_insight ||
+                  {data?.[0]?.chart_insight ||
                     t(
                       "workflows.therapy.sections.first.insightFallback",
                       "No insights available for this session."

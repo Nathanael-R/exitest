@@ -109,7 +109,7 @@ import { withLang } from "@/lib/withLang";
 
 export const fetchStressAnxiety = async (
   conversationId: string
-): Promise<StressAnxietyData> => {
+): Promise<StressAnxietyData[]> => {
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.1"
   );
@@ -124,12 +124,12 @@ export const fetchStressAnxiety = async (
   }
   const data = await parseJsonSafe(res);
   if (!data) throw new Error("Empty response from stress/anxiety endpoint");
-  return data as StressAnxietyData;
+  return data as StressAnxietyData[];
 };
 
 export const fetchEmotionalPatterns = async (
   conversationId: string
-): Promise<EmotionalPatternsData> => {
+): Promise<EmotionalPatternsData[]> => {
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.2"
   );
@@ -144,12 +144,12 @@ export const fetchEmotionalPatterns = async (
   }
   const data = await parseJsonSafe(res);
   if (!data) throw new Error("Empty response from emotional patterns endpoint");
-  return data as EmotionalPatternsData;
+  return data as EmotionalPatternsData[];
 };
 
 export const fetchEmotionalIntensity = async (
   conversationId: string
-): Promise<EmotionalIntensityResponse> => {
+): Promise<EmotionalIntensityResponse[]> => {
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.5"
   );
@@ -166,7 +166,7 @@ export const fetchEmotionalIntensity = async (
   }
   const data = await parseJsonSafe(res);
   if (!data) throw new Error("Empty response from emotional intensity endpoint");
-  return data as EmotionalIntensityResponse;
+  return data as EmotionalIntensityResponse[];
 };
 
 export const fetchLongTermProgress = async (
@@ -209,8 +209,9 @@ export const fetchPromptSuggestions = async (
   }
   const text = await res.text();
   if (!text.trim()) return [];
-  const parsed = JSON.parse(text) as PromptSuggestionsApiResponse;
-  return parsed.recommendations || [];
+  const parsed = JSON.parse(text) as PromptSuggestionsApiResponse[];
+  console.log("Parsed prompt suggestions:", parsed.map(p => p.recommendations));
+  return parsed.flatMap(p => p.recommendations) || [];
 };
 
 export const fetchAvatarReactions = async (

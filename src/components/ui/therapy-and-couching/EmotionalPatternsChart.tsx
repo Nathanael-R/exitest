@@ -191,7 +191,7 @@ export function EmotionalPatternsChart({
     );
   }
 
-  if (!data || !data.emotionalMap || !Array.isArray(data.emotionalMap)) {
+  if (!data || !data?.[0]?.emotionalMap || !Array.isArray(data?.[0]?.emotionalMap)) {
     return (
       <div className="text-center py-8 text-yellow-500">
         No emotional data available for this session.
@@ -199,8 +199,8 @@ export function EmotionalPatternsChart({
     );
   }
 
-  const emotions = extractEmotions(data.emotionalMap);
-  const chartData = prepareChartData(data.emotionalMap);
+  const emotions = extractEmotions(data?.[0]?.emotionalMap);
+  const chartData = prepareChartData(data?.[0]?.emotionalMap);
 
   // If no emotions found after processing
   if (emotions.length === 0) {
