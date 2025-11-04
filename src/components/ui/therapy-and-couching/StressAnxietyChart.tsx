@@ -20,6 +20,12 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "../dialog";
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "../accordion";
 
 interface StressAnxietyChartProps {
   conversationId: string;
@@ -29,6 +35,24 @@ export function StressAnxietyChart({
   conversationId,
 }: StressAnxietyChartProps) {
   const { data, isLoading, isError, error } = useStressAnxiety(conversationId);
+
+  const getMetricValue = (
+    item: Record<string, unknown>,
+    keys: string[]
+  ) => {
+    for (const key of keys) {
+      if (!Object.prototype.hasOwnProperty.call(item, key)) continue;
+      const raw = item[key];
+      if (typeof raw === "number" && Number.isFinite(raw)) return raw;
+      if (typeof raw === "string") {
+        const parsed = Number(raw);
+        if (Number.isFinite(parsed)) {
+          return parsed;
+        }
+      }
+    }
+    return undefined;
+  };
 
   const formatTimestamp = (timestamp: string) => {
     if (!timestamp) return "";
@@ -45,13 +69,25 @@ export function StressAnxietyChart({
   };
 
   const chartData =
-    data?.[0]?.analysisTimeline?.map((item) => ({
-      time: formatTimestamp(item.timestamp),
-      fullTime: item.timestamp,
-      stress: item.stress,
-      anxiety: item.anxiety,
-      defensive: item.defensive_behaviour,
-    })) || [];
+    data?.[0]?.analysisTimeline?.map((item) => {
+      const record = item as Record<string, unknown>;
+      const rawTimestamp =
+        typeof record.timestamp === "string" ? record.timestamp : "";
+
+      return {
+        time: formatTimestamp(rawTimestamp),
+        fullTime: rawTimestamp,
+        stress:
+          getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
+        anxiety:
+          getMetricValue(record, ["anxiety", "ansiedad"]) ?? 0,
+        defensive:
+          getMetricValue(record, [
+            "defensive_behaviour",
+            "conducta_defensiva",
+          ]) ?? 0,
+      };
+    }) || [];
 
   const fallbackInsightText = t(
     "workflows.therapy.sections.first.insightBlock.noData",
@@ -60,7 +96,7 @@ export function StressAnxietyChart({
 
   const resolveInsightValue = (keys: string[]) => {
     if (!data) return undefined;
-  const record = data[0] as unknown as Record<string, unknown>;
+    const record = data[0] as unknown as Record<string, unknown>;
     for (const key of keys) {
       const value = record[key];
       if (typeof value === "string" && value.trim().length > 0) {
@@ -183,28 +219,60 @@ export function StressAnxietyChart({
                 <p className="text-sm text-gray-300 leading-relaxed mb-3">
                   {t("workflows.therapy.sections.info")}
                 </p>
-                <ul className="space-y-2">
-                  {insightItems.map(({ key, label, colorClass, value }) => (
-                    <li
-                      key={key}
-                      className="text-white list-disc pl-6 md:pl-8 marker:text-white"
+                <div className="space-y-3">
+                  <div className="hidden md:block">
+                    <ul className="space-y-2">
+                      {insightItems.map(({ key, label, colorClass, value }) => (
+                        <li
+                          key={key}
+                          className="text-white list-disc pl-6 md:pl-8 marker:text-white"
+                        >
+                          <p className="text-sm leading-relaxed text-gray-200">
+                            <span className="font-semibold text-white align-middle">
+                              {label}
+                            </span>
+                            <span
+                              className={`mx-2 inline-block align-middle w-2 h-2 md:w-3 md:h-3 ${colorClass} rounded-full`}
+                              aria-hidden="true"
+                            ></span>
+                            <span className="align-middle">
+                              {": "}
+                              {value ?? fallbackInsightText}
+                            </span>
+                          </p>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                  <div className="md:hidden space-y-2">
+                    <Accordion
+                      type="single"
+                      collapsible
+                      className="w-full space-y-2 text-white"
                     >
-                      <p className="text-sm leading-relaxed text-gray-200">
-                        <span className="font-semibold text-white align-middle">
-                          {label}
-                        </span>
-                        <span
-                          className={`mx-2 inline-block align-middle w-2 h-2 md:w-3 md:h-3 ${colorClass} rounded-full`}
-                          aria-hidden="true"
-                        ></span>
-                        <span className="align-middle">
-                          {": "}
-                          {value ?? fallbackInsightText}
-                        </span>
-                      </p>
-                    </li>
-                  ))}
-                </ul>
+                      {insightItems.map(({ key, label, colorClass, value }) => (
+                        <AccordionItem
+                          key={key}
+                          value={key}
+                          className="border border-white/10 bg-white/5 text-white rounded-lg overflow-hidden"
+                        >
+                          <AccordionTrigger className="px-3 py-3 text-sm font-medium">
+                            <span className="flex w-full items-center gap-3">
+                              <span>{label}</span>
+                              <span
+                                className={`inline-block w-2 h-2 ${colorClass} rounded-full flex-shrink-0`}
+                                aria-hidden="true"
+                              ></span>
+                            </span>
+                          </AccordionTrigger>
+                          <AccordionContent className="px-3 pb-3 text-sm text-gray-200 leading-relaxed">
+                            {value ?? fallbackInsightText}
+                          </AccordionContent>
+                        </AccordionItem>
+                      ))}
+                    </Accordion>
+                  </div>
+                </div>
                 <p className="text-sm text-gray-300 leading-relaxed mt-4">
                   {data?.[0]?.chart_insight ||
                     t(
@@ -281,7 +349,7 @@ export function StressAnxietyChart({
                 labelFormatter={(label, payload) => {
                   if (!payload || payload.length === 0) return label;
                   const fullTime = payload[0]?.payload?.fullTime || label;
-                  return `Time: ${fullTime}`;
+                  return `${t("workflows.therapy.sections.first.graph.timeLabel", "Time")}: ${fullTime}`;
                 }}
                 formatter={(value: number, name: string) => {
                   const formattedValue = `${Math.round(value)}%`;
@@ -291,7 +359,10 @@ export function StressAnxietyChart({
               <Area
                 type="monotone"
                 dataKey="defensive"
-                name="Defensive Behavior"
+                name={t(
+                  "workflows.therapy.sections.first.graph.defensive",
+                  "Defensive"
+                )}
                 stroke="#22c55e"
                 fill="#22c55e"
                 fillOpacity={0.2}
@@ -302,7 +373,10 @@ export function StressAnxietyChart({
               <Area
                 type="monotone"
                 dataKey="anxiety"
-                name="Anxiety"
+                name={t(
+                  "workflows.therapy.sections.first.graph.anxiety",
+                  "Anxiety"
+                )}
                 stroke="#eab308"
                 fill="#F1E15B33"
                 fillOpacity={0.2}
@@ -313,7 +387,10 @@ export function StressAnxietyChart({
               <Area
                 type="monotone"
                 dataKey="stress"
-                name="Stress"
+                name={t(
+                  "workflows.therapy.sections.first.graph.stress",
+                  "Stress"
+                )}
                 stroke="#ef4444"
                 fill="#e2e910"
                 fillOpacity={0.2}

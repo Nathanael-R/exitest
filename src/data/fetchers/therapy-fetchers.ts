@@ -15,7 +15,6 @@ export interface StressAnxietyData {
   posture?: string;
   presence?: string;
   wording?: string;
-  /** Spanish-localized insight fields (lang=es) */
   ["lenguaje corporal"]?: string;
   ["Lenguaje corporal"]?: string;
   ["Lenguaje Corporal"]?: string;
@@ -120,7 +119,9 @@ export const fetchStressAnxiety = async (
   });
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`Stress/Anxiety fetch failed: ${res.status} ${res.statusText} - ${body}`);
+    throw new Error(
+      `Stress/Anxiety fetch failed: ${res.status} ${res.statusText} - ${body}`
+    );
   }
   const data = await parseJsonSafe(res);
   if (!data) throw new Error("Empty response from stress/anxiety endpoint");
@@ -140,7 +141,9 @@ export const fetchEmotionalPatterns = async (
   });
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`Emotional patterns fetch failed: ${res.status} ${res.statusText} - ${body}`);
+    throw new Error(
+      `Emotional patterns fetch failed: ${res.status} ${res.statusText} - ${body}`
+    );
   }
   const data = await parseJsonSafe(res);
   if (!data) throw new Error("Empty response from emotional patterns endpoint");
@@ -165,14 +168,15 @@ export const fetchEmotionalIntensity = async (
     );
   }
   const data = await parseJsonSafe(res);
-  if (!data) throw new Error("Empty response from emotional intensity endpoint");
+  if (!data)
+    throw new Error("Empty response from emotional intensity endpoint");
   return data as EmotionalIntensityResponse[];
 };
 
 export const fetchLongTermProgress = async (
   conversationId: string,
   sessionNumber: number
-): Promise<LongTermProgressApiResponse> => {
+): Promise<LongTermProgressApiResponse[]> => {
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.3"
   );
@@ -188,8 +192,9 @@ export const fetchLongTermProgress = async (
     throw new Error(`Long-term progress fetch failed: ${res.status}`);
   }
   const data = await res.json();
-  if (!data || !data.data) throw new Error("Invalid long-term progress response");
-  return data as LongTermProgressApiResponse;
+  if (!data)
+    throw new Error("Invalid long-term progress response");
+  return data as LongTermProgressApiResponse[];
 };
 
 export const fetchPromptSuggestions = async (
@@ -205,16 +210,17 @@ export const fetchPromptSuggestions = async (
   });
   if (!res.ok) {
     const body = await res.text();
-    throw new Error(`Prompt suggestions fetch failed: ${res.status} ${res.statusText} - ${body}`);
+    throw new Error(
+      `Prompt suggestions fetch failed: ${res.status} ${res.statusText} - ${body}`
+    );
   }
   const text = await res.text();
   if (!text.trim()) return [];
   const parsed = JSON.parse(text) as PromptSuggestionsApiResponse[];
-  return parsed.flatMap(p => p.recommendations) || [];
+  return parsed.flatMap((p) => p.recommendations) || [];
 };
 
-export const fetchAvatarReactions = async (
-): Promise<AvatarReactionRow[]> => {
+export const fetchAvatarReactions = async (): Promise<AvatarReactionRow[]> => {
   return [
     {
       timestamp: "00:00:15",

@@ -9,9 +9,9 @@ import {
 import { Loader } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
-  CartesianGrid,
   Bar,
   BarChart,
+  CartesianGrid,
   Cell,
   LabelList,
   ResponsiveContainer,
@@ -20,7 +20,6 @@ import {
   YAxis,
 } from "recharts";
 
-// --- Interface definitions (unchanged) ---
 interface SessionData {
   conversationId: string;
   user_id: string;
@@ -171,15 +170,23 @@ export function LongTermProgressChart({
     isLoading,
     isError,
   } = useLongTermProgress(conversationId, selectedSessionCount ?? 1);
+
   const { t } = useTranslation();
-  const currentSessionCount = apiData?.data?.length ?? 0;
+  const currentSessionCount = useMemo(() => {
+    const sessions = apiData?.[0]?.data;
+    return Array.isArray(sessions) ? sessions.length : undefined;
+  }, [apiData]);
 
   useEffect(() => {
     setHasUserSelectedSessions(false);
   }, [conversationId]);
 
   const sessionOptions = useMemo(() => {
-    if (currentSessionCount > 0 && currentSessionCount < DEFAULT_MAX_SESSION_OPTION) {
+    if (
+      typeof currentSessionCount === "number" &&
+      currentSessionCount > 0 &&
+      currentSessionCount < DEFAULT_MAX_SESSION_OPTION
+    ) {
       const options = SESSION_OPTIONS.filter((option) => option < currentSessionCount);
       options.push(currentSessionCount);
       return Array.from(new Set(options)).sort((a, b) => a - b);
@@ -189,6 +196,10 @@ export function LongTermProgressChart({
 
   useEffect(() => {
     if (hasUserSelectedSessions) {
+      return;
+    }
+
+    if (typeof currentSessionCount === "undefined") {
       return;
     }
 
@@ -206,16 +217,26 @@ export function LongTermProgressChart({
         setSelectedSessionCount(normalizedTarget);
       }
     }
-  }, [sessionNumber, sessionOptions, selectedSessionCount, hasUserSelectedSessions]);
+  }, [
+    sessionNumber,
+    sessionOptions,
+    selectedSessionCount,
+    hasUserSelectedSessions,
+    currentSessionCount,
+  ]);
 
   useEffect(() => {
+    if (typeof currentSessionCount === "undefined") {
+      return;
+    }
+
     if (!sessionOptions.includes(selectedSessionCount)) {
       const fallback = sessionOptions[sessionOptions.length - 1] ?? DEFAULT_MAX_SESSION_OPTION;
       if (fallback && fallback !== selectedSessionCount) {
         setSelectedSessionCount(fallback);
       }
     }
-  }, [sessionOptions, selectedSessionCount]);
+  }, [sessionOptions, selectedSessionCount, currentSessionCount]);
   // --- REFINED: Data Mapping Function with Clearer Comments ---
   const mapSessionToChartData = (
     sessionData: SessionData[]
@@ -271,7 +292,7 @@ export function LongTermProgressChart({
 
   // Derive chart data directly from API data and user selections
   const allData = useMemo<ChartDataPoint[]>(() => {
-    const mapped = mapSessionToChartData(apiData?.data ?? []);
+    const mapped = mapSessionToChartData(apiData?.[0]?.data ?? []);
     if (!mapped.length) return [];
     return mapped.slice(Math.max(0, mapped.length - selectedSessionCount));
   }, [apiData, selectedSessionCount]);

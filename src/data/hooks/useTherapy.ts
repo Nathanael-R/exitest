@@ -42,7 +42,7 @@ export const useLongTermProgress = (
   conversationId?: string,
   sessionNumber: number = 10
 ) =>
-  useQuery<LongTermProgressApiResponse>({
+  useQuery<LongTermProgressApiResponse[]>({
     queryKey: ["therapy", "long-term", conversationId, sessionNumber],
     queryFn: () => fetchLongTermProgress(conversationId as string, sessionNumber),
     enabled: !!conversationId,
