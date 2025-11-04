@@ -11,9 +11,17 @@ export async function fetchStudentSessionsEmotions(user_id: string) {
 		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify({ user_id }),
 	});
-	const data = (await res.json()) as FetchStudentSessionsEmotionsResponse;
+	// API may return either the object directly or wrapped in an array (e.g., n8n default)
+	const raw = await res.json();
 	if (!res.ok) throw new Error("Failed to fetch sessions emotions");
-	return data;
+
+	let item: FetchStudentSessionsEmotionsResponse;
+	if (Array.isArray(raw)) {
+		item = raw[0] as FetchStudentSessionsEmotionsResponse;
+	} else {
+		item = raw as FetchStudentSessionsEmotionsResponse;
+	}
+	return item;
 }
 
 export default fetchStudentSessionsEmotions;

@@ -11,6 +11,7 @@ import {
   DialogTrigger,
 } from "@/components/ui/dialog";
 import { useEmotionalJourney } from "@/data/hooks/student-dashboard/useEmotionalTrend";
+import useSessionsEmotions from "@/data/hooks/student-dashboard/useSessionsEmotions";
 import { useAuthStore } from "@/lib/authStore";
 import type { fetchStudentEmotionalJourneyResponse } from "@/types/data/student";
 import { BookOpenText } from "lucide-react";
@@ -24,6 +25,9 @@ export default function StudentEmotionalJourney() {
   const user = useAuthStore((s) => s.user);
   const userId = user?.uid || "";
   const query = useEmotionalJourney(userId);
+  const {
+      query: emotionalJourneyData,
+    } = useSessionsEmotions(userId);
   const { t } = useTranslation();
   const startCall = () => (window.location.href = "/call/new?use_silent_observer=true");
   const data = useMemo(() => {
@@ -55,7 +59,6 @@ export default function StudentEmotionalJourney() {
     }
     return mapped.length ? mapped : [];
   }, [query.isSuccess, query.data]);
-
   const ChartBody = ({ height = "min-h-56" }: { height?: string }) => (
     <ChartContainer
       config={{
@@ -206,7 +209,7 @@ export default function StudentEmotionalJourney() {
             <div className="flex gap-4 pl-2 sm:gap-6">
               <div className="bg-gray-600 min-h-8 w-[1px]" />
               <p className="text-xs text-gray-300 leading-4 max-w-xl text-left">
-                {query.data?.[0]?.summary}
+                {emotionalJourneyData?.data?.summary_insight}
               </p>
             </div>
           </div>
