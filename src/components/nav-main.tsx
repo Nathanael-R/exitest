@@ -30,7 +30,6 @@ export function NavMain({ items }: NavMainProps) {
     if (!itemUrl) return false;
     if (itemUrl === "/") return path === "/";
     if (path === itemUrl) return true;
-    // match prefix only if followed by a slash to avoid '/workflows' matching '/workflows-other'
     return path.startsWith(itemUrl + "/");
   };
 

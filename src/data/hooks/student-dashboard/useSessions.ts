@@ -56,7 +56,7 @@ export const useStudentSessions = (user_id: string) => {
       const data = await fetchStudentSessions(user_id);
       return data.map(mapToSession);
     },
-    staleTime: 60_000,
+    staleTime: 5 * 60 * 1000, 
   });
 };
 
