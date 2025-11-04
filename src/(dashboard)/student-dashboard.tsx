@@ -1,6 +1,7 @@
 import AccountDialog from "@/components/account-dialog";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
 import LanguageSwitcher from "@/components/language-switcher";
+import SilentObserverDialog from "@/components/silent-observer-dialog";
 import MilestoneBadges from "@/components/student-dashboard/milestone-badges";
 import CoreSkills from "@/components/student-dashboard/mismatches/mismatches";
 import StudentCard from "@/components/student-dashboard/student-card";
@@ -24,11 +25,9 @@ import {
 import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
 import { ChevronDown, Menu, User } from "lucide-react";
+import { useCallback, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { useState, useCallback } from "react";
-import SilentObserverDialog from "@/components/silent-observer-dialog";
-import { Separator } from "@/components/ui/separator";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
@@ -50,8 +49,8 @@ export default function StudentDashboard() {
 
   //const startAdriCall = () => (window.location.href = "/call/new?avatar=adri");
   const startSilentObserver = () => setShowSilentDialog(true);
-  const startSalesCall = () =>
-    (window.location.href = "/call/new?avatar=sales");
+  //const startSalesCall = () =>
+    //(window.location.href = "/call/new?avatar=sales");
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
@@ -81,7 +80,7 @@ export default function StudentDashboard() {
                     {t("avatar.testSilentObserver")}
                   </Button>
                 </DropdownMenuItem>
-                <div className="flex items-center gap-2">
+                {/* <div className="flex items-center gap-2">
                   <p className="text-white/70 text-sm my-1 whitespace-nowrap">
                     {t("avatar.experimental")}
                   </p>
@@ -95,10 +94,9 @@ export default function StudentDashboard() {
                   >
                     {t("avatar.testSalesAvatar")}
                   </Button>
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
               </DropdownMenuContent>
             </DropdownMenu>
-            {/* Insights dropdown replacing single Whistleblower button */}
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white text-black hover:bg-white/80 text-xs">
                 {t("student.viewYourInsights", "View your insights")}
@@ -192,7 +190,7 @@ export default function StudentDashboard() {
                     {t("avatar.testSilentObserver")}
                   </Button>
                 </DropdownMenuItem>
-                <div className="flex items-center gap-2">
+                {/* <div className="flex items-center gap-2">
                   <p className="text-white/70 text-sm my-1 whitespace-nowrap">
                     {t("avatar.experimental")}
                   </p>
@@ -206,7 +204,7 @@ export default function StudentDashboard() {
                   >
                     {t("avatar.testSalesAvatar")}
                   </Button>
-                </DropdownMenuItem>
+                </DropdownMenuItem> */}
               </DropdownMenuContent>
             </DropdownMenu>
             <Sheet>

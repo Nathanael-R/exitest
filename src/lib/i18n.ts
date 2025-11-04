@@ -1410,7 +1410,7 @@ export const resources = {
         close: "Close",
         startSession: "Start a new session",
         testAvatar: "Test Avatar",
-        viewWhistleBlower: "View extended whistleblower",
+        viewWhistleBlower: "View Extended Whistleblower",
         topChallenges: "Top Challenges",
         difficultyDeadlines: "Difficulty with deadlines",
         focusTimeManagement: "Focus: Time Management",
@@ -3437,7 +3437,7 @@ export const resources = {
           button: "Contactar al administrador",
           login: "Ir al inicio de sesión",
         },
-        viewWhistleBlower: "Ver denunciante extendido",
+        viewWhistleBlower: "Ver Denunciante Extendido",
         topTopicsSummary:
           "Esta sección destaca tus temas más discutidos, aquellos que aparecen más de una vez.",
         viewSessions: "Ver sesiones",
@@ -5477,7 +5477,7 @@ export const resources = {
           button: "Administrator kontaktieren",
           login: "Zum Login gehen",
         },
-        viewWhistleBlower: "Erweiterten Whistleblower anzeigen",
+        viewWhistleBlower: "Erweiterten Whistleblower Anzeigen",
         topTopicsSummary:
           "Dieser Abschnitt hebt Ihre am häufigsten diskutierten Themen hervor, jene, die mehr als einmal erscheinen.",
         viewSessions: "Sitzungen anzeigen",
