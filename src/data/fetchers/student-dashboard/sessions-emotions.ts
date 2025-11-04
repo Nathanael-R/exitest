@@ -11,9 +11,9 @@ export async function fetchStudentSessionsEmotions(user_id: string) {
 		headers: { "Content-Type": "application/json" },
 		body: JSON.stringify({ user_id }),
 	});
-	const data = (await res.json()) as FetchStudentSessionsEmotionsResponse;
+	const data = (await res.json()) as FetchStudentSessionsEmotionsResponse[];
 	if (!res.ok) throw new Error("Failed to fetch sessions emotions");
-	return data;
+	return data[0];
 }
 
 export default fetchStudentSessionsEmotions;

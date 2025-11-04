@@ -51,7 +51,7 @@ export function useSessionsEmotions(userId: string) {
     return ordered.map((session) => {
       const normalizedEmotions: StudentSessionEmotionsItem["emotions"] = [];
 
-      if (Array.isArray(session.emotions)) {
+      if (Array.isArray(session?.emotions)) {
         for (const emotion of session.emotions) {
           const emotionName =
             typeof emotion?.emotion === "string"
