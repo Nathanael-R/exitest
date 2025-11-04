@@ -1,13 +1,9 @@
-import { useEffect, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import InfoTable from "@/components/ui/info-table";
 import { usePromptSuggestions } from "@/data/hooks/useTherapy";
 import { Loader } from "lucide-react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import InfoTable from "@/components/ui/info-table";
-
-// type PromptSuggestion imported via hook
-
-// Uses hook data shape
 
 interface PromptSuggestionsProps {
   conversationId: string;
@@ -25,19 +21,12 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
       prompt: s.suggestedPrompt,
     })),
   [suggestions]);
-  useEffect(() => {
-    // For debugging purposes
-    console.log("Prompt suggestions data:", data);
-  }, [data]);
   const formatTime = (timeString: string) => {
-    // If the time string is already in HH:MM format, return it as is
     if (/^\d{1,2}:\d{2}$/.test(timeString)) {
       return timeString;
     }
 
-    // Fallback for any other time format (though we don't expect any with the current data)
     try {
-      // Try to parse as a date string
       const date = new Date(timeString);
       if (!isNaN(date.getTime())) {
         return date.toLocaleTimeString("en-US", {
@@ -50,7 +39,6 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
       console.warn("Could not parse time string:", timeString);
     }
 
-    // If all else fails, return the original string
     return timeString;
   };
 

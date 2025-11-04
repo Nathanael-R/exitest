@@ -1,7 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useStressAnalysis } from "@/data/hooks/useExtendedTruthMatrix";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Area,
@@ -40,9 +40,6 @@ export function StressConfidenceDetection({
 }: StressConfidenceDetectionProps) {
   const { data, isLoading, isError } = useStressAnalysis(conversationId);
   const { t } = useTranslation();
-  useEffect(() => {
-    console.log("StressConfidenceDetection data:", data);
-  }, [data]);
   const mismatchLabel = t("admin.xtm.deception.mismatch", "mismatch").toLowerCase();
 
   const results = useMemo(() => {

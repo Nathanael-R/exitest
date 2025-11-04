@@ -28,6 +28,7 @@ export interface StudentTopChallengesSessions {
 }
 
 export interface StudentTopTopicsSessions {
+  "": "";
   conversationId: string;
   topicKey: string;
   topic: string;

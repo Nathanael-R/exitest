@@ -210,7 +210,6 @@ export const fetchPromptSuggestions = async (
   const text = await res.text();
   if (!text.trim()) return [];
   const parsed = JSON.parse(text) as PromptSuggestionsApiResponse[];
-  console.log("Parsed prompt suggestions:", parsed.map(p => p.recommendations));
   return parsed.flatMap(p => p.recommendations) || [];
 };
 
