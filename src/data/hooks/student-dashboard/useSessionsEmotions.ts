@@ -38,8 +38,7 @@ export function useSessionsEmotions(userId: string) {
   });
 
   const ordered = useMemo(() => {
-    const raw = Array.isArray(query.data) ? query.data : [];
-    const arr = [...raw];
+    const arr = query.data ? [query.data] : [];
     arr.sort(
       (a, b) =>
         new Date(a.timeOfStart).getTime() - new Date(b.timeOfStart).getTime()

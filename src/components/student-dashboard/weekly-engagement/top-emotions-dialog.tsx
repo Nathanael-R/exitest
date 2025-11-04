@@ -22,7 +22,7 @@ import {
 import { useSessionsEmotions } from "@/data/hooks/student-dashboard/useSessionsEmotions";
 import { useAuthStore } from "@/lib/authStore";
 import { t } from "i18next";
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   PolarAngleAxis,
@@ -72,6 +72,9 @@ export default function TopEmotionsDialog() {
   } = useSessionsEmotions(userId);
   const navigate = useNavigate();
   const hasData = (sessions?.length ?? 0) > 0;
+  useEffect(() => {
+    console.log("Sessions emotions data:", query.data);
+  }, [sessions]);
   const effectiveSessionCount = displayedSessionsCount;
   const filterLabel = effectiveSessionCount
     ? t(

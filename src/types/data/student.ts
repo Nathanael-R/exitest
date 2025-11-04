@@ -94,4 +94,4 @@ export interface StudentSessionEmotionsItem {
   summary_insight?: string;
 }
 
-export type FetchStudentSessionsEmotionsResponse = StudentSessionEmotionsItem[];
+export type FetchStudentSessionsEmotionsResponse = StudentSessionEmotionsItem;
