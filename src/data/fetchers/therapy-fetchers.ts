@@ -151,7 +151,7 @@ export const fetchEmotionalIntensity = async (
   conversationId: string
 ): Promise<EmotionalIntensityResponse> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/d39a44c4-c79e-4ef2-980b-43017c9d23a8"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.5"
   );
   const res = await fetch(url, {
     method: "POST",
