@@ -34,8 +34,8 @@ export function EmotionalIntensityChart({
     error,
   } = useEmotionalIntensity(conversationId);
 
-  const topicClusters = data?.topicClusters ?? [];
-  const recommendation = data?.recommendation ?? "";
+  const topicClusters = data?.[0]?.topicClusters ?? [];
+  const recommendation = data?.[0]?.recommendation ?? "";
   const errorMessage = isError
     ? error instanceof Error
       ? error.message

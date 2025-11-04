@@ -1,4 +1,4 @@
-import { useMemo } from "react";
+import { useEffect, useMemo } from "react";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { usePromptSuggestions } from "@/data/hooks/useTherapy";
 import { Loader } from "lucide-react";
@@ -25,6 +25,10 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
       prompt: s.suggestedPrompt,
     })),
   [suggestions]);
+  useEffect(() => {
+    // For debugging purposes
+    console.log("Prompt suggestions data:", data);
+  }, [data]);
   const formatTime = (timeString: string) => {
     // If the time string is already in HH:MM format, return it as is
     if (/^\d{1,2}:\d{2}$/.test(timeString)) {
