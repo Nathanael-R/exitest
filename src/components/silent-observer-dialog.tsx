@@ -1,12 +1,11 @@
 import { Button } from "@/components/ui/button";
 import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
+    Dialog,
+    DialogClose,
+    DialogContent,
+    DialogDescription,
+    DialogFooter,
+    DialogHeader
 } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { useTranslation } from "react-i18next";
@@ -42,9 +41,9 @@ export default function SilentObserverDialog({
         )}
       >
         <DialogHeader className="space-y-2">
-          <DialogTitle className="text-2xl font-semibold">
+          {/* <DialogTitle className="text-2xl font-semibold">
             {t("avatar.silentDialog.title")}
-          </DialogTitle>
+          </DialogTitle> */}
           <DialogDescription className="text-sm text-white/70 leading-relaxed">
             {description}
           </DialogDescription>

@@ -50,13 +50,16 @@ export default function StudentDashboard() {
   //const startAdriCall = () => (window.location.href = "/call/new?avatar=adri");
   const startSilentObserver = () => setShowSilentDialog(true);
   //const startSalesCall = () =>
-    //(window.location.href = "/call/new?avatar=sales");
+  //(window.location.href = "/call/new?avatar=sales");
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between">
-          <div className="text-lg font-semibold tracking-wider font-orbitron">
-            {t("app.brand")}
+          <div className="flex items-center gap-1">
+            <p className="text-lg font-semibold tracking-wider font-orbitron">
+              {t("app.brand")}
+            </p>
+            <img src="/test-logo.png" alt="" className="h-8" />
           </div>
           <div className="hidden md:flex flex-wrap gap-3">
             <LanguageSwitcher />
@@ -67,34 +70,25 @@ export default function StudentDashboard() {
                 <ChevronDown className="size-4" />
               </DropdownMenuTrigger>
               <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md p-3">
-                {/* <p className="text-white/80 text-sm mt-2">
-                  {t("avatar.heading")}
-                </p>
-                <Separator className="bg-white/40 my-3" /> */}
                 <DropdownMenuItem asChild>
                   <Button
                     variant="outline"
                     className="bg-white/5 border-white/20 text-white px-6 w-full"
                     onClick={startSilentObserver}
                   >
-                    {t("avatar.testSilentObserver")}
+                    {t("avatar.oculus.testSilentObserver")}
+                    <img src="/test-logo.png" alt="" className="h-6 animate-pulse" />
                   </Button>
                 </DropdownMenuItem>
-                {/* <div className="flex items-center gap-2">
-                  <p className="text-white/70 text-sm my-1 whitespace-nowrap">
-                    {t("avatar.experimental")}
-                  </p>
-                  <Separator className="bg-white/40" />
-                </div>
                 <DropdownMenuItem asChild>
                   <Button
                     variant="outline"
-                    className="bg-white/10 border-white/20 text-white px-6 w-full"
-                    onClick={startSalesCall}
+                    className="bg-white/5 border-white/20 text-white px-6 w-full"
+                    onClick={startSilentObserver}
                   >
-                    {t("avatar.testSalesAvatar")}
+                    {t("avatar.oculus.startPerformanceCoach")}
                   </Button>
-                </DropdownMenuItem> */}
+                </DropdownMenuItem>
               </DropdownMenuContent>
             </DropdownMenu>
             <DropdownMenu>
@@ -116,9 +110,16 @@ export default function StudentDashboard() {
                   <Button
                     variant="outline"
                     className="bg-white/10 border-white/20 text-white px-6 w-full"
-                    onClick={() => navigate("/student-dashboard/workflows/extended-truth-matrix")}
+                    onClick={() =>
+                      navigate(
+                        "/student-dashboard/workflows/extended-truth-matrix"
+                      )
+                    }
                   >
-                    {t("student.viewExtendedTruthMatrix", "View Extended Truth Matrix")}
+                    {t(
+                      "student.viewExtendedTruthMatrix",
+                      "View Extended Truth Matrix"
+                    )}
                   </Button>
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -188,6 +189,7 @@ export default function StudentDashboard() {
                     onClick={startSilentObserver}
                   >
                     {t("avatar.testSilentObserver")}
+                    <img src="/test-logo.png" alt="" className="h-6 animate-pulse" />
                   </Button>
                 </DropdownMenuItem>
                 {/* <div className="flex items-center gap-2">
@@ -239,7 +241,9 @@ export default function StudentDashboard() {
                         <Button
                           variant="outline"
                           className="bg-white/5 border-white/20 text-white px-6 w-full"
-                          onClick={() => navigate("/student-dashboard/workflows")}
+                          onClick={() =>
+                            navigate("/student-dashboard/workflows")
+                          }
                         >
                           {t("student.viewWhistleBlower")}
                         </Button>
@@ -248,9 +252,16 @@ export default function StudentDashboard() {
                         <Button
                           variant="outline"
                           className="bg-white/10 border-white/20 text-white px-6 w-full"
-                          onClick={() => navigate("/student-dashboard/workflows/extended-truth-matrix")}
+                          onClick={() =>
+                            navigate(
+                              "/student-dashboard/workflows/extended-truth-matrix"
+                            )
+                          }
                         >
-                          {t("student.viewExtendedTruthMatrix", "View Extended Truth Matrix")}
+                          {t(
+                            "student.viewExtendedTruthMatrix",
+                            "View Extended Truth Matrix"
+                          )}
                         </Button>
                       </DropdownMenuItem>
                     </DropdownMenuContent>

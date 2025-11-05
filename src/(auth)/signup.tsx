@@ -2,21 +2,21 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { useSignup } from "@/hooks/useSignup";
+import { clearUserRoleCache } from "@/lib/authRole";
+import { useAuthStore } from "@/lib/authStore";
 import { auth, db } from "@/lib/firebase";
 import { getTenantFromHostname } from "@/lib/tenant";
+import { useAuth } from "@/lib/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { Eye, EyeOff, Key } from "lucide-react";
+import { doc, setDoc } from "firebase/firestore";
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
-import { Link, Navigate, useNavigate } from "react-router-dom";
-import { useTranslation } from "react-i18next";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
+import { useTranslation } from "react-i18next";
+import { Link, Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { useSignup } from "@/hooks/useSignup";
-import { useAuth } from "@/lib/useAuth";
-import { useAuthStore } from "@/lib/authStore";
-import { doc, setDoc } from "firebase/firestore";
-import { clearUserRoleCache } from "@/lib/authRole";
 
 const signupSchema = z
   .object({
@@ -115,8 +115,8 @@ export default function Signup() {
         </p>
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
-            <div className="border p-2 rounded-full">
-              <Key className="text-white" />
+            <div className="">
+              <img src="test-logo.png" alt="" className="h-14"/>
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
               {t("auth.signupPage.title")}

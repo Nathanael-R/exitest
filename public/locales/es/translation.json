@@ -248,5 +248,11 @@
     "loading": "Cargando...",
     "failedToLoadBehavior": "No se pudieron cargar los datos de comportamiento",
     "noBehaviorData": "No hay datos de comportamiento disponibles"
+  },
+  "landing": {
+    "themeToggle": {
+      "darkLabel": "Activar modo oscuro",
+      "lightLabel": "Cambiar a modo claro"
+    }
   }
 }

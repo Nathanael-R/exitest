@@ -1,18 +1,25 @@
 import LanguageSwitcher from "@/components/language-switcher";
 import { Button } from "@/components/ui/button";
+import { Moon, Sun } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
 
-const Navbar = () => {
+type NavbarProps = {
+  theme: "light" | "dark";
+  onToggleTheme: () => void;
+};
+
+const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
   const { t } = useTranslation();
+  const isDark = theme === "dark";
 
   return (
-    <header className="flex flex-col gap-6 py-8 sm:flex-row sm:items-center sm:justify-between border-b border-slate-100/70">
-      <div className="flex items-center gap-3">
-        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-slate-900 text-sm font-semibold text-white">
-          OC
+    <header className="flex flex-col gap-6 border-b border-slate-100/70 py-8 transition-colors dark:border-slate-800/60 sm:flex-row sm:items-center sm:justify-between">
+      <div className="flex items-center gap-1">
+        <div className="">
+          <img src="/test-logo.png" alt="" className="h-7 md:h-10" />
         </div>
-        <span className="text-xl font-semibold tracking-tight">
+        <span className="text-xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white md:text-3xl">
           {t("app.brand")}
         </span>
       </div>
@@ -30,18 +37,32 @@ const Navbar = () => {
         ))}
       </nav> */}
       <div className="flex items-center gap-3">
-        <div className="bg-black rounded-full p-1">
-        <LanguageSwitcher className="bg-white text-black border-none py-0"/>
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+          aria-label={isDark ? t("landing.themeToggle.lightLabel") : t("landing.themeToggle.darkLabel")}
+          aria-pressed={isDark}
+        >
+          {isDark ? <Sun className="h-4 w-4" aria-hidden /> : <Moon className="h-4 w-4" aria-hidden />}
+        </button>
+        <div className="rounded-full bg-black p-1 transition-colors dark:bg-white/10">
+          <LanguageSwitcher className="border-none bg-white text-black transition-colors dark:bg-slate-900 dark:text-slate-100" />
         </div>
         <Button
           asChild
           variant="ghost"
-          className="text-slate-700 hover:text-slate-900"
+          className="text-slate-700 transition-colors hover:text-slate-900 dark:text-slate-200 dark:hover:text-white"
         >
           <Link to="/login">{t("app.login")}</Link>
         </Button>
-        <Button asChild className="py-2 text-sm font-semibold hover:text-pink-200 text-black">
-          <Link to="/signup" className="border text-black">{t("app.signup")}</Link>
+        <Button
+          asChild
+          className="border border-transparent py-2 bg-black text-sm font-semibold transition-colors hover:text-pink-200 dark:border-slate-700 dark:bg-slate-100 dark:text-slate-900 dark:hover:text-slate-700"
+        >
+          <Link to="/signup" className="text-inherit">
+            {t("app.signup")}
+          </Link>
         </Button>
       </div>
     </header>

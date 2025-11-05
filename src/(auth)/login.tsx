@@ -10,15 +10,15 @@ import { getTenantFromHostname } from "@/lib/tenant";
 import { useAuth } from "@/lib/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { User } from "firebase/auth";
-import { doc, getDoc, setDoc } from "firebase/firestore";
-import { Eye, EyeOff, Key } from "lucide-react";
-import { useState } from "react";
 import { sendPasswordResetEmail } from "firebase/auth";
-import { toast } from "sonner";
+import { doc, getDoc, setDoc } from "firebase/firestore";
+import { Eye, EyeOff } from "lucide-react";
+import { useState } from "react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { z } from "zod";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
@@ -156,8 +156,8 @@ export default function Login() {
         </p>
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
-            <div className="border p-2 rounded-full">
-              <Key className="text-white" />
+            <div className="">
+              <img src="test-logo.png" alt="" className="h-14"/>
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
               {t("auth.login.title")}
