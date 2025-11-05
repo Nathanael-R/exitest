@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAuth } from "firebase/auth";
+import { getAuth, setPersistence, indexedDBLocalPersistence, browserLocalPersistence } from "firebase/auth";
 import { getFirestore } from "firebase/firestore";
 import { getStorage } from "firebase/storage";
 
@@ -18,3 +18,14 @@ export const auth = getAuth(app);
 export const db = getFirestore(app);
 export const storage = getStorage(app);
 auth.useDeviceLanguage();
+
+// Ensure auth persists across app restarts (e.g., Android PWA)
+// Prefer IndexedDB (more resilient on mobile) and fall back to localStorage if needed.
+try {
+  // Fire and forget — persistence choice is stored and reused by Firebase.
+  setPersistence(auth, indexedDBLocalPersistence).catch(() =>
+    setPersistence(auth, browserLocalPersistence).catch(() => void 0)
+  );
+} catch {
+  // Ignore — default persistence will apply.
+}
