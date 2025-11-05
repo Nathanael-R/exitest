@@ -14,7 +14,7 @@ const HeroSection = () => {
   return (
     <section className="relative overflow-hidden py-20 transition-colors sm:py-28">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-transparent dark:from-slate-950 dark:via-slate-900/60" />
+        {/* <div className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-transparent dark:from-slate-950 dark:via-slate-900/20" /> */}
         <img
           src="/audio-bg.png"
           alt=""
