@@ -77,7 +77,11 @@ export default function StudentDashboard() {
                     onClick={startSilentObserver}
                   >
                     {t("avatar.oculus.testSilentObserver")}
-                    <img src="/test-logo.png" alt="" className="h-6 animate-pulse" />
+                    <img
+                      src="/test-logo.png"
+                      alt=""
+                      className="h-6 animate-pulse"
+                    />
                   </Button>
                 </DropdownMenuItem>
                 <DropdownMenuItem asChild>
@@ -188,8 +192,21 @@ export default function StudentDashboard() {
                     className="bg-white/5 border-white/20 text-white px-6 w-full"
                     onClick={startSilentObserver}
                   >
-                    {t("avatar.testSilentObserver")}
-                    <img src="/test-logo.png" alt="" className="h-6 animate-pulse" />
+                    {t("avatar.oculus.testSilentObserver")}
+                    <img
+                      src="/test-logo.png"
+                      alt=""
+                      className="h-6 animate-pulse"
+                    />
+                  </Button>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Button
+                    variant="outline"
+                    className="bg-white/5 border-white/20 text-white px-6 w-full"
+                    onClick={startSilentObserver}
+                  >
+                    {t("avatar.oculus.startPerformanceCoach")}
                   </Button>
                 </DropdownMenuItem>
                 {/* <div className="flex items-center gap-2">
