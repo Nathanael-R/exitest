@@ -21,13 +21,17 @@ export const resources = {
         heading: "Select an Avatar",
         newHeading: "Start your silent oculus",
         experimental: "Non silent",
-        testSilentObserver: "Turn on Silent Observer",
+        oculus: {
+          testSilentObserver: "Turn on Event Observer",
+          startPerformanceCoach: "Turn on Performance Coach",
+        },
         testAdriAvatar: "Test Adri's Avatar",
         testSalesAvatar: "Test Sales Avatar",
+        startPerformanceCoach: "Turn on Performance Coach",
         silentDialog: {
           title: "Silent Observer",
           description:
-            "You're about to use the Silent Observer. Just speak naturally — you won't see visual feedback during the call, but your audio is being recorded. After you end the call, your insights, data, and details will appear in your dashboard.",
+            "You're about to use the Silent Observer. Just speak naturally, you won't see visual feedback during the call, but your audio is being recorded. After you end the call, your insights, data, and details will appear in your dashboard.",
           timerTitle: "Starting in",
           confirmButton: "Start Call Now",
         },
@@ -147,11 +151,15 @@ export const resources = {
         viewButton: "View",
       },
       landing: {
+        themeToggle: {
+          darkLabel: "Switch to dark mode",
+          lightLabel: "Switch to light mode",
+        },
         hero: {
-          badge: "Silent AI observer for your meetings",
-          title: "Turn your speaking into measurable skills",
+          badge: "Extended Intelligence to Extend Your Way to be",
+          title: "Mastery Over Your Most Critical Asset: The Unseen Truth",
           subtitle:
-            "Connect Zoom or Google Meet and we’ll join as a silent observer. After your call, get a private dashboard with body expressions, hidden emotions, and stress–confidence dynamics — plus the usual pace, fillers and talk ratio.",
+            "Every high-stakes conversation is decided by the Mismatch. This hidden communication failure costs you transformation, credibility, and impact.",
           highlights: [
             "No credit card required",
             "Free 14-day trial",
@@ -159,7 +167,8 @@ export const resources = {
           ],
           ctas: {
             primary: {
-              label: "Try free — observer or upload",
+              label:
+                "ASCEND TO NEXT LEVEL COMMUNICATION: Start Your Silent Oculus Trial",
             },
             secondary: {
               label: "Watch product tour",
@@ -167,48 +176,98 @@ export const resources = {
           },
         },
         primaryFeatures: {
-          title: "Built to coach, designed for simplicity",
+          title: "The Human Blind Spot: Why Your Expertise Is Not Enough",
           subtitle:
-            "Everything you need to turn any video into structured, coachable speaking insights — no extra setup.",
-          items: [
+            "You are a leader, a specialist, or a high-performance coach. Your knowledge is exceptional. Yet, in critical moments - diagnostics, negotiations, or client pitches - you are fighting blind. The Mismatch is the source of all human risk.",
+          table: {
+            heading: "The Cost of Uncontrolled Communication",
+            subtitle:
+              "The hidden risks different professionals accept in high‑stakes conversations",
+            columns: [
+              "The Cost of Uncontrolled Communication",
+              "The Hidden Risk You Accept",
+            ],
+            rows: [
+              {
+                label: "For Therapists/Coaches",
+                description:
+                  "Misinterpreting a client's readiness, stalling their breakthrough, or failing to see their non‑verbal resistance.",
+              },
+              {
+                label: "For Lawyers/Doctors",
+                description:
+                  "Missing critical, stress‑induced signals during testimony or admission interviews, introducing liability or misdiagnosis.",
+              },
+              {
+                label: "For Leaders/Speakers",
+                description:
+                  "You lose authority because your body shows fear while your voice claims conviction, shattering team trust or audience connection.",
+              },
+            ],
+          },
+        },
+        howItWorks: {
+          title: " Onioko: The Next Evolution of Perception-Beyond Words",
+          subtitle:
+            "We don't build tools that automate. We build systems that extend human perception. Onioko is the Silent Oculus—observing and analyzing the three dimensions of human communication in real-time, delivering the Extended Truth Matrix.",
+          steps: [
             {
-              title: "Silent Observer for Zoom & Meet",
+              title: "The Subconscious Face Micro-Expressions)",
               description:
-                "We quietly attend your call as a non‑speaking observer — zero interruptions, zero coaching mid‑call.",
+                "We read subtle muscle movements to flag genuine vs. suppressed emotions. This ensures you never misread a patient, jury member, or client again.",
             },
             {
-              title: "Post‑call Analytics",
+              title: "The Non-Verbal Body Congruence & Tension)",
               description:
-                "After the meeting ends, we generate precise insights and share a private dashboard with highlights.",
+                " We track postural shifts, tension build-up, and body language and compare it against your words. This is the Mismatch indicator",
             },
             {
-              title: "Private & Secure",
+              title: "The Synchronized Script The Verbal Code)",
               description:
-                "Bank‑level encryption and SOC 2–ready workflows keep your recordings protected.",
+                "We analyze your language (trigger words, repetitions) in lockstep with your non-verbal data. We expose where your own vocabulary compromises your power.",
             },
           ],
         },
-        howItWorks: {
-          title: "How it works",
+        valueTwo: {
+          title:
+            "Actionable Intelligence: Turning Insights Into Unstoppable Impact.",
           subtitle:
-            "A simple, interruption-free flow designed for real meetings.",
-          steps: [
-            {
-              title: "Connect your meeting",
-              description:
-                "Link Zoom or Google Meet — or just share an invite. We’ll auto-join as a silent attendee.",
-            },
-            {
-              title: "We silently observe",
-              description:
-                "Run your meeting normally. No in-call prompts. We capture speaking and nonverbal signals in the background.",
-            },
-            {
-              title: "Get your dashboard",
-              description:
-                "After the call, review body expressions, hidden emotions, stress–confidence dynamics, pace, fillers and talk ratio.",
-            },
+            "Onioko delivers precise Micro-Tasks - immediate, performative steps designed to close your specific Mismatch and elevate your congruence. This is not guesswork. This is the application of behavioral psychology and data science to your most critical skills.",
+          table: {
+            heading: "The Cost of Uncontrolled Communication",
+            subtitle:
+              "The hidden risks different professionals accept in high‑stakes conversations",
+            columns: [
+              "Your Onioko Micro Tasks Deliver:",
+              "The Transformational Value",
+            ],
+            rows: [
+              {
+                title: "Precise Interventions",
+                description:
+                  "A coach knows exactly when to interrupt a client to hit the emotional block, leading to faster breakthroughs.",
+              },
+              {
+                title: "Ethical Control",
+                description:
+                  "A leader understands their own defensive signals, allowing them to lead with authentic clarity and stop accidental trust erosion.",
+              },
+              {
+                title: "Rhetoric Mastery",
+                description:
+                  "A lawyer or speaker gains mastery over micro-pauses and body control to enhance persuasive power and credibility.",
+              },
+            ],
+          },
+        },
+        finalAppeal: {
+          title: "This Is Not an Upgrade. This Is an Evolution.",
+          body: [
+            "You are in a profession where every word counts. In a world full of filters and automated communication, <strong>the Authentic becomes the most valuable asset.</strong>",
+            "Onioko doesn't just show you how to speak better. It shows you how to <em>be seen as true</em>. Once you see your Mismatches, you can’t unsee them—and you can’t tolerate them anymore.",
+            "This is the infrastructure for professionals who are serious about eliminating human risk and achieving communication mastery.",
           ],
+          cta: "ELIMINATE THE MISMATCH. GET YOUR SILENT OCULUS ACCESS NOW.",
         },
         metrics: {
           title: "Proven at scale, ready for your next talk",
@@ -307,7 +366,7 @@ export const resources = {
           ],
         },
         faq: {
-          title: "Your Questions Answered — Everything You Need",
+          title: "Your Questions Answered",
           subtitle:
             "Common questions about our platform, pricing, and support.",
           items: [
@@ -1707,6 +1766,11 @@ export const resources = {
         newHeading: "Inicia tu óculo silencioso",
         testAdriAvatar: "Probar avatar de Adri",
         testSalesAvatar: "Probar avatar de Ventas",
+        oculus: {
+  testSilentObserver: "Activar observador de eventos",
+  startPerformanceCoach: "Activar entrenador de rendimiento"
+},
+
         silentDialog: {
           title: "Observador silencioso",
           description:
@@ -1843,10 +1907,10 @@ export const resources = {
       },
       landing: {
         hero: {
-          badge: "Observador de IA silencioso para tus reuniones",
-          title: "Convierte tu forma de hablar en habilidades medibles",
+          badge: "Inteligencia Extendida para Extender tu Forma de Ser",
+          title: "Dominio sobre tu activo más crítico: La Verdad No Vista",
           subtitle:
-            "Conecta Zoom o Google Meet y nos uniremos como observadores silenciosos. Después de tu llamada, obtén un panel privado con expresiones corporales, emociones ocultas y dinámicas de estrés–confianza, además del ritmo, muletillas y proporción de habla habituales.",
+            "Cada conversación de alto impacto se decide por el Desajuste. Este fallo oculto en la comunicación te cuesta transformación, credibilidad e impacto.",
           highlights: [
             "No se requiere tarjeta de crédito",
             "Prueba gratuita de 14 días",
@@ -1854,7 +1918,8 @@ export const resources = {
           ],
           ctas: {
             primary: {
-              label: "Pruébalo gratis — observador o subida de video",
+              label:
+                "ASCIENDE AL SIGUIENTE NIVEL DE COMUNICACIÓN: Comienza tu prueba de Silent Oculus",
             },
             secondary: {
               label: "Ver recorrido del producto",
@@ -1862,55 +1927,107 @@ export const resources = {
           },
         },
         primaryFeatures: {
-          title: "Creado para entrenar, diseñado para la simplicidad",
+          title:
+            "El Punto Ciego Humano: Por qué tu experiencia no es suficiente",
           subtitle:
-            "Todo lo que necesitas para convertir cualquier video en información estructurada y entrenable — sin configuraciones adicionales.",
-          items: [
-            {
-              title: "Observador silencioso para Zoom y Meet",
-              description:
-                "Asistimos a tu llamada como observador sin hablar — cero interrupciones, cero entrenamiento durante la llamada.",
-            },
-            {
-              title: "Analítica posterior a la llamada",
-              description:
-                "Después de la reunión, generamos información precisa y compartimos un panel privado con los aspectos destacados.",
-            },
-            {
-              title: "Privado y seguro",
-              description:
-                "Cifrado a nivel bancario y flujos de trabajo compatibles con SOC 2 mantienen tus grabaciones protegidas.",
-            },
-          ],
+            "Eres un líder, un especialista o un coach de alto rendimiento. Tu conocimiento es excepcional. Sin embargo, en momentos críticos —diagnósticos, negociaciones o presentaciones a clientes— estás luchando a ciegas. El Desajuste es la fuente de todo riesgo humano.",
+          table: {
+            heading: "El costo de la comunicación incontrolada",
+            subtitle:
+              "Los riesgos ocultos que diferentes profesionales aceptan en conversaciones de alto impacto",
+            columns: [
+              "El costo de la comunicación incontrolada",
+              "El riesgo oculto que aceptas",
+            ],
+            rows: [
+              {
+                label: "Para Terapeutas/Coaches",
+                description:
+                  "Malinterpretar la disposición de un cliente, frenar su avance o no detectar su resistencia no verbal.",
+              },
+              {
+                label: "Para Abogados/Médicos",
+                description:
+                  "No captar señales críticas inducidas por el estrés durante un testimonio o entrevista de admisión, introduciendo responsabilidad o errores de diagnóstico.",
+              },
+              {
+                label: "Para Líderes/Oradores",
+                description:
+                  "Pierdes autoridad porque tu cuerpo muestra miedo mientras tu voz afirma convicción, destruyendo la confianza del equipo o la conexión con la audiencia.",
+              },
+            ],
+          },
         },
         howItWorks: {
-          title: "Cómo funciona",
+          title:
+            "Onioko: La próxima evolución de la percepción — Más allá de las palabras",
           subtitle:
-            "Un flujo simple y sin interrupciones diseñado para reuniones reales.",
+            "No construimos herramientas que automaticen. Construimos sistemas que amplían la percepción humana. Onioko es el Silent Oculus: observa y analiza las tres dimensiones de la comunicación humana en tiempo real, entregando la Extended Truth Matrix.",
           steps: [
             {
-              title: "Conecta tu reunión",
+              title: "El rostro subconsciente (microexpresiones)",
               description:
-                "Vincula Zoom o Google Meet — o simplemente comparte una invitación. Nos uniremos automáticamente como asistentes silenciosos.",
+                "Leemos movimientos musculares sutiles para detectar emociones genuinas o suprimidas. Esto asegura que nunca vuelvas a malinterpretar a un paciente, miembro del jurado o cliente.",
             },
             {
-              title: "Observamos en silencio",
+              title: "El cuerpo no verbal (congruencia y tensión)",
               description:
-                "Realiza tu reunión con normalidad. Sin avisos durante la llamada. Capturamos las señales verbales y no verbales en segundo plano.",
+                "Rastreámos los cambios posturales, la acumulación de tensión y el lenguaje corporal, comparándolos con tus palabras. Este es el indicador de Desajuste.",
             },
             {
-              title: "Obtén tu panel",
+              title: "El guion sincronizado (el código verbal)",
               description:
-                "Después de la llamada, revisa expresiones corporales, emociones ocultas, dinámicas de estrés–confianza, ritmo, muletillas y proporción de habla.",
+                "Analizamos tu lenguaje —palabras detonantes, repeticiones— junto con tus datos no verbales. Exponemos dónde tu propio vocabulario compromete tu poder.",
             },
           ],
         },
-        metrics: {
-          title: "Probado a gran escala, listo para tu próxima charla",
+        valueTwo: {
+          title:
+            "Inteligencia accionable: Transformar los conocimientos en un impacto imparable",
           subtitle:
-            "Equipos e individuos confían en nosotros para ofrecer entrenamiento en video confiable y preparado para empresas.",
+            "Onioko entrega Micro-Tareas precisas: pasos inmediatos y prácticos diseñados para cerrar tu Desajuste específico y elevar tu congruencia. Esto no es adivinanza. Es la aplicación de la psicología del comportamiento y la ciencia de datos a tus habilidades más críticas.",
+          table: {
+            heading: "El costo de la comunicación incontrolada",
+            subtitle:
+              "Los riesgos ocultos que diferentes profesionales aceptan en conversaciones de alto impacto",
+            columns: [
+              "Tus Micro-Tareas de Onioko entregan:",
+              "El valor transformacional",
+            ],
+            rows: [
+              {
+                title: "Intervenciones precisas",
+                description:
+                  "Un coach sabe exactamente cuándo interrumpir a un cliente para alcanzar el bloqueo emocional, lo que lleva a avances más rápidos.",
+              },
+              {
+                title: "Control ético",
+                description:
+                  "Un líder comprende sus propias señales defensivas, permitiéndole liderar con claridad auténtica y detener la erosión accidental de la confianza.",
+              },
+              {
+                title: "Dominio retórico",
+                description:
+                  "Un abogado u orador domina las micropausas y el control corporal para aumentar su poder persuasivo y credibilidad.",
+              },
+            ],
+          },
+        },
+        finalAppeal: {
+          title: "Esto no es una mejora. Es una evolución.",
+          body: [
+            "Estás en una profesión donde cada palabra cuenta. En un mundo lleno de filtros y comunicación automatizada, <strong>lo auténtico se convierte en el activo más valioso.</strong>",
+            "Onioko no solo te muestra cómo hablar mejor. Te muestra cómo <em>ser percibido como verdadero</em>. Una vez que ves tus Desajustes, no puedes dejar de verlos —y ya no puedes tolerarlos.",
+            "Esta es la infraestructura para profesionales que toman en serio la eliminación del riesgo humano y el logro del dominio comunicativo.",
+          ],
+          cta: "ELIMINA EL DESAJUSTE. OBTÉN TU ACCESO A SILENT OCULUS AHORA.",
+        },
+        metrics: {
+          title: "Probado a escala, listo para tu próxima charla",
+          subtitle:
+            "Equipos e individuos confían en nosotros para ofrecer coaching de video confiable y preparado para empresas.",
           items: [
-            { label: "disponibilidad de entrenamiento", value: "99.9%" },
+            { label: "tiempo activo de coaching", value: "99.9%" },
             { label: "videos analizados", value: "1M+" },
             { label: "equipos entrenados", value: "500+" },
             { label: "habilidades rastreadas", value: "150+" },
@@ -1919,29 +2036,29 @@ export const resources = {
         testimonials: {
           title: "Lo que dicen los oradores y equipos",
           subtitle:
-            "Únete a miles que mejoran entrevistas, reuniones y presentaciones con entrenamiento de IA.",
+            "Únete a miles que mejoran entrevistas, reuniones y presentaciones con coaching impulsado por IA.",
           items: [
             {
               quote:
-                "Subí una llamada de ventas y obtuve comentarios instantáneos sobre el ritmo, el tiempo de habla y las muletillas. La tasa de éxito de mi equipo mejoró en semanas.",
+                "Subí una llamada de ventas y recibí retroalimentación instantánea sobre el ritmo, el tiempo de habla y las muletillas. La tasa de éxito de mi equipo mejoró en pocas semanas.",
               author: "Sarah Johnson",
               role: "Jefa de Ventas • TechCorp",
             },
             {
               quote:
-                "Para preparar entrevistas, el entrenador de IA ofreció consejos específicos y prácticos. Es como tener un entrenador personal de oratoria disponible al instante.",
+                "Para la preparación de entrevistas, el coach de IA mostró consejos específicos y prácticos. Es como tener un entrenador personal de oratoria disponible al instante.",
               author: "Michael Chen",
-              role: "Candidato de Posgrado • CloudStream University",
+              role: "Candidato Graduado • CloudStream University",
             },
             {
               quote:
-                "La versión beta de lenguaje corporal es un cambio total. Los gráficos de contacto visual y sentimientos ayudaron a nuestros líderes a presentar con confianza.",
+                "La función beta de lenguaje corporal es un cambio total. Los gráficos de contacto visual y sentimiento ayudaron a nuestros líderes a presentar con confianza.",
               author: "Priya Patel",
               role: "VP de Personas • Horizon Labs",
             },
             {
               quote:
-                "Seguro, confiable y extremadamente rápido. Analizamos cada sesión de entrenamiento sin ningún flujo adicional.",
+                "Seguro, confiable y ridículamente rápido. Analizamos cada sesión de coaching sin agregar pasos adicionales al flujo de trabajo.",
               author: "Luis Romero",
               role: "Líder de Operaciones • NovaVoice",
             },
@@ -1950,17 +2067,17 @@ export const resources = {
         pricing: {
           title: "Planes flexibles para cada necesidad y presupuesto",
           subtitle:
-            "Elige el plan que se adapte a tus necesidades y crece con confianza.",
-          highlightTag: "Más Popular",
+            "Elige el plan que se ajuste a tus requerimientos y escala con confianza.",
+          highlightTag: "Más popular",
           plans: [
             {
-              name: "Inicio",
+              name: "Starter",
               price: "Gratis",
               description:
-                "Perfecto para probar el entrenamiento en video en algunas charlas",
+                "Perfecto para probar el coaching en video con algunas charlas",
               features: [
                 "10 minutos/mes",
-                "Información básica (ritmo, muletillas)",
+                "Perspectivas básicas (ritmo, muletillas)",
                 "Soporte por correo electrónico",
                 "1 usuario",
                 "Procesamiento estándar",
@@ -1968,35 +2085,35 @@ export const resources = {
               cta: "Comenzar",
             },
             {
-              name: "Plan Pro",
+              name: "Pro Plan",
               price: "$1,200",
               cadence: "/mes",
               description: "Para equipos que entrenan a gran escala",
               features: [
                 "5,000 minutos/mes",
-                "Analítica avanzada (proporción de habla, sentimiento)",
+                "Análisis avanzados (proporción de habla, sentimiento)",
                 "Soporte prioritario",
                 "Acceso multiusuario",
                 "Procesamiento rápido",
                 "Integraciones y exportaciones",
-                "Acceso a API",
+                "Acceso API",
               ],
               cta: "Comenzar",
             },
             {
-              name: "Empresarial",
+              name: "Enterprise",
               price: "$3,600",
               cadence: "/mes",
               description:
                 "Para grandes organizaciones con requisitos de cumplimiento estrictos",
               features: [
                 "Minutos ilimitados",
-                "Analítica empresarial y SSO",
+                "Analíticas empresariales y SSO",
                 "Soporte dedicado 24/7",
                 "Usuarios ilimitados",
                 "Procesamiento ultrarrápido",
                 "Integraciones personalizadas",
-                "Incorporación personalizada",
+                "Onboarding premium",
                 "Garantía SLA",
               ],
               cta: "Hablar con Ventas",
@@ -2004,46 +2121,46 @@ export const resources = {
           ],
         },
         faq: {
-          title: "Tus preguntas respondidas — Todo lo que necesitas saber",
+          title: "Tus preguntas respondidas",
           subtitle:
-            "Preguntas frecuentes sobre nuestra plataforma, precios y soporte.",
+            "Preguntas comunes sobre nuestra plataforma, precios y soporte.",
           items: [
             {
               question: "¿Cómo funciona la prueba gratuita?",
               answer:
-                "Regístrate en minutos y analiza hasta 60 minutos de video con acceso completo a los resultados. No se requiere tarjeta de crédito.",
+                "Regístrate en minutos y analiza hasta 60 minutos de video con acceso completo a las perspectivas. No se requiere tarjeta de crédito.",
             },
             {
-              question: "¿Qué formatos de video son compatibles?",
+              question: "¿Qué formatos de video admiten?",
               answer:
-                "MP4, WebM y MOV están totalmente soportados. También ofrecemos un grabador integrado para cargas desde el navegador.",
+                "MP4, WebM y MOV están totalmente soportados. También ofrecemos un grabador integrado para subir desde el navegador.",
             },
             {
               question: "¿Qué tan segura está mi información?",
               answer:
-                "Las grabaciones están cifradas en tránsito y en reposo, compatibles con SOC 2 Tipo II y pueden ejecutarse en entornos dedicados.",
+                "Las grabaciones se cifran en tránsito y en reposo, cumplen con controles SOC 2 Tipo II y pueden ejecutarse en entornos dedicados para mayor cumplimiento.",
             },
             {
               question: "¿Puedo actualizar o degradar mi plan?",
               answer:
-                "Sí. Los planes pueden ajustarse en cualquier momento y el uso se prorratea automáticamente según el ciclo de facturación.",
+                "Sí. Los planes se pueden ajustar en cualquier momento y el uso se prorratea automáticamente durante el ciclo de facturación.",
             },
             {
               question: "¿Qué tipo de soporte ofrecen?",
               answer:
-                "El plan Inicio incluye soporte por correo electrónico. Pro y Empresarial ofrecen canales prioritarios, incorporación dedicada y cobertura 24/7.",
+                "El plan Starter incluye soporte por correo. Los planes Pro y Enterprise desbloquean canales prioritarios, incorporación dedicada y cobertura 24/7.",
             },
           ],
         },
         footer: {
           brand: "Onioko",
           tagline:
-            "Transforma el audio en información práctica con procesamiento de IA de nivel empresarial. Diseñado para fiabilidad, seguridad y velocidad.",
+            "Transforma el audio en perspectivas accionables con procesamiento de IA de nivel empresarial. Diseñado para confiabilidad, seguridad y velocidad.",
           cta: "Comenzar",
           columns: [
             {
               heading: "Producto",
-              links: ["Funciones", "Precios", "API", "Documentación"],
+              links: ["Características", "Precios", "API", "Documentación"],
             },
             {
               heading: "Compañía",
@@ -2066,7 +2183,6 @@ export const resources = {
           copyright: "© {{year}} Onioko. Todos los derechos reservados.",
         },
       },
-
       header: {
         welcome: "BIENVENIDO {{name}}",
         ahi: "Índice de salud de la academia: {{val}}%",
@@ -3761,10 +3877,14 @@ export const resources = {
         testAdriAvatar: "Adri Avatar testen",
         testSalesAvatar: "Verkaufs-Avatar testen",
         newHeading: "Starte dein stilles Oculus",
+        oculus: {
+  testSilentObserver: "Ereignisbeobachter aktivieren",
+  startPerformanceCoach: "Leistungscoach aktivieren"
+},
         silentDialog: {
           title: "Stiller Beobachter",
           description:
-            "Du bist dabei, den Stillen Beobachter zu verwenden. Sprich ganz natürlich – während des Anrufs siehst du kein visuelles Feedback, aber dein Audio wird aufgezeichnet. Nach dem Ende des Anrufs erscheinen deine Erkenntnisse, Daten und Details in deinem Dashboard.",
+            "Du bist dabei, den Stillen Beobachter zu verwenden. Sprich ganz natürlich, während des Anrufs siehst du kein visuelles Feedback, aber dein Audio wird aufgezeichnet. Nach dem Ende des Anrufs erscheinen deine Erkenntnisse, Daten und Details in deinem Dashboard.",
           timerTitle: "Startet in",
           confirmButton: "Anruf jetzt starten",
         },
@@ -3833,7 +3953,6 @@ export const resources = {
             "Keine ausgeprägte Bewegung oder Geste; der Körper befindet sich in einer natürlichen Ruheposition.",
         },
       },
-
       home: {
         pageTitle: "Übersicht",
         breadcrumb: "Übersicht",
@@ -3897,18 +4016,20 @@ export const resources = {
       },
       landing: {
         hero: {
-          badge: "Stiller KI-Beobachter für deine Meetings",
-          title: "Verwandle dein Sprechen in messbare Fähigkeiten",
+          badge: "Erweiterte Intelligenz, um deinen Weg des Seins zu erweitern",
+          title:
+            "Meisterschaft über dein kritischstes Gut: Die unsichtbare Wahrheit",
           subtitle:
-            "Verbinde Zoom oder Google Meet und wir nehmen als stille Beobachter teil. Nach deinem Anruf erhältst du ein privates Dashboard mit Körpersprache, versteckten Emotionen und Stress–Selbstvertrauens-Dynamiken — sowie Tempo, Füllwörtern und Gesprächsanteil.",
+            "Jedes entscheidende Gespräch wird durch das Missverhältnis entschieden. Dieses verborgene Kommunikationsversagen kostet dich Transformation, Glaubwürdigkeit und Wirkung.",
           highlights: [
             "Keine Kreditkarte erforderlich",
-            "Kostenlose 14-tägige Testversion",
+            "14 Tage kostenlos testen",
             "Jederzeit kündbar",
           ],
           ctas: {
             primary: {
-              label: "Kostenlos testen — Beobachter oder Upload",
+              label:
+                "STEIGE AUF ZUR NÄCHSTEN KOMMUNIKATIONSEBENE: Starte deine Silent Oculus Testversion",
             },
             secondary: {
               label: "Produkt-Tour ansehen",
@@ -3916,208 +4037,218 @@ export const resources = {
           },
         },
         primaryFeatures: {
-          title: "Für Coaching entwickelt, für Einfachheit gestaltet",
+          title:
+            "Der menschliche blinde Fleck: Warum dein Fachwissen nicht genug ist",
           subtitle:
-            "Alles, was du brauchst, um jedes Video in strukturierte, coachbare Sprach-Insights zu verwandeln — ganz ohne zusätzlichen Aufwand.",
-          items: [
+            "Du bist eine Führungskraft, ein Spezialist oder ein High-Performance-Coach. Dein Wissen ist außergewöhnlich. Doch in kritischen Momenten – bei Diagnosen, Verhandlungen oder Kundengesprächen – kämpfst du blind. Das Missverhältnis ist die Quelle aller menschlichen Risiken.",
+          table: {
+            heading: "Die Kosten unkontrollierter Kommunikation",
+            subtitle:
+              "Die verborgenen Risiken, die verschiedene Fachleute in entscheidenden Gesprächen eingehen",
+            columns: [
+              "Die Kosten unkontrollierter Kommunikation",
+              "Das verborgene Risiko, das du eingehst",
+            ],
+            rows: [
+              {
+                label: "Für Therapeuten/Coaches",
+                description:
+                  "Die Bereitschaft eines Klienten falsch einschätzen, seinen Durchbruch verzögern oder seine nonverbale Abwehr nicht erkennen.",
+              },
+              {
+                label: "Für Anwälte/Ärzte",
+                description:
+                  "Stressbedingte Signale während einer Aussage oder eines Aufnahmegesprächs übersehen – was zu Haftungsrisiken oder Fehldiagnosen führt.",
+              },
+              {
+                label: "Für Führungskräfte/Redner",
+                description:
+                  "Du verlierst Autorität, weil dein Körper Angst zeigt, während deine Stimme Überzeugung behauptet – was Vertrauen und Verbindung zerstört.",
+              },
+            ],
+          },
+        },
+        howItWorks: {
+          title:
+            "Onioko: Die nächste Evolution der Wahrnehmung – jenseits der Worte",
+          subtitle:
+            "Wir bauen keine Tools, die automatisieren. Wir entwickeln Systeme, die die menschliche Wahrnehmung erweitern. Onioko ist das Silent Oculus – es beobachtet und analysiert die drei Dimensionen menschlicher Kommunikation in Echtzeit und liefert die Extended Truth Matrix.",
+          steps: [
             {
-              title: "Stiller Beobachter für Zoom & Meet",
+              title: "Das Unterbewusste Gesicht (Mikroausdrücke)",
               description:
-                "Wir nehmen leise an deinem Anruf teil — keine Unterbrechungen, kein Coaching während des Gesprächs.",
+                "Wir lesen subtile Muskelbewegungen, um echte und unterdrückte Emotionen zu erkennen. So wirst du nie wieder einen Patienten, Geschworenen oder Kunden falsch einschätzen.",
             },
             {
-              title: "Analyse nach dem Gespräch",
+              title: "Die nonverbale Körpersprache (Kongruenz & Spannung)",
               description:
-                "Nach dem Meeting erstellen wir präzise Einblicke und teilen ein privates Dashboard mit Highlights.",
+                "Wir verfolgen Haltungsänderungen, Spannungsaufbau und Körpersprache und vergleichen sie mit deinen Worten. Dies ist der Indikator für das Missverhältnis.",
             },
             {
-              title: "Privat & Sicher",
+              title: "Das synchronisierte Skript (Der verbale Code)",
               description:
-                "Verschlüsselung auf Bankniveau und SOC-2-konforme Prozesse schützen deine Aufnahmen.",
+                "Wir analysieren deine Sprache – Schlüsselwörter, Wiederholungen – synchron mit deinen nonverbalen Daten. Wir zeigen auf, wo dein eigener Wortschatz deine Wirkung schwächt.",
             },
           ],
         },
-        howItWorks: {
-          title: "So funktioniert’s",
+        valueTwo: {
+          title:
+            "Umsetzbare Intelligenz: Erkenntnisse in unaufhaltsame Wirkung verwandeln",
           subtitle:
-            "Ein einfacher, unterbrechungsfreier Ablauf für echte Meetings.",
-          steps: [
-            {
-              title: "Verbinde dein Meeting",
-              description:
-                "Verknüpfe Zoom oder Google Meet — oder teile einfach eine Einladung. Wir treten automatisch als stille Teilnehmer bei.",
-            },
-            {
-              title: "Wir beobachten still",
-              description:
-                "Führe dein Meeting normal durch. Keine Hinweise im Gespräch. Wir erfassen verbale und nonverbale Signale im Hintergrund.",
-            },
-            {
-              title: "Erhalte dein Dashboard",
-              description:
-                "Nach dem Anruf siehst du Körperausdrücke, versteckte Emotionen, Stress–Selbstvertrauens-Dynamiken, Tempo, Füllwörter und Gesprächsanteile.",
-            },
+            "Onioko liefert präzise Mikroaufgaben – unmittelbare, performative Schritte, die darauf ausgelegt sind, dein spezifisches Missverhältnis zu schließen und deine Kongruenz zu erhöhen. Das ist keine Vermutung. Es ist die Anwendung von Verhaltenspsychologie und Datenwissenschaft auf deine wichtigsten Fähigkeiten.",
+          table: {
+            heading: "Die Kosten unkontrollierter Kommunikation",
+            subtitle:
+              "Die verborgenen Risiken, die verschiedene Fachleute in entscheidenden Gesprächen eingehen",
+            columns: [
+              "Deine Onioko Mikroaufgaben liefern:",
+              "Der transformativen Wert",
+            ],
+            rows: [
+              {
+                title: "Präzise Interventionen",
+                description:
+                  "Ein Coach weiß genau, wann er einen Klienten unterbrechen muss, um den emotionalen Block zu lösen – was zu schnelleren Durchbrüchen führt.",
+              },
+              {
+                title: "Ethische Kontrolle",
+                description:
+                  "Eine Führungskraft versteht ihre eigenen Abwehrsignale, kann mit authentischer Klarheit führen und unbeabsichtigten Vertrauensverlust verhindern.",
+              },
+              {
+                title: "Rhetorische Meisterschaft",
+                description:
+                  "Ein Anwalt oder Redner beherrscht Mikropausen und Körperkontrolle, um Überzeugungskraft und Glaubwürdigkeit zu steigern.",
+              },
+            ],
+          },
+        },
+        finalAppeal: {
+          title: "Dies ist kein Upgrade. Dies ist eine Evolution.",
+          body: [
+            "Du arbeitest in einem Beruf, in dem jedes Wort zählt. In einer Welt voller Filter und automatisierter Kommunikation wird <strong>das Authentische zum wertvollsten Gut.</strong>",
+            "Onioko zeigt dir nicht nur, wie du besser sprichst. Es zeigt dir, wie du <em>als wahrhaftig wahrgenommen wirst</em>. Sobald du deine Missverhältnisse siehst, kannst du sie nicht mehr übersehen – und nicht mehr akzeptieren.",
+            "Dies ist die Infrastruktur für Fachleute, die menschliche Risiken ernsthaft beseitigen und Kommunikationsmeisterschaft erreichen wollen.",
           ],
+          cta: "ELIMINIERE DAS MISSVERHÄLTNIS. ERHALTE JETZT ZUGANG ZUM SILENT OCULUS.",
         },
         metrics: {
           title:
-            "Bewährt im großen Maßstab, bereit für deinen nächsten Vortrag",
+            "Bewährte wissenschaftliche Präzision, menschliche Transformation",
           subtitle:
-            "Vertraut von Teams und Einzelpersonen für zuverlässiges, unternehmensreifes Video-Coaching.",
-          items: [
-            { label: "Coaching-Verfügbarkeit", value: "99.9%" },
-            { label: "analysierte Videos", value: "1M+" },
-            { label: "gecoachte Teams", value: "500+" },
-            { label: "verfolgte Fähigkeiten", value: "150+" },
+            "Onioko basiert auf über einem Jahrzehnt psychophysiologischer Forschung, Gesichtserkennung und Gesprächsanalyse. Hier sind einige der nachgewiesenen Ergebnisse:",
+          stats: [
+            { value: "92 %", label: "Erkannte emotionale Wahrheiten" },
+            { value: "4.8 / 5", label: "Zufriedenheit der Fachanwender" },
+            { value: "67 %", label: "Schnellere Durchbrüche bei Klienten" },
+            { value: "300+", label: "Professionelle Sitzungen analysiert" },
           ],
         },
         testimonials: {
-          title: "Was Sprecher und Teams sagen",
+          title: "Was Fachleute über Onioko sagen",
           subtitle:
-            "Schließe dich Tausenden an, die Interviews, Meetings und Präsentationen mit KI-Coaching verbessern.",
-          items: [
+            "Von Psychotherapeuten bis hin zu Führungskräften – die Silent Oculus-Analyse hat ihre Wahrnehmung von Kommunikation verändert.",
+          quotes: [
             {
+              name: "Dr. Lena Schwarz",
+              role: "Klinische Psychologin",
               quote:
-                "Ich habe einen Verkaufsanruf hochgeladen und sofort Feedback zu Tempo, Redezeit und Füllwörtern erhalten. Unsere Erfolgsquote stieg innerhalb weniger Wochen.",
-              author: "Sarah Johnson",
-              role: "Leiterin Vertrieb • TechCorp",
+                "Ich dachte, ich wäre gut darin, unbewusste Abwehrhaltungen zu erkennen, bis Onioko mir zeigte, wie viel ich übersehen hatte. Jetzt sehe ich jede Reaktion in Echtzeit.",
             },
             {
+              name: "Markus Heller",
+              role: "Unternehmenscoach",
               quote:
-                "Für Interviewvorbereitung liefert der KI-Coach spezifische, umsetzbare Tipps. Es fühlt sich an, als hätte man einen persönlichen Sprachtrainer auf Abruf.",
-              author: "Michael Chen",
-              role: "Absolvent • CloudStream University",
+                "Das Silent Oculus ist kein Tool – es ist wie ein zweites Bewusstsein. Meine Coachingsitzungen sind doppelt so wirkungsvoll geworden.",
             },
             {
+              name: "Dr. Eva Kohl",
+              role: "Anwältin",
               quote:
-                "Die Körpersprachen-Beta ist ein Game Changer. Blickkontakt- und Stimmungsdiagramme halfen unseren Führungskräften, selbstbewusster zu präsentieren.",
-              author: "Priya Patel",
-              role: "VP Personal • Horizon Labs",
-            },
-            {
-              quote:
-                "Sicher, zuverlässig und unglaublich schnell. Wir analysieren jede Coaching-Sitzung ohne zusätzlichen Aufwand.",
-              author: "Luis Romero",
-              role: "Leiter Betrieb • NovaVoice",
+                "Ich setze Onioko ein, um meine Körpersprache während Verhandlungen zu analysieren. Ich wirke ruhiger, sicherer – und gewinne mehr Fälle.",
             },
           ],
         },
         pricing: {
-          title: "Flexible Pläne für jeden Bedarf und jedes Budget",
+          title: "Dein Weg zur erweiterten Wahrheit",
           subtitle:
-            "Wähle den Plan, der zu dir passt, und wachse mit Vertrauen.",
-          highlightTag: "Am beliebtesten",
+            "Beginne kostenlos. Aktiviere dann den vollen Zugang zum Silent Oculus, wenn du bereit bist, deine Kommunikationswahrnehmung zu meistern.",
           plans: [
             {
-              name: "Starter",
-              price: "Kostenlos",
+              name: "Kostenlose Testversion",
+              price: "0 €",
               description:
-                "Perfekt, um Video-Coaching in ein paar Gesprächen auszuprobieren",
+                "14 Tage voller Zugriff auf alle Silent-Oculus-Funktionen.",
               features: [
-                "10 Minuten/Monat",
-                "Kern-Einblicke (Tempo, Füllwörter)",
-                "E-Mail-Support",
-                "1 Benutzer",
-                "Standardverarbeitung",
+                "Gesichtsausdruck- und Sprachanalyse in Echtzeit",
+                "Zugang zur Extended Truth Matrix",
+                "Begrenzte Speicherung und Dashboard-Statistiken",
               ],
-              cta: "Jetzt starten",
+              cta: "Starte kostenlos",
             },
             {
-              name: "Pro-Plan",
-              price: "$1.200",
-              cadence: "/Monat",
-              description: "Für Teams, die Coaching im großen Stil durchführen",
+              name: "Professionell",
+              price: "49 €/Monat",
+              description:
+                "Für Fachleute, die tiefe und kontinuierliche Analysen benötigen.",
               features: [
-                "5.000 Minuten/Monat",
-                "Erweiterte Analysen (Gesprächsanteil, Stimmung)",
+                "Unbegrenzte Sitzungsaufnahmen",
+                "Erweiterte Stimm- und Körperspannungsanalyse",
+                "Exportierbare Erkenntnisse und Berichte",
                 "Priorisierter Support",
-                "Mehrbenutzerzugriff",
-                "Schnelle Verarbeitung",
-                "Integrationen & Exporte",
-                "API-Zugriff",
               ],
-              cta: "Jetzt starten",
+              cta: "Upgrade auf Professionell",
             },
             {
               name: "Enterprise",
-              price: "$3.600",
-              cadence: "/Monat",
+              price: "Individuell",
               description:
-                "Für große Unternehmen mit hohen Compliance-Anforderungen",
+                "Für Teams, Institute oder Organisationen mit speziellen Anforderungen.",
               features: [
-                "Unbegrenzte Minuten",
-                "Unternehmensanalysen & SSO",
-                "24/7 dedizierter Support",
-                "Unbegrenzte Benutzer",
-                "Ultraschnelle Verarbeitung",
-                "Individuelle Integrationen",
-                "Premium-Onboarding",
-                "SLA-Garantie",
+                "Team-Dashboard und API-Zugriff",
+                "Individuelles Onboarding",
+                "Dedizierter technischer Support",
+                "Datenschutz- und Compliance-Garantien",
               ],
-              cta: "Kontakt Vertrieb",
+              cta: "Kontakt aufnehmen",
             },
           ],
         },
         faq: {
-          title: "Deine Fragen beantwortet — Alles, was du wissen musst",
-          subtitle: "Häufige Fragen zu unserer Plattform, Preisen und Support.",
-          items: [
+          title: "Häufig gestellte Fragen",
+          questions: [
             {
-              question: "Wie funktioniert die kostenlose Testversion?",
-              answer:
-                "Registriere dich in wenigen Minuten und analysiere bis zu 60 Minuten Video mit vollem Zugriff auf alle Einblicke. Keine Kreditkarte erforderlich.",
+              q: "Was ist das Silent Oculus?",
+              a: "Das Silent Oculus ist ein System von Onioko, das deine Stimme, dein Gesicht und deine Körpersprache analysiert, um Missverhältnisse zwischen dem, was du sagst, und dem, was du fühlst, zu erkennen.",
             },
             {
-              question: "Welche Videoformate werden unterstützt?",
-              answer:
-                "MP4, WebM und MOV werden vollständig unterstützt. Außerdem bieten wir einen integrierten Recorder für Browser-Uploads.",
+              q: "Muss ich spezielle Geräte verwenden?",
+              a: "Nein. Du benötigst nur eine Kamera und ein Mikrofon – das Silent Oculus funktioniert in jedem Browser.",
             },
             {
-              question: "Wie sicher sind meine Daten?",
-              answer:
-                "Aufnahmen werden während der Übertragung und im Ruhezustand verschlüsselt, sind SOC 2 Typ II-konform und können in dedizierten Umgebungen betrieben werden.",
+              q: "Wer kann von Onioko profitieren?",
+              a: "Therapeuten, Anwälte, Coaches, Führungskräfte und alle, die in entscheidenden Gesprächen Vertrauen und Wirkung maximieren wollen.",
             },
             {
-              question: "Kann ich meinen Plan upgraden oder downgraden?",
-              answer:
-                "Ja. Pläne können jederzeit angepasst werden, und die Nutzung wird automatisch anteilig verrechnet.",
+              q: "Wie wird meine Privatsphäre geschützt?",
+              a: "Onioko verschlüsselt alle Sitzungen Ende-zu-Ende. Deine Daten bleiben vertraulich und werden niemals zu Trainingszwecken weitergegeben.",
             },
             {
-              question: "Welche Art von Support bietet ihr?",
-              answer:
-                "Starter enthält E-Mail-Support. Pro und Enterprise bieten Prioritätskanäle, dediziertes Onboarding und 24/7-Support.",
+              q: "Kann ich es mit meinem Team verwenden?",
+              a: "Ja. Mit dem Enterprise-Plan kannst du Teamzugänge erstellen, gemeinsame Dashboards nutzen und zentrale Analysen durchführen.",
             },
           ],
         },
         footer: {
-          brand: "Onioko",
-          tagline:
-            "Verwandle Audio in umsetzbare Erkenntnisse mit KI-Verarbeitung auf Unternehmensniveau. Entwickelt für Zuverlässigkeit, Sicherheit und Geschwindigkeit.",
-          cta: "Jetzt starten",
-          columns: [
-            {
-              heading: "Produkt",
-              links: ["Funktionen", "Preise", "API", "Dokumentation"],
-            },
-            {
-              heading: "Unternehmen",
-              links: ["Über uns", "Blog", "Karriere", "Kontakt"],
-            },
-            {
-              heading: "Ressourcen",
-              links: ["Community", "Hilfezentrum", "Status", "Sicherheit"],
-            },
-            {
-              heading: "Rechtliches",
-              links: ["Datenschutz", "Bedingungen", "Cookies"],
-            },
-          ],
-          legal: {
+          tagline: "Wahrheit ist kein Zufall. Sie ist eine messbare Fähigkeit.",
+          links: {
+            product: "Produkt",
+            about: "Über Onioko",
             privacy: "Datenschutz",
-            terms: "Bedingungen",
-            cookies: "Cookies",
+            terms: "Nutzungsbedingungen",
+            contact: "Kontakt",
           },
-          copyright: "© {{year}} Onioko. Alle Rechte vorbehalten.",
+          copyright: "© 2025 Onioko – Alle Rechte vorbehalten.",
         },
       },
       header: {
