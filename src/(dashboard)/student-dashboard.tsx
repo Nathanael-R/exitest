@@ -192,7 +192,7 @@ export default function StudentDashboard() {
                     className="bg-white/5 border-white/20 text-white px-6 w-full"
                     onClick={startSilentObserver}
                   >
-                    {t("avatar.testSilentObserver")}
+                    {t("avatar.oculus.testSilentObserver")}
                     <img
                       src="/test-logo.png"
                       alt=""
