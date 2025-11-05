@@ -661,6 +661,14 @@ export const resources = {
         ux: { title: "UX & Product Feedback" },
         manageSections: "Manage Sections",
         sessionLabel: "Session",
+        sessionTable: {
+          status: {
+            progress: "In progress",
+            completed: "Completed",
+            failed: "Failed",
+          },
+          noAnalysis: "No analysis available",
+        },
       },
       admin: {
         view: "View",
@@ -2729,6 +2737,15 @@ export const resources = {
         ux: { title: "UX y Retroalimentación de Producto" },
         manageSections: "Administrar secciones",
         sessionLabel: "Sesión",
+
+        sessionTable: {
+          status: {
+            progress: "En progreso",
+            completed: "Completado",
+            failed: "Fallido",
+          },
+          noAnalysis: "No hay análisis disponible",
+        },
       },
       admin: {
         view: "Ver",
@@ -3379,7 +3396,7 @@ export const resources = {
       },
       student: {
         viewYourInsights: "Ver tus análisis",
-                viewExtendedTruthMatrix: "Ver Matriz de Verdad Extendida",
+        viewExtendedTruthMatrix: "Ver Matriz de Verdad Extendida",
         endCall: {
           title: "Tu llamada ha terminado",
           subtitle:
@@ -4772,6 +4789,15 @@ export const resources = {
         },
         manageSections: "Abschnitte verwalten",
         sessionLabel: "Sitzung",
+
+        sessionTable: {
+          status: {
+            progress: "In Bearbeitung",
+            completed: "Abgeschlossen",
+            failed: "Fehlgeschlagen",
+          },
+          noAnalysis: "Keine Analyse verfügbar",
+        },
       },
       admin: {
         view: "Anzeigen",
@@ -5419,7 +5445,7 @@ export const resources = {
       },
       student: {
         viewYourInsights: "Ihre Einblicke anzeigen",
-                viewExtendedTruthMatrix: "Erweiterte Wahrheitsmatrix anzeigen",
+        viewExtendedTruthMatrix: "Erweiterte Wahrheitsmatrix anzeigen",
         endCall: {
           title: "Ihr Anruf ist beendet",
           subtitle:
