@@ -9,8 +9,6 @@ import {
 } from "date-fns";
 
 const mapToSession = (session: ApiSession): Session => {
-  // Duration = timeOfEnd - timeOfStart
-  // Format: H:MM:SS when >= 1 hour, otherwise M:SS (no leading zero on minutes)
   let duration = "0:00";
   if (session.timeOfStart && session.timeOfEnd) {
     const start = new Date(session.timeOfStart);
@@ -26,7 +24,7 @@ const mapToSession = (session: ApiSession): Session => {
             .padStart(2, "0")}`
         : `${minutes}:${seconds.toString().padStart(2, "0")}`;
   }
-
+  
   const date = session.timeOfStart
     ? format(parseISO(session.timeOfStart), "yyyy-MM-dd")
     : format(new Date(), "yyyy-MM-dd");
