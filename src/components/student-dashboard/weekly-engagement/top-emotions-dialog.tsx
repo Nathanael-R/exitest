@@ -22,7 +22,7 @@ import {
 import { useSessionsEmotions } from "@/data/hooks/student-dashboard/useSessionsEmotions";
 import { useAuthStore } from "@/lib/authStore";
 import { t } from "i18next";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   PolarAngleAxis,
@@ -74,14 +74,11 @@ export default function TopEmotionsDialog() {
   const hasData = (sessions?.length ?? 0) > 0;
   const effectiveSessionCount = displayedSessionsCount;
   const filterLabel = effectiveSessionCount
-    ? t(
-        "student.topEmotions.lastCount",
-        "Last {{count}} sessions",
-        {
-          count: effectiveSessionCount,
-        }
-      )
+    ? t("student.topEmotions.lastCount", "Last {{count}} sessions", {
+        count: effectiveSessionCount,
+      })
     : t("student.topEmotions.noSessionsOption", "No sessions available");
+
   const sessionPairs = useMemo(() => {
     return sessions.map((s, i) => ({ s, hi: highestPerSession[i], i }));
   }, [sessions, highestPerSession]);
@@ -137,7 +134,7 @@ export default function TopEmotionsDialog() {
       </div>
 
       {/* Timeline */}
-      <div className="rounded-xl border border-white/10 bg-black/20 py-4 px-4 sm:px-7">
+      <div className="rounded-xl border border-white/10 bg-black/20 p-4 sm:px-7">
         {query.isLoading || query.isFetching ? (
           <div className="flex items-center justify-center h-28">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
@@ -155,8 +152,8 @@ export default function TopEmotionsDialog() {
               )}
             </p>
             <div className="space-y-3">
-              <div className="overflow-x-auto pb-2">
-                <div className="relative h-5 min-w-[420px] sm:min-w-0">
+              <div className="p-2">
+                <div className="relative h-5 min-w-[350px] sm:min-w-0">
                   <div className="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-0.5 bg-white/20" />
                   <div className="absolute inset-0 flex justify-between">
                     {sessionPairs.map(({ s, hi, i }) => {
@@ -219,38 +216,36 @@ export default function TopEmotionsDialog() {
                   </div>
                 </div>
               </div>
-              <div className="overflow-x-auto">
-                <div className="flex min-w-[420px] justify-between gap-4 sm:min-w-0">
-                  {sessionPairs.map(({ hi, i }) => (
-                    <div
-                      key={`elab-${i}`}
-                      className="flex-1 min-w-[80px] capitalize text-center"
+              <div className="flex min-w-[350px] sm:min-w-0 justify-between ">
+                {sessionPairs.map(({ hi, i }) => (
+                  <div
+                    key={`elab-${i}`}
+                    className="w-[50px] capitalize nth-last-of-type-2:text-end nth-last-of-type-1:text-end nth-last-of-type-3:text-center"
+                  >
+                    <p
+                      className={`text-sm ${
+                        hi && hi.emotion
+                          ? Math.round(hi.percentage) >= 50
+                            ? "text-green-400"
+                            : "text-red-400"
+                          : "text-slate-400"
+                      }`}
                     >
-                      <p
-                        className={`text-sm ${
-                          hi && hi.emotion
-                            ? Math.round(hi.percentage) >= 50
-                              ? "text-green-400"
-                              : "text-red-400"
-                            : "text-slate-400"
-                        }`}
-                      >
-                        {hi?.emotion ? `${Math.round(hi.percentage)}%` : "-"}
-                      </p>
-                      <p
-                        className={`text-sm ${
-                          hi && hi.emotion
-                            ? Math.round(hi.percentage) >= 50
-                              ? "text-green-400"
-                              : "text-red-400"
-                            : "text-white/80"
-                        }`}
-                      >
-                        {hi?.emotion}
-                      </p>
-                    </div>
-                  ))}
-                </div>
+                      {hi?.emotion ? `${Math.round(hi.percentage)}%` : "-"}
+                    </p>
+                    <p
+                      className={`text-sm ${
+                        hi && hi.emotion
+                          ? Math.round(hi.percentage) >= 50
+                            ? "text-green-400"
+                            : "text-red-400"
+                          : "text-white/80"
+                      }`}
+                    >
+                      {hi?.emotion}
+                    </p>
+                  </div>
+                ))}
               </div>
             </div>
           </div>
@@ -263,7 +258,10 @@ export default function TopEmotionsDialog() {
               {t("student.topEmotions.emotions", "Emotions experienced")}
             </CardTitle>
             <p className="text-white/80 text-sm text-center sm:text-left">
-              {t("student.topEmotions.chartSubtitle", "Here, you'll find a range of 2-5 emotions experienced during the session.")}
+              {t(
+                "student.topEmotions.chartSubtitle",
+                "Here, you'll find a range of 2-5 emotions experienced during the session."
+              )}
             </p>
           </CardHeader>
           <ChartContainer

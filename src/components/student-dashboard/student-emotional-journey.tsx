@@ -209,7 +209,7 @@ export default function StudentEmotionalJourney() {
             <div className="flex gap-4 pl-2 sm:gap-6">
               <div className="bg-gray-600 min-h-8 w-[1px]" />
               <p className="text-xs text-gray-300 leading-4 max-w-xl text-left">
-                {emotionalJourneyData?.data?.summary_insight}
+                {emotionalJourneyData?.data?.[0]?.summary_insight}
               </p>
             </div>
           </div>
