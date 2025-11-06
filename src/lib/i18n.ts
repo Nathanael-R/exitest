@@ -1931,7 +1931,7 @@ export const resources = {
           title:
             "El Punto Ciego Humano: Por qué tu experiencia no es suficiente",
           subtitle:
-            "Eres un líder, un especialista o un coach de alto rendimiento. Tu conocimiento es excepcional. Sin embargo, en momentos críticos —diagnósticos, negociaciones o presentaciones a clientes— estás luchando a ciegas. El Desajuste es la fuente de todo riesgo humano.",
+            "Eres un líder, un especialista o un coach de alto rendimiento. Tu conocimiento es excepcional. Sin embargo, en momentos críticos diagnósticos, negociaciones o presentaciones a clientes estás luchando a ciegas. El Desajuste es la fuente de todo riesgo humano.",
           table: {
             heading: "El costo de la comunicación incontrolada",
             subtitle:
