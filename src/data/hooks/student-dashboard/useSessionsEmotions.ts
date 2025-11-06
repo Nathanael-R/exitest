@@ -30,7 +30,7 @@ export function useSessionsEmotions(userId: string) {
   );
   const [selectedIndex, setSelectedIndex] = useState<number>(0);
 
-  const query = useQuery<FetchStudentSessionsEmotionsResponse | undefined>({
+  const query = useQuery<FetchStudentSessionsEmotionsResponse[] | undefined>({
     queryKey: ["sessions-emotions", userId],
     enabled: !!userId,
     staleTime: 5 * 60 * 1000,
@@ -38,7 +38,7 @@ export function useSessionsEmotions(userId: string) {
   });
 
   const ordered = useMemo(() => {
-    const arr = query.data ? [query.data] : [];
+    const arr = query.data ? query.data : [];
     arr.sort(
       (a, b) =>
         new Date(a.timeOfStart).getTime() - new Date(b.timeOfStart).getTime()
