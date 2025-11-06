@@ -19,7 +19,7 @@ export const resources = {
       },
       avatar: {
         heading: "Select an Avatar",
-        newHeading: "Start your silent oculus",
+        newHeading: "Start your Silent Oculus",
         experimental: "Non silent",
         oculus: {
           testSilentObserver: "Turn on Event Observer",
@@ -1763,7 +1763,7 @@ export const resources = {
         heading: "Selecciona un avatar",
         experimental: "No silencioso",
         testSilentObserver: "Activar observador silencioso",
-        newHeading: "Inicia tu óculo silencioso",
+        newHeading: "Inicia tu Silent Oculus",
         testAdriAvatar: "Probar avatar de Adri",
         testSalesAvatar: "Probar avatar de Ventas",
         oculus: {
@@ -3877,7 +3877,7 @@ export const resources = {
         testSilentObserver: "Stillen Beobachter aktivieren",
         testAdriAvatar: "Adri Avatar testen",
         testSalesAvatar: "Verkaufs-Avatar testen",
-        newHeading: "Starte dein stilles Oculus",
+newHeading: "Starte dein Silent Oculus",
         oculus: {
           testSilentObserver: "Ereignisbeobachter aktivieren",
           startPerformanceCoach: "Leistungscoach aktivieren",

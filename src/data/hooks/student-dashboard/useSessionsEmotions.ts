@@ -87,7 +87,7 @@ export function useSessionsEmotions(userId: string) {
     () =>
       normalizedSessions.filter(
         (session) =>
-          Array.isArray(session.emotions) && session.emotions.length > 0
+          Array.isArray(session.emotions)
       ),
     [normalizedSessions]
   );

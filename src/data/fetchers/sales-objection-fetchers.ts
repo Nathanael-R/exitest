@@ -113,7 +113,7 @@ export interface ObjectionAnalysisData {
 }
 
 export async function fetchObjectionAnalysis(conversationId: string): Promise<ObjectionAnalysisData[]> {
-  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/7cf96b29-de25-4e20-9fbf-204062138125');
+  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK4.3');
   const res = await fetch(url, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },

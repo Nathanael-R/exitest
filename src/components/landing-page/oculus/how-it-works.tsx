@@ -15,6 +15,7 @@ const HowItWorksSection = () => {
     >
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="mx-auto max-w-3xl text-center">
+          <img src="/test-logo.png" className="h-72 mx-auto"/>
           <h2 className="text-3xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white sm:text-4xl">
             {t("landing.howItWorks.title")}
           </h2>
