@@ -27,7 +27,7 @@ const ValueTwo = () => {
             <h3 className="text-2xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white">
               {t("landing.valueTwo.table.heading")}
             </h3>
-            <p className="mt-2 text-sm text-slate-500 transition-colors dark:text-slate-400">
+            <p className="mt-2 text-slate-500 transition-colors dark:text-slate-400 text-lg">
               {t("landing.valueTwo.table.subtitle")}
             </p>
           </div>
@@ -36,10 +36,10 @@ const ValueTwo = () => {
             <table className="w-full table-auto text-left">
               <thead className="bg-slate-50 text-slate-700 transition-colors dark:bg-slate-900/80 dark:text-slate-200">
                 <tr>
-                  <th scope="col" className="px-4 py-3 text-sm font-semibold">
+                  <th scope="col" className="px-4 py-3 font-semibold">
                     {t("landing.valueTwo.table.columns.0")}
                   </th>
-                  <th scope="col" className="px-4 py-3 text-sm font-semibold">
+                  <th scope="col" className="px-4 py-3 font-semibold">
                     {t("landing.valueTwo.table.columns.1")}
                   </th>
                 </tr>
@@ -49,11 +49,11 @@ const ValueTwo = () => {
                   <tr key={row.title}>
                     <th
                       scope="row"
-                      className="whitespace-nowrap px-4 py-4 text-sm font-semibold text-slate-900 transition-colors dark:text-white"
+                      className="whitespace-nowrap px-4 py-4 font-semibold text-slate-900 transition-colors dark:text-white"
                     >
                       {row.title}
                     </th>
-                    <td className="px-4 py-4 text-sm leading-relaxed transition-colors dark:text-slate-300">
+                    <td className="px-4 py-4 leading-relaxed transition-colors dark:text-slate-300">
                       {row.description}
                     </td>
                   </tr>

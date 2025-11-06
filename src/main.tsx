@@ -31,15 +31,6 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
               <App />
             </BrowserRouter>
           </AuthProvider>
-          {/* <CVIProvider>
-            <ConversationProvider>
-              <AuthProvider>
-                <BrowserRouter>
-                  <App />
-                </BrowserRouter>
-              </AuthProvider>
-            </ConversationProvider>
-          </CVIProvider> */}
         </TooltipProvider>
       </QueryClientProvider>
     </div>

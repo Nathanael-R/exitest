@@ -31,7 +31,7 @@ const PrimaryFeaturesSection = () => {
             <h3 className="text-2xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white">
               {table.heading}
             </h3>
-            <p className="mt-2 text-sm text-slate-500 transition-colors dark:text-slate-400">
+            <p className="mt-2 text-lg text-slate-500 transition-colors dark:text-slate-400">
               {table.subtitle}
             </p>
           </div>
@@ -40,24 +40,24 @@ const PrimaryFeaturesSection = () => {
             <table className="w-full table-auto text-left">
               <thead className="bg-slate-50 text-slate-700 transition-colors dark:bg-slate-900/80 dark:text-slate-200">
                 <tr>
-                  <th scope="col" className="px-4 py-3 text-sm font-semibold">
+                  <th scope="col" className="px-4 py-3 font-semibold">
                     {table.columns[0]}
                   </th>
-                  <th scope="col" className="px-4 py-3 text-sm font-semibold">
+                  <th scope="col" className="px-4 py-3 font-semibold">
                     {table.columns[1]}
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-200 text-slate-700 transition-colors dark:divide-slate-800 dark:text-slate-200">
+              <tbody className="divide-y divide-slate-200 text-slate-700 transition-colors dark:divide-slate-800 dark:text-slate-200 ">
                 {table.rows.map((row) => (
                   <tr key={row.label}>
                     <th
                       scope="row"
-                      className="whitespace-nowrap px-4 py-4 text-sm font-semibold text-slate-900 transition-colors dark:text-white"
+                      className="whitespace-nowrap p-4 font-semibold text-slate-900 transition-colors dark:text-white"
                     >
                       {row.label}
                     </th>
-                    <td className="px-4 py-4 text-sm leading-relaxed transition-colors dark:text-slate-300">
+                    <td className="p-4  leading-relaxed transition-colors dark:text-slate-300">
                       {row.description}
                     </td>
                   </tr>

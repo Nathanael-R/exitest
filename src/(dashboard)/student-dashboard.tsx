@@ -105,7 +105,11 @@ export default function StudentDashboard() {
                   <Button
                     variant="outline"
                     className="bg-white/5 border-white/20 text-white px-6 w-full"
-                    onClick={() => navigate("/student-dashboard/workflows")}
+                    onClick={() =>
+                      navigate("/student-dashboard/workflows", {
+                        state: { fromStudentDashboard: true },
+                      })
+                    }
                   >
                     {t("student.viewWhistleBlower")}
                   </Button>
@@ -259,7 +263,9 @@ export default function StudentDashboard() {
                           variant="outline"
                           className="bg-white/5 border-white/20 text-white px-6 w-full"
                           onClick={() =>
-                            navigate("/student-dashboard/workflows")
+                            navigate("/student-dashboard/workflows", {
+                              state: { fromStudentDashboard: true },
+                            })
                           }
                         >
                           {t("student.viewWhistleBlower")}

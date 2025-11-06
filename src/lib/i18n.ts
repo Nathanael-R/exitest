@@ -29,9 +29,9 @@ export const resources = {
         testSalesAvatar: "Test Sales Avatar",
         startPerformanceCoach: "Turn on Performance Coach",
         silentDialog: {
-          title: "Silent Observer",
+          title: "Silent Oculus",
           description:
-            "You're about to use the Silent Observer. Just speak naturally, you won't see visual feedback during the call, but your audio is being recorded. After you end the call, your insights, data, and details will appear in your dashboard.",
+            "You're about to use me. Just speak naturally, you won't see visual feedback of me during the call, but I se your audio to evaluate your performance after you end the call. Be patient for a moment after that and your insights data and details will appear in your personal dashboard. Let's start. See you.",
           timerTitle: "Starting in",
           confirmButton: "Start Call Now",
         },
@@ -168,7 +168,7 @@ export const resources = {
           ctas: {
             primary: {
               label:
-                "ASCEND TO NEXT LEVEL COMMUNICATION: Start Your Silent Oculus Trial",
+                "Start Your Silent Oculus Trial",
             },
             secondary: {
               label: "Watch product tour",
@@ -178,7 +178,7 @@ export const resources = {
         primaryFeatures: {
           title: "The Human Blind Spot: Why Your Expertise Is Not Enough",
           subtitle:
-            "You are a leader, a specialist, or a high-performance coach. Your knowledge is exceptional. Yet, in critical moments - diagnostics, negotiations, or client pitches - you are fighting blind. The Mismatch is the source of all human risk.",
+            "You are a leader, a specialist, or a high-performance coach. Your knowledge is exceptional. Yet, in critical moments, diagnostics, negotiations, or client pitches, you are fighting blind. The Mismatch is the source of all human risk.",
           table: {
             heading: "The Cost of Uncontrolled Communication",
             subtitle:
@@ -232,7 +232,7 @@ export const resources = {
           title:
             "Actionable Intelligence: Turning Insights Into Unstoppable Impact.",
           subtitle:
-            "Onioko delivers precise Micro-Tasks - immediate, performative steps designed to close your specific Mismatch and elevate your congruence. This is not guesswork. This is the application of behavioral psychology and data science to your most critical skills.",
+            "Onioko delivers precise Micro-Tasks immediate, performative steps designed to close your specific Mismatch and elevate your congruence. This is not guesswork. This is the application of behavioral psychology and data science to your most critical skills.",
           table: {
             heading: "The Cost of Uncontrolled Communication",
             subtitle:
@@ -267,7 +267,7 @@ export const resources = {
             "Onioko doesn't just show you how to speak better. It shows you how to <em>be seen as true</em>. Once you see your Mismatches, you can’t unsee them—and you can’t tolerate them anymore.",
             "This is the infrastructure for professionals who are serious about eliminating human risk and achieving communication mastery.",
           ],
-          cta: "ELIMINATE THE MISMATCH. GET YOUR SILENT OCULUS ACCESS NOW.",
+          cta: "GET YOUR SILENT OCULUS ACCESS NOW.",
         },
         metrics: {
           title: "Proven at scale, ready for your next talk",
@@ -1767,14 +1767,15 @@ export const resources = {
         testAdriAvatar: "Probar avatar de Adri",
         testSalesAvatar: "Probar avatar de Ventas",
         oculus: {
-  testSilentObserver: "Activar observador de eventos",
-  startPerformanceCoach: "Activar entrenador de rendimiento"
-},
+          testSilentObserver: "Activar observador de eventos",
+          startPerformanceCoach: "Activar entrenador de rendimiento",
+        },
 
         silentDialog: {
-          title: "Observador silencioso",
+          title: "Silent Oculus",
           description:
-            "Estás a punto de usar el Observador silencioso. Habla con naturalidad: no verás retroalimentación visual durante la llamada, pero tu audio se está grabando. Cuando termines la llamada, tus análisis, datos y detalles aparecerán en tu panel de control.",
+            "Estás a punto de usarme. Habla con naturalidad; no verás retroalimentación visual de mí durante la llamada, pero utilizo tu audio para evaluar tu desempeño después de que termines la llamada. Ten paciencia un momento después de eso y tus datos, perspectivas y detalles aparecerán en tu panel personal. Empecemos. Nos vemos.",
+
           timerTitle: "Comienza en",
           confirmButton: "Iniciar llamada ahora",
         },
@@ -1919,7 +1920,7 @@ export const resources = {
           ctas: {
             primary: {
               label:
-                "ASCIENDE AL SIGUIENTE NIVEL DE COMUNICACIÓN: Comienza tu prueba de Silent Oculus",
+                "Comienza tu prueba de Silent Oculus",
             },
             secondary: {
               label: "Ver recorrido del producto",
@@ -1960,7 +1961,7 @@ export const resources = {
         },
         howItWorks: {
           title:
-            "Onioko: La próxima evolución de la percepción — Más allá de las palabras",
+            "Onioko: La próxima evolución de la percepción. Más allá de las palabras",
           subtitle:
             "No construimos herramientas que automaticen. Construimos sistemas que amplían la percepción humana. Onioko es el Silent Oculus: observa y analiza las tres dimensiones de la comunicación humana en tiempo real, entregando la Extended Truth Matrix.",
           steps: [
@@ -1977,7 +1978,7 @@ export const resources = {
             {
               title: "El guion sincronizado (el código verbal)",
               description:
-                "Analizamos tu lenguaje —palabras detonantes, repeticiones— junto con tus datos no verbales. Exponemos dónde tu propio vocabulario compromete tu poder.",
+                "Analizamos tu lenguaje, palabras detonantes, repeticiones, junto con tus datos no verbales. Exponemos dónde tu propio vocabulario compromete tu poder.",
             },
           ],
         },
@@ -2017,10 +2018,10 @@ export const resources = {
           title: "Esto no es una mejora. Es una evolución.",
           body: [
             "Estás en una profesión donde cada palabra cuenta. En un mundo lleno de filtros y comunicación automatizada, <strong>lo auténtico se convierte en el activo más valioso.</strong>",
-            "Onioko no solo te muestra cómo hablar mejor. Te muestra cómo <em>ser percibido como verdadero</em>. Una vez que ves tus Desajustes, no puedes dejar de verlos —y ya no puedes tolerarlos.",
+            "Onioko no solo te muestra cómo hablar mejor. Te muestra cómo <em>ser percibido como verdadero</em>. Una vez que ves tus Desajustes, no puedes dejar de verlos y ya no puedes tolerarlos.",
             "Esta es la infraestructura para profesionales que toman en serio la eliminación del riesgo humano y el logro del dominio comunicativo.",
           ],
-          cta: "ELIMINA EL DESAJUSTE. OBTÉN TU ACCESO A SILENT OCULUS AHORA.",
+          cta: "OBTÉN TU ACCESO A SILENT OCULUS AHORA.",
         },
         metrics: {
           title: "Probado a escala, listo para tu próxima charla",
@@ -3878,13 +3879,14 @@ export const resources = {
         testSalesAvatar: "Verkaufs-Avatar testen",
         newHeading: "Starte dein stilles Oculus",
         oculus: {
-  testSilentObserver: "Ereignisbeobachter aktivieren",
-  startPerformanceCoach: "Leistungscoach aktivieren"
-},
+          testSilentObserver: "Ereignisbeobachter aktivieren",
+          startPerformanceCoach: "Leistungscoach aktivieren",
+        },
         silentDialog: {
-          title: "Stiller Beobachter",
+          title: "Silent Oculus",
           description:
-            "Du bist dabei, den Stillen Beobachter zu verwenden. Sprich ganz natürlich, während des Anrufs siehst du kein visuelles Feedback, aber dein Audio wird aufgezeichnet. Nach dem Ende des Anrufs erscheinen deine Erkenntnisse, Daten und Details in deinem Dashboard.",
+            "Du bist dabei, mich zu benutzen. Sprich ganz natürlich; du wirst während des Anrufs kein visuelles Feedback von mir sehen, aber ich verwende dein Audio, um deine Leistung nach dem Gespräch zu bewerten. Sei danach einen Moment geduldig, und deine Erkenntnisse, Daten und Details erscheinen in deinem persönlichen Dashboard. Lass uns anfangen. Bis bald.",
+
           timerTitle: "Startet in",
           confirmButton: "Anruf jetzt starten",
         },
@@ -4029,7 +4031,7 @@ export const resources = {
           ctas: {
             primary: {
               label:
-                "STEIGE AUF ZUR NÄCHSTEN KOMMUNIKATIONSEBENE: Starte deine Silent Oculus Testversion",
+                "Starte deine Silent Oculus Testversion",
             },
             secondary: {
               label: "Produkt-Tour ansehen",
@@ -4040,7 +4042,7 @@ export const resources = {
           title:
             "Der menschliche blinde Fleck: Warum dein Fachwissen nicht genug ist",
           subtitle:
-            "Du bist eine Führungskraft, ein Spezialist oder ein High-Performance-Coach. Dein Wissen ist außergewöhnlich. Doch in kritischen Momenten – bei Diagnosen, Verhandlungen oder Kundengesprächen – kämpfst du blind. Das Missverhältnis ist die Quelle aller menschlichen Risiken.",
+            "Du bist eine Führungskraft, ein Spezialist oder ein High-Performance-Coach. Dein Wissen ist außergewöhnlich. Doch in kritischen Momenten bei Diagnosen, Verhandlungen oder Kundengesprächen kämpfst du blind. Das Missverhältnis ist die Quelle aller menschlichen Risiken.",
           table: {
             heading: "Die Kosten unkontrollierter Kommunikation",
             subtitle:
@@ -4058,21 +4060,21 @@ export const resources = {
               {
                 label: "Für Anwälte/Ärzte",
                 description:
-                  "Stressbedingte Signale während einer Aussage oder eines Aufnahmegesprächs übersehen – was zu Haftungsrisiken oder Fehldiagnosen führt.",
+                  "Stressbedingte Signale während einer Aussage oder eines Aufnahmegesprächs übersehen  was zu Haftungsrisiken oder Fehldiagnosen führt.",
               },
               {
                 label: "Für Führungskräfte/Redner",
                 description:
-                  "Du verlierst Autorität, weil dein Körper Angst zeigt, während deine Stimme Überzeugung behauptet – was Vertrauen und Verbindung zerstört.",
+                  "Du verlierst Autorität, weil dein Körper Angst zeigt, während deine Stimme Überzeugung behauptet  was Vertrauen und Verbindung zerstört.",
               },
             ],
           },
         },
         howItWorks: {
           title:
-            "Onioko: Die nächste Evolution der Wahrnehmung – jenseits der Worte",
+            "Onioko: Die nächste Evolution der Wahrnehmung  jenseits der Worte",
           subtitle:
-            "Wir bauen keine Tools, die automatisieren. Wir entwickeln Systeme, die die menschliche Wahrnehmung erweitern. Onioko ist das Silent Oculus – es beobachtet und analysiert die drei Dimensionen menschlicher Kommunikation in Echtzeit und liefert die Extended Truth Matrix.",
+            "Wir bauen keine Tools, die automatisieren. Wir entwickeln Systeme, die die menschliche Wahrnehmung erweitern. Onioko ist das Silent Oculus  es beobachtet und analysiert die drei Dimensionen menschlicher Kommunikation in Echtzeit und liefert die Extended Truth Matrix.",
           steps: [
             {
               title: "Das Unterbewusste Gesicht (Mikroausdrücke)",
@@ -4087,7 +4089,7 @@ export const resources = {
             {
               title: "Das synchronisierte Skript (Der verbale Code)",
               description:
-                "Wir analysieren deine Sprache – Schlüsselwörter, Wiederholungen – synchron mit deinen nonverbalen Daten. Wir zeigen auf, wo dein eigener Wortschatz deine Wirkung schwächt.",
+                "Wir analysieren deine Sprache  Schlüsselwörter, Wiederholungen  synchron mit deinen nonverbalen Daten. Wir zeigen auf, wo dein eigener Wortschatz deine Wirkung schwächt.",
             },
           ],
         },
@@ -4095,7 +4097,7 @@ export const resources = {
           title:
             "Umsetzbare Intelligenz: Erkenntnisse in unaufhaltsame Wirkung verwandeln",
           subtitle:
-            "Onioko liefert präzise Mikroaufgaben – unmittelbare, performative Schritte, die darauf ausgelegt sind, dein spezifisches Missverhältnis zu schließen und deine Kongruenz zu erhöhen. Das ist keine Vermutung. Es ist die Anwendung von Verhaltenspsychologie und Datenwissenschaft auf deine wichtigsten Fähigkeiten.",
+            "Onioko liefert präzise Mikroaufgaben  unmittelbare, performative Schritte, die darauf ausgelegt sind, dein spezifisches Missverhältnis zu schließen und deine Kongruenz zu erhöhen. Das ist keine Vermutung. Es ist die Anwendung von Verhaltenspsychologie und Datenwissenschaft auf deine wichtigsten Fähigkeiten.",
           table: {
             heading: "Die Kosten unkontrollierter Kommunikation",
             subtitle:
@@ -4108,7 +4110,7 @@ export const resources = {
               {
                 title: "Präzise Interventionen",
                 description:
-                  "Ein Coach weiß genau, wann er einen Klienten unterbrechen muss, um den emotionalen Block zu lösen – was zu schnelleren Durchbrüchen führt.",
+                  "Ein Coach weiß genau, wann er einen Klienten unterbrechen muss, um den emotionalen Block zu lösen  was zu schnelleren Durchbrüchen führt.",
               },
               {
                 title: "Ethische Kontrolle",
@@ -4127,7 +4129,7 @@ export const resources = {
           title: "Dies ist kein Upgrade. Dies ist eine Evolution.",
           body: [
             "Du arbeitest in einem Beruf, in dem jedes Wort zählt. In einer Welt voller Filter und automatisierter Kommunikation wird <strong>das Authentische zum wertvollsten Gut.</strong>",
-            "Onioko zeigt dir nicht nur, wie du besser sprichst. Es zeigt dir, wie du <em>als wahrhaftig wahrgenommen wirst</em>. Sobald du deine Missverhältnisse siehst, kannst du sie nicht mehr übersehen – und nicht mehr akzeptieren.",
+            "Onioko zeigt dir nicht nur, wie du besser sprichst. Es zeigt dir, wie du <em>als wahrhaftig wahrgenommen wirst</em>. Sobald du deine Missverhältnisse siehst, kannst du sie nicht mehr übersehen  und nicht mehr akzeptieren.",
             "Dies ist die Infrastruktur für Fachleute, die menschliche Risiken ernsthaft beseitigen und Kommunikationsmeisterschaft erreichen wollen.",
           ],
           cta: "ELIMINIERE DAS MISSVERHÄLTNIS. ERHALTE JETZT ZUGANG ZUM SILENT OCULUS.",
@@ -4147,7 +4149,7 @@ export const resources = {
         testimonials: {
           title: "Was Fachleute über Onioko sagen",
           subtitle:
-            "Von Psychotherapeuten bis hin zu Führungskräften – die Silent Oculus-Analyse hat ihre Wahrnehmung von Kommunikation verändert.",
+            "Von Psychotherapeuten bis hin zu Führungskräften  die Silent Oculus-Analyse hat ihre Wahrnehmung von Kommunikation verändert.",
           quotes: [
             {
               name: "Dr. Lena Schwarz",
@@ -4159,13 +4161,13 @@ export const resources = {
               name: "Markus Heller",
               role: "Unternehmenscoach",
               quote:
-                "Das Silent Oculus ist kein Tool – es ist wie ein zweites Bewusstsein. Meine Coachingsitzungen sind doppelt so wirkungsvoll geworden.",
+                "Das Silent Oculus ist kein Tool  es ist wie ein zweites Bewusstsein. Meine Coachingsitzungen sind doppelt so wirkungsvoll geworden.",
             },
             {
               name: "Dr. Eva Kohl",
               role: "Anwältin",
               quote:
-                "Ich setze Onioko ein, um meine Körpersprache während Verhandlungen zu analysieren. Ich wirke ruhiger, sicherer – und gewinne mehr Fälle.",
+                "Ich setze Onioko ein, um meine Körpersprache während Verhandlungen zu analysieren. Ich wirke ruhiger, sicherer  und gewinne mehr Fälle.",
             },
           ],
         },
@@ -4223,7 +4225,7 @@ export const resources = {
             },
             {
               q: "Muss ich spezielle Geräte verwenden?",
-              a: "Nein. Du benötigst nur eine Kamera und ein Mikrofon – das Silent Oculus funktioniert in jedem Browser.",
+              a: "Nein. Du benötigst nur eine Kamera und ein Mikrofon  das Silent Oculus funktioniert in jedem Browser.",
             },
             {
               q: "Wer kann von Onioko profitieren?",
@@ -4248,7 +4250,7 @@ export const resources = {
             terms: "Nutzungsbedingungen",
             contact: "Kontakt",
           },
-          copyright: "© 2025 Onioko – Alle Rechte vorbehalten.",
+          copyright: "© 2025 Onioko - Alle Rechte vorbehalten.",
         },
       },
       header: {
