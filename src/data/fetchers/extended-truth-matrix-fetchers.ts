@@ -69,7 +69,7 @@ export const fetchDeceptionProbability = async (
   type: string = "deception"
 ): Promise<DeceptionProbabilityData> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/42b1b7cc-c317-4106-9604-09183b865bab"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-deception-probability"
   );
   const res = await fetch(url, {
     method: "POST",
@@ -97,7 +97,7 @@ export const fetchHiddenEmotions = async (
   type: string = "emotions"
 ): Promise<HiddenEmotionsData[]> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/04102857-0ec7-40eb-ab56-d97e220b52f3"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-hidden-emotion"
   );
   const res = await fetch(url, {
     method: "POST",
@@ -119,7 +119,7 @@ export const fetchStressDynamics = async (
   type: string = "stress"
 ): Promise<StressAnalysisData> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/26e67c83-6d3e-4ea2-b863-ab0c7984d019"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-stress-confidence"
   );
   const res = await fetch(url, {
     method: "POST",
@@ -145,7 +145,7 @@ export const fetchObjectionAuthenticity = async (
   type: string = "objection"
 ): Promise<ObjectionAuthenticityData> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/0e29592e-4323-47d9-983a-f2057bf41f47"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-objection-authenticity"
   );
   const res = await fetch(url, {
     method: "POST",

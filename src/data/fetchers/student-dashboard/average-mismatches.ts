@@ -5,7 +5,7 @@ export const fetchStudentsAverageMismatches = async (
   sort?: number
 ) => {
   const response = await fetch(
-    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/fc2b3457-9ae3-4b16-930b-e825beb7a6d5`),
+    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-mismatch`),
     {
       method: "POST",
       headers: { "Content-Type": "application/json" },
