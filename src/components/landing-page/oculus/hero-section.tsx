@@ -46,19 +46,10 @@ const HeroSection = () => {
               <ChevronRight />
             </Link>
           </Button>
-          {/* <Button
-            asChild
-            size="lg"
-            variant="outline"
-            className="py-3 text-base font-semibold border-slate-200 bg-white text-slate-900 hover:bg-slate-100"
-          >
-            <Link to={heroCtas.secondary.href}>
-              <SecondaryIcon className="size-5" />
-              {t(heroCtas.secondary.label)}
-            </Link>
-          </Button> */}
         </div>
-
+        <div className="flex justify-center pt-5 md:pt-10">
+          <video autoPlay loop className="h-48 object-cover" src="/Onioko-anim.mp4"/>
+        </div>
         {/* <ul className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
           {highlights.map((item) => (
             <li key={item} className="flex items-center gap-2">

@@ -29,9 +29,9 @@ export const resources = {
         testSalesAvatar: "Test Sales Avatar",
         startPerformanceCoach: "Turn on Performance Coach",
         silentDialog: {
-          title: "Silent Observer",
+          title: "Silent Oculus",
           description:
-            "You're about to use the Silent Observer. Just speak naturally, you won't see visual feedback during the call, but your audio is being recorded. After you end the call, your insights, data, and details will appear in your dashboard.",
+            "You're about to use me. Just speak naturally, you won't see visual feedback of me during the call, but I se your audio to evaluate your performance after you end the call. Be patient for a moment after that and your insights data and details will appear in your personal dashboard. Let's start. See you.",
           timerTitle: "Starting in",
           confirmButton: "Start Call Now",
         },
@@ -168,7 +168,7 @@ export const resources = {
           ctas: {
             primary: {
               label:
-                "ASCEND TO NEXT LEVEL COMMUNICATION: Start Your Silent Oculus Trial",
+                "Start Your Silent Oculus Trial",
             },
             secondary: {
               label: "Watch product tour",
@@ -267,7 +267,7 @@ export const resources = {
             "Onioko doesn't just show you how to speak better. It shows you how to <em>be seen as true</em>. Once you see your Mismatches, you can’t unsee them—and you can’t tolerate them anymore.",
             "This is the infrastructure for professionals who are serious about eliminating human risk and achieving communication mastery.",
           ],
-          cta: "ELIMINATE THE MISMATCH. GET YOUR SILENT OCULUS ACCESS NOW.",
+          cta: "GET YOUR SILENT OCULUS ACCESS NOW.",
         },
         metrics: {
           title: "Proven at scale, ready for your next talk",
@@ -1767,14 +1767,15 @@ export const resources = {
         testAdriAvatar: "Probar avatar de Adri",
         testSalesAvatar: "Probar avatar de Ventas",
         oculus: {
-  testSilentObserver: "Activar observador de eventos",
-  startPerformanceCoach: "Activar entrenador de rendimiento"
-},
+          testSilentObserver: "Activar observador de eventos",
+          startPerformanceCoach: "Activar entrenador de rendimiento",
+        },
 
         silentDialog: {
-          title: "Observador silencioso",
+          title: "Silent Oculus",
           description:
-            "Estás a punto de usar el Observador silencioso. Habla con naturalidad: no verás retroalimentación visual durante la llamada, pero tu audio se está grabando. Cuando termines la llamada, tus análisis, datos y detalles aparecerán en tu panel de control.",
+            "Estás a punto de usarme. Habla con naturalidad; no verás retroalimentación visual de mí durante la llamada, pero utilizo tu audio para evaluar tu desempeño después de que termines la llamada. Ten paciencia un momento después de eso y tus datos, perspectivas y detalles aparecerán en tu panel personal. Empecemos. Nos vemos.",
+
           timerTitle: "Comienza en",
           confirmButton: "Iniciar llamada ahora",
         },
@@ -3878,13 +3879,14 @@ export const resources = {
         testSalesAvatar: "Verkaufs-Avatar testen",
         newHeading: "Starte dein stilles Oculus",
         oculus: {
-  testSilentObserver: "Ereignisbeobachter aktivieren",
-  startPerformanceCoach: "Leistungscoach aktivieren"
-},
+          testSilentObserver: "Ereignisbeobachter aktivieren",
+          startPerformanceCoach: "Leistungscoach aktivieren",
+        },
         silentDialog: {
-          title: "Stiller Beobachter",
+          title: "Silent Oculus",
           description:
-            "Du bist dabei, den Stillen Beobachter zu verwenden. Sprich ganz natürlich, während des Anrufs siehst du kein visuelles Feedback, aber dein Audio wird aufgezeichnet. Nach dem Ende des Anrufs erscheinen deine Erkenntnisse, Daten und Details in deinem Dashboard.",
+            "Du bist dabei, mich zu benutzen. Sprich ganz natürlich; du wirst während des Anrufs kein visuelles Feedback von mir sehen, aber ich verwende dein Audio, um deine Leistung nach dem Gespräch zu bewerten. Sei danach einen Moment geduldig, und deine Erkenntnisse, Daten und Details erscheinen in deinem persönlichen Dashboard. Lass uns anfangen. Bis bald.",
+
           timerTitle: "Startet in",
           confirmButton: "Anruf jetzt starten",
         },

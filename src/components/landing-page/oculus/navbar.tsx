@@ -17,9 +17,9 @@ const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
     <header className="flex flex-col gap-6 border-b border-slate-100/70 py-8 transition-colors dark:border-slate-800/60 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-1">
         <div className="">
-          <img src="/test-logo.png" alt="" className="h-7 md:h-10" />
+          <img src="/test-logo.png" alt="" className="h-8 md:h-20" />
         </div>
-        <span className="text-xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white md:text-3xl">
+        <span className="text-xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white md:text-4xl">
           {t("app.brand")}
         </span>
       </div>
