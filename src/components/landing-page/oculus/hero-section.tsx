@@ -48,7 +48,7 @@ const HeroSection = () => {
           </Button>
         </div>
         <div className="flex justify-center pt-5 md:pt-10">
-          <video autoPlay loop className="h-48 object-cover" src="/Onioko-anim.mp4"/>
+          <video autoPlay loop muted playsInline className="h-48 object-cover" src="/Onioko-anim.mp4"/>
         </div>
         {/* <ul className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
           {highlights.map((item) => (

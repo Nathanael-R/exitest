@@ -29,7 +29,6 @@ export function StudentWeeklyEngagement() {
       weekday: "short",
     });
 
-    // Aggregate counts by weekday index (0=Sun..6=Sat)
     const countsByDay: number[] = new Array(7).fill(0);
     for (const d of list) {
       const date = new Date(`${d.date}T00:00:00`);
@@ -38,7 +37,7 @@ export function StudentWeeklyEngagement() {
         countsByDay[dayIndex] += typeof d.count === "number" ? d.count : 0;
       }
     }
-    // Build week labels for current week, fallback to 0 where no data
+    
     const now = new Date();
     const sunday = new Date(now);
     sunday.setDate(now.getDate() - now.getDay());
