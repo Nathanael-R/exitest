@@ -72,9 +72,6 @@ export default function TopEmotionsDialog() {
   } = useSessionsEmotions(userId);
   const navigate = useNavigate();
   const hasData = (sessions?.length ?? 0) > 0;
-  useEffect(() => {
-    console.log("Sessions emotions data:", query.data);
-  }, [sessions]);
   const effectiveSessionCount = displayedSessionsCount;
   const filterLabel = effectiveSessionCount
     ? t(
