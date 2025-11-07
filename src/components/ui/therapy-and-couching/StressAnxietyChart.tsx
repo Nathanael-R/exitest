@@ -36,6 +36,17 @@ export function StressAnxietyChart({
 }: StressAnxietyChartProps) {
   const { data, isLoading, isError, error } = useStressAnxiety(conversationId);
 
+  const safeSessions = Array.isArray(data) ? data : [];
+  const toRecord = (value: unknown): Record<string, unknown> | undefined =>
+    typeof value === "object" && value !== null
+      ? (value as Record<string, unknown>)
+      : undefined;
+  const primarySession = toRecord(safeSessions[0]);
+  const analysisTimelineSource = primarySession?.analysisTimeline;
+  const analysisTimeline = Array.isArray(analysisTimelineSource)
+    ? (analysisTimelineSource as unknown[])
+    : [];
+
   const getMetricValue = (
     item: Record<string, unknown>,
     keys: string[]
@@ -68,8 +79,7 @@ export function StressAnxietyChart({
     return timestamp;
   };
 
-  const chartData =
-    data?.[0]?.analysisTimeline?.map((item) => {
+  const chartData = analysisTimeline.map((item) => {
       const record = item as Record<string, unknown>;
       const rawTimestamp =
         typeof record.timestamp === "string" ? record.timestamp : "";
@@ -87,7 +97,7 @@ export function StressAnxietyChart({
             "conducta_defensiva",
           ]) ?? 0,
       };
-    }) || [];
+    });
 
   const fallbackInsightText = t(
     "workflows.therapy.sections.first.insightBlock.noData",
@@ -95,8 +105,8 @@ export function StressAnxietyChart({
   );
 
   const resolveInsightValue = (keys: string[]) => {
-    if (!data) return undefined;
-    const record = data[0] as unknown as Record<string, unknown>;
+  if (!primarySession) return undefined;
+  const record = primarySession;
     for (const key of keys) {
       const value = record[key];
       if (typeof value === "string" && value.trim().length > 0) {
@@ -274,7 +284,10 @@ export function StressAnxietyChart({
                   </div>
                 </div>
                 <p className="text-sm text-gray-300 leading-relaxed mt-4">
-                  {data?.[0]?.chart_insight ||
+                  {(typeof primarySession?.chart_insight === "string" &&
+                  primarySession.chart_insight.trim().length > 0
+                    ? (primarySession.chart_insight as string)
+                    : undefined) ||
                     t(
                       "workflows.therapy.sections.first.insightFallback",
                       "No insights available for this session."
