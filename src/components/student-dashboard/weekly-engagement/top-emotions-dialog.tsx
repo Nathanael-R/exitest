@@ -69,6 +69,7 @@ export default function TopEmotionsDialog() {
     setSelectedIndex,
     top3,
     displayedSessionsCount,
+    availableSessionsCount,
   } = useSessionsEmotions(userId);
   const navigate = useNavigate();
   const hasData = (sessions?.length ?? 0) > 0;
@@ -96,6 +97,21 @@ export default function TopEmotionsDialog() {
         ];
   }, [top3]);
 
+  // Generate session filter options (1 to 7, showing all available sessions up to max)
+  const sessionFilterOptions = useMemo(() => {
+    const totalSessions = availableSessionsCount ?? 0;
+    if (totalSessions === 0) return [];
+    
+    // Show options from 1 up to the total sessions (max 7)
+    const maxOption = Math.min(totalSessions, 7);
+    
+    const options = [];
+    for (let i = 1; i <= maxOption; i++) {
+      options.push(i);
+    }
+    return options;
+  }, [availableSessionsCount]);
+
   return (
     <div className="space-y-4">
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -119,10 +135,14 @@ export default function TopEmotionsDialog() {
               <SelectValue placeholder={filterLabel} />
             </SelectTrigger>
             <SelectContent className="bg-neutral-900 text-white border-white/10">
-              {effectiveSessionCount ? (
-                <SelectItem value={String(effectiveSessionCount)}>
-                  {filterLabel}
-                </SelectItem>
+              {sessionFilterOptions.length > 0 ? (
+                sessionFilterOptions.map((count) => (
+                  <SelectItem key={count} value={String(count)}>
+                    {t("student.topEmotions.lastCount", "Last {{count}} sessions", {
+                      count,
+                    })}
+                  </SelectItem>
+                ))
               ) : (
                 <SelectItem value="0" disabled>
                   {filterLabel}

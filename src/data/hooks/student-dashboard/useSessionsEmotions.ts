@@ -100,26 +100,31 @@ export function useSessionsEmotions(userId: string) {
     }
 
     if (availableSessionsCount > MAX_SESSIONS_TO_DISPLAY) {
-      return MAX_SESSIONS_TO_DISPLAY;
+      return Math.min(windowSize, MAX_SESSIONS_TO_DISPLAY);
     }
 
     return Math.min(windowSize, availableSessionsCount);
   }, [availableSessionsCount, windowSize]);
 
+  // Only initialize windowSize once when sessions are first available
+  const [hasInitialized, setHasInitialized] = useState(false);
+  
   useEffect(() => {
     if (availableSessionsCount === 0) {
       return;
     }
 
-    const desiredSize = Math.min(
-      availableSessionsCount,
-      MAX_SESSIONS_TO_DISPLAY
-    );
-
-    if (windowSize !== desiredSize) {
+    // Only set initial window size once
+    if (!hasInitialized) {
+      const desiredSize = Math.min(
+        availableSessionsCount,
+        MAX_SESSIONS_TO_DISPLAY
+      );
       setWindowSize(desiredSize);
+      setHasInitialized(true);
     }
-  }, [availableSessionsCount, windowSize]);
+  }, [availableSessionsCount, hasInitialized]);
+
 
   const sessions = useMemo(() => {
     return effectiveWindowSize
