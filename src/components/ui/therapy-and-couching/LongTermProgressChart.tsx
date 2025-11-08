@@ -6,7 +6,9 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader } from "lucide-react";
+import { useLongTermProgress } from "@/data/hooks/useTherapy";
+import { TherapyStateCard } from "./TherapyStateCard";
+import { Loader, RefreshCcw } from "lucide-react";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   Bar,
@@ -43,7 +45,6 @@ interface ChartDataPoint {
   [key: string]: number | string;
 }
 
-import { useLongTermProgress } from "@/data/hooks/useTherapy";
 import { useTranslation } from "react-i18next";
 
 interface LongTermProgressChartProps {
@@ -169,9 +170,27 @@ export function LongTermProgressChart({
     data: apiData,
     isLoading,
     isError,
+    error,
+    refetch,
+    isFetching,
   } = useLongTermProgress(conversationId, selectedSessionCount ?? 1);
 
   const { t } = useTranslation();
+  const titleText = `7.3 – ${t("workflows.therapy.sections.third.title")}`;
+  const subtitleText = t("workflows.therapy.sections.third.subtitle");
+  const isRetrying = !isLoading && isFetching;
+  const actionIcon = isRetrying ? (
+    <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+  ) : (
+    <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+  );
+  const retryLabel = isRetrying
+    ? t("common.retrying", "Retrying...")
+    : t("common.retry", "Try again");
+  const refreshLabel = isRetrying
+    ? t("common.refreshing", "Refreshing...")
+    : t("common.refresh", "Refresh data");
+  const errorMessage = error instanceof Error ? error.message : t("common.error");
   const currentSessionCount = useMemo(() => {
     const sessions = apiData?.[0]?.data;
     return Array.isArray(sessions) ? sessions.length : undefined;
@@ -510,49 +529,60 @@ export function LongTermProgressChart({
     "Sessions"
   );
 
-  const filterControls = (
-    <div className="flex flex-wrap items-center gap-2">
-      <Select
-        value={String(selectedSessionCount)}
-        onValueChange={(value) => {
-          setHasUserSelectedSessions(true);
-          setSelectedSessionCount(Number(value));
-        }}
+  const renderFilterControls = (
+    options?: { centered?: boolean; className?: string }
+  ) => {
+    const centered = options?.centered ?? false;
+    const extraClassName = options?.className ? ` ${options.className}` : "";
+
+    return (
+      <div
+        className={`flex flex-wrap items-center gap-2${
+          centered ? " justify-center" : ""
+        }${extraClassName}`}
       >
-        <SelectTrigger className="w-[140px] bg-white/10 border-white/20 text-white hover:bg-white/15">
-          <SelectValue placeholder={`${sessionsFilterLabel}`} />
-        </SelectTrigger>
-        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md">
-          {sessionOptions.map((option) => (
-            <SelectItem key={option} value={String(option)}>
-              {t(
-                "workflows.therapy.sections.third.filters.lastSessions",
-                "Last {{count}} sessions",
-                { count: option }
-              )}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-      <Select
-        value={computedSelectedEmotion}
-        onValueChange={setSelectedEmotion}
-        disabled={!sortedEmotionKeys.length}
-      >
-        <SelectTrigger className="w-[160px] bg-white/10 border-white/20 text-white hover:bg-white/15">
-          <SelectValue placeholder={allEmotionsLabel} />
-        </SelectTrigger>
-        <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md max-h-96 overflow-y-auto">
-          <SelectItem value="all">{allEmotionsLabel}</SelectItem>
-          {sortedEmotionKeys.map((key) => (
-            <SelectItem key={key} value={key} className="capitalize">
-              {formatEmotionKey(key)}
-            </SelectItem>
-          ))}
-        </SelectContent>
-      </Select>
-    </div>
-  );
+        <Select
+          value={String(selectedSessionCount)}
+          onValueChange={(value) => {
+            setHasUserSelectedSessions(true);
+            setSelectedSessionCount(Number(value));
+          }}
+        >
+          <SelectTrigger className="w-[140px] bg-white/10 border-white/20 text-white hover:bg-white/15">
+            <SelectValue placeholder={`${sessionsFilterLabel}`} />
+          </SelectTrigger>
+          <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md">
+            {sessionOptions.map((option) => (
+              <SelectItem key={option} value={String(option)}>
+                {t(
+                  "workflows.therapy.sections.third.filters.lastSessions",
+                  "Last {{count}} sessions",
+                  { count: option }
+                )}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Select
+          value={computedSelectedEmotion}
+          onValueChange={setSelectedEmotion}
+          disabled={!sortedEmotionKeys.length}
+        >
+          <SelectTrigger className="w-[160px] bg-white/10 border-white/20 text-white hover:bg-white/15">
+            <SelectValue placeholder={allEmotionsLabel} />
+          </SelectTrigger>
+          <SelectContent className="bg-slate-900/95 text-white border border-white/10 backdrop-blur-md max-h-96 overflow-y-auto">
+            <SelectItem value="all">{allEmotionsLabel}</SelectItem>
+            {sortedEmotionKeys.map((key) => (
+              <SelectItem key={key} value={key} className="capitalize">
+                {formatEmotionKey(key)}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </div>
+    );
+  };
 
   const CustomTooltip = ({
     active,
@@ -564,7 +594,7 @@ export function LongTermProgressChart({
     label?: number;
   }) => {
     if (active && payload && payload.length) {
-  const dataPoint = chartData.find((d) => d.time === label);
+      const dataPoint = chartData.find((d) => d.time === label);
       if (!dataPoint) return null;
 
       const tooltipKeys =
@@ -674,47 +704,82 @@ export function LongTermProgressChart({
 
   if (isLoading) {
     return (
-      <ChartWrapper
-        filters={filterControls}
-        legendKeys={sortedEmotionKeys}
-      >
-        <div className="h-64 flex items-center justify-center">
-          <p className="text-gray-400 text-sm">
-            <Loader className="animate-spin h-5 w-5" />
-          </p>
-        </div>
-      </ChartWrapper>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="loading"
+        message={t(
+          "workflows.therapy.sections.third.loadingMessage",
+          "Preparing your long-term emotional trends."
+        )}
+        details={t(
+          "workflows.therapy.sections.third.loadingDetails",
+          "We’re stitching together emotion highlights across recent sessions."
+        )}
+      />
     );
   }
+
   if (isError && allData.length === 0) {
     return (
-      <ChartWrapper
-        filters={filterControls}
-        legendKeys={sortedEmotionKeys}
-      >
-        <div className="h-64 flex flex-col items-center justify-center text-center p-4">
-          <p className="text-red-400 font-medium">
-            {t('workflows.therapy.sections.third.error', 'Failed to load data. Please try again later.')}
-          </p>
-        </div>
-      </ChartWrapper>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="error"
+        message={t(
+          "workflows.therapy.sections.third.errorTitle",
+          "We couldn’t load the long-term progress timeline"
+        )}
+        details={
+          <>
+            <span>
+              {t(
+                "workflows.therapy.sections.third.errorBody",
+                "The progress history service paused unexpectedly. Try again to reload the trend chart."
+              )}
+            </span>
+            {errorMessage ? (
+              <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
+                {errorMessage}
+              </span>
+            ) : null}
+          </>
+        }
+        actionLabel={retryLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
+
   if (chartData.length === 0) {
     return (
-      <ChartWrapper
-        filters={filterControls}
-        legendKeys={sortedEmotionKeys}
-      >
-        <div className="h-96 flex items-center justify-center text-gray-400">
-          {t('workflows.therapy.sections.third.noData', 'No data available for the selected period.')}
-        </div>
-      </ChartWrapper>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="empty"
+        message={t(
+          "workflows.therapy.sections.third.emptyState",
+          "No long-term emotion data is available yet."
+        )}
+        details={t(
+          "workflows.therapy.sections.third.emptyAction",
+          "Run more sessions or refresh to populate this analysis."
+        )}
+        actionLabel={refreshLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
   return (
-    <ChartWrapper filters={filterControls} legendKeys={sortedEmotionKeys}>
+    <ChartWrapper
+      filters={renderFilterControls()}
+      legendKeys={sortedEmotionKeys}
+    >
       <div className="h-[500px] w-full px-2">
         <ResponsiveContainer width="100%" height="100%" className="relative">
           <BarChart

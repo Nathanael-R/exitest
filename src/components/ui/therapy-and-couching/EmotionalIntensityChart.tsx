@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEmotionalIntensity } from "@/data/hooks/useTherapy";
-import { Loader } from "lucide-react";
+import { Loader, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
 import {
   PolarAngleAxis,
@@ -12,6 +12,7 @@ import {
   Tooltip,
 } from "recharts";
 import type { EmotionalIntensityTopic } from "@/data/fetchers/therapy-fetchers";
+import { TherapyStateCard } from "./TherapyStateCard";
 
 interface EmotionalIntensityChartProps {
   conversationId: string;
@@ -32,6 +33,8 @@ export function EmotionalIntensityChart({
     isLoading,
     isError,
     error,
+    refetch,
+    isFetching,
   } = useEmotionalIntensity(conversationId);
 
   const topicClusters = data?.[0]?.topicClusters ?? [];
@@ -41,6 +44,19 @@ export function EmotionalIntensityChart({
       ? error.message
       : t("common.error")
     : null;
+  const isRetrying = !isLoading && isFetching;
+  const actionIcon = isRetrying ? (
+    <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+  ) : (
+    <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+  );
+  const retryLabel = isRetrying
+    ? t("common.retrying", "Retrying...")
+    : t("common.retry", "Try again");
+  const refreshLabel = isRetrying
+    ? t("common.refreshing", "Refreshing...")
+    : t("common.refresh", "Refresh data");
+  const titleText = `7.5 – ${t("workflows.therapy.sections.sixth.title")}`;
 
   // Custom tick formatter to add percentage sign
   interface PolarTickProps {
@@ -144,52 +160,71 @@ export function EmotionalIntensityChart({
 
   if (isLoading) {
     return (
-      <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
-        <CardHeader>
-          <CardTitle className="text-white">
-            7.5 – {t("workflows.therapy.sections.sixth.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="h-64 flex items-center justify-center text-gray-400">
-            <Loader className="animate-spin" />
-          </div>
-        </CardContent>
-      </Card>
+      <TherapyStateCard
+        title={titleText}
+        variant="loading"
+        message={t(
+          "workflows.therapy.sections.sixth.loadingMessage",
+          "Mapping emotional intensity clusters."
+        )}
+        details={t(
+          "workflows.therapy.sections.sixth.loadingDetails",
+          "We’re stitching together each topic’s emotional profile."
+        )}
+      />
     );
   }
 
   if (isError) {
     return (
-      <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
-        <CardHeader>
-          <CardTitle className="text-white">
-            7.5 – {t("workflows.therapy.sections.sixth.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="h-64 flex items-center justify-center text-red-400">
-            {errorMessage}
-          </div>
-        </CardContent>
-      </Card>
+      <TherapyStateCard
+        title={titleText}
+        variant="error"
+        message={t(
+          "workflows.therapy.sections.sixth.errorTitle",
+          "We couldn’t load the emotional intensity map"
+        )}
+        details={
+          <>
+            <span>
+              {t(
+                "workflows.therapy.sections.sixth.errorBody",
+                "The emotional intensity service paused unexpectedly. Try again to rebuild the radar."
+              )}
+            </span>
+            {errorMessage ? (
+              <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
+                {errorMessage}
+              </span>
+            ) : null}
+          </>
+        }
+        actionLabel={retryLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
   if (topicClusters.length === 0) {
     return (
-      <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
-        <CardHeader>
-          <CardTitle className="text-white">
-            7.5 – {t("workflows.therapy.sections.sixth.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="h-64 flex items-center justify-center text-gray-400">
-            {t("common.noData")}
-          </div>
-        </CardContent>
-      </Card>
+      <TherapyStateCard
+        title={titleText}
+        variant="empty"
+        message={t(
+          "workflows.therapy.sections.sixth.emptyState",
+          "We didn’t detect any topic clusters for this session."
+        )}
+        details={t(
+          "workflows.therapy.sections.sixth.emptyAction",
+          "Refresh or rerun analysis to populate the radar chart."
+        )}
+        actionLabel={refreshLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
