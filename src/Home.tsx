@@ -26,7 +26,7 @@ export default function OverviewDashboardPage() {
     {
       id: "conversation-analysis",
       title: t("home.sections.conversation.title"),
-      subtitle: t("home.sections.conversation.subtitle"),
+      //subtitle: t("home.sections.conversation.subtitle"),
       workflows: [
         { id: "2.1", text: t("home.sections.conversation.workflows.t1") },
         { id: "2.2", text: t("home.sections.conversation.workflows.t2") },
@@ -109,12 +109,13 @@ export default function OverviewDashboardPage() {
     {
       id: "therapy-coaching",
       title: t("workflows.therapy.title"),
-      subtitle: t("workflows.therapy.subtitle"),
+      //subtitle: t("workflows.therapy.subtitle"),
       workflows: [
         { id: "7.1", text: t("workflows.therapy.sections.first.title") },
         { id: "7.2", text: t("workflows.therapy.sections.second.title") },
         { id: "7.3", text: t("workflows.therapy.sections.third.title") },
-        { id: "7.4.2", text: t("workflows.therapy.sections.fourth.title") },
+        // { id: "7.4.1", text: t("workflows.therapy.sections.fourth.title") },
+        { id: "7.4.2", text: t("workflows.therapy.sections.fifth.title") },
       ],
       imageSrc: "/one.png",
   viewLink: "/student-dashboard/workflows/therapy-and-coaching",

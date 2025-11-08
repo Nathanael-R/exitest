@@ -659,20 +659,22 @@ export const resources = {
                 wording: "Wording",
                 summary: "Summary",
               },
-              emptyState: "No stress, anxiety, or defensive trends are available for this session yet.",
-              errorState:{
+              emptyState:
+                "No stress, anxiety, or defensive trends are available for this session yet.",
+              errorState: {
                 title: "We couldn't load this insight",
-                details: "Something interrupted the stress and anxiety timeline. You can try again, or check back in a moment."
-              }
+                details:
+                  "Something interrupted the stress and anxiety timeline. You can try again, or check back in a moment.",
+              },
             },
             second: {
               title: "Mapping Emotional Patterns Throughout a Session",
               subtitle:
                 "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
-                errorState: {
-                  title: "We couldn't load the emotional patterns"
-                }
+              errorState: {
+                title: "We couldn't load the emotional patterns",
               },
+            },
             third: {
               title: "Long-Term Emotion & Confidence Feedback",
               subtitle: "Showing emotion distribution across sessions",
@@ -703,11 +705,11 @@ export const resources = {
               },
             },
             fifth: {
-              title: "Post-Session Prompt Suggestions",
+              title: "Strategic Action Points",
               table: {
                 timestamp: "Timestamp",
                 emotion: "Emotion",
-                prompt: "Suggested Prompt",
+                prompt: "Actionable Suggestion",
               },
             },
             sixth: {
@@ -739,7 +741,6 @@ export const resources = {
           error: {
             subtitle:
               "Click refresh or try again or turn on the Event Observer again",
-           
           },
         },
       },
@@ -1016,9 +1017,9 @@ export const resources = {
                   "Tracks emotional intensity and shifts over time, flagging key moments like spikes in stress or changes in mood.",
               },
               "2.3": {
-                title: "Extraction of Needs, Objections, Ideas",
+                title: "Strengths, Gaps & Recommendations",
                 description:
-                  "Analyzes the transcript to identify and categorize user needs, objections, and ideas, each linked to when they were expressed.",
+                  "Analyzes performance relevant communication behavior with reference to concrete moments in the call.",
               },
               "2.4": {
                 title: "Behavioral-Based Action Recommendation",
@@ -1026,7 +1027,8 @@ export const resources = {
                   "Uses behavioral and emotional signals to generate actionable suggestions, helping guide next steps or responses.",
               },
               "2.5": {
-                title: "Auto-Generated Protocol with Annotations",
+                title:
+                  "PRO Extended protocol with visual/emotional annotations",
                 description:
                   "Creates a structured session log with layered emotion, behavior, highlights, and recommendations for detailed review.",
               },
@@ -1085,9 +1087,9 @@ export const resources = {
                   "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity.",
               },
               "7.4.2": {
-                title: "Post-Session Prompt Selection for Therapist",
+                title: "Strategic Action Points",
                 description:
-                  "Generates targeted prompts and follow-up questions for therapists based on emotional and behavioral events recorded in a session.",
+                  "Generates targeted points and follow-up questions for therapists based on emotional and behavioral events recorded in a session.",
               },
 
               "7.5": {
@@ -1880,13 +1882,12 @@ export const resources = {
             title: "Análisis y Resumen de Conversación",
             subtitle: "INSIGHTS POST SESIÓN Y ENTENDIMIENTO ESTRUCTURADO",
             workflows: {
-  t1: "Reproducción automática de tu llamada Onioko",
-  t2: "Detección de momentos y cambios emocionales",
-  t3: "Extracción de necesidades, objeciones e ideas",
-  t4: "Recomendaciones de asesoramiento basadas en el comportamiento",
-  t5: "Protocolo PRO Extended con anotaciones visuales y emocionales",
-},
-
+              t1: "Reproducción automática de tu llamada Onioko",
+              t2: "Detección de momentos y cambios emocionales",
+              t3: "Fortalezas, brechas y recomendaciones",
+              t4: "Recomendaciones de asesoramiento basadas en el comportamiento",
+              t5: "Protocolo PRO Extended con anotaciones visuales y emocionales",
+            },
           },
           crm: {
             title: "Integración y Calificación CRM",
@@ -2296,11 +2297,12 @@ export const resources = {
               description:
                 "Rastrea la intensidad emocional y sus variaciones a lo largo del tiempo, marcando momentos clave como picos de estrés o cambios de ánimo.",
             },
-            "2.3": {
-              title: "Extracción de Necesidades, Objeciones e Ideas",
-              description:
-                "Analiza la transcripción para identificar y categorizar necesidades, objeciones e ideas de los usuarios, vinculadas al momento en que fueron expresadas.",
-            },
+"2.3": {
+  title: "Fortalezas, brechas y recomendaciones",
+  description:
+    "Analiza el comportamiento comunicativo relevante para el rendimiento con referencia a momentos concretos de la llamada.",
+},
+
             "2.4": {
               title: "Recomendaciones de Acción Basadas en Comportamiento",
               description:
@@ -2763,7 +2765,7 @@ export const resources = {
               table: {
                 headers: {
                   agreementType: "Tipo de acuerdo",
-confidencePercent: "Probabilidad",
+                  confidencePercent: "Probabilidad",
 
                   reason: "Razonamiento",
                   followUpAction: "Seguimiento",
@@ -2808,13 +2810,14 @@ confidencePercent: "Probabilidad",
                 wording: "Redacción",
                 summary: "Resumen",
               },
-              emptyState: "Aún no hay tendencias de estrés, ansiedad o defensas disponibles para esta sesión.",
+              emptyState:
+                "Aún no hay tendencias de estrés, ansiedad o defensas disponibles para esta sesión.",
 
               errorState: {
-  title: "No pudimos cargar esta información",
-  details: "Algo interrumpió la línea de tiempo del estrés y la ansiedad. Puedes intentarlo de nuevo o volver a intentarlo en un momento.",
-},
-
+                title: "No pudimos cargar esta información",
+                details:
+                  "Algo interrumpió la línea de tiempo del estrés y la ansiedad. Puedes intentarlo de nuevo o volver a intentarlo en un momento.",
+              },
             },
             second: {
               title: "Mapeo de patrones emocionales a lo largo de una sesión",
@@ -2854,11 +2857,11 @@ confidencePercent: "Probabilidad",
               },
             },
             fifth: {
-              title: "Sugerencias de indicaciones posteriores a la sesión",
+              title: "Puntos de acción estratégica",
               table: {
                 timestamp: "Marca de tiempo",
                 emotion: "Emoción",
-                prompt: "Indicación sugerida",
+                prompt: "Sugerencia accionable",
               },
             },
             sixth: {
@@ -2888,12 +2891,11 @@ confidencePercent: "Probabilidad",
           noAnalysis: "No hay análisis disponible",
         },
         states: {
-  error: {
-    subtitle:
-      "Haz clic en actualizar, inténtalo de nuevo o activa el Observador de Eventos otra vez",
-  },
-},
-
+          error: {
+            subtitle:
+              "Haz clic en actualizar, inténtalo de nuevo o activa el Observador de Eventos otra vez",
+          },
+        },
       },
       admin: {
         view: "Ver",
@@ -3195,18 +3197,20 @@ confidencePercent: "Probabilidad",
                 description:
                   "Rastrea la intensidad emocional y sus variaciones a lo largo del tiempo, marcando momentos clave como picos de estrés o cambios de ánimo.",
               },
-              "2.3": {
-                title: "Extracción de Necesidades, Objeciones e Ideas",
-                description:
-                  "Analiza la transcripción para identificar y categorizar necesidades, objeciones e ideas de los usuarios, vinculadas al momento en que fueron expresadas.",
-              },
+"2.3": {
+  title: "Fortalezas, brechas y recomendaciones",
+  description:
+    "Analiza el comportamiento comunicativo relevante para el rendimiento con referencia a momentos concretos de la llamada.",
+},
+
               "2.4": {
                 title: "Recomendaciones de Acción Basadas en Comportamiento",
                 description:
                   "Utiliza señales conductuales y emocionales para generar sugerencias accionables, ayudando a guiar los próximos pasos o respuestas.",
               },
               "2.5": {
-                title: "Protocolo Generado Automáticamente con Anotaciones",
+                title:
+                  "Protocolo PRO Extended con anotaciones visuales y emocionales",
                 description:
                   "Crea un registro estructurado de la sesión con capas de emoción, comportamiento, destacados y recomendaciones para una revisión detallada.",
               },
@@ -3266,10 +3270,11 @@ confidencePercent: "Probabilidad",
                   "Analiza tendencias en múltiples sesiones para medir cambios en la estabilidad emocional, la expresividad y la intensidad relacionada con los temas.",
               },
               "7.4.2": {
-                title: "Selección de Indicaciones Post-Sesión para Terapeutas",
+                title: "Puntos de acción estratégica",
                 description:
-                  "Genera indicaciones específicas y preguntas de seguimiento para terapeutas, basadas en eventos emocionales y conductuales registrados en la sesión.",
+                  "Genera puntos específicos y preguntas de seguimiento para terapeutas basados en los eventos emocionales y conductuales registrados en una sesión.",
               },
+
               "7.5": {
                 title: "Agrupación de Intensidad Emocional en Distintos Temas",
                 description:
@@ -3747,8 +3752,7 @@ confidencePercent: "Probabilidad",
         close: "Cerrar",
         delete: "Eliminar",
         refresh: "Actualizar datos",
-refreshing: "Actualizando...",
-
+        refreshing: "Actualizando...",
       },
       account: {
         tabs: {
@@ -4011,7 +4015,7 @@ refreshing: "Actualizando...",
             workflows: {
               t1: "Automatische Wiedergabe deines Onioko-Anrufs",
               t2: "Erkennung von emotionalen und Veränderungspunkten",
-              t3: "Extraktion von Bedürfnissen, Einwänden, Erkenntnissen",
+              t3: "Stärken, Lücken und Empfehlungen",
               t4: "Verhaltensbasierte Empfehlungen",
               t5: "Automatisch generiertes Protokoll mit visuellen/emotionalen Anmerkungen",
             },
@@ -4382,11 +4386,12 @@ refreshing: "Actualizando...",
               description:
                 "Verfolgt die emotionale Intensität und ihre Variationen im Zeitverlauf und markiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
             },
-            "2.3": {
-              title: "Extraktion von Bedürfnissen, Einwänden und Erkenntnissen",
-              description:
-                "Analysiert die Transkription, um Benutzerbedürfnisse, Einwände und Erkenntnisse zu identifizieren und zu kategorisieren, verknüpft mit dem Zeitpunkt ihrer Äußerung.",
-            },
+"2.3": {
+  title: "Stärken, Lücken und Empfehlungen",
+  description:
+    "Analysiert leistungsrelevantes Kommunikationsverhalten mit Bezug auf konkrete Momente im Gespräch.",
+},
+
             "2.4": {
               title: "Verhaltensbasierte Handlungsempfehlungen",
               description:
@@ -4892,12 +4897,13 @@ refreshing: "Actualizando...",
                 wording: "Formulierung",
                 summary: "Zusammenfassung",
               },
-              emptyState: "Für diese Sitzung sind noch keine Stress-, Angst- oder Abwehrtrends verfügbar.",
+              emptyState:
+                "Für diese Sitzung sind noch keine Stress-, Angst- oder Abwehrtrends verfügbar.",
               errorState: {
-  title: "Wir konnten diese Erkenntnis nicht laden",
-  details: "Etwas hat die Stress- und Angst-Zeitleiste unterbrochen. Du kannst es erneut versuchen oder es in einem Moment wieder prüfen.",
-},
-
+                title: "Wir konnten diese Erkenntnis nicht laden",
+                details:
+                  "Etwas hat die Stress- und Angst-Zeitleiste unterbrochen. Du kannst es erneut versuchen oder es in einem Moment wieder prüfen.",
+              },
             },
             second: {
               title: "Kartierung emotionaler Muster im Verlauf einer Sitzung",
@@ -4936,11 +4942,11 @@ refreshing: "Actualizando...",
               },
             },
             fifth: {
-              title: "Vorgeschlagene Prompts nach der Sitzung",
+              title: "Strategische Handlungspunkte",
               table: {
                 timestamp: "Zeitstempel",
                 emotion: "Emotion",
-                prompt: "Vorgeschlagener Prompt",
+                prompt: "Umsetzbarer Vorschlag",
               },
             },
             sixth: {
@@ -4972,12 +4978,11 @@ refreshing: "Actualizando...",
           noAnalysis: "Keine Analyse verfügbar",
         },
         states: {
-  error: {
-    subtitle:
-      "Klicke auf Aktualisieren, versuche es erneut oder aktiviere den Ereignisbeobachter erneut",
-  },
-},
-
+          error: {
+            subtitle:
+              "Klicke auf Aktualisieren, versuche es erneut oder aktiviere den Ereignisbeobachter erneut",
+          },
+        },
       },
       admin: {
         view: "Anzeigen",
@@ -5278,18 +5283,20 @@ refreshing: "Actualizando...",
                 description:
                   "Verfolgt die emotionale Intensität und ihre Variationen im Zeitverlauf und markiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
               },
-              "2.3": {
-                title: "Extraktion von Bedürfnissen, Einwänden und Ideen",
-                description:
-                  "Analysiert die Transkription, um Benutzerbedürfnisse, Einwände und Ideen zu identifizieren und zu kategorisieren, verknüpft mit dem Zeitpunkt ihrer Äußerung.",
-              },
+"2.3": {
+  title: "Stärken, Lücken und Empfehlungen",
+  description:
+    "Analysiert leistungsrelevantes Kommunikationsverhalten mit Bezug auf konkrete Momente im Gespräch.",
+},
+
               "2.4": {
                 title: "Verhaltensbasierte Handlungsempfehlungen",
                 description:
                   "Verwendet Verhaltens- und Emotionssignale, um umsetzbare Vorschläge zu generieren, die bei der Orientierung der nächsten Schritte oder Antworten helfen.",
               },
               "2.5": {
-                title: "Automatisch generiertes Protokoll mit Anmerkungen",
+                title:
+                  "Automatisch generiertes Protokoll mit visuellen/emotionalen Anmerkungen",
                 description:
                   "Erstellt eine strukturierte Aufzeichnung der Sitzung mit Schichten von Emotionen, Verhalten, Highlights und Empfehlungen für eine detaillierte Überprüfung.",
               },
@@ -5349,10 +5356,11 @@ refreshing: "Actualizando...",
                   "Analysiert Trends über mehrere Sitzungen hinweg, um Veränderungen der emotionalen Stabilität, Ausdruckskraft und Intensität in Bezug auf Themen zu messen.",
               },
               "7.4.2": {
-                title: "Auswahl von Prompts nach der Sitzung für Therapeuten",
+                title: "Strategische Handlungspunkte",
                 description:
-                  "Generiert spezifische Prompts und Folgefragen für Therapeuten, basierend auf emotionalen und verhaltensbezogenen Ereignissen, die in der Sitzung aufgezeichnet wurden.",
+                  "Erzeugt gezielte Punkte und Folgefragen für Therapeuten auf Grundlage der in einer Sitzung aufgezeichneten emotionalen und verhaltensbezogenen Ereignisse.",
               },
+
               "7.5": {
                 title:
                   "Gruppierung emotionaler Intensität über verschiedene Themen hinweg",
@@ -5826,8 +5834,7 @@ refreshing: "Actualizando...",
         close: "Schließen",
         delete: "Löschen",
         refresh: "Daten aktualisieren",
-refreshing: "Aktualisiere...",
-
+        refreshing: "Aktualisiere...",
       },
       account: {
         tabs: {
