@@ -1106,7 +1106,7 @@ export const resources = {
           sections: {
             deceptionProbability: "Deception Probability",
             deceptionProbabilityDesc:
-              "Identifies signs of stress, anxiety, or defensive reactions during a session using posture, expression, vocal tone, and speech cues.",
+              "Highlights moments for speech vs. facial/body language or lies",
             hiddenEmotions: {
               title: "Hidden Emotions",
               table: {
@@ -2384,7 +2384,8 @@ export const resources = {
         sections: {
           deceptionProbability: "Probabilidad de Engaño",
           deceptionProbabilityDesc:
-            "Identifica signos de estrés, ansiedad o reacciones defensivas durante una sesión usando postura, expresión, tono de voz y señales del habla.",
+  "Resalta momentos en los que el habla difiere del lenguaje facial o corporal, o posibles mentiras",
+
           hiddenEmotions: {
             title: "Emociones Ocultas",
             table: {
@@ -3286,7 +3287,7 @@ export const resources = {
           sections: {
             deceptionProbability: "Probabilidad de Engaño",
             deceptionProbabilityDesc:
-              "Identifica signos de estrés, ansiedad o reacciones defensivas durante una sesión usando postura, expresión, tono de voz y señales del habla.",
+  "Resalta momentos en los que el habla difiere del lenguaje facial o corporal, o posibles mentiras",
             hiddenEmotions: {
               title: "Emociones Ocultas",
               table: {
@@ -4473,7 +4474,7 @@ export const resources = {
         sections: {
           deceptionProbability: "Täuschungswahrscheinlichkeit",
           deceptionProbabilityDesc:
-            "Identifiziert Anzeichen von Stress, Angst oder defensiven Reaktionen während einer Sitzung anhand von Körperhaltung, Ausdruck, Tonfall und sprachlichen Hinweisen.",
+            "Hebt Momente hervor, in denen Sprache und Gesichts-/Körpersprache abweichen oder mögliche Lügen auftreten",
           hiddenEmotions: {
             title: "Versteckte Emotionen",
             table: {
