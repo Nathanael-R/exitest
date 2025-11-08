@@ -14,8 +14,6 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
-  Cell,
-  LabelList,
   ResponsiveContainer,
   Tooltip,
   XAxis,
@@ -127,16 +125,6 @@ const toNumber = (input?: number | string) => {
     return Number.isFinite(parsed) ? parsed : 0;
   }
   return 0;
-};
-
-type SegmentLabelProps = {
-  x?: number | string;
-  y?: number | string;
-  width?: number | string;
-  height?: number | string;
-  value?: number | string;
-  fill?: string;
-  payload?: ChartDataPoint;
 };
 
 const dedupeEntriesByPercentage = <T extends { value: number }>(entries: T[]): T[] => {
@@ -369,7 +357,7 @@ export function LongTermProgressChart({
     return map;
   }, [sortedEmotionKeys]);
 
-  const { stackedChartData, maxSegmentCount } = useMemo(() => {
+  const { stackedChartData } = useMemo(() => {
     let maxSegments = 0;
 
     const processed = chartData.map((session) => {
@@ -383,8 +371,8 @@ export function LongTermProgressChart({
       const sortedByValueDesc = [...baseEntries].sort((a, b) => b.value - a.value);
 
       const relevantEntries =
-        computedSelectedEmotion ==="all"
-          ? sortedByValueDesc.slice(0, 1)
+        computedSelectedEmotion === "all"
+          ? sortedByValueDesc // Include all emotions when "all" is selected
           : sortedByValueDesc.filter((entry) => entry.key === computedSelectedEmotion);
 
       const sortedEntriesAsc = [...relevantEntries].sort((a, b) => a.value - b.value);
@@ -394,8 +382,9 @@ export function LongTermProgressChart({
         __segmentCount: sortedEntriesAsc.length,
       };
 
+      // Each bar starts from 0 and goes to its full value (overlapping bars)
       sortedEntriesAsc.forEach(({ key, value }, index) => {
-        segmentRecord[`segment_${index}`] = value;
+        segmentRecord[`segment_${index}`] = value; // Each bar shows full value from 0
         segmentRecord[`segment_${index}_emotion`] = key;
       });
 
@@ -419,103 +408,116 @@ export function LongTermProgressChart({
     return t(`emotions.${key}`, titled);
   };
 
-  const renderPercentageLabel = ({
-    x = 0,
-    y = 0,
-    width = 0,
-    height = 0,
-    value = 0,
-    fill = "#2563EB",
-  }: SegmentLabelProps) => {
-    const numericHeight = toNumber(height);
-    const numericWidth = toNumber(width);
-    const numericX = toNumber(x);
-    const numericY = toNumber(y);
-    const numericValue = toNumber(value);
+  // Custom bar shape to render overlapping bars
+  const CustomOverlappingBar = (props: {
+    x?: number;
+    y?: number;
+    width?: number;
+    height?: number;
+    payload?: ChartDataPoint;
+    background?: { x?: number; y?: number; width?: number; height?: number };
+  }) => {
+    const { x = 0, width = 0, payload, background } = props;
+    
+    if (!payload) return null;
 
-    if (numericValue <= 0 || numericHeight < 4) {
-      return null;
+    const segmentCount = toNumber(payload.__segmentCount);
+    if (segmentCount === 0) return null;
+
+    const bars: React.ReactElement[] = [];
+    const labels: React.ReactElement[] = [];
+
+    // Use background to get the full chart area (y=0 position)
+    // background.y is the Y position of 100%, background.y + background.height is Y position of 0%
+    const chartTop = background?.y ?? 0;
+    const chartHeight = background?.height ?? 0;
+    const chartBottom = chartTop + chartHeight;
+
+    // Render bars from LARGEST to SMALLEST (so smallest is on top and visible)
+    for (let i = segmentCount - 1; i >= 0; i--) {
+      const value = toNumber(payload[`segment_${i}`]);
+      const rawEmotion = payload[`segment_${i}_emotion`];
+      const emotionKey = typeof rawEmotion === "string" ? rawEmotion : "";
+      
+      if (value <= 0 || !emotionKey) continue;
+
+      const color = emotionColorMap.get(emotionKey) ?? getEmotionColor(emotionKey);
+      
+      // Calculate bar height as percentage of total chart height
+      const barHeight = (value / 100) * chartHeight;
+      // Bar starts from the bottom (0%) and goes up
+      const barY = chartBottom - barHeight;
+
+      // Draw the bar
+      bars.push(
+        <rect
+          key={`bar-${i}`}
+          x={x}
+          y={barY}
+          width={width}
+          height={barHeight}
+          fill={color}
+          rx={8}
+          ry={8}
+        />
+      );
+
+      // Add percentage label
+      if (barHeight >= 4) {
+        const textColor = getContrastingTextColor(color);
+        const centerX = x + width / 2;
+        const centerY = barY + barHeight / 2;
+        const fontSize = Math.max(10, Math.min(12, barHeight * 0.5));
+
+        labels.push(
+          <text
+            key={`label-${i}`}
+            x={centerX}
+            y={centerY}
+            fill={textColor}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={fontSize}
+            fontWeight={600}
+          >
+            {`${Math.round(value)}%`}
+          </text>
+        );
+      }
+
+      // Add emotion name label (only on the tallest bar or selected emotion)
+      const isTopSegment = i === segmentCount - 1;
+      const shouldShowName = 
+        (computedSelectedEmotion === "all" && isTopSegment) ||
+        (computedSelectedEmotion !== "all" && emotionKey === computedSelectedEmotion);
+
+      if (shouldShowName && barHeight >= 16) {
+        const textColor = getContrastingTextColor(color);
+        const centerX = x + width / 2;
+        const textY = Math.max(barY + 12, barY + barHeight * 0.35);
+
+        labels.push(
+          <text
+            key={`emotion-${i}`}
+            x={centerX}
+            y={textY}
+            fill={textColor}
+            textAnchor="middle"
+            dominantBaseline="middle"
+            fontSize={12}
+            fontWeight={600}
+          >
+            {formatEmotionKey(emotionKey)}
+          </text>
+        );
+      }
     }
-
-    const textColor = getContrastingTextColor(fill);
-    const centerX = numericX + numericWidth / 2;
-    const centerY = numericY + numericHeight / 2;
-    const fontSize = Math.max(10, Math.min(12, numericHeight * 0.5));
 
     return (
-      <text
-        x={centerX}
-        y={centerY}
-        fill={textColor}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontSize={fontSize}
-        fontWeight={600}
-      >
-        {`${Math.round(numericValue)}%`}
-      </text>
-    );
-  };
-
-  const renderDominantEmotionLabel = (segmentIndex: number) => ({
-    x = 0,
-    y = 0,
-    width = 0,
-    height = 0,
-    value = 0,
-    fill = "#2563EB",
-    payload,
-  }: SegmentLabelProps) => {
-    const numericHeight = toNumber(height);
-    const numericWidth = toNumber(width);
-    const numericX = toNumber(x);
-    const numericY = toNumber(y);
-    const numericValue = toNumber(value);
-
-    if (!payload || numericValue <= 0 || numericHeight < 16) {
-      return null;
-    }
-
-    const segmentRecord = payload as Record<string, unknown>;
-    const segmentCountValue = segmentRecord.__segmentCount;
-    const segmentCount =
-      typeof segmentCountValue === "number" || typeof segmentCountValue === "string"
-        ? toNumber(segmentCountValue)
-        : 0;
-    const rawEmotion = segmentRecord[`segment_${segmentIndex}_emotion`];
-    const emotionKey = typeof rawEmotion === "string" ? rawEmotion : undefined;
-
-    if (!emotionKey) {
-      return null;
-    }
-
-    const isTopSegment =
-      segmentCount > 0 ? segmentIndex === segmentCount - 1 : true;
-
-    if (computedSelectedEmotion === "all" && !isTopSegment) {
-      return null;
-    }
-
-    if (computedSelectedEmotion !== "all" && emotionKey !== computedSelectedEmotion) {
-      return null;
-    }
-
-    const textColor = getContrastingTextColor(fill);
-    const centerX = numericX + numericWidth / 2;
-    const textY = Math.max(numericY + 12, numericY + numericHeight * 0.35);
-
-    return (
-      <text
-        x={centerX}
-        y={textY}
-        fill={textColor}
-        textAnchor="middle"
-        dominantBaseline="middle"
-        fontSize={12}
-        fontWeight={600}
-      >
-        {formatEmotionKey(emotionKey)}
-      </text>
+      <g>
+        {bars}
+        {labels}
+      </g>
     );
   };
 
@@ -844,44 +846,13 @@ export function LongTermProgressChart({
               isAnimationActive={false}
               offset={20}
             />
-            {Array.from({ length: maxSegmentCount }).map((_, segmentIndex) => (
-              <Bar
-                key={`segment-${segmentIndex}`}
-                dataKey={`segment_${segmentIndex}`}
-                stackId="emotions"
-                isAnimationActive={false}
-                maxBarSize={48}
-                radius={
-                  segmentIndex === maxSegmentCount - 1 ? [8, 8, 0, 0] : [0, 0, 0, 0]
-                }
-              >
-                <LabelList
-                  dataKey={`segment_${segmentIndex}`}
-                  content={renderPercentageLabel}
-                />
-                <LabelList
-                  dataKey={`segment_${segmentIndex}`}
-                  content={renderDominantEmotionLabel(segmentIndex)}
-                />
-                {stackedChartData.map((session, dataIndex) => {
-                  const rawEmotion = (session as Record<string, unknown>)[
-                    `segment_${segmentIndex}_emotion`
-                  ];
-                  const emotionKey =
-                    typeof rawEmotion === "string" ? rawEmotion : undefined;
-                  const color = emotionKey
-                    ? emotionColorMap.get(emotionKey) ?? getEmotionColor(emotionKey)
-                    : "transparent";
-
-                  return (
-                    <Cell
-                      key={`${session.conversationId ?? dataIndex}-segment-${segmentIndex}`}
-                      fill={color}
-                    />
-                  );
-                })}
-              </Bar>
-            ))}
+            <Bar
+              dataKey="time"
+              isAnimationActive={false}
+              maxBarSize={48}
+              shape={<CustomOverlappingBar />}
+              background={{ fill: "transparent" }}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>
