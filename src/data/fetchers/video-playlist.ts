@@ -10,7 +10,7 @@ interface ApiResponse {
 }
 
 const DEFAULT_API_URL =
-  withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/0a356ac7-4d8c-433e-8283-c56afb267798");
+  withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-recordings");
 
 export async function fetchVideoPlaylist(
   conversationId: string,
