@@ -10,7 +10,7 @@ import {
 } from "recharts";
 
 import { useStressAnxiety } from "@/data/hooks/useTherapy";
-import { Loader, BookOpenText } from "lucide-react";
+import { Loader, BookOpenText, RefreshCcw } from "lucide-react";
 import { t } from "i18next";
 import { Button } from "../button";
 import {
@@ -26,6 +26,7 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "../accordion";
+import { TherapyStateCard } from "./TherapyStateCard";
 
 interface StressAnxietyChartProps {
   conversationId: string;
@@ -34,7 +35,21 @@ interface StressAnxietyChartProps {
 export function StressAnxietyChart({
   conversationId,
 }: StressAnxietyChartProps) {
-  const { data, isLoading, isError, error } = useStressAnxiety(conversationId);
+  const {
+    data,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+    isRefetching,
+  } = useStressAnxiety(conversationId);
+  const cardClassName =
+    "rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 mb-6";
+  const isRetrying = !isLoading && (isFetching || isRefetching);
+  const errorMessage = error
+    ? String((error as Error)?.message ?? "Unknown error")
+    : undefined;
 
   const safeSessions = Array.isArray(data) ? data : [];
   const toRecord = (value: unknown): Record<string, unknown> | undefined =>
@@ -80,33 +95,38 @@ export function StressAnxietyChart({
   };
 
   const chartData = analysisTimeline.map((item) => {
-      const record = item as Record<string, unknown>;
-      const rawTimestamp =
-        typeof record.timestamp === "string" ? record.timestamp : "";
+    const record = item as Record<string, unknown>;
+    const rawTimestamp =
+      typeof record.timestamp === "string" ? record.timestamp : "";
 
-      return {
-        time: formatTimestamp(rawTimestamp),
-        fullTime: rawTimestamp,
-        stress:
-          getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
-        anxiety:
-          getMetricValue(record, ["anxiety", "ansiedad"]) ?? 0,
-        defensive:
-          getMetricValue(record, [
-            "defensive_behaviour",
-            "conducta_defensiva",
-          ]) ?? 0,
-      };
-    });
+    return {
+      time: formatTimestamp(rawTimestamp),
+      fullTime: rawTimestamp,
+      stress:
+        getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
+      anxiety:
+        getMetricValue(record, ["anxiety", "ansiedad"]) ?? 0,
+      defensive:
+        getMetricValue(record, [
+          "defensive_behaviour",
+          "conducta_defensiva",
+        ]) ?? 0,
+    };
+  });
+  const hasChartData = chartData.length > 0;
 
   const fallbackInsightText = t(
     "workflows.therapy.sections.first.insightBlock.noData",
     "No insight available."
   );
+  const emptyStateMessage = t(
+    "workflows.therapy.sections.first.emptyState",
+    "No stress, anxiety, or defensive trends are available for this session yet."
+  );
 
   const resolveInsightValue = (keys: string[]) => {
-  if (!primarySession) return undefined;
-  const record = primarySession;
+    if (!primarySession) return undefined;
+    const record = primarySession;
     for (const key of keys) {
       const value = record[key];
       if (typeof value === "string" && value.trim().length > 0) {
@@ -182,25 +202,91 @@ export function StressAnxietyChart({
     return ticks;
   };
 
-  if (isLoading) {
-    return (
-      <div className="text-center py-8">
-        <Loader className="animate-spin" />
-      </div>
+    const titleText = `7.1 – ${t("workflows.therapy.sections.first.title")}`;
+    const loadingMessage = t(
+      "workflows.therapy.sections.first.loadingMessage",
+      "Fetching the stress, anxiety, and defensive timeline."
     );
+    const loadingDetails = t(
+      "workflows.therapy.sections.first.loadingDetails",
+      "This typically only takes a moment."
+    );
+    const errorMessageTitle = t(
+      "workflows.therapy.sections.first.errorState.title",
+      "We couldn't load this insight"
+    );
+    const errorDetails = t(
+      "workflows.therapy.sections.first.errorState.details",
+      "Something interrupted the stress and anxiety timeline. You can try again, or check back in a moment."
+    );
+    const errorFooter = t(
+      "workflows.therapy.sections.first.error.support",
+      "If this keeps happening, contact your coach or support team."
+    );
+    const retryLabel = isRetrying
+      ? t("common.retrying", "Retrying...")
+      : t("common.retry", "Try again");
+    const refreshLabel = isRetrying
+      ? t("common.refreshing", "Refreshing...")
+      : t("common.refresh", "Refresh data");
+    const actionIcon = isRetrying ? (
+      <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+    ) : (
+      <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+    );
+
+  if (isLoading) {
+      return (
+        <TherapyStateCard
+          title={titleText}
+          variant="loading"
+          message={loadingMessage}
+          details={loadingDetails}
+        />
+      );
   }
 
   if (isError) {
-    return (
-      <div className="text-center py-8 text-red-500">
-        Error loading stress and anxiety data:{" "}
-        {String((error as Error)?.message ?? "Unknown error")}
-      </div>
-    );
+      return (
+        <TherapyStateCard
+          title={titleText}
+          variant="error"
+          message={errorMessageTitle}
+          details={
+            <>
+              <span>{errorDetails}</span>
+              {errorMessage ? (
+                <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
+                  {errorMessage}
+                </span>
+              ) : null}
+            </>
+          }
+          actionLabel={retryLabel}
+          actionIcon={actionIcon}
+          disableAction={isRetrying}
+          onAction={() => refetch()}
+          footer={errorFooter}
+        />
+      );
   }
 
+    if (!hasChartData) {
+      return (
+        <TherapyStateCard
+          title={titleText}
+          variant="empty"
+          message={emptyStateMessage}
+          actionLabel={refreshLabel}
+          actionIcon={actionIcon}
+          disableAction={isRetrying}
+          onAction={() => refetch()}
+        />
+      );
+    }
+
   return (
-    <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 mb-6">
+    <Card className={cardClassName}>
       <CardHeader className="space-y-3">
         <div className="flex justify-between gap-3 items-center flex-wrap">
           <CardTitle className="text-white text-lg md:text-xl">
@@ -313,7 +399,7 @@ export function StressAnxietyChart({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="h-64 w-full ">
+        <div className="h-64 w-full">
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={chartData}
@@ -362,7 +448,10 @@ export function StressAnxietyChart({
                 labelFormatter={(label, payload) => {
                   if (!payload || payload.length === 0) return label;
                   const fullTime = payload[0]?.payload?.fullTime || label;
-                  return `${t("workflows.therapy.sections.first.graph.timeLabel", "Time")}: ${fullTime}`;
+                  return `${t(
+                    "workflows.therapy.sections.first.graph.timeLabel",
+                    "Time"
+                  )}: ${fullTime}`;
                 }}
                 formatter={(value: number, name: string) => {
                   const formattedValue = `${Math.round(value)}%`;
@@ -405,7 +494,7 @@ export function StressAnxietyChart({
                   "Stress"
                 )}
                 stroke="#ef4444"
-                fill="#e2e910"
+                fill="#C9514C33"
                 fillOpacity={0.2}
                 strokeWidth={2}
                 dot={false}
@@ -414,12 +503,6 @@ export function StressAnxietyChart({
             </AreaChart>
           </ResponsiveContainer>
         </div>
-        {/* {apiState.data?.recommendation && (
-          <div className="mt-4 p-4 bg-white/5 rounded-lg border border-white/10">
-            <h4 className="font-medium text-white mb-2">Recommendation</h4>
-            <p className="text-sm text-gray-300">{apiState.data.recommendation}</p>
-          </div>
-        )} */}
       </CardContent>
     </Card>
   );

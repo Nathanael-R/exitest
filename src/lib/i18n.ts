@@ -167,8 +167,7 @@ export const resources = {
           ],
           ctas: {
             primary: {
-              label:
-                "Start Your Silent Oculus Trial",
+              label: "Start Your Silent Oculus Trial",
             },
             secondary: {
               label: "Watch product tour",
@@ -660,6 +659,11 @@ export const resources = {
                 wording: "Wording",
                 summary: "Summary",
               },
+              emptyState: "No stress, anxiety, or defensive trends are available for this session yet.",
+              errorState:{
+                title: "We couldn't load this insight",
+                details: "Something interrupted the stress and anxiety timeline. You can try again, or check back in a moment."
+              }
             },
             second: {
               title: "Mapping Emotional Patterns Throughout a Session",
@@ -727,6 +731,13 @@ export const resources = {
             failed: "Failed",
           },
           noAnalysis: "No analysis available",
+        },
+        states: {
+          error: {
+            subtitle:
+              "Click refresh or try again or turn on the Event Observer again",
+           
+          },
         },
       },
       admin: {
@@ -1607,6 +1618,8 @@ export const resources = {
         cancel: "Cancel",
         close: "Close",
         delete: "Delete",
+        refresh: "Refresh data",
+        refreshing: "Refreshing...",
       },
       account: {
         tabs: {
@@ -1919,8 +1932,7 @@ export const resources = {
           ],
           ctas: {
             primary: {
-              label:
-                "Comienza tu prueba de Silent Oculus",
+              label: "Comienza tu prueba de Silent Oculus",
             },
             secondary: {
               label: "Ver recorrido del producto",
@@ -2791,6 +2803,13 @@ export const resources = {
                 wording: "Redacción",
                 summary: "Resumen",
               },
+              emptyState: "Aún no hay tendencias de estrés, ansiedad o defensas disponibles para esta sesión.",
+
+              errorState: {
+  title: "No pudimos cargar esta información",
+  details: "Algo interrumpió la línea de tiempo del estrés y la ansiedad. Puedes intentarlo de nuevo o volver a intentarlo en un momento.",
+},
+
             },
             second: {
               title: "Mapeo de patrones emocionales a lo largo de una sesión",
@@ -2863,6 +2882,13 @@ export const resources = {
           },
           noAnalysis: "No hay análisis disponible",
         },
+        states: {
+  error: {
+    subtitle:
+      "Haz clic en actualizar, inténtalo de nuevo o activa el Observador de Eventos otra vez",
+  },
+},
+
       },
       admin: {
         view: "Ver",
@@ -3715,6 +3741,9 @@ export const resources = {
         cancel: "Cancelar",
         close: "Cerrar",
         delete: "Eliminar",
+        refresh: "Actualizar datos",
+refreshing: "Actualizando...",
+
       },
       account: {
         tabs: {
@@ -3877,7 +3906,7 @@ export const resources = {
         testSilentObserver: "Stillen Beobachter aktivieren",
         testAdriAvatar: "Adri Avatar testen",
         testSalesAvatar: "Verkaufs-Avatar testen",
-newHeading: "Starte dein Silent Oculus",
+        newHeading: "Starte dein Silent Oculus",
         oculus: {
           testSilentObserver: "Ereignisbeobachter aktivieren",
           startPerformanceCoach: "Leistungscoach aktivieren",
@@ -4030,8 +4059,7 @@ newHeading: "Starte dein Silent Oculus",
           ],
           ctas: {
             primary: {
-              label:
-                "Starte deine Silent Oculus Testversion",
+              label: "Starte deine Silent Oculus Testversion",
             },
             secondary: {
               label: "Produkt-Tour ansehen",
@@ -4858,6 +4886,12 @@ newHeading: "Starte dein Silent Oculus",
                 wording: "Formulierung",
                 summary: "Zusammenfassung",
               },
+              emptyState: "Für diese Sitzung sind noch keine Stress-, Angst- oder Abwehrtrends verfügbar.",
+              errorState: {
+  title: "Wir konnten diese Erkenntnis nicht laden",
+  details: "Etwas hat die Stress- und Angst-Zeitleiste unterbrochen. Du kannst es erneut versuchen oder es in einem Moment wieder prüfen.",
+},
+
             },
             second: {
               title: "Kartierung emotionaler Muster im Verlauf einer Sitzung",
@@ -4931,6 +4965,13 @@ newHeading: "Starte dein Silent Oculus",
           },
           noAnalysis: "Keine Analyse verfügbar",
         },
+        states: {
+  error: {
+    subtitle:
+      "Klicke auf Aktualisieren, versuche es erneut oder aktiviere den Ereignisbeobachter erneut",
+  },
+},
+
       },
       admin: {
         view: "Anzeigen",
@@ -5778,6 +5819,9 @@ newHeading: "Starte dein Silent Oculus",
         cancel: "Abbrechen",
         close: "Schließen",
         delete: "Löschen",
+        refresh: "Daten aktualisieren",
+refreshing: "Aktualisiere...",
+
       },
       account: {
         tabs: {

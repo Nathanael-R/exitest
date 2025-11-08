@@ -1,19 +1,38 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable from "@/components/ui/info-table";
 import { usePromptSuggestions } from "@/data/hooks/useTherapy";
-import { Loader } from "lucide-react";
+import { Loader, RefreshCcw } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { TherapyStateCard } from "./TherapyStateCard";
 
 interface PromptSuggestionsProps {
   conversationId: string;
 }
 
 export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
-  const { data, isLoading, isError, error } =
+  const { data, isLoading, isError, error, refetch, isFetching } =
     usePromptSuggestions(conversationId);
   const suggestions = useMemo(() => data ?? [], [data]);
   const { t } = useTranslation();
+  const titleText = `7.4.2 – ${t("workflows.therapy.sections.fifth.title")}`;
+  const subtitleText = t(
+    "workflows.therapy.sections.fifth.subtitle",
+    "Suggested coaching prompts"
+  );
+  const isRetrying = !isLoading && isFetching;
+  const actionIcon = isRetrying ? (
+    <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+  ) : (
+    <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+  );
+  const retryLabel = isRetrying
+    ? t("common.retrying", "Retrying...")
+    : t("common.retry", "Try again");
+  const refreshLabel = isRetrying
+    ? t("common.refreshing", "Refreshing...")
+    : t("common.refresh", "Refresh data");
+  const errorMessage = error instanceof Error ? error.message : t("common.error");
   const rows = useMemo(() =>
     suggestions.map((s) => ({
       timestamp: s.timestamp,
@@ -44,54 +63,74 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
 
   if (isLoading) {
     return (
-      <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
-        <CardHeader>
-          <CardTitle className="text-white">
-            7.4.2 – {t("workflows.therapy.sections.fifth.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="text-gray-400 text-center py-4">
-            <Loader className="animate-spin" />
-          </div>
-        </CardContent>
-      </Card>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="loading"
+        message={t(
+          "workflows.therapy.sections.fifth.loadingMessage",
+          "Generating tailored coaching prompts."
+        )}
+        details={t(
+          "workflows.therapy.sections.fifth.loadingDetails",
+          "We’re reviewing the conversation to surface helpful follow-ups."
+        )}
+      />
     );
   }
 
   if (isError) {
     return (
-      <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
-        <CardHeader>
-          <CardTitle className="text-white">
-            7.4.2 – {t("workflows.therapy.sections.fifth.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="text-red-400 text-center py-4">
-            {String(
-              (error as Error)?.message ?? "Failed to load prompt suggestions."
-            )}
-          </div>
-        </CardContent>
-      </Card>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="error"
+        message={t(
+          "workflows.therapy.sections.fifth.errorTitle",
+          "We couldn’t load the prompt suggestions"
+        )}
+        details={
+          <>
+            <span>
+              {t(
+                "workflows.therapy.sections.fifth.errorBody",
+                "The suggestion engine paused unexpectedly. Try again to refresh."
+              )}
+            </span>
+            {errorMessage ? (
+              <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
+                {errorMessage}
+              </span>
+            ) : null}
+          </>
+        }
+        actionLabel={retryLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
   if (suggestions.length === 0) {
     return (
-      <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
-        <CardHeader>
-          <CardTitle className="text-white">
-            7.4.2 – {t("workflows.therapy.sections.fifth.title")}
-          </CardTitle>
-        </CardHeader>
-        <CardContent>
-          <div className="text-gray-400 text-center py-4">
-            No prompt suggestions available
-          </div>
-        </CardContent>
-      </Card>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="empty"
+        message={t(
+          "workflows.therapy.sections.fifth.emptyState",
+          "No prompt suggestions are available for this session yet."
+        )}
+        details={t(
+          "workflows.therapy.sections.fifth.emptyAction",
+          "Refresh once more context is available to see coaching prompts."
+        )}
+        actionLabel={refreshLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
