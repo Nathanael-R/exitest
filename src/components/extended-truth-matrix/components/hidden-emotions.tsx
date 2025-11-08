@@ -1,20 +1,12 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
-import { useTranslation } from "react-i18next";
-import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 import {
   InsightDialogTrigger,
   type InsightDialogRecord,
 } from "./view-insights-dialog";
-import { VisualFrames } from "./visual-frames";
 
 type HiddenEmotionRow = {
   type: string;
@@ -278,71 +270,71 @@ export function HiddenEmotions({
     },
   ];
 
-  function processEmotionData() {
-    // data[0].analysis is an array of HiddenEmotions rows where `risk` can be
-    // strings like "70% suppressed discouragement" or similar. We need to
-    // extract the percent and a canonical emotion name and average percentages
-    // per emotion for the radar chart.
-    if (!data?.[0]?.analysis) return [];
+  // function processEmotionData() {
+  //   // data[0].analysis is an array of HiddenEmotions rows where `risk` can be
+  //   // strings like "70% suppressed discouragement" or similar. We need to
+  //   // extract the percent and a canonical emotion name and average percentages
+  //   // per emotion for the radar chart.
+  //   if (!data?.[0]?.analysis) return [];
 
-    const rows = data[0].analysis as unknown as Array<Record<string, unknown>>;
+  //   const rows = data[0].analysis as unknown as Array<Record<string, unknown>>;
 
-    // Map of label -> list of numeric percentages
-    const buckets: Record<string, number[]> = {};
+  //   // Map of label -> list of numeric percentages
+  //   const buckets: Record<string, number[]> = {};
 
-    // Match percent then anything after (label). We accept any non-empty trailing text as label.
-    const re = /([0-9]{1,3}(?:\.[0-9]+)?)%\s*(?:[-–—:]?\s*)?(.*)/i;
+  //   // Match percent then anything after (label). We accept any non-empty trailing text as label.
+  //   const re = /([0-9]{1,3}(?:\.[0-9]+)?)%\s*(?:[-–—:]?\s*)?(.*)/i;
 
-    rows.forEach((r) => {
-      const risk = String(r.risk ?? r.Risk ?? "").trim();
-      const match = risk.match(re);
-      if (match) {
-        const pct = parseFloat(match[1]);
-        let label = (match[2] || "").trim();
+  //   rows.forEach((r) => {
+  //     const risk = String(r.risk ?? r.Risk ?? "").trim();
+  //     const match = risk.match(re);
+  //     if (match) {
+  //       const pct = parseFloat(match[1]);
+  //       let label = (match[2] || "").trim();
 
-        // If label includes the word 'suppressed' or similar, keep as-is; otherwise
-        // we keep the raw label so the radar shows the exact text from the API.
-        if (!label) label = "Suppressed";
+  //       // If label includes the word 'suppressed' or similar, keep as-is; otherwise
+  //       // we keep the raw label so the radar shows the exact text from the API.
+  //       if (!label) label = "Suppressed";
 
-        // Normalize spacing/casing for consistency on chart axes
-        label = label
-          .replace(/^suppressed\s*/i, "Suppressed ")
-          .replace(/\s+/g, " ")
-          .trim();
+  //       // Normalize spacing/casing for consistency on chart axes
+  //       label = label
+  //         .replace(/^suppressed\s*/i, "Suppressed ")
+  //         .replace(/\s+/g, " ")
+  //         .trim();
 
-        if (!buckets[label]) buckets[label] = [];
-        buckets[label].push(Math.max(0, Math.min(100, Math.round(pct))));
-      }
-    });
+  //       if (!buckets[label]) buckets[label] = [];
+  //       buckets[label].push(Math.max(0, Math.min(100, Math.round(pct))));
+  //     }
+  //   });
 
-    // Convert buckets into averages preserving insertion order
-    const averages = Object.keys(buckets).map((label) => ({
-      emotion: label.charAt(0).toUpperCase() + label.slice(1),
-      value: Math.round(
-        buckets[label].reduce((s, v) => s + v, 0) / buckets[label].length
-      ),
-    }));
+  //   // Convert buckets into averages preserving insertion order
+  //   const averages = Object.keys(buckets).map((label) => ({
+  //     emotion: label.charAt(0).toUpperCase() + label.slice(1),
+  //     value: Math.round(
+  //       buckets[label].reduce((s, v) => s + v, 0) / buckets[label].length
+  //     ),
+  //   }));
 
-    // If nothing matched, return a sensible default (0s for core emotions)
-    if (averages.length === 0) {
-      return [
-        { emotion: "Suppressed Fear", value: 0 },
-        { emotion: "Suppressed Anger", value: 0 },
-        { emotion: "Suppressed Joy", value: 0 },
-      ];
-    }
+  //   // If nothing matched, return a sensible default (0s for core emotions)
+  //   if (averages.length === 0) {
+  //     return [
+  //       { emotion: "Suppressed Fear", value: 0 },
+  //       { emotion: "Suppressed Anger", value: 0 },
+  //       { emotion: "Suppressed Joy", value: 0 },
+  //     ];
+  //   }
 
-    return averages;
-  }
+  //   return averages;
+  // }
 
-  const chartData = processEmotionData();
+  // const chartData = processEmotionData();
 
-  const chartConfig = {
-    value: {
-      label: t("admin.xtm.hidden.suppressedLabel", "Suppressed Emotion %"),
-      color: "var(--chart-6)",
-    },
-  } satisfies ChartConfig;
+  // const chartConfig = {
+  //   value: {
+  //     label: t("admin.xtm.hidden.suppressedLabel", "Suppressed Emotion %"),
+  //     color: "var(--chart-6)",
+  //   },
+  // } satisfies ChartConfig;
   return (
     <div className={`space-y-6 ${className}`}>
       <Card className="bg-transparent border border-gray-700/40">
@@ -380,7 +372,7 @@ export function HiddenEmotions({
         </CardContent>
       </Card>
 
-      <div className="flex flex-col lg:flex-row gap-6">
+      {/* <div className="flex flex-col lg:flex-row gap-6">
         <Card className="bg-transparent max-w-md xl:max-w-3xl aspect-square border border-gray-700/40">
           <CardHeader className="pb-2">
             <CardTitle className="text-white text-base">
@@ -420,7 +412,7 @@ export function HiddenEmotions({
                     "Below is the detailed leakage score depending on emotion intensity."
                   )}
                 </p>
-              </div> */}
+              </div> 
               <ChartContainer
                 config={chartConfig}
                 className="mx-auto aspect-square max-h-[350px] w-full"
@@ -444,7 +436,7 @@ export function HiddenEmotions({
               </ChartContainer>
             </div>
           </CardContent>
-          {/* <CardFooter className="pt-0 flex-col items-start text-xs text-white">
+          <CardFooter className="pt-0 flex-col items-start text-xs text-white">
             <p className="text-sm text-start font-semibold mb-2">Note</p>
             {data?.[0]?.analysis &&
               data[0].analysis.map((item) => item.reasoning).filter(Boolean)
@@ -459,9 +451,10 @@ export function HiddenEmotions({
                   })}
                 </div>
               )}
-          </CardFooter> */}
+          </CardFooter> 
         </Card>
-      </div>
+      </div> 
+      */}
     </div>
   );
 }

@@ -79,7 +79,7 @@ export default function SessionsDashboardLayout() {
       <SidebarTrigger className="hidden lg:inline-flex" />
       <SidebarInset>
         {/* Mobile header with drawer navigation */}
-        <div className="md:hidden flex items-center justify-between p-4 bg-black border">
+        <div className="md:hidden flex items-center justify-between p-3 bg-black border">
           <div className="flex items-center gap-2">
             <p className="text-lg font-semibold tracking-wider font-orbitron text-white">
               {t("app.brand")}
@@ -88,7 +88,7 @@ export default function SessionsDashboardLayout() {
           </div>
           <MobileWorkflowsNav />
         </div>
-        <main className="flex flex-1 bg-black/70 w-full bg-[url(/admin-dash-bg.png)] bg-cover bg-no-repeat bg-blend-overlay p-5 min-h-screen">
+        <main className="flex flex-1 bg-black/70 w-full bg-[url(/admin-dash-bg.png)] bg-cover bg-no-repeat bg-blend-overlay p-2 md:p-5 min-h-screen">
           <Outlet />
         </main>
       </SidebarInset>

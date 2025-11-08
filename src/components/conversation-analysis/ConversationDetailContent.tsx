@@ -122,13 +122,13 @@ export function ConversationDetailContent({
           <div className="w-full border border-white/20 p-4 md:p-6 rounded-2xl backdrop-blur-md bg-white/10">
             <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
               {t(
-                "conversation.detail.needs.title",
+                "admin.xtm.selection.sections.2.3.title",
                 "2.3 Extraction of needs, objections, ideas"
               )}
             </h2>
             <p className="text-sm sm:text-base text-gray-400 mb-4 sm:mb-5 md:mb-6">
               {t(
-                "conversation.detail.needs.desc",
+                "admin.xtm.selection.sections.2.3.description",
                 "Categorizes and prioritizes key points from the conversation."
               )}
             </p>

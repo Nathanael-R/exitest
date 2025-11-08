@@ -51,9 +51,6 @@ export function LanguageSwitcher({
       } catch {
         /* ignore */
       }
-      // if (forceReload) {
-      //   window.location.reload();
-      // }
       onChange?.(next);
     },
     [current, onChange, qc]
@@ -62,7 +59,7 @@ export function LanguageSwitcher({
   return (
     <Select value={current} onValueChange={applyLanguage}>
       <SelectTrigger
-        className={`w-fit bg-white/5 border border-white/20 text-white rounded-full h-9 px-3 [&>span]:line-clamp-none ${
+        className={`w-fit bg-white/5 border border-white/20 text-white rounded-lg h-9 px-3 [&>span]:line-clamp-none ${
           className ?? ""
         }`}
       >
