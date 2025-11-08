@@ -47,17 +47,34 @@ export default function StudentEmotionalJourney() {
       })
       .filter(Boolean) as { session: number; label: string; focus: number }[];
     mapped.sort((a, b) => a.session - b.session);
-    const MIN_SESSIONS = 15;
-    if (mapped.length > 0 && mapped.length < MIN_SESSIONS) {
-      const existing = new Set(mapped.map((m) => m.session));
-      for (let i = 1; i <= MIN_SESSIONS; i++) {
-        if (!existing.has(i)) {
-          mapped.push({ session: i, label: `S${i}`, focus: 0 });
-        }
-      }
-      mapped.sort((a, b) => a.session - b.session);
+    if (!mapped.length) {
+      return [];
     }
-    return mapped.length ? mapped : [];
+
+    const MAX_SESSIONS = 20;
+    const sessionMap = new Map<number, { session: number; label: string; focus: number }>();
+    for (const entry of mapped) {
+      sessionMap.set(entry.session, entry);
+    }
+
+    const highestSession = mapped[mapped.length - 1]?.session ?? 0;
+    if (!highestSession) {
+      return [];
+    }
+
+    const startSession = Math.max(1, highestSession - (MAX_SESSIONS - 1));
+    const result: { session: number; label: string; focus: number }[] = [];
+
+    for (let session = startSession; session <= highestSession; session++) {
+      const existing = sessionMap.get(session);
+      if (existing) {
+        result.push({ ...existing, label: `S${session}` });
+      } else {
+        result.push({ session, label: `S${session}`, focus: 0 });
+      }
+    }
+
+    return result;
   }, [query.isSuccess, query.data]);
   const ChartBody = ({ height = "min-h-56" }: { height?: string }) => (
     <ChartContainer

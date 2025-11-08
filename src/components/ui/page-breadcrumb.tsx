@@ -71,10 +71,10 @@ export function PageBreadcrumb({
           )}
         </BreadcrumbList>
       </Breadcrumb>
-      <div className="flex items-center justify-between">
+      <div className="flex items-center justify-between mt-5">
         <Button
           variant="outline"
-          className="bg-transparent border-white/20 mt-5 text-white"
+          className="bg-transparent border-white/20  text-white"
           onClick={() => navigate("/student-dashboard")}
         >
           <ChevronLeft />

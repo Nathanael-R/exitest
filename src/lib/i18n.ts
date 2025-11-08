@@ -616,7 +616,7 @@ export const resources = {
               table: {
                 headers: {
                   agreementType: "Agreement",
-                  confidencePercent: "Confidence",
+                  confidencePercent: "Probability",
                   reason: "Reason",
                   followUpAction: "Follow Up",
                 },
@@ -2763,7 +2763,8 @@ export const resources = {
               table: {
                 headers: {
                   agreementType: "Tipo de acuerdo",
-                  confidencePercent: "Confianza",
+confidencePercent: "Probabilidad",
+
                   reason: "Razonamiento",
                   followUpAction: "Seguimiento",
                 },
@@ -4845,7 +4846,8 @@ refreshing: "Actualizando...",
               table: {
                 headers: {
                   agreementType: "Art der Übereinstimmung",
-                  confidencePercent: "Zuversicht",
+                  confidencePercent: "Wahrscheinlichkeit",
+
                   reason: "Begründung",
                   followUpAction: "Follow-up",
                 },

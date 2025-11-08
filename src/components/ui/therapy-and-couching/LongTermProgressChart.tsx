@@ -256,7 +256,6 @@ export function LongTermProgressChart({
       }
     }
   }, [sessionOptions, selectedSessionCount, currentSessionCount]);
-  // --- REFINED: Data Mapping Function with Clearer Comments ---
   const mapSessionToChartData = (
     sessionData: SessionData[]
   ): ChartDataPoint[] => {
