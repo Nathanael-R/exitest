@@ -126,8 +126,8 @@ export function StressConfidenceDetection({
         accessor: "type",
         render: (val) => {
           const v = String(val || "");
-          const mismatch = v.toLowerCase() === mismatchLabel;
-          return <span className={mismatch ? "text-red-400" : "text-green-400"}>{v}</span>;
+          //const mismatch = v.toLowerCase() == mismatchLabel;
+          return <span className="text-red-400">{v}</span>;
         },
         cellClassName: "align-middle",
       },
@@ -150,7 +150,7 @@ export function StressConfidenceDetection({
         "Highlighted Words"
       ),
       accessor: "highlighted_words",
-      render: (val, row) => {
+      render: (val) => {
         const words: string[] = Array.isArray(val)
           ? val
           : val
@@ -158,10 +158,8 @@ export function StressConfidenceDetection({
               .split(/\s*,\s*/g)
               .filter(Boolean)
           : [];
-        const mismatch = String(row.type || "").toLowerCase() === mismatchLabel;
-        const base = mismatch
-          ? "bg-red-600 text-white"
-          : "bg-green-600 text-white";
+        //const mismatch = String(row.type || "").toLowerCase() == (mismatchLabel  || "unstimmigkeit");
+        const base = "bg-red-600 text-white"
         return (
           <div className="flex flex-wrap gap-2">
             {words.length === 0 ? (
@@ -226,7 +224,7 @@ export function StressConfidenceDetection({
         cellClassName: "whitespace-nowrap",
       },
     ],
-    [insightRecords, mismatchLabel, t, viewInsightLabel, speechSectionLabel, insightSectionLabel, noSpeechLabel, noInsightLabel, indexPrefix, ofLabel]
+    [insightRecords, t, viewInsightLabel, speechSectionLabel, insightSectionLabel, noSpeechLabel, noInsightLabel, indexPrefix, ofLabel]
   );
 
   const chartData = useMemo(() => {

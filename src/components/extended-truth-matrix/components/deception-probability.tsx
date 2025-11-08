@@ -34,7 +34,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
 
   const { data, isLoading, isError } = useDeceptionProbability(conversationId);
 
-  const mismatchLabel = t("admin.xtm.deception.mismatch", "mismatch").toLowerCase();
+  //const mismatchLabel = t("admin.xtm.deception.mismatch", "mismatch").toLowerCase();
 
   const results = useMemo<DeceptionRow[]>(() => {
     const ensureString = (value: unknown) =>
@@ -70,8 +70,8 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
           .filter(Boolean);
       }
 
-      const isMismatch = type.toLowerCase() === mismatchLabel;
-      const highlightClass = isMismatch ? "bg-red-600" : "bg-green-600";
+      //const isMismatch = type.toLowerCase() === mismatchLabel;
+      const highlightClass = "bg-red-600";
       const baseSpeechHtml = speech ? speech.replace(/\n/g, "<br />") : "";
       const speechHtml =
         speech && highlightedWords.length > 0
@@ -96,7 +96,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
         rowIndex: index,
       } satisfies DeceptionRow;
     });
-  }, [data, mismatchLabel]);
+  }, [data]);
 
   const viewInsightLabel = t("admin.xtm.insight.viewInsight", "View Insight");
   const speechSectionLabel = t("admin.xtm.insight.speechTranscript", "Speech Transcript");
@@ -128,14 +128,11 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
         accessor: "type",
         render: (val) => {
           const v = String(val || "");
-          const mismatch = v.toLowerCase() === mismatchLabel;
+          //const mismatch = v.toLowerCase() === mismatchLabel;
           return (
             <span
-              className={
-                mismatch
-                  ? "font-semibold text-red-400"
-                  : "font-semibold text-green-400"
-              }
+              className="font-semibold text-red-400"
+              
             >
               {v}
             </span>
@@ -154,7 +151,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
           "Highlighted Words"
         ),
         accessor: { title: "highlighted_words" },
-        render: (val, row) => {
+        render: (val) => {
           const words = Array.isArray(val)
             ? val
             : val
@@ -162,8 +159,8 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
                 .split(/\s*,\s*/g)
                 .filter(Boolean)
             : [];
-          const isMismatch =
-            String(row.type || "").toLowerCase() === mismatchLabel;
+          //const isMismatch =
+            //String(row.type || "").toLowerCase() === mismatchLabel;
           return (
             <div className="max-w-sm flex flex-wrap gap-2">
               {words.length ? (
@@ -171,10 +168,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
                   <span
                     key={idx}
                     className={
-                      `inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium ` +
-                      (isMismatch
-                        ? "bg-red-600 text-white"
-                        : "bg-green-600 text-white")
+                      "inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium bg-red-600 text-white"
                     }
                     title={w}
                   >
@@ -242,7 +236,6 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
     ],
     [
       t,
-      mismatchLabel,
       insightRecords,
       viewInsightLabel,
       speechSectionLabel,

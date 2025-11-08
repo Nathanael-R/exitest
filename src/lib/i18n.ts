@@ -4570,7 +4570,7 @@ refreshing: "Actualizando...",
           mismatchTitle: "Abweichendes Vorkommen",
           mismatchDesc:
             "Einige Momente zeigten leichte Anspannung, wie verschränkte Arme, aber dies sind eher natürliche Gesten unter Gesprächsdruck als Verheimlichung, wodurch das allgemeine Maß an Abweichung relativ niedrig bleibt.",
-          mismatch: "Unstimmigkeit",
+          mismatch: "unstimmigkeit",
           table: {
             type: "Typ",
             note: "Anmerkung",
