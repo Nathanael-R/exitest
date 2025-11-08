@@ -216,7 +216,7 @@ export function EmotionalPatternsChart({
         subtitle={subtitleText}
         variant="error"
         message={t(
-          "workflows.therapy.sections.second.errorTitle",
+          "workflows.therapy.sections.second.errorState.title",
           "We couldn't load the emotional patterns"
         )}
         details={

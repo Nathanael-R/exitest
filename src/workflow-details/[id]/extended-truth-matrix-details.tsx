@@ -23,7 +23,7 @@ export default function ExtendedTruthMatrixDetails() {
   const [activeTab, setActiveTab] = useState("deception-probability");
 
   return (
-    <div className="p-2 md:py-12 space-y-6">
+    <div className="p-2 md:py-12 space-y-6 w-full">
       <PageBreadcrumb
         conversationId={conversationId}
         pageName={t("admin.xtm.title")}

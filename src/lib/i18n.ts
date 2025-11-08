@@ -109,11 +109,11 @@ export const resources = {
             title: "Conversation Analysis & Summarization",
             subtitle: "POST SESSION INSIGHTS AND STRUCTURED UNDERSTANDING",
             workflows: {
-              t1: "Summary of spoken + observed behavior",
+              t1: "Auto Replay of your Onioko Call",
               t2: "Detection of emotional highlights and shifts",
               t3: "Extraction of needs, objections, ideas",
               t4: "Behavioral-based advice recommendations",
-              t5: "Auto-generated protocol with visual/emotional annotations",
+              t5: "PRO Extended protocol with visual/emotional annotations",
             },
           },
           crm: {
@@ -669,7 +669,10 @@ export const resources = {
               title: "Mapping Emotional Patterns Throughout a Session",
               subtitle:
                 "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
-            },
+                errorState: {
+                  title: "We couldn't load the emotional patterns"
+                }
+              },
             third: {
               title: "Long-Term Emotion & Confidence Feedback",
               subtitle: "Showing emotion distribution across sessions",
@@ -1877,12 +1880,13 @@ export const resources = {
             title: "Análisis y Resumen de Conversación",
             subtitle: "INSIGHTS POST SESIÓN Y ENTENDIMIENTO ESTRUCTURADO",
             workflows: {
-              t1: "Resumen de comportamiento hablado + observado",
-              t2: "Detección de puntos emocionales y cambios",
-              t3: "Extracción de necesidades, objeciones, ideas",
-              t4: "Recomendaciones basadas en el comportamiento",
-              t5: "Protocolo autogenerado con anotaciones visuales/emocionales",
-            },
+  t1: "Reproducción automática de tu llamada Onioko",
+  t2: "Detección de momentos y cambios emocionales",
+  t3: "Extracción de necesidades, objeciones e ideas",
+  t4: "Recomendaciones de asesoramiento basadas en el comportamiento",
+  t5: "Protocolo PRO Extended con anotaciones visuales y emocionales",
+},
+
           },
           crm: {
             title: "Integración y Calificación CRM",
@@ -4004,7 +4008,7 @@ refreshing: "Actualizando...",
             subtitle:
               "INSIGHTS NACH DER SITZUNG UND STRUKTURIERTES VERSTÄNDNIS",
             workflows: {
-              t1: "Zusammenfassung des gesprochenen + beobachteten Verhaltens",
+              t1: "Automatische Wiedergabe deines Onioko-Anrufs",
               t2: "Erkennung von emotionalen und Veränderungspunkten",
               t3: "Extraktion von Bedürfnissen, Einwänden, Erkenntnissen",
               t4: "Verhaltensbasierte Empfehlungen",
@@ -4566,7 +4570,7 @@ refreshing: "Actualizando...",
           mismatchTitle: "Abweichendes Vorkommen",
           mismatchDesc:
             "Einige Momente zeigten leichte Anspannung, wie verschränkte Arme, aber dies sind eher natürliche Gesten unter Gesprächsdruck als Verheimlichung, wodurch das allgemeine Maß an Abweichung relativ niedrig bleibt.",
-          mismatch: "Fehlanpassung",
+          mismatch: "Unstimmigkeit",
           table: {
             type: "Typ",
             note: "Anmerkung",

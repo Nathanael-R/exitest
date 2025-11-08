@@ -47,7 +47,7 @@ export default function StudentEmotionalJourney() {
       })
       .filter(Boolean) as { session: number; label: string; focus: number }[];
     mapped.sort((a, b) => a.session - b.session);
-    const MIN_SESSIONS = 5;
+    const MIN_SESSIONS = 15;
     if (mapped.length > 0 && mapped.length < MIN_SESSIONS) {
       const existing = new Set(mapped.map((m) => m.session));
       for (let i = 1; i <= MIN_SESSIONS; i++) {

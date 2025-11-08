@@ -145,7 +145,7 @@ export const fetchObjectionAuthenticity = async (
   type: string = "objection"
 ): Promise<ObjectionAuthenticityData> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-objection-authenticity"
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-objection"
   );
   const res = await fetch(url, {
     method: "POST",
