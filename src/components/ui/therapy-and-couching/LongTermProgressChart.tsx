@@ -776,85 +776,91 @@ export function LongTermProgressChart({
     );
   }
 
+  // Calculate minimum width based on number of sessions
+  // Each bar needs at least 60px (48px bar + gaps), with minimum 300px for small datasets
+  const minChartWidth = Math.max(chartData.length * 60, 300);
+
   return (
     <ChartWrapper
       filters={renderFilterControls()}
       legendKeys={sortedEmotionKeys}
     >
-      <div className="h-[500px] w-full px-2">
-        <ResponsiveContainer width="100%" height="100%" className="relative">
-          <BarChart
-            data={stackedChartData}
-            margin={{ top: 20, right: 10, left: 10, bottom: 40 }}
-            layout="horizontal"
-            barCategoryGap="20%"
-          >
-            <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-            <XAxis
-              dataKey="time"
-              stroke="#9CA3AF"
-              fontSize={12}
-              tick={{ fill: "#9CA3AF" }}
-              tickLine={false}
-              axisLine={{ stroke: "#374151" }}
-              padding={{ left: 20, right: 20 }}
-              label={{
-                value: t(
-                  "workflows.therapy.sections.third.table.sessionsWithCount",
-                  "Sessions (last {{count}})",
-                  { count: selectedSessionCount }
-                ),
-                position: "insideBottom",
-                offset: -5,
-                fill: "#9CA3AF",
-              }}
-            />
-            <YAxis
-              stroke="#9CA3AF"
-              fontSize={12}
-              domain={[0, 100]}
-              tickFormatter={(value) => `${value}`}
-              tick={{ fill: "#9CA3AF", fontSize: 10 }}
-              width={50}
-              allowDataOverflow={false}
-              interval={0}
-              label={{
-                value: `${t(
-                  'workflows.therapy.sections.third.table.intensity',
-                  'Intensity'
-                )} (%)`,
-                angle: -90,
-                position: "insideLeft",
-                fill: "#9CA3AF",
-                fontSize: 12,
-                style: { textAnchor: "middle" },
-                offset: 0,
-              }}
-              scale="linear"
-              type="number"
-              ticks={[0, 20, 40, 60, 80, 100]}
-            />
-            <Tooltip
-              content={<CustomTooltip />}
-              wrapperStyle={{
-                zIndex: 100,
-                position: "absolute",
-                pointerEvents: "auto",
-                maxWidth: "300px",
-                overflow: "visible",
-              }}
-              isAnimationActive={false}
-              offset={20}
-            />
-            <Bar
-              dataKey="time"
-              isAnimationActive={false}
-              maxBarSize={48}
-              shape={<CustomOverlappingBar />}
-              background={{ fill: "transparent" }}
-            />
-          </BarChart>
-        </ResponsiveContainer>
+      <div className="h-[500px] w-full overflow-x-auto overflow-y-hidden px-2">
+        <div style={{ minWidth: `${minChartWidth}px`, height: '100%' }}>
+          <ResponsiveContainer width="100%" height="100%" className="relative">
+            <BarChart
+              data={stackedChartData}
+              margin={{ top: 20, right: 10, left: 10, bottom: 40 }}
+              layout="horizontal"
+              barCategoryGap="20%"
+            >
+              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+              <XAxis
+                dataKey="time"
+                stroke="#9CA3AF"
+                fontSize={12}
+                tick={{ fill: "#9CA3AF" }}
+                tickLine={false}
+                axisLine={{ stroke: "#374151" }}
+                padding={{ left: 20, right: 20 }}
+                label={{
+                  value: t(
+                    "workflows.therapy.sections.third.table.sessionsWithCount",
+                    "Sessions (last {{count}})",
+                    { count: selectedSessionCount }
+                  ),
+                  position: "insideBottom",
+                  offset: -5,
+                  fill: "#9CA3AF",
+                }}
+              />
+              <YAxis
+                stroke="#9CA3AF"
+                fontSize={12}
+                domain={[0, 100]}
+                tickFormatter={(value) => `${value}`}
+                tick={{ fill: "#9CA3AF", fontSize: 10 }}
+                width={30}
+                allowDataOverflow={false}
+                interval={0}
+                label={{
+                  value: `${t(
+                    'workflows.therapy.sections.third.table.intensity',
+                    'Intensity'
+                  )} (%)`,
+                  angle: -90,
+                  position: "insideLeft",
+                  fill: "#9CA3AF",
+                  fontSize: 12,
+                  style: { textAnchor: "middle" },
+                  offset: -5,
+                }}
+                scale="linear"
+                type="number"
+                ticks={[0, 20, 40, 60, 80, 100]}
+              />
+              <Tooltip
+                content={<CustomTooltip />}
+                wrapperStyle={{
+                  zIndex: 100,
+                  position: "absolute",
+                  pointerEvents: "auto",
+                  maxWidth: "300px",
+                  overflow: "visible",
+                }}
+                isAnimationActive={false}
+                offset={20}
+              />
+              <Bar
+                dataKey="time"
+                isAnimationActive={false}
+                maxBarSize={48}
+                shape={<CustomOverlappingBar />}
+                background={{ fill: "transparent" }}
+              />
+            </BarChart>
+          </ResponsiveContainer>
+        </div>
       </div>
     </ChartWrapper>
   );
