@@ -54,14 +54,14 @@ export default function StudentDashboard() {
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat">
       <div className="mx-auto w-full max-w-8xl border border-white/30 rounded-4xl px-4 py-6 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-1">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-0">
+          <div className="flex items-center justify-center sm:justify-start gap-1">
             <p className="text-lg font-semibold tracking-wider font-orbitron">
               {t("app.brand")}
             </p>
             <img src="/test-logo.png" alt="" className="h-8" />
           </div>
-          <div className="hidden md:flex flex-wrap gap-3">
+          <div className="hidden sm:flex flex-wrap gap-3">
             <LanguageSwitcher />
 
             <DropdownMenu>
@@ -146,40 +146,7 @@ export default function StudentDashboard() {
             />
           </div>
 
-          <div className="md:hidden flex items-center gap-2">
-            {/* <DropdownMenu>
-              <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white/10 border border-white/20 text-white text-xs hover:bg-white/20">
-                {t("admin.seeAvatars")}
-                <ChevronDown className="size-4" />
-              </DropdownMenuTrigger>
-              <DropdownMenuContent className="bg-black/80 space-y-2 border border-white/20 backdrop-blur-md">
-                {/* <p className="text-white/80 text-sm mt-2">
-                  {t("admin.selectAvatars")}
-                </p>
-                <Separator className="bg-white/40 my-3" />
-                <DropdownMenuItem asChild>
-                  <Button
-                    variant="outline"
-                    className="bg-white/5 border-white/20 text-white px-6 w-full"
-                    onClick={startSilentObserver}
-                  >
-                    {t("avatar.testSilentObserver")}
-                  </Button>
-                </DropdownMenuItem>
-                {/* <div className="flex items-center gap-2">
-                  <p className="text-white/70 text-sm my-1">Experimental</p>
-                  <Separator className="bg-white/40" />
-                </div>
-                <DropdownMenuItem asChild>
-                  <Button
-                    variant="outline"
-                    className="bg-white/10 border-white/20 text-white px-6 w-full"
-                    onClick={startSalesCall}
-                  >
-                    {t("avatar.testSalesAvatar")}
-                  </Button>
-                </DropdownMenuItem>              </DropdownMenuContent>
-            </DropdownMenu> */}
+          <div className="sm:hidden flex items-center justify-between gap-2">
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-1 h-10 px-3 rounded-full bg-white/10 border border-white/20 text-white text-xs hover:bg-white/20">
                 {t("avatar.newHeading")}
