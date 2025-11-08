@@ -195,9 +195,9 @@ export default function OverviewDashboardPage() {
                 {section.title}
               </h2>
 
-              <p className="text-sm font-bold text-white/70 uppercase tracking-wider">
+              {/* <p className="text-sm font-bold text-white/70 uppercase tracking-wider">
                 {section.subtitle}
-              </p>
+              </p> */}
               <ul className="space-y-2 text-white/90 text-sm leading-relaxed">
                 {section.workflows.map((workflow: { id: string; text: string }) => (
                   <li key={workflow.id} className="flex">
