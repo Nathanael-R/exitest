@@ -62,7 +62,7 @@ async function postJson(url: string, body: unknown): Promise<string> {
 }
 
 export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise<NeedsObjectionsIdeas | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK2.3'), { conversationId });
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/objection-needs'), { conversationId });
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for needs/objections/ideas'); }
   // Expected either direct object or array wrapper
@@ -70,6 +70,7 @@ export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise
   if (!obj || typeof obj !== 'object') return null;
   const rec = obj as Record<string, unknown>;
   const arr = (v: unknown): string[] => Array.isArray(v) ? v.filter(x => typeof x === 'string') as string[] : [];
+  console.log('Fetched needs/objections/ideas:', rec);
   return {
     needs: arr(rec.needs),
     objections: arr(rec.objections),
