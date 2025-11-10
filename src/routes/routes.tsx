@@ -68,7 +68,6 @@ const TrainingAndLearning = lazy(
   () => import("@/workflows/training-and-learning")
 );
 const UXProductFeedback = lazy(() => import("@/workflows/ux-product-feedback"));
-const ExtendedAvatarTest = lazy(() => import("@/(dashboard)/extended-avatar"));
 
 export const appRoutes: RouteObject[] = [
   {
@@ -814,22 +813,6 @@ export const appRoutes: RouteObject[] = [
             ),
           }
         ],
-      },
-      {
-        path: "/extended-avatar",
-        element: (
-          <ProtectedRoute>
-            <Suspense
-              fallback={
-                <div className="p-6 text-center text-white/70">
-                  Loading dashboard…
-                </div>
-              }
-            >
-              <ExtendedAvatarTest />
-            </Suspense>
-          </ProtectedRoute>
-        ),
       },
       {
         path: "/login",
