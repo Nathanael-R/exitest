@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Area,
   AreaChart,
@@ -147,7 +148,7 @@ export function EmotionalHighlightsChart({
 }) {
   const [isMobile, setIsMobile] = useState(false);
   const [chartHeight, setChartHeight] = useState(250);
-
+  const { t } = useTranslation();
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 640);
@@ -209,8 +210,6 @@ export function EmotionalHighlightsChart({
             data={chartData}
             margin={{
               top: 10,
-              // right: isMobile ? 5 : 30,
-              // left: isMobile ? 10 : 20,
               bottom: 0,
             }}
           >
@@ -229,6 +228,14 @@ export function EmotionalHighlightsChart({
                 fill: "#D1D5DB",
                 fontSize: isMobile ? 10 : 12,
               }}
+              label={{
+                value: t("workflows.conversationAnalysis.sections.2.2.chart.axes.horizontal", "Timestamp"),
+                position: "insideBottom",
+                fill: "#9CA3AF",
+                style: { textAnchor: "middle" },
+                //offset: 15,
+                fontSize: 13
+              }}
               tickMargin={8}
               interval={getXAxisInterval()}
               minTickGap={isMobile ? 30 : 10}
@@ -246,12 +253,13 @@ export function EmotionalHighlightsChart({
               axisLine={{ stroke: "#6B7280", strokeWidth: 1 }}
               tickLine={{ stroke: "#6B7280" }}
               label={{
-                value: "Confidence (%)",
+                value: `${t("workflows.conversationAnalysis.sections.2.2.chart.axes.vertical", "Confidence")}%`,
                 angle: -90,
                 position: "insideLeft",
                 fill: "#9CA3AF",
                 style: { textAnchor: "middle" },
                 offset: 10,
+                fontSize: 13
               }}
             />
 

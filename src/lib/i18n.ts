@@ -439,6 +439,43 @@ export const resources = {
         conversationAnalysis: {
           title: "Conversation Analysis and Summary",
           sections: {
+            2.2: {
+              title: "Emotional hihlights and shifts",
+              desc: "Tracks emotion changes to pinpoint key engagement moments.",
+              chart: {
+                axes: {
+                  vertical: "Confidence",
+                  horizontal: "Timestamp",
+                },
+              },
+            },
+            2.3: {
+              title: "Auto-generated protocol with annotations",
+              desc: "Suggests next steps based on user tone, reactions, and objections.",
+              table: {
+                headers: {
+                  timestamp: "Timestamp",
+                  emotion: "Emotion",
+                  bodyPosture: "Body Posture",
+                  highlight: "Highlight",
+                  recommendation: "Recommendation",
+                },
+              },
+            },
+            2.4: {
+              title: "Auto-generated protocol with annotations",
+              desc: "Suggests next steps based on user tone, reactions, and objections.",
+              table: {
+                headers: {
+                  timestamp: "Timestamp",
+                  emotion: "Emotion",
+                  bodyPosture: "Body Posture",
+                  highlight: "Highlight",
+                  recommendation: "Recommendation",
+                },
+              },
+            },
+            
             2.5: {
               title: "Auto-generated protocol with annotations",
               desc: "Suggests next steps based on user tone, reactions, and objections.",
@@ -452,6 +489,7 @@ export const resources = {
                 },
               },
             },
+            
           },
         },
         crm: {
@@ -2621,6 +2659,17 @@ export const resources = {
         conversationAnalysis: {
           title: "Análisis y Resumen de Conversación",
           sections: {
+            "2.2": {
+  title: "Momentos y cambios emocionales",
+  desc: "Rastrea los cambios emocionales para identificar momentos clave de interacción.",
+  chart: {
+    axes: {
+      vertical: "Confianza",
+      horizontal: "Marca de tiempo",
+    },
+  },
+},
+
             2.5: {
               title: "Protocolo autogenerado con anotaciones",
               desc: "Sugiere los siguientes pasos basándose en el tono del usuario, sus reacciones y objeciones.",
@@ -4717,6 +4766,17 @@ goToDashboard: "Zum Dashboard gehen",
         conversationAnalysis: {
           title: "Analyse und Zusammenfassung der Konversation",
           sections: {
+            "2.2": {
+  title: "Emotionale Höhepunkte und Veränderungen",
+  desc: "Verfolgt emotionale Veränderungen, um Schlüsselmomente des Engagements zu erkennen.",
+  chart: {
+    axes: {
+      vertical: "Vertrauen",
+      horizontal: "Zeitstempel",
+    },
+  },
+},
+
             "2.5": {
               title: "Automatisch generiertes Protokoll mit Anmerkungen",
               desc: "Schlägt nächste Schritte basierend auf dem Tonfall, den Reaktionen und Einwänden des Benutzers vor.",
