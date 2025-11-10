@@ -119,7 +119,7 @@ export const SessionsTable: React.FC<Props> = ({
                 )}
                 {colVisible.summary && (
                   <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
-                    {session.summary !== "No analysis available" ? session.summary : t("workflows.sessionTable.noAnalysis", "No analysis available")}
+                    {session.summary !== "No analysis available" ? session.summary.substring(0, 100) + "..." : t("workflows.sessionTable.noAnalysis", "No analysis available")}
                   </TableCell>
                 )}
                 {colVisible.duration && (
