@@ -355,7 +355,7 @@ export function StressAnxietyChart({
                           value={key}
                           className="border border-white/10 bg-white/5 text-white rounded-lg overflow-hidden"
                         >
-                          <AccordionTrigger className="px-3 py-3 text-sm font-medium">
+                          <AccordionTrigger className="p-3 text-sm font-medium">
                             <span className="flex w-full items-center gap-3">
                               <span>{label}</span>
                               <span
@@ -364,7 +364,7 @@ export function StressAnxietyChart({
                               ></span>
                             </span>
                           </AccordionTrigger>
-                          <AccordionContent className="px-3 pb-3 text-sm text-gray-200 leading-relaxed">
+                          <AccordionContent className="p-3 text-sm text-gray-200 leading-relaxed">
                             {value ?? fallbackInsightText}
                           </AccordionContent>
                         </AccordionItem>

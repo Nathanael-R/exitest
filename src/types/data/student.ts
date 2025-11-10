@@ -29,7 +29,7 @@ export interface StudentTopChallengesSessions {
 
 export interface StudentTopTopicsSessions {
   "": "";
-  conversationId: string;
+  conversationId: string[];
   topicKey: string;
   topic: string;
   Frequency: number;

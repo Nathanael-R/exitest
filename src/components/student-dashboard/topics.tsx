@@ -9,7 +9,7 @@ import {
 import { useTopTopicsSessions } from "@/data/hooks/student-dashboard/useTopChallenges";
 import { useAuthStore } from "@/lib/authStore";
 import { BookOpenText, Clock } from "lucide-react";
-import { useEffect, useMemo } from "react";
+import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { Button } from "../ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "../ui/card";
@@ -20,10 +20,7 @@ export default function TopicsComp() {
   const userId = user?.uid || "";
   const { t } = useTranslation();
   const { data, isLoading, isError, error } = useTopTopicsSessions(userId);
-  useEffect(() => {
-    console.log("Top topics sessions data:", data);
-  }, [data]);
-  const sessions = useMemo(() => Array.isArray(data) ? data : [], [data]);
+  const sessions = useMemo(() => (Array.isArray(data) ? data : []), [data]);
   const filteredSessions = useMemo(
     () =>
       sessions.filter((session) => {
@@ -52,7 +49,7 @@ export default function TopicsComp() {
     return lowFrequencyFallback;
   }, [filteredSessions, lowFrequencyFallback]);
 
-    const getTopicTitle = (session: (typeof sessions)[number]) => {
+  const getTopicTitle = (session: (typeof sessions)[number]) => {
     const baseTitle = session.topic?.trim();
     if (!session.topicKey) {
       return baseTitle || t("student.topics.untitled", "Untitled topic");
@@ -66,8 +63,8 @@ export default function TopicsComp() {
 
   if (isError) {
     console.error("Error loading top topics sessions", error);
-  } 
-  const startCall = () => (window.location.href = "/call/new");
+  }
+  const startCall = () => (window.location.href = "/call/new?use_silent_observer=true");
 
   return (
     <Dialog>
@@ -89,28 +86,30 @@ export default function TopicsComp() {
                 </div>
               ) : isError ? (
                 <div className="text-sm text-red-400">Couldn't load topics</div>
-              ) : (
-                displaySessions.length > 0 ? (
-                  <ul className="space-y-3">
-                    {displaySessions.map((session) => (
-                      <li
-                        key={session.conversationId}
-                        className="bg-white/5 capitalize rounded-md p-3 border border-white/10"
-                      >
-                        <div className="flex items-center gap-2">
-                          <div className="bg-blue-400/10 p-3">
-                            <Clock className="text-white/70 w-4 h-4" />
-                          </div>
-                          <p className="text-sm leading-snug">{getTopicTitle(session)}</p>
+              ) : displaySessions.length > 0 ? (
+                <ul className="space-y-3">
+                  {displaySessions.map((session) => (
+                    <li
+                      key={`${session.topicKey}-${
+                        session.conversationId.join("-") || "no-session"
+                      }`}
+                      className="bg-white/5 capitalize rounded-md p-3 border border-white/10"
+                    >
+                      <div className="flex items-center gap-2">
+                        <div className="bg-blue-400/10 p-3">
+                          <Clock className="text-white/70 w-4 h-4" />
                         </div>
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <div className="text-sm text-white/60">
-                    {t("student.topics.empty", "No recent topics yet")}
-                  </div>
-                )
+                        <p className="text-sm leading-snug">
+                          {getTopicTitle(session)}
+                        </p>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+              ) : (
+                <div className="text-sm text-white/60">
+                  {t("student.topics.empty", "No recent topics yet")}
+                </div>
               )}
             </CardContent>
           </Card>

@@ -42,7 +42,7 @@ export default function CoreSkills() {
     two: 2,
     three: 3,
     four: 4,
-    five: undefined,
+    five: 5,
     ten: 10,
   };
 
@@ -57,7 +57,7 @@ export default function CoreSkills() {
     [t]
   );
 
-  const [selectedRange, setSelectedRange] = useState<RangeOption>("five");
+  const [selectedRange, setSelectedRange] = useState<RangeOption>("ten");
   const sortLimit = sortLimitMap[selectedRange];
   const { data } = useAverageMismatches(userId, sortLimit);
   const navigate = useNavigate();

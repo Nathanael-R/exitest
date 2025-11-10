@@ -27,7 +27,7 @@ export default function Challenges() {
   const getChallengeTitle = (s: (typeof sessions)[number]) => {
     return s?.challenge || s?.challengeKey || "";
   };
-  const startCall = () => (window.location.href = "/call/new");
+  const startCall = () => (window.location.href = "/call/new?use_silent_observer=true");
 
   return (
     <Dialog>
@@ -36,7 +36,7 @@ export default function Challenges() {
           <Card className="border-white/20 bg-transparent backdrop-blur-xl cursor-pointer h-full">
             <CardHeader className="flex items-center justify-between">
               <CardTitle className="text-white font-orbitron text-lg">
-                {t("student.topChallenges")}
+                {t("student.topChallenges.title")}
               </CardTitle>
               <Button className="bg-white/10">
                 {t("student.moreInfo", "More info")}
@@ -75,7 +75,7 @@ export default function Challenges() {
       <DialogContent className="max-w-4xl bg-white/5 backdrop-blur-md border border-white/20 text-white">
         <DialogHeader>
           <DialogTitle className="text-white text-lg">
-            {t("student.topChallenges")}
+            {t("student.topChallenges.title")}
           </DialogTitle>
         </DialogHeader>
         {isLoading ? (

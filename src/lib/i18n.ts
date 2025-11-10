@@ -1557,6 +1557,14 @@ export const resources = {
           topic: "Primary Topic: {{topic}}",
           title: "Top Topics Discussed",
           common: "Common emotion",
+          sessionHeading: "Sessions this topic was mentioned",
+          summary: "Summary",
+          conversationAnalysis: "View Conversation Analysis for Session",
+          emotionalAnalysis: "View Emotional Analysis for Session"
+        },
+        topChallenges: {
+          title: "Top Challenges",
+          mentioned: "Sessions these challenges were found"
         },
         viewSessions: "View Sessions",
         topTopicsSummary:
@@ -1567,7 +1575,6 @@ export const resources = {
         startSession: "Start a new session",
         testAvatar: "Test Avatar",
         viewWhistleBlower: "View Extended Whistleblower",
-        topChallenges: "Top Challenges",
         difficultyDeadlines: "Difficulty with deadlines",
         focusTimeManagement: "Focus: Time Management",
         highStressLevels: "High stress levels",
@@ -3661,7 +3668,17 @@ title: "Perspectivas y análisis emocional",
           topic: "Tema Principal: {{topic}}",
           title: "Temas Principales Discutidos",
           common: "Emoción Común",
+          sessionHeading: "Sesiones en las que se mencionó este tema",
+summary: "Resumen",
+conversationAnalysis: "Ver análisis de conversación de la sesión",
+emotionalAnalysis: "Ver análisis emocional de la sesión",
+
         },
+topChallenges: {
+        title: "Principales desafíos",
+  mentioned: "Sesiones en las que se encontraron estos desafíos",
+},
+
         topEmotions: {
           title: "Emociones Principales",
           subtitle: "Frecuencia",
@@ -3706,7 +3723,6 @@ title: "Perspectivas y análisis emocional",
         close: "Cerrar",
         moreInfo: "Más información",
         startSession: "Iniciar una nueva sesión",
-        topChallenges: "Principales desafíos",
         difficultyDeadlines: "Dificultad con los plazos",
         focusTimeManagement: "Enfoque: Gestión del tiempo",
         highStressLevels: "Altos niveles de estrés",
@@ -5764,6 +5780,11 @@ title: "Emotionale Einblicke und Analyse",
           topic: "Hauptthema: {{topic}}",
           title: "Am häufigsten diskutierte Themen",
           common: "Häufige Emotion",
+          sessionHeading: "Sitzungen, in denen dieses Thema erwähnt wurde",
+summary: "Zusammenfassung",
+conversationAnalysis: "Gesprächsanalyse für die Sitzung anzeigen",
+emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
+
         },
         topEmotions: {
           title: "Top-Emotionen",
@@ -5786,6 +5807,11 @@ title: "Emotionale Einblicke und Analyse",
             confused: "Verwirrt",
           },
         },
+        topChallenges: {
+          title: "Größte Herausforderungen",
+          mentioned: "Sitzungen, in denen diese Herausforderungen festgestellt wurden",
+        },
+
         deactivated: {
           title: "Ihr Konto wurde deaktiviert",
           subtitle:
@@ -5809,7 +5835,6 @@ title: "Emotionale Einblicke und Analyse",
         close: "Schließen",
         moreInfo: "Mehr Informationen",
         startSession: "Neue Sitzung starten",
-        topChallenges: "Größte Herausforderungen",
         difficultyDeadlines: "Schwierigkeiten mit Fristen",
         focusTimeManagement: "Fokus: Zeitmanagement",
         highStressLevels: "Hohes Stresslevel",
