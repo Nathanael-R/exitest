@@ -50,13 +50,12 @@ export function ProtocolTable({
   return (
     <div className="w-full border border-white/20 p-4 sm:p-5 md:p-6 rounded-2xl">
       <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
-        {t("workflows.conversationAnalysis.sections.2.5.title")}
+        2.5 {t("admin.xtm.selection.sections.2.5.title")}
       </h2>
       <p className="text-gray-400 mb-4 sm:mb-5 text-sm sm:text-base">
-        {t("workflows.conversationAnalysis.sections.2.5.desc")}
+        {t("admin.xtm.selection.sections.2.5.description")}
       </p>
 
-      {/* Mobile View (default) */}
       <div className="sm:hidden space-y-3 w-full">
         {currentItems.map((item, index) => (
           <div
@@ -91,7 +90,6 @@ export function ProtocolTable({
         ))}
       </div>
 
-      {/* Tablet View (sm to md) */}
       <div className="hidden sm:block md:hidden">
         <div className="overflow-x-auto w-full">
           <table className="w-full">
@@ -131,7 +129,6 @@ export function ProtocolTable({
         </div>
       </div>
 
-      {/* Desktop View (md+) */}
       <div className="hidden md:block">
   <div className="w-full overflow-x-auto">
     <table className="w-full min-w-[1024px] lg:w-full lg:min-w-0">

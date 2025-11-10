@@ -1,7 +1,4 @@
-import { useAuthStore } from "@/lib/authStore";
 import { Button } from "@/components/ui/button";
-import React from "react";
-import { useTranslation } from "react-i18next";
 import {
   Dialog,
   DialogContent,
@@ -9,8 +6,10 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { useStudentLevel } from "@/data/hooks/student-dashboard/useStudentLevel";
 import { Progress } from "@/components/ui/progress";
+import { useStudentLevel } from "@/data/hooks/student-dashboard/useStudentLevel";
+import { useAuthStore } from "@/lib/authStore";
+import { useTranslation } from "react-i18next";
 
 type StudentCardTexts = {
   sessionSingular?: string;
@@ -21,7 +20,7 @@ type StudentCardTexts = {
   proLabel?: string;
 };
 
-type Level = "beginner" | "silver" | "gold" | string;
+type Level = "beginner" | "advanced" | "pro" | string;
 
 export function StudentLevelCard({
   sessions,
@@ -33,17 +32,18 @@ export function StudentLevelCard({
   level?: Level;
 }) {
   const { t } = useTranslation();
+  
   const imageSrc =
-    level === "silver"
+    level === "advanced"
       ? "/advanced.png"
-      : level === "gold"
+      : level === "pro"
       ? "/pro.png"
       : "/beginner.png";
 
   const label =
-    level === "silver"
+    level === "advanced"
       ? texts.advancedLabel
-      : level === "gold"
+      : level === "pro"
       ? texts.proLabel
       : texts.beginnerLabel;
 
@@ -86,8 +86,8 @@ function StudentCardDetails({
   const count = sessions ?? 0;
   const levels = [
     { key: "beginner", label: texts.beginnerLabel },
-    { key: "silver", label: texts.advancedLabel },
-    { key: "gold", label: texts.proLabel },
+    { key: "advanced", label: texts.advancedLabel },
+    { key: "pro", label: texts.proLabel },
   ];
   const startCall = () => (window.location.href = "/call/new");
   const progressForIndex = (index: number) => {

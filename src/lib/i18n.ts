@@ -41,6 +41,7 @@ export const resources = {
         login: "Login",
         signup: "Sign Up",
         signout: "Sign out",
+        goToDashboard: "Go to Dashboard",
       },
       expressions: {
         facial: {
@@ -615,7 +616,7 @@ export const resources = {
               desc: "Highlights moments where verbal and nonverbal signals don't align.",
               table: {
                 headers: {
-                  agreementType: "Agreement",
+                  agreementType: "Signal",
                   confidencePercent: "Probability",
                   reason: "Reason",
                   followUpAction: "Follow Up",
@@ -642,7 +643,7 @@ export const resources = {
         },
         strategicDecision: { title: "Strategic Decision Support" },
         therapy: {
-          title: "Therapy, Coaching & Mental Processes",
+          title: "Emotional Insights and Analysis",
           sections: {
             first: {
               title: "Detection of Stress, Anxiety, or Defensive Behavior",
@@ -743,6 +744,39 @@ export const resources = {
               "Click refresh or try again or turn on the Event Observer again",
           },
         },
+      },
+      extendedTruthMatrix: {
+        title: "Extended Truth Matrix",
+        deceptionProbability: "Deception Probability",
+        deceptionProbabilityDesc:
+              "Highlights moments for speech vs. facial/body language or lies",
+        hiddenEmotions: {
+              title: "Hidden Emotions",
+              table: {
+                type: "Type",
+                timestamp: "Timestamp",
+                speech: "Speech",
+                facialExpression: "Facial Expression",
+                bodyLanguage: "Body Language",
+                note: "Note",
+                highlightedWords: "Highlighted Words",
+                seeSpeech: "See Speech",
+                leakage: "Leakage (%)",
+              },
+              leakageScore: "Leakage Score",
+              peak: {
+                title: "Peak Mismatch Card",
+                desc: "Highlights moments where verbal and nonverbal signals don't align.",
+              },
+            },
+            hiddenEmotionsDesc:
+              "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
+            stressConfidence: "Stress/Confidence Dynamics",
+            stressConfidenceDesc:
+              "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity.",
+            objectionAuthenticity: "Objection Authenticity",
+            objectionAuthenticityDesc:
+              "Assesses the authenticity of objections by analyzing verbal and non-verbal cues across the conversation.",
       },
       admin: {
         view: "View",
@@ -945,6 +979,7 @@ export const resources = {
           matches: "Matches",
           mismatches: "Mismatches",
           date: "Date",
+          time: "Time",
           clearDates: "Clear dates",
           filter: "Filter",
           filters: "Filters",
@@ -1344,7 +1379,7 @@ export const resources = {
         crm_integration: "CRM Integration & Qualification",
         sales_objection_handling: "Sales & Objection Handling",
         training_and_learning: "Training & Learning",
-        therapy_and_coaching: "Therapy & Coaching",
+        therapy_and_coaching: "Emotional Insights and Analysis",
         extended_truth_matrix: "Extended Truth Matrix",
       },
       overview: {
@@ -1811,6 +1846,7 @@ export const resources = {
         login: "Iniciar sesión",
         signup: "Registrarse",
         signout: "Cerrar sesión",
+        goToDashboard: "Ir al panel",
       },
       expressions: {
         facial: {
@@ -2212,11 +2248,11 @@ export const resources = {
         crm_integration: "Integración de CRM y Calificación",
         sales_objection_handling: "Ventas y Manejo de Objeciones",
         training_and_learning: "Formación y Aprendizaje",
-        therapy_and_coaching: "Terapia y Coaching",
-        extended_truth_matrix: "Matriz de Verdad Extendida",
+        therapy_and_coaching: "Perspectivas y análisis emocional",
+        extended_truth_matrix: "Extended Truth Matrix",
       },
       xtm: {
-        title: "Matriz de Verdad Extendida",
+        title: "Extended Truth Matrix",
         flagsTitle: "Banderas de Verdad Extendida",
         flagsDescription: "% de coincidencias y discrepancias entre sesiones",
         flagsNote:
@@ -2230,6 +2266,7 @@ export const resources = {
         clearAll: "Borrar todo",
         status: "Estado",
         duration: "Duración",
+        time: "Hora",
         statusOptions: {
           all: "Todos",
           completed: "Completado",
@@ -2297,11 +2334,11 @@ export const resources = {
               description:
                 "Rastrea la intensidad emocional y sus variaciones a lo largo del tiempo, marcando momentos clave como picos de estrés o cambios de ánimo.",
             },
-"2.3": {
-  title: "Fortalezas, brechas y recomendaciones",
-  description:
-    "Analiza el comportamiento comunicativo relevante para el rendimiento con referencia a momentos concretos de la llamada.",
-},
+            "2.3": {
+              title: "Fortalezas, brechas y recomendaciones",
+              description:
+                "Analiza el comportamiento comunicativo relevante para el rendimiento con referencia a momentos concretos de la llamada.",
+            },
 
             "2.4": {
               title: "Recomendaciones de Acción Basadas en Comportamiento",
@@ -2384,7 +2421,7 @@ export const resources = {
         sections: {
           deceptionProbability: "Probabilidad de Engaño",
           deceptionProbabilityDesc:
-  "Resalta momentos en los que el habla difiere del lenguaje facial o corporal, o posibles mentiras",
+            "Resalta momentos en los que el habla difiere del lenguaje facial o corporal, o posibles mentiras",
 
           hiddenEmotions: {
             title: "Emociones Ocultas",
@@ -2765,7 +2802,7 @@ export const resources = {
               desc: "Destaca momentos en los que las señales verbales y no verbales no se alinean.",
               table: {
                 headers: {
-                  agreementType: "Tipo de acuerdo",
+agreementType: "Señal",
                   confidencePercent: "Probabilidad",
 
                   reason: "Razonamiento",
@@ -2794,7 +2831,8 @@ export const resources = {
 
         strategicDecision: { title: "Soporte de Decisiones Estratégicas" },
         therapy: {
-          title: "Terapia, Coaching y Procesos Mentales",
+title: "Perspectivas y análisis emocional",
+
           sections: {
             first: {
               title: "Detección de estrés, ansiedad o comportamiento defensivo",
@@ -3119,6 +3157,7 @@ export const resources = {
           matches: "Coincidencias",
           mismatches: "Discrepancias",
           date: "Fecha",
+          time: "Hora",
           clearDates: "Borrar fechas",
           filter: "Filtro",
           filters: "Filtros",
@@ -3198,11 +3237,11 @@ export const resources = {
                 description:
                   "Rastrea la intensidad emocional y sus variaciones a lo largo del tiempo, marcando momentos clave como picos de estrés o cambios de ánimo.",
               },
-"2.3": {
-  title: "Fortalezas, brechas y recomendaciones",
-  description:
-    "Analiza el comportamiento comunicativo relevante para el rendimiento con referencia a momentos concretos de la llamada.",
-},
+              "2.3": {
+                title: "Fortalezas, brechas y recomendaciones",
+                description:
+                  "Analiza el comportamiento comunicativo relevante para el rendimiento con referencia a momentos concretos de la llamada.",
+              },
 
               "2.4": {
                 title: "Recomendaciones de Acción Basadas en Comportamiento",
@@ -3287,7 +3326,7 @@ export const resources = {
           sections: {
             deceptionProbability: "Probabilidad de Engaño",
             deceptionProbabilityDesc:
-  "Resalta momentos en los que el habla difiere del lenguaje facial o corporal, o posibles mentiras",
+              "Resalta momentos en los que el habla difiere del lenguaje facial o corporal, o posibles mentiras",
             hiddenEmotions: {
               title: "Emociones Ocultas",
               table: {
@@ -3494,13 +3533,14 @@ export const resources = {
             loading: "Cargando datos...",
             error: "Error al cargar datos",
             table: {
-              needs: "Necesidades",
-              objections: "Objeciones",
-              ideas: "Ideas",
+              needs: "Fortalezas",
+              objections: "Brechas",
+              ideas: "Recomendaciones",
             },
+
             noData: "No hay datos disponibles",
             mobile: {
-              needs: "Necesidades",
+              needs: "Fortalezas",
               noNeeds: "No se identificaron necesidades",
               objections: "Objeciones",
               noObjections: "No se identificaron objeciones",
@@ -3943,6 +3983,9 @@ export const resources = {
         login: "Anmelden",
         signup: "Registrieren",
         signout: "Abmelden",
+goToDashboard: "Zum Dashboard gehen",
+
+
       },
       expressions: {
         facial: {
@@ -4302,7 +4345,7 @@ export const resources = {
         crm_integration: "CRM-Integration und -Qualifizierung",
         sales_objection_handling: "Vertrieb und Einwandbehandlung",
         training_and_learning: "Schulung und Lernen",
-        therapy_and_coaching: "Therapie und Coaching",
+        therapy_and_coaching: "Emotionale Einblicke und Analyse",
         extended_truth_matrix: "Erweiterte Wahrheitsmatrix",
       },
       xtm: {
@@ -4321,6 +4364,7 @@ export const resources = {
         clearAll: "Alles löschen",
         status: "Status",
         duration: "Dauer",
+        time: "Zeit",
         statusOptions: {
           all: "Alle",
           completed: "Abgeschlossen",
@@ -4387,11 +4431,11 @@ export const resources = {
               description:
                 "Verfolgt die emotionale Intensität und ihre Variationen im Zeitverlauf und markiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
             },
-"2.3": {
-  title: "Stärken, Lücken und Empfehlungen",
-  description:
-    "Analysiert leistungsrelevantes Kommunikationsverhalten mit Bezug auf konkrete Momente im Gespräch.",
-},
+            "2.3": {
+              title: "Stärken, Lücken und Empfehlungen",
+              description:
+                "Analysiert leistungsrelevantes Kommunikationsverhalten mit Bezug auf konkrete Momente im Gespräch.",
+            },
 
             "2.4": {
               title: "Verhaltensbasierte Handlungsempfehlungen",
@@ -4851,7 +4895,8 @@ export const resources = {
               desc: "Hebt Momente hervor, in denen verbale und nonverbale Signale nicht übereinstimmen.",
               table: {
                 headers: {
-                  agreementType: "Art der Übereinstimmung",
+agreementType: "Signal",
+
                   confidencePercent: "Wahrscheinlichkeit",
 
                   reason: "Begründung",
@@ -4881,7 +4926,8 @@ export const resources = {
           title: "Strategische Entscheidungsunterstützung",
         },
         therapy: {
-          title: "Therapie, Coaching und mentale Prozesse",
+title: "Emotionale Einblicke und Analyse",
+
           sections: {
             first: {
               title: "Erkennung von Stress, Angst oder Defensivverhalten",
@@ -5209,6 +5255,7 @@ export const resources = {
           clearDates: "Daten löschen",
           filter: "Filter",
           filters: "Filter",
+          time: "Zeit",
           clearAll: "Alles löschen",
           status: "Status",
           duration: "Dauer",
@@ -5284,11 +5331,11 @@ export const resources = {
                 description:
                   "Verfolgt die emotionale Intensität und ihre Variationen im Zeitverlauf und markiert Schlüsselmomente wie Stressspitzen oder Stimmungswechsel.",
               },
-"2.3": {
-  title: "Stärken, Lücken und Empfehlungen",
-  description:
-    "Analysiert leistungsrelevantes Kommunikationsverhalten mit Bezug auf konkrete Momente im Gespräch.",
-},
+              "2.3": {
+                title: "Stärken, Lücken und Empfehlungen",
+                description:
+                  "Analysiert leistungsrelevantes Kommunikationsverhalten mit Bezug auf konkrete Momente im Gespräch.",
+              },
 
               "2.4": {
                 title: "Verhaltensbasierte Handlungsempfehlungen",
@@ -5579,10 +5626,11 @@ export const resources = {
             loading: "Daten werden geladen...",
             error: "Fehler beim Laden der Daten",
             table: {
-              needs: "Bedürfnisse",
-              objections: "Einwände",
-              ideas: "Ideen",
+              needs: "Stärken",
+              objections: "Lücken",
+              ideas: "Empfehlungen",
             },
+
             noData: "Keine Daten verfügbar",
             mobile: {
               needs: "Bedürfnisse",

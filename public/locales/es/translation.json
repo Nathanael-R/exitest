@@ -1,6 +1,7 @@
 {
   "app": {
-    "brand": "Exideus"
+    "brand": "Exideus",
+    "goToDashboard": "Ir al panel"
   },
   "expressions": {
     "facial": {

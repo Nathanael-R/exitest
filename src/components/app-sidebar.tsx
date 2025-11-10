@@ -11,12 +11,10 @@ import {
   SidebarRail
 } from "@/components/ui/sidebar";
 
-// data moved to app-sidebar-data.ts for reuse and to keep fast-refresh friendly
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
   const { t } = useTranslation();
 
-  // Map nav items to translated titles
   const items = sidebarData.navMain.map((it) => ({
     ...it,
     title: t(it.title),

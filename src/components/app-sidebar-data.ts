@@ -1,4 +1,4 @@
-import { type LucideIcon, HeartHandshake, MessageSquareText, Workflow } from "lucide-react";
+import { type LucideIcon, HeartHandshake, MessageSquareText, SquareTerminal, Workflow } from "lucide-react";
 
 export type SidebarNavItem = {
 	title: string;
@@ -8,11 +8,11 @@ export type SidebarNavItem = {
 
 export const sidebarData: { navMain: SidebarNavItem[] } = {
 	navMain: [
-		// {
-		//   title: "sidebar.overview",
-		//   url: "/student-dashboard/workflows/overview",
-		//   icon: SquareTerminal,
-		// },
+		{
+		  title: "sidebar.overview",
+		  url: "/student-dashboard/workflows/overview",
+		  icon: SquareTerminal,
+		},
 		// {
 		//   title: "sidebar.observation_and_transcription",
 		//   url: "/student-dashboard/workflows/observation-transcription",
@@ -54,7 +54,7 @@ export const sidebarData: { navMain: SidebarNavItem[] } = {
 		//   icon: GraduationCap,
 		// },
 		{
-			title: "sidebar.extended_truth_matrix",
+			title: "Extended Truth Matrix",
 			url: "/student-dashboard/workflows/extended-truth-matrix",
 			icon: Workflow,
 		},

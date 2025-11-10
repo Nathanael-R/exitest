@@ -137,12 +137,29 @@ export default function OverviewDashboardPage() {
   //     viewLink: "/student-dashboard/workflows/training-and-learning"
   //   }
   // ];
+
+  const ExtendedTruthMatrix = [
+    {
+      id: "extended-truth-matrix",
+      title: "Extended Truth Matrix",
+      //subtitle: t("home.sections.extended.subtitle"),
+      workflows: [
+        { id: "-", text: t("admin.xtm.sections.deceptionProbability", "Deception Probability") },
+        { id: "-", text: t("admin.xtm.sections.hiddenEmotions.title", "Hidden Emotions") },
+        { id: "-", text: t("admin.xtm.sections.stressConfidence", "Stress/Confidence Dynamics") },
+        { id: "-", text: t("admin.xtm.sections.objectionAuthenticity", "Objection Authenticity") }
+      ],
+      imageSrc: "/two.png",
+      viewLink: "/student-dashboard/workflows/extended-truth-matrix"
+    }
+  ];
   const allSections = [
     ...ConversationAnalysis,
     //...CrmIntegration,
     //...SalesObjection,
     ...TherapyCoaching,
     //...TrainingLearning,
+    ...ExtendedTruthMatrix
   ];
 
   return (

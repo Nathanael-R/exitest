@@ -53,6 +53,7 @@ export type Session = {
   duration: string; // M:SS or H:MM:SS (no leading zero for minutes)
   status: "Completed" | "In progress";
   date: string; // yyyy-MM-dd
+  time: string; // HH:mm
   fullAnalysis: string;
   displayName: string;
   email: string;
