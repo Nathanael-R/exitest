@@ -3639,7 +3639,7 @@ title: "Perspectivas y análisis emocional",
       },
       student: {
         viewYourInsights: "Ver tus análisis",
-        viewExtendedTruthMatrix: "Ver Matriz de Verdad Extendida",
+        viewExtendedTruthMatrix: "Ver Extended Truth Matrix",
         endCall: {
           title: "Tu llamada ha terminado",
           subtitle:
@@ -3697,7 +3697,7 @@ title: "Perspectivas y análisis emocional",
           button: "Contactar al administrador",
           login: "Ir al inicio de sesión",
         },
-        viewWhistleBlower: "Ver Denunciante Extendido",
+        viewWhistleBlower: "Ver Extended Whistle Blower",
         topTopicsSummary:
           "Esta sección destaca tus temas más discutidos, aquellos que aparecen más de una vez.",
         viewSessions: "Ver sesiones",
@@ -5742,7 +5742,7 @@ title: "Emotionale Einblicke und Analyse",
       },
       student: {
         viewYourInsights: "Ihre Einblicke anzeigen",
-        viewExtendedTruthMatrix: "Erweiterte Wahrheitsmatrix anzeigen",
+        viewExtendedTruthMatrix: "Extended Truth Matrix anzeigen",
         endCall: {
           title: "Ihr Anruf ist beendet",
           subtitle:
@@ -5800,7 +5800,7 @@ title: "Emotionale Einblicke und Analyse",
           button: "Administrator kontaktieren",
           login: "Zum Login gehen",
         },
-        viewWhistleBlower: "Erweiterten Whistleblower Anzeigen",
+        viewWhistleBlower: "Extended Whistleblower Anzeigen",
         topTopicsSummary:
           "Dieser Abschnitt hebt Ihre am häufigsten diskutierten Themen hervor, jene, die mehr als einmal erscheinen.",
         viewSessions: "Sitzungen anzeigen",
