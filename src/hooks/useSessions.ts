@@ -2,11 +2,7 @@ import { fetchStudentSessions } from "@/api/conversation";
 import type { ApiSession, Session, StudentSessionResponse } from "@/api/types";
 import { useAuth } from "@/lib/useAuth";
 import { useQuery } from "@tanstack/react-query";
-import {
-  differenceInSeconds,
-  format,
-  parseISO,
-} from "date-fns";
+import { differenceInSeconds, format, parseISO } from "date-fns";
 
 const mapToSession = (session: ApiSession): Session => {
   let duration = "0:00";
@@ -24,8 +20,10 @@ const mapToSession = (session: ApiSession): Session => {
             .padStart(2, "0")}`
         : `${minutes}:${seconds.toString().padStart(2, "0")}`;
   }
-  
-  let baseStart = session.timeOfStart ? parseISO(session.timeOfStart) : new Date();
+
+  let baseStart = session.timeOfStart
+    ? parseISO(session.timeOfStart)
+    : new Date();
   if (Number.isNaN(baseStart.getTime())) {
     baseStart = new Date();
   }
@@ -39,11 +37,7 @@ const mapToSession = (session: ApiSession): Session => {
 
   let summary = "No analysis available";
   if (session.analysis) {
-    const maxLength = 60;
-    summary =
-      session.analysis.length > maxLength
-        ? `${session.analysis.substring(0, maxLength)}...`
-        : session.analysis;
+    summary = session.analysis;
   }
 
   return {
@@ -67,11 +61,12 @@ export const useSessions = () => {
     enabled: !!userId,
     queryFn: async () => {
       const data: StudentSessionResponse = await fetchStudentSessions(userId);
-      // Be defensive: ensure output is an array of ApiSession-like objects before mapping
       const out: unknown = (data as StudentSessionResponse)?.output;
       const rawList: unknown[] = Array.isArray(out) ? out : [];
       const isApiSession = (s: unknown): s is ApiSession =>
-        !!s && typeof s === "object" && typeof (s as { conversationId?: unknown }).conversationId === "string";
+        !!s &&
+        typeof s === "object" &&
+        typeof (s as { conversationId?: unknown }).conversationId === "string";
       const list = rawList.filter(isApiSession);
       return list.map(mapToSession);
     },
@@ -80,4 +75,3 @@ export const useSessions = () => {
 };
 
 export type { Session };
-
