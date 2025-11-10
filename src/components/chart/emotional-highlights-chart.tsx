@@ -209,8 +209,7 @@ export function EmotionalHighlightsChart({
           <AreaChart
             data={chartData}
             margin={{
-              top: 10,
-              bottom: 0,
+              bottom: 20,
             }}
           >
             <CartesianGrid
@@ -233,7 +232,7 @@ export function EmotionalHighlightsChart({
                 position: "insideBottom",
                 fill: "#9CA3AF",
                 style: { textAnchor: "middle" },
-                //offset: 15,
+                offset: -15,
                 fontSize: 13
               }}
               tickMargin={8}
