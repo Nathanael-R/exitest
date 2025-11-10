@@ -26,6 +26,7 @@ export const fetchStudentWeekEngagementDetails = async (user_id: string) => {
     }
   );
   const data = await response.json();
+  
   if (!response.ok) {
     throw new Error("Failed to fetch weekly engagement details");
   }
