@@ -1,15 +1,22 @@
+import { InfoTable, type InfoTableColumn } from "@/components/ui/info-table";
 import { useStudentWeeklyEngagementDetails } from "@/data/hooks/student-dashboard/useWeeklyEngagement";
 import dayjs from "dayjs";
 import { ChevronLeft, ChevronRight, ChevronsLeft, ChevronsRight } from "lucide-react";
 import React from "react";
 import { useTranslation } from "react-i18next";
-import { InfoTable, type InfoTableColumn } from "@/components/ui/info-table";
+
+type WeeklyEngagementEntry = {
+  date: string;
+  sessions: number;
+  totalMinutes: number;
+  challenges?: string[];
+};
 
 type DayRow = {
   label: string;
   date: Date;
   sessions: number;
-  avgMinutesText: string;
+  totalMinutesText: string;
   challenges: string[];
 };
 
@@ -30,20 +37,80 @@ export default function WeeklyEngagementTable() {
   const { t, i18n } = useTranslation();
   const { data, isLoading, isError, isFetching } = useStudentWeeklyEngagementDetails();
 
-  const weekly = React.useMemo(() => (Array.isArray(data) ? data : []), [data]);
+  const weekly = React.useMemo<WeeklyEngagementEntry[]>(
+    () => (Array.isArray(data) ? (data as WeeklyEngagementEntry[]) : []),
+    [data]
+  );
 
   const weeksMap = React.useMemo(() => {
-    const map = new Map<string, { start: Date; items: typeof weekly }>();
+    const map = new Map<string, { start: Date; items: WeeklyEngagementEntry[] }>();
     for (const it of weekly) {
       const date = new Date(`${it.date}T00:00:00`);
       const start = startOfWeekMonday(date);
       const key = dayjs(start).format("YYYY-MM-DD");
-      if (!map.has(key)) map.set(key, { start, items: [] as typeof weekly });
+      if (!map.has(key)) map.set(key, { start, items: [] });
       map.get(key)!.items.push(it);
     }
     return map;
   }, [weekly]);
 
+
+  {/*
+    [
+    {
+        "date": "2025-11-10",
+        "sessions": 5,
+        "totalMinutes": 15.9,
+        "challenges": [
+            "El usuario a menudo lucha con la falta de claridad en sus explicaciones, utilizando con frecuencia oraciones enrevesadas y repitiendo frases como 'quiero decir' o 'sabes', lo que puede dificultar el seguimiento de sus puntos. También hay casos de energía monótona, lo que indica la necesidad de más variedad vocal para mantener el compromiso.",
+            "El orador demostró principalmente una 'Falta de Claridad' al describir un problema técnico complejo relacionado con las marcas de tiempo y la sincronización. Esto hizo que fuera algo difícil seguir la explicación del problema y la solución propuesta.",
+            "El orador presenta un desafío para mantener la claridad y la concisión, lo que demuestra la necesidad de una comunicación más estructurada. Esto se manifiesta en oraciones divagantes y una falta de franqueza.",
+            "El orador muestra una falta de claridad alR expresar ideas complejas, a menudo perdiendo el enfoque en un solo punto. También hay una debilidad en estructurar los argumentos en una narrativa cohesiva, lo que dificulta que la audiencia siga el flujo de pensamiento.",
+            "El orador demuestra una falta de claridad en su comunicación, a menudo elaborando una idea sin una declaración directa y concisa. Esto dificulta que la audiencia siga el punto principal."
+        ]
+    },
+    {
+        "date": "2025-11-09",
+        "sessions": 5,
+        "totalMinutes": 8.8,
+        "challenges": [
+            "No se identificaron desafíos de oratoria específicos en los mensajes del usuario.",
+            "La transcripción del usuario no presenta ningún desafío de oratoria. El contenido es instructivo y se centra en explicar la funcionalidad de un sistema.",
+            "No se identificaron desafíos específicos en la transcripción proporcionada.",
+            "El orador demostró falta de claridad al explicar el propósito central de la tecnología, a menudo perdiendo el hilo principal. También hubo una desconexión emocional, enfatizando la alineación de la comunicación verbal y no verbal para una expresión genuina.",
+            "No se identificaron desafíos específicos en la transcripción proporcionada."
+        ]
+    },
+    {
+        "date": "2025-11-08",
+        "sessions": 10,
+        "totalMinutes": 36.4,
+        "challenges": [
+            "No se identificaron desafíos de oratoria específicos en la transcripción del usuario.",
+            "No se identificaron desafíos de comunicación significativos en las declaraciones cortas y no declarativas del usuario.",
+            "No se identificaron desafíos específicos en los mensajes de usuario proporcionados, ya que el contenido era demasiado breve y carecía de habla sustantiva.",
+            "No se identificaron desafíos específicos en la transcripción proporcionada.",
+            "El usuario no presentó ningún desafío de comunicación discernible basado en la lista de referencia proporcionada o el análisis general. El enfoque fue en la elaboración y explicación.",
+            "No se identificaron desafíos específicos en la transcripción proporcionada.",
+            "El usuario muestra falta de claridad al discutir la integración de avatares en la educación, especialmente en cuanto a la audiencia adecuada y la financiación. También hay indicadores de baja confianza al considerar si debe presentar la idea él mismo o si otra persona o un avatar debería explicarla.",
+            "El principal desafío identificado es la 'Falta de Claridad' al expresar ciertas ideas, particularmente al discutir la ejecución técnica o características específicas del producto. El usuario utiliza expletivos y frases algo inconexas, lo que puede oscurecer el mensaje central.",
+            "El orador a menudo lucha con la 'Falta de Claridad' en su comunicación, incluyendo frases repetitivas y explicaciones vagas. Además, hay instancias de 'Energía Monótona' que podrían llevar a la desconexión de la audiencia.",
+            "El orador presenta principalmente una 'Falta de Claridad', especialmente al explicar el concepto central de 'Silent Occulus' y su aplicación universal. Esto podría llevar a la confusión de la audiencia con respecto a la propuesta de valor única del producto."
+        ]
+    },
+    {
+        "date": "2025-11-07",
+        "sessions": 4,
+        "totalMinutes": 13.7,
+        "challenges": [
+            "No se identificaron desafíos específicos en la transcripción proporcionada.",
+            "El usuario muestra falta de claridad en su comunicación, a menudo saltando entre ideas sin transiciones claras. También hay indicios de energía monótona, a pesar del entusiasmo por el proyecto, y algunos indicadores de baja confianza al discutir cómo su expresividad podría ser percibida negativamente. El usuario parece tener dificultades para transmitir el vasto potencial de su proyecto de una manera clara y convincente, en parte debido al exceso de entusiasmo que lleva a una entrega menos enfocada.",
+            "El orador lucha con la falta de claridad, repitiendo frases y reformulando ideas. También hay momentos de energía monótona e indicadores de baja confianza, como preguntar '¿Me escuchan?' después de una declaración.",
+            "El orador mostró cierta falta de claridad en sus explicaciones e indicadores de baja confianza en su presentación, especialmente al intentar transmitir el impacto emocional de su producto."
+        ]
+    }
+]
+    */}
   const sortedWeeks = React.useMemo(() => {
     const arr = Array.from(weeksMap.values());
     return arr.sort((a, b) => b.start.getTime() - a.start.getTime()); // newest first
@@ -67,20 +134,33 @@ export default function WeeklyEngagementTable() {
       d.setDate(start.getDate() + i);
       const label = formatter.format(d);
       const matches = active.items.filter((it) => it.date === dayjs(d).format("YYYY-MM-DD"));
-      const sessions = matches.reduce((acc, it) => acc + (it.sessions || 0), 0);
-      const totalMinutes = matches.reduce((acc, it) => acc + (it.totalMinutes || 0), 0);
-      const avg = sessions > 0 ? Math.round(totalMinutes / sessions) : 0;
-      const avgMinutesText = sessions > 0 ? `${avg} ${t("student.minutes", "minutes")}` : "-";
-      // Gather unique challenges for that day if present in API
-      const challengeSet = new Set<string>();
-      for (const m of matches) {
-        if (Array.isArray(m.challenges)) {
-          m.challenges.forEach((c) => {
-            if (c && typeof c === "string") challengeSet.add(c);
-          });
-        }
-      }
-      rows.push({ label, date: d, sessions, avgMinutesText, challenges: Array.from(challengeSet) });
+      const aggregate = matches.reduce(
+        (acc, item) => {
+          acc.sessions += item.sessions || 0;
+          acc.totalMinutes += item.totalMinutes || 0;
+          if (Array.isArray(item.challenges)) {
+            for (const challenge of item.challenges) {
+              if (typeof challenge === "string" && challenge.trim().length > 0) {
+                acc.challenges.add(challenge.trim());
+              }
+            }
+          }
+          return acc;
+        },
+        { sessions: 0, totalMinutes: 0, challenges: new Set<string>() }
+      );
+
+      const totalMinutesText = aggregate.sessions
+        ? `${aggregate.totalMinutes} ${t("student.minutes", "minutes")}`
+        : "-";
+
+      rows.push({
+        label,
+        date: d,
+        sessions: aggregate.sessions,
+        totalMinutesText,
+        challenges: Array.from(aggregate.challenges),
+      });
     }
     return rows;
   }, [active, i18n.language, t]);
@@ -106,8 +186,8 @@ export default function WeeklyEngagementTable() {
         cellClassName: "bg-black/20",
       },
       {
-        header: t("admin.weeklyEngagement.table.avgDuration", "Average Duration"),
-        accessor: "avgMinutesText",
+        header: t("admin.weeklyEngagement.table.totalDuration", "Total Minutes"),
+        accessor: "totalMinutesText",
         className: "bg-white/5",
         cellClassName: "bg-black/20",
       },

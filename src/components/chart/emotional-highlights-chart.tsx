@@ -1,19 +1,14 @@
-"use client";
-
 import { useEffect, useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 import {
   Area,
   AreaChart,
   CartesianGrid,
   ResponsiveContainer,
-  Tooltip,
   XAxis,
-  YAxis,
+  YAxis
 } from "recharts";
 
-// Import ReactNode for type safety
-
-// Default colors for specific emotions
 const EMOTION_COLORS: Record<string, string> = {
   concerned: "#EFD1BDAB",
   defensive: "#007BFF",
@@ -25,7 +20,6 @@ const EMOTION_COLORS: Record<string, string> = {
   surprised: "#38b119b3",
 };
 
-// Fallback color generator for any unexpected emotions
 const generateColorForEmotion = (emotion: string): string => {
   let hash = 0;
   for (let i = 0; i < emotion.length; i++) {
@@ -53,82 +47,6 @@ interface DataPoint {
   time: string;
   [key: string]: number | string;
 }
-
-// interface TooltipPayload {
-//   dataKey: string;
-//   value: number;
-//   color: string;
-//   payload: DataPoint;
-// }
-
-// interface ProcessedEmotion {
-//   emotion: string;
-//   confidence: number;
-//   color: string;
-//   percentage: number;
-// }
-
-const CustomTooltip = ({
-  active,
-  payload,
-  label,
-}: {
-  active?: boolean;
-  payload?: any[];
-  label?: string;
-}) => {
-  if (!active || !payload || payload.length === 0) return null;
-
-  // Process payload to group by emotion and get max confidence
-  const emotionMap = payload.reduce<
-    Record<string, { confidence: number; color: string }>
-  >((acc, entry) => {
-    if (!entry.dataKey || entry.dataKey === "time" || !entry.value) return acc;
-
-    const emotion = String(entry.dataKey);
-    const confidence = Number(entry.value) || 0;
-
-    if (confidence > 0) {
-      if (!acc[emotion] || confidence > acc[emotion].confidence) {
-        acc[emotion] = {
-          confidence,
-          color: entry.color || getEmotionColor(emotion),
-        };
-      }
-    }
-    return acc;
-  }, {});
-
-  // Convert to array and sort by confidence (descending)
-  const sortedEntries = Object.entries(emotionMap)
-    .map(([emotion, { confidence, color }]) => ({
-      emotion,
-      confidence,
-      color,
-      percentage: Math.round(confidence * 10) / 10, // keep one decimal place
-    }))
-    .sort((a, b) => b.confidence - a.confidence);
-
-  if (sortedEntries.length === 0) return null;
-
-  return (
-    <div className="bg-gray-800 border border-gray-600 p-2 sm:p-3 rounded-lg shadow-lg text-xs sm:text-sm min-w-[180px]">
-      <p className="text-white font-medium mb-1">Emotional state at {label}</p>
-      {sortedEntries.map(({ emotion, color, percentage }) => (
-        <div key={emotion} className="flex justify-between items-center py-1">
-          <div className="flex items-center">
-            <div
-              className="w-2 h-2 rounded-full mr-2 shrink-0"
-              style={{ backgroundColor: color }}
-            />
-            <span className="capitalize">{emotion}</span>
-          </div>
-          <span className="font-medium ml-2">{percentage}%</span>
-        </div>
-      ))}
-    </div>
-  );
-};
 
 function processData(inputData: EmotionalDataPoint[]): {
   chartData: DataPoint[];
@@ -230,7 +148,7 @@ export function EmotionalHighlightsChart({
 }) {
   const [isMobile, setIsMobile] = useState(false);
   const [chartHeight, setChartHeight] = useState(250);
-
+  const { t } = useTranslation();
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 640);
@@ -267,7 +185,6 @@ export function EmotionalHighlightsChart({
 
   return (
     <div className="w-full overflow-hidden">
-      {/* Legend + overall distribution (optional) */}
       <div className="mb-4 sm:mb-6 px-2 sm:px-0">
         <div className="flex flex-wrap gap-3 sm:gap-6 mt-2 sm:mt-4 text-xs sm:text-sm">
           {emotions.map((emotion) => (
@@ -292,10 +209,7 @@ export function EmotionalHighlightsChart({
           <AreaChart
             data={chartData}
             margin={{
-              top: 10,
-              right: isMobile ? 5 : 30,
-              left: isMobile ? -10 : 0,
-              bottom: 0,
+              bottom: 20,
             }}
           >
             <CartesianGrid
@@ -313,6 +227,14 @@ export function EmotionalHighlightsChart({
                 fill: "#D1D5DB",
                 fontSize: isMobile ? 10 : 12,
               }}
+              label={{
+                value: t("workflows.conversationAnalysis.sections.2.2.chart.axes.horizontal", "Timestamp"),
+                position: "insideBottom",
+                fill: "#9CA3AF",
+                style: { textAnchor: "middle" },
+                offset: -15,
+                fontSize: 13
+              }}
               tickMargin={8}
               interval={getXAxisInterval()}
               minTickGap={isMobile ? 30 : 10}
@@ -320,9 +242,9 @@ export function EmotionalHighlightsChart({
             />
 
             <YAxis
-              width={isMobile ? 30 : 40}
-              domain={[0, 100]} // instead of [0, 1]
-              tickFormatter={(value) => `${value}%`} // no need to multiply
+              width={60}
+              domain={[0, 100]}
+              tickFormatter={(value) => `${value}%`}
               tick={{
                 fill: "#D1D5DB",
                 fontSize: isMobile ? 10 : 12,
@@ -330,12 +252,13 @@ export function EmotionalHighlightsChart({
               axisLine={{ stroke: "#6B7280", strokeWidth: 1 }}
               tickLine={{ stroke: "#6B7280" }}
               label={{
-                value: "Confidence (%)",
+                value: `${t("workflows.conversationAnalysis.sections.2.2.chart.axes.vertical", "Confidence")}%`,
                 angle: -90,
                 position: "insideLeft",
                 fill: "#9CA3AF",
                 style: { textAnchor: "middle" },
                 offset: 10,
+                fontSize: 13
               }}
             />
 
@@ -356,11 +279,6 @@ export function EmotionalHighlightsChart({
               );
             })}
 
-            <Tooltip
-              content={<CustomTooltip />}
-              wrapperStyle={{ zIndex: 100 }}
-              cursor={{ stroke: "#4B5563", strokeDasharray: "3 3" }}
-            />
           </AreaChart>
         </ResponsiveContainer>
       </div>
