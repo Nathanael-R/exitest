@@ -40,7 +40,6 @@ export const fetchStudentsTopTopicsSessions = async (user_id: string) => {
     }
   );
   const data = await response.json();
-  console.log("Top topics data:", data);
   if (!response.ok) {
     throw new Error("Failed to fetch top topics data");
   }

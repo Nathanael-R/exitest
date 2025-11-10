@@ -144,7 +144,6 @@ export async function fetchFollowUpRecommendations(conversationId: string): Prom
   const obj = Array.isArray(parsed) ? parsed[0] : parsed;
   if (!obj || typeof obj !== 'object') return null;
   const rec = obj as Record<string, unknown>;
-  console.log('Fetched follow-up recommendations:', rec);
   return {
     _id: typeof rec._id === 'string' ? rec._id : undefined,
     conversationId: typeof rec.conversationId === 'string' ? rec.conversationId : conversationId,
