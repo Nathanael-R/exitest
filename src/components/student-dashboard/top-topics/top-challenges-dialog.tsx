@@ -1,4 +1,3 @@
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -11,7 +10,6 @@ import { useTopChallengesSessions } from "@/data/hooks/student-dashboard/useTopC
 import { useAuthStore } from "@/lib/authStore";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 
 function TopChallengesDialog() {
   const { t } = useTranslation();
@@ -19,7 +17,7 @@ function TopChallengesDialog() {
   const userId = user?.uid || "";
   const { data } = useTopChallengesSessions(userId);
   const sessions = useMemo(() => Array.isArray(data) ? data : [], [data]);
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   const getChallengeTitle = (s: (typeof sessions)[number]) => {
     // new API uses `challenge` directly
     return s?.challenge || s?.challengeKey || "";
@@ -66,7 +64,7 @@ function TopChallengesDialog() {
                     {getSuggestion(session)}
                   </p>
                 </CardContent>
-                <CardFooter>
+                {/* <CardFooter>
                   <Button
                     variant="outline"
                     className="w-full rounded-full bg-transparent"
@@ -78,7 +76,7 @@ function TopChallengesDialog() {
                   >
                     {t("student.viewSession", "View Session")}
                   </Button>
-                </CardFooter>
+                </CardFooter> */}
               </Card>
             ))}
       </div>
