@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import {
   Area,
   AreaChart,
@@ -292,6 +292,9 @@ export function StressAnxietyChart({
           <CardTitle className="text-white text-lg md:text-xl">
             7.1 – {t("workflows.therapy.sections.first.title")}
           </CardTitle>
+          <CardDescription>
+            {t("admin.xtm.selection.sections.7.1.description")}
+          </CardDescription>
           <Dialog>
             <DialogTrigger asChild>
               <Button

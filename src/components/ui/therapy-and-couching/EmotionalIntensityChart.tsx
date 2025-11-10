@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEmotionalIntensity } from "@/data/hooks/useTherapy";
 import { Loader, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
@@ -234,6 +234,9 @@ export function EmotionalIntensityChart({
         <CardTitle className="text-white">
           7.5 – {t("workflows.therapy.sections.sixth.title")}
         </CardTitle>
+        <CardDescription className="text-white/80">
+          {t("admin.xtm.selection.sections.7.5.description")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">

@@ -1,4 +1,4 @@
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable from "@/components/ui/info-table";
 import { usePromptSuggestions } from "@/data/hooks/useTherapy";
 import { Loader, RefreshCcw } from "lucide-react";
@@ -140,6 +140,9 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
         <CardTitle className="text-white">
           7.4.2 – {t("workflows.therapy.sections.fifth.title")}
         </CardTitle>
+        <CardDescription className="text-white/80">
+                      {t("admin.xtm.selection.sections.7.4.2.description")}
+        </CardDescription>
       </CardHeader>
       <CardContent>
         <div className="rounded-2xl">
