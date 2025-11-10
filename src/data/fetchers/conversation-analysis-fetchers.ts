@@ -45,6 +45,7 @@ export interface FollowUpData {
   action: string;
   recommendation: string;
   finalSentiment: string;
+  overallDelivery: string;
   bodyLanguageSummary: string;
 }
 
@@ -137,18 +138,20 @@ export async function fetchProtocolData(conversationId: string): Promise<Protoco
 }
 
 export async function fetchFollowUpRecommendations(conversationId: string): Promise<FollowUpData | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK2.4'), { conversationId });
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/new-oculus-2.4'), { conversationId });
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for follow-up'); }
   const obj = Array.isArray(parsed) ? parsed[0] : parsed;
   if (!obj || typeof obj !== 'object') return null;
   const rec = obj as Record<string, unknown>;
+  console.log('Fetched follow-up recommendations:', rec);
   return {
     _id: typeof rec._id === 'string' ? rec._id : undefined,
     conversationId: typeof rec.conversationId === 'string' ? rec.conversationId : conversationId,
     action: typeof rec.action === 'string' ? rec.action : '',
     recommendation: typeof rec.recommendation === 'string' ? rec.recommendation : '',
     finalSentiment: typeof rec.finalSentiment === 'string' ? rec.finalSentiment : '',
+    overallDelivery: typeof rec.overallDelivery === 'string' ? rec.overallDelivery : '',
     bodyLanguageSummary: typeof rec.bodyLanguageSummary === 'string' ? rec.bodyLanguageSummary : ''
   };
 }
