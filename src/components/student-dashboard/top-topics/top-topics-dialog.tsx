@@ -1,17 +1,14 @@
-import { Button } from "@/components/ui/button";
 import {
   Card,
   CardContent,
-  CardFooter,
   CardHeader,
-  CardTitle,
+  CardTitle
 } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useTopTopicsSessions } from "@/data/hooks/student-dashboard/useTopChallenges";
 import { useAuthStore } from "@/lib/authStore";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 
 function TopTopicsDialog() {
   const { t } = useTranslation();
@@ -78,7 +75,7 @@ function TopTopicsDialog() {
   //     minute: "2-digit",
   //   });
   // };
-  const navigate = useNavigate();
+  //const navigate = useNavigate();
   return (
     <ScrollArea className="max-h-[60vh] pr-3">
       <div>
@@ -136,7 +133,7 @@ function TopTopicsDialog() {
                       <span className="ml-1 capitalize">{session.common_emotion}</span>
                     </p>
                   </CardContent>
-                  <CardFooter>
+                  {/* <CardFooter>
                     <Button
                       variant="outline"
                       className="w-full rounded-full bg-transparent"
@@ -148,7 +145,7 @@ function TopTopicsDialog() {
                     >
                       {t("student.viewSession", "View Session")}
                     </Button>
-                  </CardFooter>
+                  </CardFooter> */}
                 </Card>
               );
             })}

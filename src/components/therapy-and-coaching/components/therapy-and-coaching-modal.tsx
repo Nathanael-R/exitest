@@ -92,7 +92,7 @@ export function TherapyAndCoachingModal({
         `View Selected Sections(${selectedSections.length})`,
         { count: selectedSections.length }
       )}
-      title={t("admin.xtm.therapy.title", "Therapy and Coaching")}
+      title={t("workflows.therapy.title", "Therapy and Coaching")}
       subtitle={t("admin.xtm.selection.subtitle", "Select sections to display, You can add more later")}
     />
   );
