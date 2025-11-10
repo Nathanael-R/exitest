@@ -32,7 +32,7 @@ export default function ConversationAnalysisDetailsPage() {
       <div className="p-2 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName={t("workflows.conversationAnalysis.title")}
+          pageName={t("admin.xtm.selection.sections.2.5.title")}
           pageHref="/workflows/conversation-analysis"
           sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />

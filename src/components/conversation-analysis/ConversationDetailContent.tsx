@@ -1,16 +1,16 @@
-import React, { useMemo } from "react";
-import { useTranslation } from "react-i18next";
-import { ProtocolTable } from "./protocol-table";
-import { EmotionalHighlightsChart } from "../chart/emotional-highlights-chart";
-import {
-  useNeedsObjectionsIdeas,
-  useEmotionalHighlights,
-  useProtocolData,
-  useFollowUpRecommendations,
-} from "@/data/hooks/useConversationAnalysis";
-import { Card, CardContent } from "../ui/card";
 import InfoTable from "@/components/ui/info-table";
+import {
+  useEmotionalHighlights,
+  useFollowUpRecommendations,
+  useNeedsObjectionsIdeas,
+  useProtocolData,
+} from "@/data/hooks/useConversationAnalysis";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import { EmotionalHighlightsChart } from "../chart/emotional-highlights-chart";
+import { Card, CardContent } from "../ui/card";
 import { VideoComp } from "../video-comp";
+import { ProtocolTable } from "./protocol-table";
 
 // --- EmotionalDataPoint type for the chart ---
 export interface EmotionalDataPoint {
@@ -121,6 +121,7 @@ export function ConversationDetailContent({
         {selectedSections.includes("2.3") && (
           <div className="w-full border border-white/20 p-4 md:p-6 rounded-2xl backdrop-blur-md bg-white/10">
             <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
+              2.3{" "}
               {t(
                 "admin.xtm.selection.sections.2.3.title",
                 "2.3 Extraction of needs, objections, ideas"
@@ -145,7 +146,6 @@ export function ConversationDetailContent({
             )}
             {needsQuery.isSuccess && needsQuery.data && (
               <div className="border border-white/20 rounded-2xl overflow-hidden">
-                {/* Use InfoTable which handles desktop table and responsive mobile view */}
                 <InfoTable
                   className="bg-transparent"
                   rowKey={(r, i) => i}
@@ -153,21 +153,21 @@ export function ConversationDetailContent({
                     {
                       header: t(
                         "conversation.detail.needs.table.needs",
-                        "Needs"
+                        "Strength"
                       ),
                       accessor: "needs",
                     },
                     {
                       header: t(
                         "conversation.detail.needs.table.objections",
-                        "Objections"
+                        "Gap"
                       ),
                       accessor: "objections",
                     },
                     {
                       header: t(
                         "conversation.detail.needs.table.ideas",
-                        "Ideas"
+                        "Recommendation"
                       ),
                       accessor: "ideas",
                     },
@@ -229,15 +229,6 @@ export function ConversationDetailContent({
                       {followUpQuery.data.bodyLanguageSummary}
                     </p>
                   </div>
-                </div>
-                <div className="bg-blue-900/20 border-l-4 border-blue-500 p-6 rounded-r-lg">
-                  <h3 className="text-sm font-medium text-blue-300 mb-2">
-                    {t(
-                      "conversation.detail.followup.recommendedAction",
-                      "Recommended Action"
-                    )}
-                  </h3>
-                  <p className="text-blue-100">{followUpQuery.data.action}</p>
                 </div>
                 <div className="bg-purple-900/20 border-l-4 border-purple-500 p-6 rounded-r-lg">
                   <h3 className="text-sm font-medium text-purple-300 mb-2">

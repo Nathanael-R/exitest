@@ -25,6 +25,7 @@ export type ColumnKey =
   | "duration"
   | "status"
   | "date"
+  | "time"
   | "actions";
 
 type Props = {
@@ -44,6 +45,7 @@ const defaultColumns: ColumnKey[] = [
   "duration",
   "status",
   "date",
+  "time",
   "actions",
 ];
 
@@ -94,6 +96,11 @@ export const SessionsTable: React.FC<Props> = ({
                   {t("admin.xtm.date", "Date")}
                 </TableHead>
               )}
+              {colVisible.time && (
+                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                  {t("admin.xtm.time", "Time")}
+                </TableHead>
+              )}
               {colVisible.actions && (
                 <TableHead className="text-gray-400 px-3 py-3 sm:px-6 w-10"></TableHead>
               )}
@@ -127,7 +134,16 @@ export const SessionsTable: React.FC<Props> = ({
                 )}
                 {colVisible.date && (
                   <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
-                    {session.date}
+                    <span>{session.date}</span>
+                  </TableCell>
+                )}
+                {colVisible.time && (
+                  <TableCell className="sm:px-1 whitespace-nowrap text-sm">
+                    {session.time && (
+                      <span className="ml-2 ">
+                        {session.time}
+                      </span>
+                    )}
                   </TableCell>
                 )}
                 {colVisible.actions && (

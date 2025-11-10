@@ -14,6 +14,7 @@ export type MobileSession = {
   duration?: string;
   status: StatusValue;
   date?: string;
+  time?: string;
 };
 
 type Props = {
@@ -44,41 +45,40 @@ const MobileSessionsList: React.FC<Props> = ({
           className="backdrop-blur-md bg-white/5 mb-4 border-white/20 text-white"
         >
           <CardContent className="p-4">
-            <div className="flex justify-between items-start">
-              <div>
-                <p className="font-medium text-sm">
-                  {session.displayName || session.id}
-                </p>
-                {session.summary && (
-                  <p className="text-gray-300 text-sm mt-1">{session.summary}</p>
+            <div className="space-y-2">
+              <p className="font-medium text-sm">
+                {session.displayName || session.id}
+              </p>
+              {session.summary && (
+                <p className="text-gray-300 text-sm mt-1">{session.summary}</p>
+              )}
+              {session.duration && (
+                <span className="text-xs text-gray-400">
+                  {session.duration}
+                </span>
+              )}
+              <div className="flex items-center mt-2 space-x-2">
+                {session.date && (
+                  <span className="text-xs text-gray-400">
+                    {session.time
+                      ? `${session.date} • ${session.time}`
+                      : session.date}
+                  </span>
                 )}
-                <div className="flex items-center mt-2 space-x-2">
-                  {session.duration && (
-                    <span className="text-xs text-gray-400">{session.duration}</span>
-                  )}
-                  {session.duration && session.date && (
-                    <span className="text-xs text-gray-400">•</span>
-                  )}
-                  {session.date && (
-                    <span className="text-xs text-gray-400">{session.date}</span>
-                  )}
-                </div>
               </div>
-              <Button
-                variant="ghost"
-                size="icon"
-                className="h-8 w-8 text-gray-400 hover:text-white hover:bg-gray-700"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onOpen(session.id);
-                }}
-              >
-                <ChevronRight className="w-4 h-4" />
-              </Button>
-            </div>
-            <div className="mt-2">
               <StatusBadge status={session.status as StatusValue} />
             </div>
+            <Button
+              variant="outline"
+              onClick={(e) => {
+                e.stopPropagation();
+                onOpen(session.id);
+              }}
+              className="rounded-full bg-transparent mt-3 text-xs"
+            >
+              {t("student.viewSession", "View Session")}
+              <ChevronRight />
+            </Button>
           </CardContent>
         </Card>
       ))}

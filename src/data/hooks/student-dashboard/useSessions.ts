@@ -20,9 +20,13 @@ const mapToSession = (session: ApiSession): Session => {
         : `${minutes}:${seconds.toString().padStart(2, "0")}`;
   }
 
-  const date = session.timeOfStart
-    ? format(parseISO(session.timeOfStart), "yyyy-MM-dd")
-    : format(new Date(), "yyyy-MM-dd");
+  let baseStart = session.timeOfStart ? parseISO(session.timeOfStart) : new Date();
+  if (Number.isNaN(baseStart.getTime())) {
+    baseStart = new Date();
+  }
+
+  const date = format(baseStart, "yyyy-MM-dd");
+  const time = format(baseStart, "HH:mm");
 
   const status: Session["status"] = session.hasConversationEnded
     ? "Completed"
@@ -43,6 +47,7 @@ const mapToSession = (session: ApiSession): Session => {
     duration,
     status,
     date,
+    time,
     fullAnalysis: session.analysis || "",
     displayName: session.displayName || "Unknown User",
     email: session.email || "",
