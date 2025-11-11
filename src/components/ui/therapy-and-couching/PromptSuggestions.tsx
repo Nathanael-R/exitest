@@ -141,7 +141,7 @@ export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
           7.4.2 – {t("workflows.therapy.sections.fifth.title")}
         </CardTitle>
         <CardDescription className="text-white/80">
-                      {t("admin.xtm.selection.sections.7.4.2.description")}
+          {t("workflows.therapy.sections.fifth.description")}
         </CardDescription>
       </CardHeader>
       <CardContent>

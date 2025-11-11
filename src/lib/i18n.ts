@@ -745,6 +745,7 @@ export const resources = {
             },
             fifth: {
               title: "Strategic Action Points",
+              description: "We generate targeted points and actionable suggestions based on emotional and behavioral events recognized in a session.",
               table: {
                 timestamp: "Timestamp",
                 emotion: "Emotion",
@@ -2953,6 +2954,7 @@ title: "Perspectivas y análisis emocional",
             },
             fifth: {
               title: "Puntos de acción estratégica",
+              description: "Generamos puntos específicos y sugerencias accionables basados en los eventos emocionales y conductuales reconocidos en una sesión.",
               table: {
                 timestamp: "Marca de tiempo",
                 emotion: "Emoción",
@@ -5066,6 +5068,7 @@ title: "Emotionale Einblicke und Analyse",
             },
             fifth: {
               title: "Strategische Handlungspunkte",
+              description: "Wir erstellen gezielte Punkte und umsetzbare Vorschläge basierend auf den in einer Sitzung erkannten emotionalen und verhaltensbezogenen Ereignissen.",
               table: {
                 timestamp: "Zeitstempel",
                 emotion: "Emotion",
