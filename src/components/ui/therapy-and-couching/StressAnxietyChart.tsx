@@ -11,6 +11,7 @@ import {
 
 import { useStressAnxiety } from "@/data/hooks/useTherapy";
 import { Loader, BookOpenText, RefreshCcw } from "lucide-react";
+import { format as formatDate } from "date-fns";
 import { t } from "i18next";
 import { Button } from "../button";
 import {
@@ -80,28 +81,51 @@ export function StressAnxietyChart({
     return undefined;
   };
 
-  const formatTimestamp = (timestamp: string) => {
-    if (!timestamp) return "";
-
-    const parts = timestamp.split(":");
-    if (parts.length >= 2) {
-      if (parts.length === 3) {
-        return `${parts[1]}:${parts[2]}`;
-      }
-      return timestamp;
+  const formatTimestamp = (timestamp: string | number | undefined | null) => {
+    if (timestamp === null || timestamp === undefined) {
+      return { display: "", full: "" } as const;
     }
 
-    return timestamp;
+    const rawValue = String(timestamp).trim();
+    if (!rawValue) {
+      return { display: "", full: "" } as const;
+    }
+
+    const numericMatch = /^\d+$/.test(rawValue);
+    if (numericMatch) {
+      const numericValue = Number(rawValue);
+      const milliseconds = rawValue.length >= 13 ? numericValue : numericValue * 1000;
+      const date = new Date(milliseconds);
+      if (!Number.isNaN(date.getTime())) {
+        return {
+          display: formatDate(date, "HH:mm"),
+          full: formatDate(date, "PPP p"),
+        } as const;
+      }
+    }
+
+    const parts = rawValue.split(":");
+    if (parts.length >= 2) {
+      if (parts.length === 3) {
+        return { display: `${parts[1]}:${parts[2]}`, full: rawValue } as const;
+      }
+      return { display: rawValue, full: rawValue } as const;
+    }
+
+    return { display: rawValue, full: rawValue } as const;
   };
 
   const chartData = analysisTimeline.map((item) => {
     const record = item as Record<string, unknown>;
     const rawTimestamp =
-      typeof record.timestamp === "string" ? record.timestamp : "";
+      typeof record.timestamp === "string" || typeof record.timestamp === "number"
+        ? record.timestamp
+        : undefined;
+    const timestampInfo = formatTimestamp(rawTimestamp);
 
     return {
-      time: formatTimestamp(rawTimestamp),
-      fullTime: rawTimestamp,
+      time: timestampInfo.display,
+      fullTime: timestampInfo.full || timestampInfo.display,
       stress:
         getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
       anxiety:
