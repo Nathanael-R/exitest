@@ -4510,7 +4510,7 @@ goToDashboard: "Zum Dashboard gehen",
                 "Verwendet verhaltensbezogene und emotionale Hinweise, um umsetzbare Vorschläge zu generieren, die bei den nächsten Schritten oder Antworten helfen.",
             },
             "2.5": {
-              title: "Automatisch generiertes Protokoll mit Anmerkungen",
+              title: "PRO Extended Protocol mit visuellen und emotionalen Anmerkungen",
               description:
                 "Erstellt ein strukturiertes Protokoll der Sitzung mit Ebenen von Emotionen, Verhalten, Höhepunkten und Empfehlungen für eine detaillierte Überprüfung.",
             },
