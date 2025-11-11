@@ -9,6 +9,7 @@ import {
 import { useLongTermProgress } from "@/data/hooks/useTherapy";
 import { TherapyStateCard } from "./TherapyStateCard";
 import { Loader, RefreshCcw } from "lucide-react";
+import { format as formatDate } from "date-fns";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   Bar,
@@ -140,6 +141,38 @@ const dedupeEntriesByPercentage = <T extends { value: number }>(entries: T[]): T
   });
 
   return unique;
+};
+
+const parseDateLikeValue = (input: unknown): Date | null => {
+  if (input === null || input === undefined) return null;
+
+  if (input instanceof Date && !Number.isNaN(input.getTime())) {
+    return input;
+  }
+
+  const raw = typeof input === "number" ? String(input) : String(input).trim();
+  if (!raw) return null;
+
+  const numeric = Number(raw);
+  if (Number.isFinite(numeric)) {
+    const needsSecondsConversion = raw.length <= 12 || raw.includes(".");
+    const milliseconds = needsSecondsConversion ? numeric * 1000 : numeric;
+    const date = new Date(milliseconds);
+    if (!Number.isNaN(date.getTime())) {
+      return date;
+    }
+  }
+
+  const parsed = new Date(raw);
+  return Number.isNaN(parsed.getTime()) ? null : parsed;
+};
+
+const formatTooltipDate = (input: unknown): string => {
+  const date = parseDateLikeValue(input);
+  if (!date) {
+    return typeof input === "string" ? input : "";
+  }
+  return formatDate(date, "PPP p");
 };
 
 export function LongTermProgressChart({
@@ -627,7 +660,7 @@ export function LongTermProgressChart({
         >
           <p className="font-medium text-white mb-2">
             {t("student.sessionLabel", "Session")} {label} •{" "}
-            {new Date(dataPoint.date).toLocaleDateString()}
+            {formatTooltipDate(dataPoint.date)}
           </p>
           <div className="space-y-2 mb-3">
             {entries.length ? (

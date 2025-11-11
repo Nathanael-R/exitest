@@ -3,14 +3,6 @@ import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useStressAnalysis } from "@/data/hooks/useExtendedTruthMatrix";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Area,
-  AreaChart,
-  CartesianGrid,
-  ResponsiveContainer,
-  XAxis,
-  YAxis,
-} from "recharts";
 import InsightDialogTrigger, { InsightDialogRecord } from "./view-insights-dialog";
 
 type StressConfidenceRow = {
@@ -227,18 +219,18 @@ export function StressConfidenceDetection({
     [insightRecords, t, viewInsightLabel, speechSectionLabel, insightSectionLabel, noSpeechLabel, noInsightLabel, indexPrefix, ofLabel]
   );
 
-  const chartData = useMemo(() => {
-    return results.map((r, idx) => {
-      const m = String(r.risk || "").match(/(\d+(?:\.\d+)?)%/);
-      const pct = m ? Math.min(100, Math.max(0, parseFloat(m[1]))) : 0;
-      const isConfidence = /confidence/i.test(String(r.risk || ""));
-      return {
-        time: r.timestamp || `T${idx + 1}`,
-        stress: isConfidence ? 0 : pct,
-        confidence: isConfidence ? pct : 0,
-      };
-    });
-  }, [results]);
+  // const chartData = useMemo(() => {
+  //   return results.map((r, idx) => {
+  //     const m = String(r.risk || "").match(/(\d+(?:\.\d+)?)%/);
+  //     const pct = m ? Math.min(100, Math.max(0, parseFloat(m[1]))) : 0;
+  //     const isConfidence = /confidence/i.test(String(r.risk || ""));
+  //     return {
+  //       time: r.timestamp || `T${idx + 1}`,
+  //       stress: isConfidence ? 0 : pct,
+  //       confidence: isConfidence ? pct : 0,
+  //     };
+  //   });
+  // }, [results]);
   if (isLoading) {
     return <div>Loading...</div>;
   }
@@ -265,7 +257,7 @@ export function StressConfidenceDetection({
         </CardContent>
       </Card>
 
-      <Card className="bg-transparent border border-gray-700/40">
+      {/* <Card className="bg-transparent border border-gray-700/40">
         <CardHeader className="gap-3">
           <CardTitle className="text-white text-base">
             {t("admin.xtm.stress.chartTitle", "Stress / Confidence Detection")}
@@ -349,7 +341,7 @@ export function StressConfidenceDetection({
             </ResponsiveContainer>
           </div>
         </CardContent>
-      </Card>
+      </Card> */}
     </div>
   );
 }
