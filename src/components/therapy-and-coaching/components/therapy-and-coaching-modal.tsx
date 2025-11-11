@@ -40,7 +40,7 @@ export function TherapyAndCoachingModal({
     {
       id: "7.4.2",
       title: t("admin.xtm.selection.sections.7.4.2.title"),
-      description: t("admin.xtm.selection.sections.7.4.2.description"),
+      description: t("workflows.therapy.sections.fifth.description"),
     },
 
     {
