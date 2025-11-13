@@ -25,6 +25,37 @@ export const resources = {
           testSilentObserver: "Turn on Event Observer",
           startPerformanceCoach: "Turn on Performance Coach",
         },
+        userStats: {
+          heading: "Here are your Onioko stats",
+          items: {
+            used: {
+              label: "Used",
+              value: "0",
+              unit: "minutes",
+            },
+            remaining: {
+              label: "Remaining",
+              value: "0",
+              unit: "minutes",
+            },
+            progress: {
+              label: "Progress",
+              value: "0",
+              unit: "%",
+              complete: "complete",
+            },
+          },
+          trial: {
+            progress: "Trial Progress",
+            minutesInfo: "{{used}} / {{total}} minutes",
+          },
+          remaining: {
+            title: "You have {{minutes}} minutes left to explore all features.",
+          },
+          expired: {
+            title: "You have used {{used}}/{{total}} mins. Your free Onioko trial has ended.",
+          }
+        },
         testAdriAvatar: "Test Adri's Avatar",
         testSalesAvatar: "Test Sales Avatar",
         startPerformanceCoach: "Turn on Performance Coach",
@@ -1870,6 +1901,38 @@ export const resources = {
           testSilentObserver: "Activar observador de eventos",
           startPerformanceCoach: "Activar entrenador de rendimiento",
         },
+userStats: {
+  heading: "Aquí están tus estadísticas de Onioko",
+  items: {
+    used: {
+      label: "Usados",
+      value: "0",
+      unit: "minutos",
+    },
+    remaining: {
+      label: "Restantes",
+      value: "0",
+      unit: "minutos",
+    },
+    progress: {
+      label: "Progreso",
+      value: "0",
+      unit: "%",
+      complete: "completo",
+
+    },
+  },
+  trial: {
+    progress: "Progreso de la prueba",
+    minutesInfo: "{{used}} / {{total}} minutos",
+  },
+  remaining: {
+    title: "Te quedan {{minutes}} minutos para explorar todas las funciones.",
+  },
+  expired: {
+    title: "Has usado {{used}}/{{total}} minutos. Tu prueba gratuita de Onioko ha terminado.",
+  }
+},
 
         silentDialog: {
           title: "Silent Oculus",
@@ -4031,6 +4094,39 @@ topChallenges: {
           testSilentObserver: "Ereignisbeobachter aktivieren",
           startPerformanceCoach: "Leistungscoach aktivieren",
         },
+        userStats: {
+  heading: "Hier sind deine Onioko-Statistiken",
+  items: {
+    used: {
+      label: "Verbraucht",
+      value: "0",
+      unit: "Minuten",
+    },
+    remaining: {
+      label: "Verbleibend",
+      value: "0",
+      unit: "Minuten",
+    },
+    progress: {
+      label: "Fortschritt",
+      value: "0",
+      unit: "%",
+      complete: "vollständig",
+
+    },
+  },
+  trial: {
+    progress: "Testfortschritt",
+    minutesInfo: "{{used}} / {{total}} Minuten",
+  },
+  remaining: {
+    title: "Du hast noch {{minutes}} Minuten, um alle Funktionen zu erkunden.",
+  },
+  expired: {
+    title: "Du hast {{used}}/{{total}} Minuten verwendet. Deine kostenlose Onioko-Testphase ist beendet.",
+  }
+},
+
         silentDialog: {
           title: "Silent Oculus",
           description:
