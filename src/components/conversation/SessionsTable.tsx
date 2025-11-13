@@ -16,8 +16,9 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
-import React from "react";
+import React, { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { Dialog, DialogContent } from "../ui/dialog";
 
 export type ColumnKey =
   | "session"
@@ -64,7 +65,7 @@ export const SessionsTable: React.FC<Props> = ({
   const colVisible = Object.fromEntries(
     columns.map((c) => [c, true])
   ) as Record<ColumnKey, boolean>;
-
+  const [selectedSession, setSelectedSession] = useState<Session | null>(null);
   return (
     <div className="w-full">
       <div className="overflow-x-auto">
@@ -72,37 +73,37 @@ export const SessionsTable: React.FC<Props> = ({
           <TableHeader>
             <TableRow className="border-white/10 hover:bg-transparent">
               {colVisible.session && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
                   {t("admin.xtm.sessionLabel", "Session")}
                 </TableHead>
               )}
               {colVisible.summary && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
                   {t("table.summary", "Summary")}
                 </TableHead>
               )}
               {colVisible.duration && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
                   {t("admin.xtm.duration", "Duration")}
                 </TableHead>
               )}
               {colVisible.status && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
                   {t("admin.xtm.status", "Status")}
                 </TableHead>
               )}
               {colVisible.date && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
                   {t("admin.xtm.date", "Date")}
                 </TableHead>
               )}
               {colVisible.time && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
                   {t("admin.xtm.time", "Time")}
                 </TableHead>
               )}
               {colVisible.actions && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 w-10"></TableHead>
+                <TableHead className="text-gray-400 p-3 sm:px-6 w-10"></TableHead>
               )}
             </TableRow>
           </TableHeader>
@@ -119,7 +120,12 @@ export const SessionsTable: React.FC<Props> = ({
                 )}
                 {colVisible.summary && (
                   <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
-                    {session.summary !== "No analysis available" ? session.summary.substring(0, 100) + "..." : t("workflows.sessionTable.noAnalysis", "No analysis available")}
+                    {session.summary !== "No analysis available"
+                      ? session.summary.substring(0, 100) + "..."
+                      : t(
+                          "workflows.sessionTable.noAnalysis",
+                          "No analysis available"
+                        )}
                   </TableCell>
                 )}
                 {colVisible.duration && (
@@ -140,28 +146,37 @@ export const SessionsTable: React.FC<Props> = ({
                 {colVisible.time && (
                   <TableCell className="sm:px-1 whitespace-nowrap text-sm">
                     {session.time && (
-                      <span className="ml-2 ">
-                        {session.time}
-                      </span>
+                      <span className="ml-2 ">{session.time}</span>
                     )}
                   </TableCell>
                 )}
                 {colVisible.actions && (
-                  <TableCell className="px-3 py-4 sm:px-6 text-right">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpen(session.id);
-                        if (action) {
-                          action();
-                        }
-                      }}
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </Button>
+                  <TableCell className="px-3 py-4 sm:px-6">
+                    <div className="flex items-center gap-2 justify-end">
+                      <Button
+                        variant="outline"
+                        className="bg-transparent"
+                        onClick={() => {
+                          setSelectedSession(session);
+                        }}
+                      >
+                        {t("common.summary", "View Summary")}
+                      </Button>
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          onOpen(session.id);
+                          if (action) {
+                            action();
+                          }
+                        }}
+                      >
+                        <ArrowRight className="w-4 h-4" />
+                      </Button>
+                    </div>
                   </TableCell>
                 )}
               </TableRow>
@@ -169,6 +184,15 @@ export const SessionsTable: React.FC<Props> = ({
           </TableBody>
         </Table>
       </div>
+
+      <Dialog
+        open={!!selectedSession}
+        onOpenChange={(open) => !open && setSelectedSession(null)}
+      >
+        <DialogContent className="bg-black text-white">
+          <p>{selectedSession?.summary}</p>
+        </DialogContent>
+      </Dialog>
 
       <div className="flex items-center justify-between px-4 py-3 border-t border-gray-700">
         <div className="flex-1 flex justify-between sm:hidden">
@@ -198,7 +222,7 @@ export const SessionsTable: React.FC<Props> = ({
         <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-gray-400">
-              {t("pagination.showing", "Showing")} {" "}
+              {t("pagination.showing", "Showing")}{" "}
               <span className="font-medium">
                 {totalItems === 0 ? 0 : (page - 1) * pageSize + 1}
               </span>{" "}
@@ -207,7 +231,8 @@ export const SessionsTable: React.FC<Props> = ({
                 {" "}
                 {Math.min(page * pageSize, totalItems)}
               </span>{" "}
-              {t("pagination.of", "of")}<span className="font-medium"> {totalItems}</span>{" "}
+              {t("pagination.of", "of")}
+              <span className="font-medium"> {totalItems}</span>{" "}
               {totalItems === 1
                 ? t("pagination.result", "result")
                 : t("pagination.results", "results")}
@@ -227,7 +252,9 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">{t("pagination.first", "First")}</span>
+                <span className="sr-only">
+                  {t("pagination.first", "First")}
+                </span>
                 <ChevronsLeft className="h-5 w-5" aria-hidden="true" />
               </button>
               <button
@@ -239,7 +266,9 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">{t("pagination.previous", "Previous")}</span>
+                <span className="sr-only">
+                  {t("pagination.previous", "Previous")}
+                </span>
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
