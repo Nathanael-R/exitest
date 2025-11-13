@@ -1706,6 +1706,7 @@ export const resources = {
         delete: "Delete",
         refresh: "Refresh data",
         refreshing: "Refreshing...",
+        summary: "View Summary",
       },
       account: {
         tabs: {
@@ -3846,6 +3847,8 @@ topChallenges: {
       },
       common: {
         email: "Correo electrónico",
+        summary: "Ver resumen",
+
         password: "Contraseña",
         insight: "Información",
         displayName: "Nombre para mostrar",
@@ -5970,6 +5973,8 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
         cancel: "Abbrechen",
         close: "Schließen",
         delete: "Löschen",
+        summary: "Zusammenfassung anzeigen",
+
         refresh: "Daten aktualisieren",
         refreshing: "Aktualisiere...",
       },

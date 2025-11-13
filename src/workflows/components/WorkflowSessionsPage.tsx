@@ -582,7 +582,7 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
   }
 
   const desktopView = (
-    <div className="hidden md:block">
+    <div className="hidden lg:block">
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
           <CardTitle className="text-white text-xl sm:text-2xl font-bold">
@@ -642,7 +642,7 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
     const currentSessions = filtersState.currentItems;
 
     return (
-      <div className="md:hidden flex flex-col flex-1 overflow-hidden">
+      <div className="lg:hidden flex flex-col flex-1 overflow-hidden">
         <div>
           <div className="flex justify-between items-center mb-4">
             <CardTitle className="text-white text-xl font-bold">
