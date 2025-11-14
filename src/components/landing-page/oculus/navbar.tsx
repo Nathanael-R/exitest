@@ -22,15 +22,33 @@ const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
   const navigate = useNavigate();
   return (
     <header className="flex flex-col gap-6 border-b border-slate-100/70 py-8 transition-colors dark:border-slate-800/60 sm:flex-row sm:items-center sm:justify-between">
-      <div className="flex items-center gap-1">
-        <div className="">
-          <img src="/test-logo.png" alt="" className="h-8 md:h-20" />
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-1">
+          <div className="">
+            <img src="/test-logo.png" alt="" className="h-8 md:h-20" />
+          </div>
+          <span className="text-xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white md:text-4xl">
+            {t("app.brand")}
+          </span>
         </div>
-        <span className="text-xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white md:text-4xl">
-          {t("app.brand")}
-        </span>
+        <button
+          type="button"
+          onClick={onToggleTheme}
+          className="md:hidden inline-flex justify-center items-center size-10 rounded-full border border-slate-200 bg-white text-slate-900 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+          aria-label={
+            isDark
+              ? t("landing.themeToggle.lightLabel")
+              : t("landing.themeToggle.darkLabel")
+          }
+          aria-pressed={isDark}
+        >
+          {isDark ? (
+            <Sun className="h-4 w-4" aria-hidden />
+          ) : (
+            <Moon className="h-4 w-4" aria-hidden />
+          )}
+        </button>
       </div>
-
       {/* <nav className="order-last flex flex-wrap items-center justify-center gap-6 text-sm text-slate-600 sm:order-none">
         {navLinks.map((link) => (
           <a
@@ -47,7 +65,7 @@ const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
         <button
           type="button"
           onClick={onToggleTheme}
-          className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
+          className="hidden size-10 md:inline-flex justify-center items-center rounded-full border border-slate-200 bg-white text-slate-900 transition-colors hover:bg-slate-100 focus:outline-none focus:ring-2 focus:ring-slate-400 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-100 dark:hover:bg-slate-800"
           aria-label={
             isDark
               ? t("landing.themeToggle.lightLabel")

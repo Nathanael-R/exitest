@@ -43,6 +43,11 @@ function removeControlChars(s: string) {
   return out;
 }
 
+type UserDocData = Record<string, unknown> & {
+  role?: string | null;
+  deactivated?: boolean;
+};
+
 export default function Login() {
   const { t } = useTranslation();
   const { user, initializing } = useAuth();
@@ -82,65 +87,62 @@ export default function Login() {
       if (!user) {
         return;
       }
-      // First check if the user exists in the admins collection
-      const adminDoc = await getDoc(doc(db, "admins", user.uid));
-      if (adminDoc.exists()) {
-        useAuthStore.setState({ role: "admin" });
-        try {
-          clearUserRoleCache(user.uid);
-        } catch (e) {
-          console.warn("role cache clear failed", e);
+
+      const oniokoRef = doc(db, "onioko", user.uid);
+      const oniokoSnapshot = await getDoc(oniokoRef);
+
+  let userData: UserDocData | null = null;
+
+      if (oniokoSnapshot.exists()) {
+        userData = oniokoSnapshot.data();
+      } else {
+        const studentsRef = doc(db, "students", user.uid);
+        const studentsSnapshot = await getDoc(studentsRef);
+
+        if (studentsSnapshot.exists()) {
+          const studentsData = (studentsSnapshot.data() ?? {}) as UserDocData;
+          userData = { ...studentsData, role: "student", createdAt: studentsData.createdAt ?? new Date().toISOString() };
+          await setDoc(oniokoRef, userData);
+        } else {
+          const tenant = getTenantFromHostname(window.location.hostname);
+          const studentData: UserDocData = {
+            displayName: user.displayName,
+            role: "student",
+            email: user.email,
+            createdAt: new Date().toISOString(),
+          };
+          if (tenant) studentData.avatar = tenant;
+          await setDoc(oniokoRef, studentData);
+          userData = studentData;
         }
-        navigate("/user-redirect", { replace: true });
+      }
+
+      if (!userData) {
+        toast("Unable to load user profile");
         return;
       }
 
-      const userDoc = await getDoc(doc(db, "students", user.uid));
-      if (userDoc.exists()) {
-        const userData = userDoc.data();
-        if (userData.deactivated) {
-          await auth.signOut();
-          navigate("/deactivated", { replace: true });
-          return;
-        }
-        useAuthStore.setState({ role: userData.role || "student" });
-        try {
-          clearUserRoleCache(user.uid);
-        } catch (e) {
-          console.warn("role cache clear failed", e);
-        }
-        if (userData.role === "student") {
-          const target = "/student-dashboard";
-          navigate(target, { replace: true });
-        } else {
-          const target = "/user-redirect";
-          navigate(target, { replace: true });
-        }
-      } else {
-        const tenant = getTenantFromHostname(window.location.hostname);
-        const studentData: Record<string, unknown> = {
-          displayName: user.displayName,
-          role: "student",
-          email: user.email,
-        };
-        if (tenant) studentData.avatar = tenant;
-        await setDoc(doc(db, "students", user.uid), studentData);
-        try {
-          clearUserRoleCache(user.uid);
-        } catch (e) {
-          console.warn("role cache clear failed", e);
-        }
-        useAuthStore.setState({ role: "student" });
-        navigate("/student-dashboard", { replace: true });
+      if (userData.deactivated) {
+        await auth.signOut();
+        navigate("/deactivated", { replace: true });
+        return;
       }
+
+      useAuthStore.setState({ role: "student" });
+      try {
+        clearUserRoleCache(user.uid);
+      } catch (e) {
+        console.warn("role cache clear failed", e);
+      }
+
+      const target = "/student-dashboard";
+      navigate(target, { replace: true });
     } catch (err) {
       console.error("Login error", err);
     }
     return;
   }
 
-  // Only redirect automatically after auth initialization when we know the user's role.
-  // If role isn't loaded yet we should wait — otherwise we briefly flash the generic redirect page.
   if (!initializing && user?.emailVerified && role != null) {
     const target = role === "student" ? "/student-dashboard" : "/user-redirect";
     return <Navigate to={target} replace />;

@@ -71,7 +71,7 @@ export default function TopicsComp() {
       <DialogTrigger asChild>
         <div className="w-full">
           <Card className="border-white/20 bg-transparent backdrop-blur-xl cursor-pointer h-full">
-            <CardHeader className="flex items-center justify-between">
+            <CardHeader className="flex flex-col md:flex-row items-center justify-between">
               <CardTitle className="text-white font-orbitron text-lg">
                 {t("student.topTopicsData.title", "Recent topics")}
               </CardTitle>

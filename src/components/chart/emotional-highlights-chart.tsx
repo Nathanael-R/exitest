@@ -184,11 +184,19 @@ export function EmotionalHighlightsChart({
   };
 
   return (
-    <div className="w-full overflow-hidden">
-      <div className="mb-4 sm:mb-6 px-2 sm:px-0">
-        <div className="flex flex-wrap gap-3 sm:gap-6 mt-2 sm:mt-4 text-xs sm:text-sm">
+    <div className="w-full">
+      <div
+        className={`mb-4 sm:mb-6 px-2 sm:px-0 ${
+          isMobile ? "-mx-2" : ""
+        }`}
+      >
+        <div
+          className={`flex w-full gap-3 sm:gap-6 mt-2 sm:mt-4 text-xs sm:text-sm ${
+            isMobile ? "flex-nowrap overflow-x-auto pb-2" : "flex-wrap"
+          }`}
+        >
           {emotions.map((emotion) => (
-            <div key={emotion} className="flex items-center gap-2">
+            <div key={emotion} className="flex items-center gap-2 shrink-0">
               <div
                 className="w-3 h-3 rounded-full shrink-0"
                 style={{ backgroundColor: getEmotionColor(emotion) }}
@@ -204,83 +212,93 @@ export function EmotionalHighlightsChart({
         </div>
       </div>
 
-      <div className="w-full" style={{ height: `${chartHeight}px` }}>
-        <ResponsiveContainer width="100%" height="100%">
-          <AreaChart
-            data={chartData}
-            margin={{
-              bottom: 20,
-            }}
-          >
-            <CartesianGrid
-              strokeDasharray="3 3"
-              stroke="#4B5563"
-              strokeOpacity={0.5}
-              vertical={false}
-            />
-
-            <XAxis
-              dataKey="time"
-              tickLine={false}
-              axisLine={{ stroke: "#6B7280", strokeWidth: 1 }}
-              tick={{
-                fill: "#D1D5DB",
-                fontSize: isMobile ? 10 : 12,
+      <div className={`w-full ${isMobile ? "overflow-x-auto" : ""}`}>
+        <div
+          className={isMobile ? "min-w-[640px]" : "w-full"}
+          style={{ height: `${chartHeight}px` }}
+        >
+          <ResponsiveContainer width="100%" height="100%">
+            <AreaChart
+              data={chartData}
+              margin={{
+                bottom: 20,
               }}
-              label={{
-                value: t("workflows.conversationAnalysis.sections.2.2.chart.axes.horizontal", "Timestamp"),
-                position: "insideBottom",
-                fill: "#9CA3AF",
-                style: { textAnchor: "middle" },
-                offset: -15,
-                fontSize: 13
-              }}
-              tickMargin={8}
-              interval={getXAxisInterval()}
-              minTickGap={isMobile ? 30 : 10}
-              tickFormatter={formatTimeTick}
-            />
+            >
+              <CartesianGrid
+                strokeDasharray="3 3"
+                stroke="#4B5563"
+                strokeOpacity={0.5}
+                vertical={false}
+              />
 
-            <YAxis
-              width={60}
-              domain={[0, 100]}
-              tickFormatter={(value) => `${value}%`}
-              tick={{
-                fill: "#D1D5DB",
-                fontSize: isMobile ? 10 : 12,
-              }}
-              axisLine={{ stroke: "#6B7280", strokeWidth: 1 }}
-              tickLine={{ stroke: "#6B7280" }}
-              label={{
-                value: `${t("workflows.conversationAnalysis.sections.2.2.chart.axes.vertical", "Confidence")}%`,
-                angle: -90,
-                position: "insideLeft",
-                fill: "#9CA3AF",
-                style: { textAnchor: "middle" },
-                offset: 10,
-                fontSize: 13
-              }}
-            />
+              <XAxis
+                dataKey="time"
+                tickLine={false}
+                axisLine={{ stroke: "#6B7280", strokeWidth: 1 }}
+                tick={{
+                  fill: "#D1D5DB",
+                  fontSize: isMobile ? 10 : 12,
+                }}
+                label={{
+                  value: t(
+                    "workflows.conversationAnalysis.sections.2.2.chart.axes.horizontal",
+                    "Timestamp"
+                  ),
+                  fill: "#9CA3AF",
+                  style: { textAnchor: "middle" },
+                  offset: -15,
+                  fontSize: 13,
+                }}
+                tickMargin={8}
+                interval={getXAxisInterval()}
+                minTickGap={isMobile ? 30 : 10}
+                tickFormatter={formatTimeTick}
+              />
 
-            {emotions.map((emotion) => {
-              const color = getEmotionColor(emotion);
-              return (
-                <Area
-                  key={emotion}
-                  type="basis"
-                  dataKey={emotion}
-                  stroke={color}
-                  fill={color}
-                  fillOpacity={0.3} // use lighter fill since overlaps happen
-                  strokeWidth={isMobile ? 1.5 : 2}
-                  isAnimationActive={!isMobile}
-                  name={emotion.charAt(0).toUpperCase() + emotion.slice(1)}
-                />
-              );
-            })}
+              <YAxis
+                width={60}
+                domain={[0, 100]}
+                tickFormatter={(value) => `${value}%`}
+                tick={{
+                  fill: "#D1D5DB",
+                  fontSize: isMobile ? 10 : 12,
+                }}
+                axisLine={{ stroke: "#6B7280", strokeWidth: 1 }}
+                tickLine={{ stroke: "#6B7280" }}
+                label={{
+                  value: `${t(
+                    "workflows.conversationAnalysis.sections.2.2.chart.axes.vertical",
+                    "Confidence"
+                  )}%`,
+                  angle: -90,
+                  position: "insideLeft",
+                  fill: "#9CA3AF",
+                  style: { textAnchor: "middle" },
+                  offset: 10,
+                  fontSize: 13,
+                }}
+              />
 
-          </AreaChart>
-        </ResponsiveContainer>
+              {emotions.map((emotion) => {
+                const color = getEmotionColor(emotion);
+                return (
+                  <Area
+                    key={emotion}
+                    type="basis"
+                    dataKey={emotion}
+                    stroke={color}
+                    fill={color}
+                    fillOpacity={0.3}
+                    strokeWidth={isMobile ? 1.5 : 2}
+                    isAnimationActive={!isMobile}
+                    name={emotion.charAt(0).toUpperCase() + emotion.slice(1)}
+                  />
+                );
+              })}
+
+            </AreaChart>
+          </ResponsiveContainer>
+        </div>
       </div>
     </div>
   );

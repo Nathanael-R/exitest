@@ -20,19 +20,19 @@ import { z } from "zod";
 
 const signupSchema = z
   .object({
-  displayName: z.preprocess((v) => {
-    if (typeof v !== "string") return v;
-    return removeControlChars(v).trim();
-  }, z.string().min(1, { message: "Display name is required" })),
-  email: z.preprocess((v) => {
-    if (typeof v !== "string") return v;
-    const cleaned = removeControlChars(v);
-    return cleaned.trim().toLowerCase();
-  }, z.string().min(1, { message: "Email is required" })),
-  password: z.preprocess((v) => {
-    if (typeof v !== "string") return v;
-    return removeControlChars(v).trim();
-  }, z.string().min(6, { message: "Password must be at least 6 characters" })),
+    displayName: z.preprocess((v) => {
+      if (typeof v !== "string") return v;
+      return removeControlChars(v).trim();
+    }, z.string().min(1, { message: "Display name is required" })),
+    email: z.preprocess((v) => {
+      if (typeof v !== "string") return v;
+      const cleaned = removeControlChars(v);
+      return cleaned.trim().toLowerCase();
+    }, z.string().min(1, { message: "Email is required" })),
+    password: z.preprocess((v) => {
+      if (typeof v !== "string") return v;
+      return removeControlChars(v).trim();
+    }, z.string().min(6, { message: "Password must be at least 6 characters" })),
     confirmPassword: z.preprocess((v) => {
       if (typeof v !== "string") return v;
       return removeControlChars(v).trim();
@@ -66,7 +66,12 @@ export default function Signup() {
     formState: { errors, isSubmitting },
   } = useForm<SignupForm>({
     resolver: zodResolver(signupSchema) as unknown as Resolver<SignupForm>,
-    defaultValues: { displayName: "", email: "", password: "", confirmPassword: "" },
+    defaultValues: {
+      displayName: "",
+      email: "",
+      password: "",
+      confirmPassword: "",
+    },
   });
 
   const navigate = useNavigate();
@@ -87,10 +92,16 @@ export default function Signup() {
         displayName: payload.displayName,
         role: "student",
         email: payload.email,
+        plan: "free",
+        createdAt: new Date().toISOString(),
       };
       if (tenant) studentData.avatar = tenant;
-  await setDoc(doc(db, "students", auth.currentUser!.uid), studentData);
-  try { clearUserRoleCache(auth.currentUser!.uid); } catch (e) { console.warn("role cache clear failed", e); }
+      await setDoc(doc(db, "onioko", auth.currentUser!.uid), studentData);
+      try {
+        clearUserRoleCache(auth.currentUser!.uid);
+      } catch (e) {
+        console.warn("role cache clear failed", e);
+      }
       useAuthStore.setState({ role: "student" });
       navigate("/verify-email", { replace: true });
     } catch (err) {
@@ -116,7 +127,7 @@ export default function Signup() {
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
             <div className="">
-              <img src="test-logo.png" alt="" className="h-14"/>
+              <img src="test-logo.png" alt="" className="h-14" />
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
               {t("auth.signupPage.title")}
@@ -181,7 +192,11 @@ export default function Signup() {
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
+                    aria-label={
+                      showPassword
+                        ? t("common.hidePassword")
+                        : t("common.showPassword")
+                    }
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
@@ -197,7 +212,10 @@ export default function Signup() {
               </div>
 
               <div>
-                <Label htmlFor="confirmPassword" className="text-sm text-white/90">
+                <Label
+                  htmlFor="confirmPassword"
+                  className="text-sm text-white/90"
+                >
                   {t("common.confirmPassword")}
                 </Label>
                 <div className="relative mt-1">
@@ -211,7 +229,11 @@ export default function Signup() {
                   />
                   <button
                     type="button"
-                    aria-label={showConfirm ? t("common.hidePassword") : t("common.showPassword")}
+                    aria-label={
+                      showConfirm
+                        ? t("common.hidePassword")
+                        : t("common.showPassword")
+                    }
                     aria-pressed={showConfirm}
                     onClick={() => setShowConfirm((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
@@ -232,11 +254,13 @@ export default function Signup() {
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
                   disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting || authLoading ? t("auth.creating") : t("auth.signup")}
+                  {isSubmitting || authLoading
+                    ? t("auth.creating")
+                    : t("auth.signup")}
                 </Button>
               </div>
               <p className="text-sm text-white/80 text-center">
-                {t("auth.signupPage.haveAccount")} {" "}
+                {t("auth.signupPage.haveAccount")}{" "}
                 <Link to="/login" className="underline hover:text-white">
                   {t("app.login")}
                 </Link>
