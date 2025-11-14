@@ -216,7 +216,7 @@ export default function StudentEmotionalJourney() {
           <TopEmotionsDialog />
         </div>
         <div className="space-y-5">
-          <div className="space-y-3">
+          <div className="space-y-3 hidden md:flex md:flex-col">
             <div className="flex items-center gap-3 text-white">
               <BookOpenText size={15} />
               <p className="text-sm">
