@@ -4379,7 +4379,7 @@ goToDashboard: "Zum Dashboard gehen",
             "Onioko zeigt dir nicht nur, wie du besser sprichst. Es zeigt dir, wie du <em>als wahrhaftig wahrgenommen wirst</em>. Sobald du deine Missverhältnisse siehst, kannst du sie nicht mehr übersehen  und nicht mehr akzeptieren.",
             "Dies ist die Infrastruktur für Fachleute, die menschliche Risiken ernsthaft beseitigen und Kommunikationsmeisterschaft erreichen wollen.",
           ],
-          cta: "ELIMINIERE DAS MISSVERHÄLTNIS. ERHALTE JETZT ZUGANG ZUM SILENT OCULUS.",
+          cta: "ERHALTE JETZT ZUGANG ZUM SILENT OCULUS.",
         },
         metrics: {
           title:

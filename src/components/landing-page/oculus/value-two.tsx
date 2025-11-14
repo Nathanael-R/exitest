@@ -32,8 +32,9 @@ const ValueTwo = () => {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-            <table className="w-full table-auto text-left">
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+            <div className="overflow-x-auto rounded-2xl">
+              <table className="w-full min-w-[640px] table-auto text-left">
               <thead className="bg-slate-50 text-slate-700 transition-colors dark:bg-slate-900/80 dark:text-slate-200">
                 <tr>
                   <th scope="col" className="px-4 py-3 font-semibold">
@@ -59,7 +60,8 @@ const ValueTwo = () => {
                   </tr>
                 ))}
               </tbody>
-            </table>
+              </table>
+            </div>
           </div>
         </div>
       </div>

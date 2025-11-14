@@ -36,34 +36,36 @@ const PrimaryFeaturesSection = () => {
             </p>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-            <table className="w-full table-auto text-left">
-              <thead className="bg-slate-50 text-slate-700 transition-colors dark:bg-slate-900/80 dark:text-slate-200">
-                <tr>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    {table.columns[0]}
-                  </th>
-                  <th scope="col" className="px-4 py-3 font-semibold">
-                    {table.columns[1]}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-slate-200 text-slate-700 transition-colors dark:divide-slate-800 dark:text-slate-200 ">
-                {table.rows.map((row) => (
-                  <tr key={row.label}>
-                    <th
-                      scope="row"
-                      className="whitespace-nowrap p-4 font-semibold text-slate-900 transition-colors dark:text-white"
-                    >
-                      {row.label}
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
+            <div className="overflow-x-auto">
+              <table className="w-full min-w-[32rem] table-auto text-left text-sm sm:text-base">
+                <thead className="bg-slate-50 text-slate-700 transition-colors dark:bg-slate-900/80 dark:text-slate-200">
+                  <tr>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      {table.columns[0]}
                     </th>
-                    <td className="p-4  leading-relaxed transition-colors dark:text-slate-300">
-                      {row.description}
-                    </td>
+                    <th scope="col" className="px-4 py-3 font-semibold">
+                      {table.columns[1]}
+                    </th>
                   </tr>
-                ))}
-              </tbody>
-            </table>
+                </thead>
+                <tbody className="divide-y divide-slate-200 text-slate-700 transition-colors dark:divide-slate-800 dark:text-slate-200 ">
+                  {table.rows.map((row) => (
+                    <tr key={row.label} className="align-top">
+                      <th
+                        scope="row"
+                        className="whitespace-nowrap p-4 font-semibold text-slate-900 transition-colors dark:text-white"
+                      >
+                        {row.label}
+                      </th>
+                      <td className="p-4 leading-relaxed transition-colors dark:text-slate-300">
+                        {row.description}
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
           </div>
         </div>
 
