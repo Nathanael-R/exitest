@@ -144,7 +144,7 @@ export default function CoreSkills() {
         <CardTitle className="text-white text-2xl font-orbitron pt-2 text-center">
           {t("student.mismatch.title")}
         </CardTitle>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-col md:flex-row items-center gap-2">
           <Select
             value={selectedRange}
             onValueChange={(value) => setSelectedRange(value as RangeOption)}

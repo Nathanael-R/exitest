@@ -77,7 +77,7 @@ export function StudentWeeklyEngagement() {
       <CardContent className="pt-2">
         {showInitialLoading ? (
           <div className="relative w-full min-h-[180px] flex items-center justify-center">
-            <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
+            <div className="animate-spin rounded-full size-8 border-b-2 border-green-400"></div>
           </div>
         ) : !hasEngagement && !query.isFetching ? (
           <div className="flex items-center justify-center min-h-[180px]">
