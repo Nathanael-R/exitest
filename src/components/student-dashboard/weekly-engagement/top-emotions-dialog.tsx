@@ -5,7 +5,7 @@ import {
   ChartTooltip,
   ChartTooltipContent,
 } from "@/components/ui/chart";
-import { ScrollArea } from "@/components/ui/scroll-area";
+import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area";
 import {
   Select,
   SelectContent,
@@ -154,7 +154,7 @@ export default function TopEmotionsDialog() {
       </div>
 
       {/* Timeline */}
-      <div className="rounded-xl border border-white/10 bg-black/20 p-4 sm:px-7">
+      <ScrollArea  className="max-w-72 sm:max-w-full rounded-xl border border-white/10 bg-black/20 p-4 sm:px-7">
         {query.isLoading || query.isFetching ? (
           <div className="flex items-center justify-center h-28">
             <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
@@ -240,7 +240,7 @@ export default function TopEmotionsDialog() {
                 {sessionPairs.map(({ hi, i }) => (
                   <div
                     key={`elab-${i}`}
-                    className="w-[50px] capitalize nth-last-of-type-2:text-end nth-last-of-type-1:text-end nth-last-of-type-3:text-center"
+                    className="w-[100px] md:w-[50px] capitalize nth-last-of-type-2:text-end nth-last-of-type-1:text-end nth-last-of-type-3:text-center"
                   >
                     <p
                       className={`text-sm ${
@@ -270,8 +270,9 @@ export default function TopEmotionsDialog() {
             </div>
           </div>
         )}
-      </div>
-      <ScrollArea className="h-[40vh] max-h-[40vh] overflow-x-hidden pr-2 sm:pr-6">
+        <ScrollBar orientation="horizontal" />
+      </ScrollArea >
+      <ScrollArea className="h-[20vh] md:h-[40vh] max-h-[40vh] overflow-x-hidden pr-2 sm:pr-6">
         <Card className="bg-transparent w-full mx-auto overflow-hidden border-white/20 pb-0 sm:w-fit sm:overflow-visible">
           <CardHeader>
             <CardTitle className="text-white text-center sm:text-left">
