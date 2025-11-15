@@ -5,14 +5,17 @@ import { Loader, RefreshCcw } from "lucide-react";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import { TherapyStateCard } from "./TherapyStateCard";
+import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
 
 interface PromptSuggestionsProps {
   conversationId: string;
+  persona?: ConversationPersona
 }
 
-export function PromptSuggestions({ conversationId }: PromptSuggestionsProps) {
+export function PromptSuggestions({ conversationId, persona }: PromptSuggestionsProps) {
   const { data, isLoading, isError, error, refetch, isFetching } =
-    usePromptSuggestions(conversationId);
+    usePromptSuggestions(conversationId, persona);
+    
   const suggestions = useMemo(() => data ?? [], [data]);
   const { t } = useTranslation();
   const titleText = `7.4.2 – ${t("workflows.therapy.sections.fifth.title")}`;

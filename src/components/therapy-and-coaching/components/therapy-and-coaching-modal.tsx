@@ -7,6 +7,7 @@ import { useNavigate } from "react-router-dom";
 import { useAuthStore } from "@/lib/authStore";
 import { getUserRoleCached } from "@/lib/authRole";
 import { useTranslation } from "react-i18next";
+import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
 
 export function TherapyAndCoachingModal({
   isOpen,
@@ -49,6 +50,8 @@ export function TherapyAndCoachingModal({
       description: t("admin.xtm.selection.sections.7.5.description"),
     },
   ];
+  const DEFAULT_PERSONA: ConversationPersona = "salesperson";
+  const [persona, setPersona] = useState<ConversationPersona>(DEFAULT_PERSONA);
   const navigate = useNavigate();
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
@@ -93,7 +96,16 @@ export function TherapyAndCoachingModal({
         { count: selectedSections.length }
       )}
       title={t("workflows.therapy.title", "Therapy and Coaching")}
-      subtitle={t("admin.xtm.selection.subtitle", "Select sections to display, You can add more later")}
+      subtitle={t(
+        "admin.xtm.selection.subtitle",
+        "Select sections to display, You can add more later"
+      )}
+      persona={persona}
+      onPersonaChange={setPersona}
+      personaDescription={t(
+        "conversation.detail.persona.description",
+        "Choose a persona to tailor the analysis outcome."
+      )}
     />
   );
 }

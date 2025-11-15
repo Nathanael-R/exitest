@@ -1,6 +1,7 @@
 import GenericSectionsModal, {
   SectionItem,
 } from "@/components/ui/generic-sections-modal";
+import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
@@ -43,10 +44,12 @@ export function ConversationSelectionModal({
   onClose,
   conversationId,
 }: ConversationSelectionModalProps) {
+  const DEFAULT_PERSONA: ConversationPersona = "salesperson";
   const [selectedSections, setSelectedSections] = useState<string[]>([
     "2.3",
     "2.4",
   ]);
+  const [persona, setPersona] = useState<ConversationPersona>(DEFAULT_PERSONA);
   const navigate = useNavigate();
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
@@ -59,7 +62,7 @@ export function ConversationSelectionModal({
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",");
       navigate(
-        `/student-dashboard/workflows/conversation-analysis/session/${conversationId}?sections=${sectionsQuery}`
+        `/student-dashboard/workflows/conversation-analysis/session/${conversationId}?sections=${sectionsQuery}&persona=${persona}`
       );
       onClose();
     } else {
@@ -96,6 +99,12 @@ export function ConversationSelectionModal({
       subtitle={t(
         "admin.xtm.selection.subtitle",
         "Select sections to display, You can add more later"
+      )}
+      persona={persona}
+      onPersonaChange={setPersona}
+      personaDescription={t(
+        "conversation.detail.persona.description",
+        "Choose a persona to tailor the analysis outcome."
       )}
     />
   );

@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import { EmotionalIntensityChart } from "./EmotionalIntensityChart";
 import { EmotionalPatternsChart } from "./EmotionalPatternsChart";
@@ -8,16 +8,46 @@ import { StressAnxietyChart } from "./StressAnxietyChart";
 import { AvatarReactionsTable } from "./avatar-reactions-table";
 import { Card, CardContent } from "../card";
 import { VideoComp } from "@/components/video-comp";
+import { PersonaSelect } from "@/components/conversation-analysis/persona-select";
+import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
+import { useQueryClient } from "@tanstack/react-query";
+import { useTranslation } from "react-i18next";
 
-export default function TherapyDashboard() {
+export default function TherapyDashboard({
+  persona,
+  onPersonaChange,
+}: {
+  persona: ConversationPersona;
+  onPersonaChange: (persona: ConversationPersona) => void;
+}) {
   const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
-
+  const { t } = useTranslation()
   // State to manage currently visible sections
   const [currentVisibleSections, setCurrentVisibleSections] = useState<
     string[]
   >(initialSectionsParam ? initialSectionsParam.split(",") : []);
+  const queryClient = useQueryClient();
+  const handlePersonaSelect = useCallback(
+    (nextPersona: ConversationPersona) => {
+      if (nextPersona === persona) return;
+      onPersonaChange(nextPersona);
+      queryClient.invalidateQueries({
+        queryKey: [
+          "conversation",
+          "needs-objections-ideas",
+          conversationId,
+        ],
+        exact: false,
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["conversation", "follow-up", conversationId],
+        exact: false,
+      });
+    },
+    [persona, onPersonaChange, queryClient, conversationId]
+  );
 
   useEffect(() => {
     const newSectionsParam = searchParams.get("sections");
@@ -57,7 +87,7 @@ export default function TherapyDashboard() {
     {
       id: "7.4.2",
       comp: conversationId ? (
-        <PromptSuggestions conversationId={conversationId} />
+        <PromptSuggestions conversationId={conversationId} persona={persona} />
       ) : null,
     },
     {
@@ -70,6 +100,23 @@ export default function TherapyDashboard() {
 
   return (
     <div className="w-full py-5 md:py-8 text-white">
+      <div className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-white">{t("persona.title", "Persona")}</h2>
+            <p className="text-sm text-gray-300">
+              {t("persona.description", "These are possible personas you can select that will affect your result.")}
+            </p>
+          </div>
+          <PersonaSelect
+            value={persona}
+            onChange={handlePersonaSelect}
+            className="w-full sm:w-60"
+            showDescription={false}
+          />
+        </div>
+      </div>
+
       <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
         <CardContent className="p-0">
           {conversationId && <VideoComp conversationId={conversationId} />}

@@ -105,6 +105,7 @@ async function parseJsonSafe(response: Response) {
 }
 
 import { withLang } from "@/lib/withLang";
+import { ConversationPersona } from "./conversation-analysis-fetchers";
 
 export const fetchStressAnxiety = async (
   conversationId: string
@@ -192,16 +193,16 @@ export const fetchLongTermProgress = async (
     throw new Error(`Long-term progress fetch failed: ${res.status}`);
   }
   const data = await res.json();
-  if (!data)
-    throw new Error("Invalid long-term progress response");
+  if (!data) throw new Error("Invalid long-term progress response");
   return data as LongTermProgressApiResponse[];
 };
 
 export const fetchPromptSuggestions = async (
-  conversationId: string
+  conversationId: string,
+  persona?: ConversationPersona
 ): Promise<PromptSuggestion[]> => {
   const url = withLang(
-    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.4.2"
+    `https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-7.4.2?persona=${persona}`
   );
   const res = await fetch(url, {
     method: "POST",
