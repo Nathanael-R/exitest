@@ -4,18 +4,65 @@ import { EmotionalHighlightsSection } from "./sections/emotional-highlights-sect
 import { FollowUpRecommendationsSection } from "./sections/follow-up-recommendations-section";
 import { NeedsObjectionsIdeasSection } from "./sections/needs-objections-ideas-section";
 import { ProtocolSection } from "./sections/protocol-section";
+import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
+import { useCallback } from "react";
+import { useQueryClient } from "@tanstack/react-query";
+import { PersonaSelect } from "./persona-select";
+import { useTranslation } from "react-i18next";
 
 interface ConversationDetailContentProps {
   selectedSections: string[];
   conversationId?: string;
+  persona: ConversationPersona;
+  onPersonaChange: (persona: ConversationPersona) => void;
 }
 
 export function ConversationDetailContent({
   selectedSections,
   conversationId,
+  persona,
+  onPersonaChange,
 }: ConversationDetailContentProps) {
+  const queryClient = useQueryClient();
+  const handlePersonaSelect = useCallback(
+    (nextPersona: ConversationPersona) => {
+      if (nextPersona === persona) return;
+      onPersonaChange(nextPersona);
+      queryClient.invalidateQueries({
+        queryKey: [
+          "conversation",
+          "needs-objections-ideas",
+          conversationId,
+        ],
+        exact: false,
+      });
+      queryClient.invalidateQueries({
+        queryKey: ["conversation", "follow-up", conversationId],
+        exact: false,
+      });
+    },
+    [persona, onPersonaChange, queryClient, conversationId]
+  );
+  const { t } = useTranslation();
   return (
     <div className="space-y-4 md:space-y-6 w-full">
+      <div className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>
+            <h2 className="text-lg font-semibold text-white">{t("persona.title", "Persona")}</h2>
+            <p className="text-sm text-gray-300">
+              {t("persona.description", "These are possible personas you can select that will affect your result.")}
+            </p>
+          </div>
+          <PersonaSelect
+            value={persona}
+            onChange={handlePersonaSelect}
+            className="w-full sm:w-60"
+            showDescription={false}
+          />
+        </div>
+      </div>
+
       <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
         <CardContent className="p-0">
           {conversationId && <VideoComp conversationId={conversationId} />}
@@ -28,11 +75,17 @@ export function ConversationDetailContent({
         )}
 
         {selectedSections.includes("2.3") && (
-          <NeedsObjectionsIdeasSection conversationId={conversationId} />
+          <NeedsObjectionsIdeasSection
+            conversationId={conversationId}
+            persona={persona}
+          />
         )}
 
         {selectedSections.includes("2.4") && (
-          <FollowUpRecommendationsSection conversationId={conversationId} />
+          <FollowUpRecommendationsSection
+            conversationId={conversationId}
+            persona={persona}
+          />
         )}
 
         {selectedSections.includes("2.5") && (

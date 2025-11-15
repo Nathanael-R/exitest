@@ -2,20 +2,42 @@ import { ConversationDetailContent } from "@/components/conversation-analysis/Co
 import { ManageConversationPageSectionsModal } from "@/components/conversation-analysis/ManageConversationPageSectionsModal"
 import PageBreadcrumb from "@/components/ui/page-breadcrumb"
 import { useTranslation } from "react-i18next"
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import { useParams, useSearchParams } from "react-router-dom"
+import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers"
 
 export default function ConversationAnalysisDetailsPage() {
   const { t } = useTranslation();
   const { conversationId } = useParams<{ conversationId: string }>()
-  const [searchParams] = useSearchParams()
+  const [searchParams, setSearchParams] = useSearchParams()
   const initialSectionsParam = searchParams.get('sections')
+  const DEFAULT_PERSONA: ConversationPersona = "salesperson"
+
+  const parsePersonaParam = useCallback(
+    (params: URLSearchParams): ConversationPersona => {
+      const raw = params.get('persona')?.toLowerCase();
+      switch (raw) {
+        case 'coach':
+        case 'speaker':
+          return raw;
+        case 'ceo':
+          return 'CEO';
+        case 'salesperson':
+        case 'sales':
+          return 'salesperson';
+        default:
+          return DEFAULT_PERSONA;
+      }
+    },
+    [DEFAULT_PERSONA]
+  )
 
   // State to manage currently visible sections
   const [currentVisibleSections, setCurrentVisibleSections] = useState<string[]>(
     initialSectionsParam ? initialSectionsParam.split(",") : []
   )
   const [isManageModalOpen, setIsManageModalOpen] = useState(false)
+  const [persona, setPersona] = useState<ConversationPersona>(() => parsePersonaParam(searchParams))
 
   // Update currentVisibleSections if URL search params change (e.g., direct link with different sections)
   useEffect(() => {
@@ -25,6 +47,26 @@ export default function ConversationAnalysisDetailsPage() {
       setCurrentVisibleSections(newSections);
     }
   }, [searchParams, currentVisibleSections]);
+
+  useEffect(() => {
+    const paramPersona = parsePersonaParam(searchParams);
+    if (paramPersona !== persona) {
+      setPersona(paramPersona);
+    }
+  }, [searchParams, parsePersonaParam, persona]);
+
+  const handlePersonaChange = useCallback(
+    (nextPersona: ConversationPersona) => {
+      setPersona(nextPersona);
+      const nextParams = new URLSearchParams(searchParams);
+      nextParams.set('persona', nextPersona);
+      if (currentVisibleSections.length > 0) {
+        nextParams.set('sections', currentVisibleSections.join(','));
+      }
+      setSearchParams(nextParams);
+    },
+    [searchParams, setSearchParams, currentVisibleSections]
+  );
 
 
   return (
@@ -43,6 +85,8 @@ export default function ConversationAnalysisDetailsPage() {
         <ConversationDetailContent
           selectedSections={currentVisibleSections}
           conversationId={conversationId}
+          persona={persona}
+          onPersonaChange={handlePersonaChange}
         />
       </div>
       <ManageConversationPageSectionsModal

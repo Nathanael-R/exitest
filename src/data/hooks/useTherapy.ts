@@ -13,6 +13,7 @@ import {
   type AvatarReactionRow,
   type EmotionalIntensityResponse,
 } from "../fetchers/therapy-fetchers";
+import { ConversationPersona } from "../fetchers/conversation-analysis-fetchers";
 
 export const useStressAnxiety = (conversationId?: string) =>
   useQuery<StressAnxietyData[]>({
@@ -49,10 +50,10 @@ export const useLongTermProgress = (
     staleTime: 5 * 60 * 1000,
   });
 
-export const usePromptSuggestions = (conversationId?: string) =>
+export const usePromptSuggestions = (conversationId?: string, persona?: ConversationPersona) =>
   useQuery<PromptSuggestion[]>({
-    queryKey: ["therapy", "prompt-suggestions", conversationId],
-    queryFn: () => fetchPromptSuggestions(conversationId as string),
+    queryKey: ["therapy", "prompt-suggestions", conversationId, persona],
+    queryFn: () => fetchPromptSuggestions(conversationId as string, persona),
     enabled: !!conversationId,
     staleTime: 5 * 60 * 1000,
   });

@@ -9,8 +9,10 @@ import {
 } from "@/components/ui/dialog";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
 import { useTranslation } from "react-i18next";
 import { ScrollArea } from "./scroll-area";
+import { PersonaSelect } from "../conversation-analysis/persona-select";
 
 export type SectionItem = {
   id: string;
@@ -31,6 +33,10 @@ type GenericSectionsModalProps = {
   title?: string;
   subtitle?: string;
   dialogClassName?: string;
+  persona?: ConversationPersona;
+  onPersonaChange?: (persona: ConversationPersona) => void;
+  personaOptions?: ConversationPersona[];
+  personaDescription?: string;
 };
 
 export default function GenericSectionsModal({
@@ -46,6 +52,10 @@ export default function GenericSectionsModal({
   title = "Select Sections",
   subtitle,
   dialogClassName,
+  persona,
+  onPersonaChange,
+  personaOptions,
+  personaDescription,
 }: GenericSectionsModalProps) {
   const { t } = useTranslation();
   return (
@@ -72,6 +82,17 @@ export default function GenericSectionsModal({
             </div>
           )}
         </DialogHeader>
+
+        {persona && onPersonaChange && (
+          <div className="px-3 md:px-6 -mt-2 mb-4">
+            <PersonaSelect
+              value={persona}
+              onChange={onPersonaChange}
+              options={personaOptions}
+              description={personaDescription}
+            />
+          </div>
+        )}
 
         <ScrollArea className="max-h-72 md:max-h-none">
           <div className="px-3 py-4">

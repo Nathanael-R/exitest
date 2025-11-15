@@ -3,13 +3,15 @@ import { useTranslation } from "react-i18next";
 
 interface FollowUpRecommendationsSectionProps {
   conversationId?: string;
+  persona?: "coach" | "CEO" | "speaker" | "salesperson";
 }
 
 export function FollowUpRecommendationsSection({
   conversationId,
+  persona,
 }: FollowUpRecommendationsSectionProps) {
   const { t } = useTranslation();
-  const followUpQuery = useFollowUpRecommendations(conversationId);
+  const followUpQuery = useFollowUpRecommendations(conversationId, persona);
 
   return (
     <div className="space-y-4 lg:col-span-12 border border-white/20 p-6 rounded-2xl backdrop-blur-md bg-white/10">

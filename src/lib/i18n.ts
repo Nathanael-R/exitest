@@ -1823,6 +1823,16 @@ export const resources = {
         failedToLoadDesc:
           "Failed to load the conversation. Please check the link and try again.",
       },
+      persona: {
+        title: "Persona",
+        description: "These personas influence the generated insights. Choose the one that best matches your context.",
+        options: {
+          coach: "Coach",
+          salesPerson: "Salesperson",
+          ceo: "CEO",
+          speaker: "Speaker",
+        }
+      }
     },
   },
   es: {
@@ -4014,6 +4024,17 @@ topChallenges: {
         failedToLoadDesc:
           "No se pudo cargar la conversación. Verifique el enlace e inténtelo de nuevo.",
       },
+      persona: {
+  title: "Persona",
+  description: "Estas personas influyen en los análisis generados. Elige la que mejor se adapte a tu contexto.",
+  options: {
+    coach: "Coach",
+    salesPerson: "Vendedor",
+    ceo: "CEO",
+    speaker: "Orador",
+  }
+}
+
     },
   },
   de: {
@@ -6160,6 +6181,17 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
         failedToLoadDesc:
           "Das Gespräch konnte nicht geladen werden. Überprüfen Sie den Link und versuchen Sie es erneut.",
       },
+      persona: {
+  title: "Persona",
+  description: "Diese Personas beeinflussen die generierten Erkenntnisse. Wähle diejenige, die am besten zu deinem Kontext passt.",
+  options: {
+    coach: "Coach",
+    salesPerson: "Verkäufer",
+    ceo: "CEO",
+    speaker: "Redner",
+  }
+}
+
     },
   },
 } as const;

@@ -1,6 +1,8 @@
 
 import { withLang } from "@/lib/withLang";
 
+export type ConversationPersona = "coach" | "CEO" | "speaker" | "salesperson";
+
 export interface EmotionalDataPoint {
   timestamp: string;
 }
@@ -62,8 +64,9 @@ async function postJson(url: string, body: unknown): Promise<string> {
   return res.text();
 }
 
-export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise<NeedsObjectionsIdeas | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/objection-needs'), { conversationId });
+export async function fetchNeedsObjectionsIdeas(conversationId: string, persona?: ConversationPersona): Promise<NeedsObjectionsIdeas | null> {
+  const payload = persona ? { conversationId, persona } : { conversationId };
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-2.3'), payload);
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for needs/objections/ideas'); }
   // Expected either direct object or array wrapper
@@ -71,7 +74,6 @@ export async function fetchNeedsObjectionsIdeas(conversationId: string): Promise
   if (!obj || typeof obj !== 'object') return null;
   const rec = obj as Record<string, unknown>;
   const arr = (v: unknown): string[] => Array.isArray(v) ? v.filter(x => typeof x === 'string') as string[] : [];
-  console.log('Fetched needs/objections/ideas:', rec);
   return {
     needs: arr(rec.needs),
     objections: arr(rec.objections),
@@ -137,8 +139,9 @@ export async function fetchProtocolData(conversationId: string): Promise<Protoco
   };
 }
 
-export async function fetchFollowUpRecommendations(conversationId: string): Promise<FollowUpData | null> {
-  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/new-oculus-2.4'), { conversationId });
+export async function fetchFollowUpRecommendations(conversationId: string, persona?: ConversationPersona): Promise<FollowUpData | null> {
+    const payload = persona ? { conversationId, persona } : { conversationId };
+  const text = await postJson(withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-2.4'), payload);
   if (!text.trim()) return null;
   let parsed: unknown; try { parsed = JSON.parse(text); } catch { throw new Error('Invalid JSON for follow-up'); }
   const obj = Array.isArray(parsed) ? parsed[0] : parsed;

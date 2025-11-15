@@ -1,17 +1,20 @@
 import InfoTable from "@/components/ui/info-table";
 import { useNeedsObjectionsIdeas } from "@/data/hooks/useConversationAnalysis";
+import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 
 interface NeedsObjectionsIdeasSectionProps {
   conversationId?: string;
+  persona?: ConversationPersona;
 }
 
 export function NeedsObjectionsIdeasSection({
   conversationId,
+  persona,
 }: NeedsObjectionsIdeasSectionProps) {
   const { t } = useTranslation();
-  const needsQuery = useNeedsObjectionsIdeas(conversationId);
+  const needsQuery = useNeedsObjectionsIdeas(conversationId, persona);
 
   const needsRows = useMemo(() => {
     const data = needsQuery.data;
