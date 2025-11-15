@@ -15,8 +15,55 @@ interface PromptSuggestionsProps {
 export function PromptSuggestions({ conversationId, persona }: PromptSuggestionsProps) {
   const { data, isLoading, isError, error, refetch, isFetching } =
     usePromptSuggestions(conversationId, persona);
-    
-  const suggestions = useMemo(() => data ?? [], [data]);
+
+  const parseTimestamp = (value: unknown): number => {
+    if (value == null) {
+      return Number.POSITIVE_INFINITY;
+    }
+
+    const raw = String(value).trim();
+    if (!raw) {
+      return Number.POSITIVE_INFINITY;
+    }
+
+    const hmsMatch = raw.match(/^(\d{1,2}):(\d{2}):(\d{2})$/);
+    if (hmsMatch) {
+      const [, hours, minutes, seconds] = hmsMatch;
+      const totalSeconds = Number(hours) * 3600 + Number(minutes) * 60 + Number(seconds);
+      return totalSeconds * 1000;
+    }
+
+    const msMatch = raw.match(/^(\d{1,2}):(\d{2})$/);
+    if (msMatch) {
+      const [, minutes, seconds] = msMatch;
+      const totalSeconds = Number(minutes) * 60 + Number(seconds);
+      return totalSeconds * 1000;
+    }
+
+    const date = new Date(raw);
+    if (!Number.isNaN(date.getTime())) {
+      return date.getTime();
+    }
+
+    return Number.POSITIVE_INFINITY;
+  };
+
+  const suggestions = useMemo(() => {
+    if (!data) {
+      return [];
+    }
+
+    return [...data].sort((a, b) => {
+      const timeA = parseTimestamp(a.timestamp);
+      const timeB = parseTimestamp(b.timestamp);
+
+      if (timeA === timeB) {
+        return 0;
+      }
+
+      return timeA - timeB;
+    });
+  }, [data]);
   const { t } = useTranslation();
   const titleText = `7.4.2 – ${t("workflows.therapy.sections.fifth.title")}`;
   const subtitleText = t(
@@ -44,6 +91,10 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
     })),
   [suggestions]);
   const formatTime = (timeString: string) => {
+    if (/^\d{1,2}:\d{2}:\d{2}$/.test(timeString)) {
+      return timeString;
+    }
+
     if (/^\d{1,2}:\d{2}$/.test(timeString)) {
       return timeString;
     }

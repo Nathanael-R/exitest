@@ -46,6 +46,7 @@ export function ConversationDetailContent({
   const { t } = useTranslation();
   return (
     <div className="space-y-4 md:space-y-6 w-full">
+      
       <div className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6">
         <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div>

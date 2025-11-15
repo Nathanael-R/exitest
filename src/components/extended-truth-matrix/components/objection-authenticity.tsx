@@ -5,6 +5,7 @@ import { useObjectionAuthenticity } from "@/data/hooks/useExtendedTruthMatrix";
 import { useObjectionAnalysis } from "@/data/hooks/useSalesObjection";
 import { useTranslation } from "react-i18next";
 import { useMemo } from "react";
+import { compareTimestamps } from "@/lib/timestamp";
 import {
   InsightDialogTrigger,
   type InsightDialogRecord,
@@ -55,7 +56,7 @@ export default function ObjectionAuthenticity({
       Record<string, unknown>
     >;
 
-    return analysis.map((item, index) => {
+    const mapped = analysis.map((item, index) => {
       const type = ensureString(item["type"]);
       const timestamp = ensureString(item["timestamp"]);
       const speech = ensureString(item["speech"]);
@@ -115,6 +116,11 @@ export default function ObjectionAuthenticity({
         rowIndex: index,
       } satisfies DeceptionRow;
     });
+
+    return mapped
+      .slice()
+      .sort((a, b) => compareTimestamps(a.timestamp, b.timestamp))
+      .map((row, sortedIndex) => ({ ...row, rowIndex: sortedIndex }));
   }, [data, mismatchLabel]);
 
   const viewInsightLabel = t("admin.xtm.insight.viewInsight", "View Insight");

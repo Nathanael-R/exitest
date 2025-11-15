@@ -4,6 +4,7 @@ import { useStressAnalysis } from "@/data/hooks/useExtendedTruthMatrix";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import InsightDialogTrigger, { InsightDialogRecord } from "./view-insights-dialog";
+import { compareTimestamps } from "@/lib/timestamp";
 
 type StressConfidenceRow = {
   type: string;
@@ -38,9 +39,9 @@ export function StressConfidenceDetection({
     const ensureString = (value: unknown) =>
       typeof value === "string" ? value : value == null ? "" : String(value);
 
-  const analysis = (data?.analysis ?? []) as unknown as Array<Record<string, unknown>>;
+    const analysis = (data?.analysis ?? []) as unknown as Array<Record<string, unknown>>;
 
-    return analysis.map((item, index) => {
+    const mapped = analysis.map((item, index) => {
       const type = ensureString(item["type"]);
       const timestamp = ensureString(item["timestamp"]);
       const speech = ensureString(item["speech"]);
@@ -86,6 +87,11 @@ export function StressConfidenceDetection({
         rowIndex: index,
       } as StressConfidenceRow;
     });
+
+    return mapped
+      .slice()
+      .sort((a, b) => compareTimestamps(a.timestamp, b.timestamp))
+      .map((row, sortedIndex) => ({ ...row, rowIndex: sortedIndex }));
   }, [data, mismatchLabel]);
 
   const defaultInsightTitle = t("admin.xtm.insight.genericTitle", "Insight");
