@@ -31,12 +31,46 @@ export function ProtocolTable({
   itemsPerPage = DEFAULT_ITEMS_PER_PAGE,
 }: ProtocolTableProps) {
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(data.length / itemsPerPage);
   const {t} = useTranslation();
+
+  const sortedData = useMemo(() => {
+    const parseTimestamp = (timestamp: string) => {
+      const [rawTimePart] = timestamp.trim().split(/\s+/);
+      if (!rawTimePart) {
+        return Number.POSITIVE_INFINITY;
+      }
+
+      const timePart = rawTimePart.replace(/[^0-9:.]/g, "");
+      const segments = timePart.split(":").filter(Boolean);
+
+      if (segments.length < 2) {
+        return Number.POSITIVE_INFINITY;
+      }
+
+      const secondsSegment = segments.pop()!;
+      const minutesSegment = segments.pop()!;
+      const hoursSegment = segments.length ? segments.join("") : "0";
+
+      const [secondsPart, fractionPart] = secondsSegment.split(".");
+      const hours = Number(hoursSegment || "0");
+      const minutes = Number(minutesSegment || "0");
+      const seconds = Number(secondsPart || "0");
+      const fraction = fractionPart ? Number(`0.${fractionPart}`) : 0;
+
+      const asNumber = hours * 3600 + minutes * 60 + seconds + fraction;
+
+      return Number.isFinite(asNumber) ? asNumber : Number.POSITIVE_INFINITY;
+    };
+
+    return [...data].sort((a, b) => parseTimestamp(a.Timestamp) - parseTimestamp(b.Timestamp));
+  }, [data]);
+
+  const totalPages = Math.max(1, Math.ceil(sortedData.length / itemsPerPage));
+
   const currentItems = useMemo(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
-    return data.slice(startIndex, startIndex + itemsPerPage);
-  }, [data, currentPage, itemsPerPage]);
+    return sortedData.slice(startIndex, startIndex + itemsPerPage);
+  }, [currentPage, itemsPerPage, sortedData]);
 
   const goToPage = (page: number) => {
     setCurrentPage(Math.max(1, Math.min(page, totalPages)));

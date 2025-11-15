@@ -7,6 +7,7 @@ import {
   InsightDialogTrigger,
   type InsightDialogRecord,
 } from "./view-insights-dialog";
+import { compareTimestamps } from "@/lib/timestamp";
 
 type HiddenEmotionRow = {
   type: string;
@@ -57,7 +58,7 @@ export function HiddenEmotions({
       Record<string, unknown>
     >;
 
-    return rawResults.map((item, index) => {
+    const mapped = rawResults.map((item, index) => {
       const type = ensureString(item["type"]);
       const timestamp = ensureString(item["timestamp"]);
       const speech = ensureString(item["speech"]);
@@ -104,6 +105,11 @@ export function HiddenEmotions({
         rowIndex: index,
       } satisfies HiddenEmotionRow;
     });
+
+    return mapped
+      .slice()
+      .sort((a, b) => compareTimestamps(a.timestamp, b.timestamp))
+      .map((row, sortedIndex) => ({ ...row, rowIndex: sortedIndex }));
   }, [data]);
 
   const viewInsightLabel = t("admin.xtm.insight.viewInsight", "View Insight");

@@ -6,6 +6,7 @@ import {
 } from "@/components/ui/card";
 import InfoTable, { InfoTableColumn } from "@/components/ui/info-table";
 import { useDeceptionProbability } from "@/data/hooks/useExtendedTruthMatrix";
+import { compareTimestamps } from "@/lib/timestamp";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import InsightDialogTrigger, { InsightDialogRecord } from "./view-insights-dialog";
@@ -46,7 +47,7 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
 
     const analysis = (data?.analysis ?? []) as unknown as Array<Record<string, unknown>>;
 
-    return analysis.map((item, index) => {
+    const mapped = analysis.map((item, index) => {
       const type = ensureString(item["type"]);
       const timestamp = ensureString(item["timestamp"]);
       const speech = ensureString(item["speech"]);
@@ -96,6 +97,11 @@ function DeceptionProbability({ conversationId }: { conversationId: string }) {
         rowIndex: index,
       } satisfies DeceptionRow;
     });
+
+    return mapped
+      .slice()
+      .sort((a, b) => compareTimestamps(a.timestamp, b.timestamp))
+      .map((row, sortedIndex) => ({ ...row, rowIndex: sortedIndex }));
   }, [data]);
 
   const viewInsightLabel = t("admin.xtm.insight.viewInsight", "View Insight");
