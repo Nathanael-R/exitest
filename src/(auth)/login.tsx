@@ -46,6 +46,7 @@ function removeControlChars(s: string) {
 type UserDocData = Record<string, unknown> & {
   role?: string | null;
   deactivated?: boolean;
+  createdAt?: string;
 };
 
 export default function Login() {
@@ -115,6 +116,12 @@ export default function Login() {
           await setDoc(oniokoRef, studentData);
           userData = studentData;
         }
+      }
+
+      if (userData && !userData.createdAt) {
+        const createdAt = new Date().toISOString();
+        await setDoc(oniokoRef, { createdAt }, { merge: true });
+        userData = { ...userData, createdAt };
       }
 
       if (!userData) {
