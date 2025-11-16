@@ -1,5 +1,5 @@
 import { AuthProvider } from "@/lib/auth";
-import { setupI18n } from "@/lib/i18n";
+import i18n, { setupI18n } from "@/lib/i18n";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import React from "react";
 import ReactDOM from "react-dom/client";
@@ -28,7 +28,7 @@ ReactDOM.createRoot(document.getElementById("root")!).render(
         <TooltipProvider>
           <AuthProvider>
             <BrowserRouter>
-              <App />
+              <App key={i18n.language} />
             </BrowserRouter>
           </AuthProvider>
         </TooltipProvider>
