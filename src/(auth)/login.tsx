@@ -47,6 +47,7 @@ type UserDocData = Record<string, unknown> & {
   role?: string | null;
   deactivated?: boolean;
   createdAt?: string;
+  superAdmin?: boolean;
 };
 
 export default function Login() {

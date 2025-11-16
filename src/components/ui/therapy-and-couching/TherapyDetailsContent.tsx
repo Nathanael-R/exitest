@@ -12,6 +12,7 @@ import { PersonaSelect } from "@/components/conversation-analysis/persona-select
 import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
 import { useQueryClient } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { useOniokoUser } from "@/hooks/useOniokoUser";
 
 export default function TherapyDashboard({
   persona,
@@ -29,6 +30,7 @@ export default function TherapyDashboard({
     string[]
   >(initialSectionsParam ? initialSectionsParam.split(",") : []);
   const queryClient = useQueryClient();
+  const { isSuperAdmin } = useOniokoUser();
   const handlePersonaSelect = useCallback(
     (nextPersona: ConversationPersona) => {
       if (nextPersona === persona) return;
@@ -100,22 +102,24 @@ export default function TherapyDashboard({
 
   return (
     <div className="w-full py-5 md:py-8 text-white">
-      <div className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6">
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <div>
-            <h2 className="text-lg font-semibold text-white">{t("persona.title", "Persona")}</h2>
-            <p className="text-sm text-gray-300">
-              {t("persona.description", "These are possible personas you can select that will affect your result.")}
-            </p>
+      {isSuperAdmin && (
+        <div className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <h2 className="text-lg font-semibold text-white">{t("persona.title", "Persona")}</h2>
+              <p className="text-sm text-gray-300">
+                {t("persona.description", "These are possible personas you can select that will affect your result.")}
+              </p>
+            </div>
+            <PersonaSelect
+              value={persona}
+              onChange={handlePersonaSelect}
+              className="w-full sm:w-60"
+              showDescription={false}
+            />
           </div>
-          <PersonaSelect
-            value={persona}
-            onChange={handlePersonaSelect}
-            className="w-full sm:w-60"
-            showDescription={false}
-          />
         </div>
-      </div>
+      )}
 
       <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
         <CardContent className="p-0">

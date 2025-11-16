@@ -8,6 +8,7 @@ import { useAuthStore } from "@/lib/authStore";
 import { getUserRoleCached } from "@/lib/authRole";
 import { useTranslation } from "react-i18next";
 import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
+import { useOniokoUser } from "@/hooks/useOniokoUser";
 
 export function TherapyAndCoachingModal({
   isOpen,
@@ -53,6 +54,7 @@ export function TherapyAndCoachingModal({
   const DEFAULT_PERSONA: ConversationPersona = "salesperson";
   const [persona, setPersona] = useState<ConversationPersona>(DEFAULT_PERSONA);
   const navigate = useNavigate();
+  const { isSuperAdmin } = useOniokoUser();
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
     setSelectedSections((prev) =>
@@ -100,12 +102,16 @@ export function TherapyAndCoachingModal({
         "admin.xtm.selection.subtitle",
         "Select sections to display, You can add more later"
       )}
-      persona={persona}
-      onPersonaChange={setPersona}
-      personaDescription={t(
-        "conversation.detail.persona.description",
-        "Choose a persona to tailor the analysis outcome."
-      )}
+      persona={isSuperAdmin ? persona : undefined}
+      onPersonaChange={isSuperAdmin ? setPersona : undefined}
+      personaDescription={
+        isSuperAdmin
+          ? t(
+              "conversation.detail.persona.description",
+              "Choose a persona to tailor the analysis outcome."
+            )
+          : undefined
+      }
     />
   );
 }

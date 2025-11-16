@@ -5,6 +5,7 @@ import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
+import { useOniokoUser } from "@/hooks/useOniokoUser";
 
 interface ConversationSelectionModalProps {
   isOpen: boolean;
@@ -51,6 +52,7 @@ export function ConversationSelectionModal({
   ]);
   const [persona, setPersona] = useState<ConversationPersona>(DEFAULT_PERSONA);
   const navigate = useNavigate();
+  const { isSuperAdmin } = useOniokoUser();
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
     setSelectedSections((prev) =>
@@ -100,12 +102,16 @@ export function ConversationSelectionModal({
         "admin.xtm.selection.subtitle",
         "Select sections to display, You can add more later"
       )}
-      persona={persona}
-      onPersonaChange={setPersona}
-      personaDescription={t(
-        "conversation.detail.persona.description",
-        "Choose a persona to tailor the analysis outcome."
-      )}
+      persona={isSuperAdmin ? persona : undefined}
+      onPersonaChange={isSuperAdmin ? setPersona : undefined}
+      personaDescription={
+        isSuperAdmin
+          ? t(
+              "conversation.detail.persona.description",
+              "Choose a persona to tailor the analysis outcome."
+            )
+          : undefined
+      }
     />
   );
 }
