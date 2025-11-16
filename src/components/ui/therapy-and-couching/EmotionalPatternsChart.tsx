@@ -377,7 +377,7 @@ export function EmotionalPatternsChart({
                   return (
                     <div className="bg-gray-800 p-4 border border-gray-700 rounded-lg shadow-lg">
                       <p className="font-medium text-white mb-2">
-                        Time: {label}
+                        {t("xtm.time", "Time")}: {label}
                       </p>
                       <div className="space-y-1">
                         {payload.map((entry, index) => (

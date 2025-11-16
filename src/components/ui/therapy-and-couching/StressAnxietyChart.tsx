@@ -476,7 +476,7 @@ export function StressAnxietyChart({
                   if (!payload || payload.length === 0) return label;
                   const fullTime = payload[0]?.payload?.fullTime || label;
                   return `${t(
-                    "workflows.therapy.sections.first.graph.timeLabel",
+                    "xtm.time",
                     "Time"
                   )}: ${fullTime}`;
                 }}
