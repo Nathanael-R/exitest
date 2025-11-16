@@ -9,7 +9,8 @@ import {
 import { useLongTermProgress } from "@/data/hooks/useTherapy";
 import { TherapyStateCard } from "./TherapyStateCard";
 import { Loader, RefreshCcw } from "lucide-react";
-import { format as formatDate } from "date-fns";
+import dayjs from "dayjs";
+import localizedFormat from "dayjs/plugin/localizedFormat";
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
   Bar,
@@ -20,6 +21,10 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
+import "dayjs/locale/es";
+import "dayjs/locale/de";
+
+dayjs.extend(localizedFormat);
 
 interface SessionData {
   conversationId: string;
@@ -128,7 +133,9 @@ const toNumber = (input?: number | string) => {
   return 0;
 };
 
-const dedupeEntriesByPercentage = <T extends { value: number }>(entries: T[]): T[] => {
+const dedupeEntriesByPercentage = <T extends { value: number }>(
+  entries: T[]
+): T[] => {
   const seen = new Set<number>();
   const unique: T[] = [];
 
@@ -167,12 +174,23 @@ const parseDateLikeValue = (input: unknown): Date | null => {
   return Number.isNaN(parsed.getTime()) ? null : parsed;
 };
 
-const formatTooltipDate = (input: unknown): string => {
+const SUPPORTED_DAYJS_LOCALES = new Set(["en", "es", "de"]);
+
+const resolveDayjsLocale = (language?: string): string => {
+  if (!language) return "en";
+  const normalized = language.toLowerCase();
+  if (SUPPORTED_DAYJS_LOCALES.has(normalized)) return normalized;
+  const short = normalized.split("-")[0];
+  if (SUPPORTED_DAYJS_LOCALES.has(short)) return short;
+  return "en";
+};
+
+const formatTooltipDate = (input: unknown, locale: string): string => {
   const date = parseDateLikeValue(input);
   if (!date) {
     return typeof input === "string" ? input : "";
   }
-  return formatDate(date, "PPP p");
+  return dayjs(date).locale(locale).format("LLL");
 };
 
 export function LongTermProgressChart({
@@ -183,10 +201,13 @@ export function LongTermProgressChart({
   const [selectedEmotion, setSelectedEmotion] = useState<string>("all");
   const [hasUserSelectedSessions, setHasUserSelectedSessions] = useState(false);
   const parsedSessionProp = Number(sessionNumber ?? 0);
-  const initialSessionCount = SESSION_OPTIONS.some((option) => option === parsedSessionProp)
+  const initialSessionCount = SESSION_OPTIONS.some(
+    (option) => option === parsedSessionProp
+  )
     ? parsedSessionProp
     : DEFAULT_MAX_SESSION_OPTION;
-  const [selectedSessionCount, setSelectedSessionCount] = useState<number>(initialSessionCount);
+  const [selectedSessionCount, setSelectedSessionCount] =
+    useState<number>(initialSessionCount);
   const {
     data: apiData,
     isLoading,
@@ -196,7 +217,11 @@ export function LongTermProgressChart({
     isFetching,
   } = useLongTermProgress(conversationId, selectedSessionCount ?? 1);
 
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const tooltipLocale = useMemo(
+    () => resolveDayjsLocale(i18n.language),
+    [i18n.language]
+  );
   const titleText = `7.3 – ${t("workflows.therapy.sections.third.title")}`;
   const subtitleText = t("workflows.therapy.sections.third.subtitle");
   const isRetrying = !isLoading && isFetching;
@@ -211,7 +236,8 @@ export function LongTermProgressChart({
   const refreshLabel = isRetrying
     ? t("common.refreshing", "Refreshing...")
     : t("common.refresh", "Refresh data");
-  const errorMessage = error instanceof Error ? error.message : t("common.error");
+  const errorMessage =
+    error instanceof Error ? error.message : t("common.error");
   const currentSessionCount = useMemo(() => {
     const sessions = apiData?.[0]?.data;
     return Array.isArray(sessions) ? sessions.length : undefined;
@@ -227,7 +253,9 @@ export function LongTermProgressChart({
       currentSessionCount > 0 &&
       currentSessionCount < DEFAULT_MAX_SESSION_OPTION
     ) {
-      const options = SESSION_OPTIONS.filter((option) => option < currentSessionCount);
+      const options = SESSION_OPTIONS.filter(
+        (option) => option < currentSessionCount
+      );
       options.push(currentSessionCount);
       return Array.from(new Set(options)).sort((a, b) => a - b);
     }
@@ -251,7 +279,8 @@ export function LongTermProgressChart({
 
       const normalizedTarget = sessionOptions.includes(normalizedProp)
         ? normalizedProp
-        : sessionOptions[sessionOptions.length - 1] ?? DEFAULT_MAX_SESSION_OPTION;
+        : sessionOptions[sessionOptions.length - 1] ??
+          DEFAULT_MAX_SESSION_OPTION;
 
       if (normalizedTarget && normalizedTarget !== selectedSessionCount) {
         setSelectedSessionCount(normalizedTarget);
@@ -271,7 +300,8 @@ export function LongTermProgressChart({
     }
 
     if (!sessionOptions.includes(selectedSessionCount)) {
-      const fallback = sessionOptions[sessionOptions.length - 1] ?? DEFAULT_MAX_SESSION_OPTION;
+      const fallback =
+        sessionOptions[sessionOptions.length - 1] ?? DEFAULT_MAX_SESSION_OPTION;
       if (fallback && fallback !== selectedSessionCount) {
         setSelectedSessionCount(fallback);
       }
@@ -370,7 +400,9 @@ export function LongTermProgressChart({
 
   // Derive a valid selected emotion for rendering, avoiding state sync
   const computedSelectedEmotion = useMemo(() => {
-    return sortedEmotionKeys.includes(selectedEmotion) ? selectedEmotion : "all";
+    return sortedEmotionKeys.includes(selectedEmotion)
+      ? selectedEmotion
+      : "all";
   }, [sortedEmotionKeys, selectedEmotion]);
 
   const visibleEmotionKeys = useMemo(() => {
@@ -401,14 +433,20 @@ export function LongTermProgressChart({
         }))
         .filter((entry) => Number.isFinite(entry.value) && entry.value > 0);
 
-      const sortedByValueDesc = [...baseEntries].sort((a, b) => b.value - a.value);
+      const sortedByValueDesc = [...baseEntries].sort(
+        (a, b) => b.value - a.value
+      );
 
       const relevantEntries =
         computedSelectedEmotion === "all"
           ? sortedByValueDesc // Include all emotions when "all" is selected
-          : sortedByValueDesc.filter((entry) => entry.key === computedSelectedEmotion);
+          : sortedByValueDesc.filter(
+              (entry) => entry.key === computedSelectedEmotion
+            );
 
-      const sortedEntriesAsc = [...relevantEntries].sort((a, b) => a.value - b.value);
+      const sortedEntriesAsc = [...relevantEntries].sort(
+        (a, b) => a.value - b.value
+      );
       maxSegments = Math.max(maxSegments, sortedEntriesAsc.length);
 
       const segmentRecord: Record<string, number | string> = {
@@ -451,7 +489,7 @@ export function LongTermProgressChart({
     background?: { x?: number; y?: number; width?: number; height?: number };
   }) => {
     const { x = 0, width = 0, payload, background } = props;
-    
+
     if (!payload) return null;
 
     const segmentCount = toNumber(payload.__segmentCount);
@@ -471,11 +509,12 @@ export function LongTermProgressChart({
       const value = toNumber(payload[`segment_${i}`]);
       const rawEmotion = payload[`segment_${i}_emotion`];
       const emotionKey = typeof rawEmotion === "string" ? rawEmotion : "";
-      
+
       if (value <= 0 || !emotionKey) continue;
 
-      const color = emotionColorMap.get(emotionKey) ?? getEmotionColor(emotionKey);
-      
+      const color =
+        emotionColorMap.get(emotionKey) ?? getEmotionColor(emotionKey);
+
       // Calculate bar height as percentage of total chart height
       const barHeight = (value / 100) * chartHeight;
       // Bar starts from the bottom (0%) and goes up
@@ -520,9 +559,10 @@ export function LongTermProgressChart({
 
       // Add emotion name label (only on the tallest bar or selected emotion)
       const isTopSegment = i === segmentCount - 1;
-      const shouldShowName = 
+      const shouldShowName =
         (computedSelectedEmotion === "all" && isTopSegment) ||
-        (computedSelectedEmotion !== "all" && emotionKey === computedSelectedEmotion);
+        (computedSelectedEmotion !== "all" &&
+          emotionKey === computedSelectedEmotion);
 
       if (shouldShowName && barHeight >= 16) {
         const textColor = getContrastingTextColor(color);
@@ -563,9 +603,10 @@ export function LongTermProgressChart({
     "Sessions"
   );
 
-  const renderFilterControls = (
-    options?: { centered?: boolean; className?: string }
-  ) => {
+  const renderFilterControls = (options?: {
+    centered?: boolean;
+    className?: string;
+  }) => {
     const centered = options?.centered ?? false;
     const extraClassName = options?.className ? ` ${options.className}` : "";
 
@@ -632,7 +673,9 @@ export function LongTermProgressChart({
       if (!dataPoint) return null;
 
       const tooltipKeys =
-        computedSelectedEmotion === "all" ? sortedEmotionKeys : visibleEmotionKeys;
+        computedSelectedEmotion === "all"
+          ? sortedEmotionKeys
+          : visibleEmotionKeys;
 
       const tooltipEntries = tooltipKeys
         .map((key) => ({
@@ -659,8 +702,8 @@ export function LongTermProgressChart({
           }}
         >
           <p className="font-medium text-white mb-2">
-            {t("student.sessionLabel", "Session")} {label} •{" "}
-            {formatTooltipDate(dataPoint.date)}
+                    {t("student.sessionLabel", "Session")} {label} •{" "}
+                    {formatTooltipDate(dataPoint.date, tooltipLocale)}
           </p>
           <div className="space-y-2 mb-3">
             {entries.length ? (
@@ -719,16 +762,14 @@ export function LongTermProgressChart({
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
           <div>
             <CardTitle className="text-white text-lg">
-              7.3 – {t('workflows.therapy.sections.third.title')}
+              7.3 – {t("workflows.therapy.sections.third.title")}
             </CardTitle>
             <p className="text-sm text-gray-400 mt-1">
-              {t('workflows.therapy.sections.third.subtitle')}
+              {t("workflows.therapy.sections.third.subtitle")}
             </p>
           </div>
 
-          <div className="flex items-center gap-4">
-            {filters}
-          </div>
+          <div className="flex items-center gap-4">{filters}</div>
         </div>
       </CardHeader>
 
@@ -809,8 +850,6 @@ export function LongTermProgressChart({
     );
   }
 
-  // Calculate minimum width based on number of sessions
-  // Each bar needs at least 60px (48px bar + gaps), with minimum 300px for small datasets
   const minChartWidth = Math.max(chartData.length * 60, 300);
 
   return (
@@ -819,7 +858,7 @@ export function LongTermProgressChart({
       legendKeys={sortedEmotionKeys}
     >
       <div className="h-[500px] w-full overflow-x-auto overflow-y-hidden px-2">
-        <div style={{ minWidth: `${minChartWidth}px`, height: '100%' }}>
+        <div style={{ minWidth: `${minChartWidth}px`, height: "100%" }}>
           <ResponsiveContainer width="100%" height="100%" className="relative">
             <BarChart
               data={stackedChartData}
@@ -858,8 +897,8 @@ export function LongTermProgressChart({
                 interval={0}
                 label={{
                   value: `${t(
-                    'workflows.therapy.sections.third.table.intensity',
-                    'Intensity'
+                    "workflows.therapy.sections.third.table.intensity",
+                    "Intensity"
                   )} (%)`,
                   angle: -90,
                   position: "insideLeft",
