@@ -51,6 +51,7 @@ export function LanguageSwitcher({
       } catch {
         /* ignore */
       }
+      
       window.location.reload()
       onChange?.(next);
     },
