@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Area,
@@ -6,8 +6,10 @@ import {
   CartesianGrid,
   ResponsiveContainer,
   XAxis,
-  YAxis
+  YAxis,
+  Tooltip,
 } from "recharts";
+import type { TooltipProps } from "recharts";
 
 const EMOTION_COLORS: Record<string, string> = {
   concerned: "#EFD1BDAB",
@@ -170,10 +172,7 @@ export function EmotionalHighlightsChart({
     return time;
   };
 
-  const { chartData, emotions } = useMemo(
-    () => processData(data),
-    [data]
-  );
+  const { chartData, emotions } = useMemo(() => processData(data), [data]);
 
   // Use chartData length for tick interval, not raw data length
   const getXAxisInterval = () => {
@@ -183,13 +182,75 @@ export function EmotionalHighlightsChart({
     return Math.max(interval - 1, 0);
   };
 
+  const renderTooltip = useCallback(
+    ({ active, label, payload }: TooltipProps<number, string>) => {
+      if (!active || !payload?.length) return null;
+
+      const entries = payload
+        .map((entry) => {
+          if (!entry) return null;
+          const value = Number(entry.value ?? 0);
+          const emotionKey =
+            typeof entry.dataKey === "string"
+              ? entry.dataKey
+              : String(entry.dataKey ?? "");
+          return value > 0
+            ? {
+                emotion: emotionKey,
+                value,
+                color: entry.color ?? getEmotionColor(emotionKey),
+              }
+            : null;
+        })
+        .filter((entry): entry is { emotion: string; value: number; color: string } =>
+          Boolean(entry && entry.emotion)
+        )
+        .sort((a, b) => b.value - a.value);
+
+      if (!entries.length) {
+        return (
+          <div className="bg-gray-900/90 text-gray-200 text-xs px-3 py-2 rounded-md border border-gray-700">
+            {t("common.noData", "No data")}
+          </div>
+        );
+      }
+
+      const formattedLabel =
+        typeof label === "string" ? formatTimeTick(label) : label ?? "";
+
+      return (
+        <div className="bg-gray-900/95 border border-gray-700 rounded-lg p-3 text-xs text-white min-w-[200px] shadow-lg">
+          <p className="font-medium text-sm mb-2">
+            {t("xtm.time", "Time")}: {formattedLabel}
+          </p>
+          <div className="space-y-1">
+            {entries.map(({ emotion, value, color }) => (
+              <div
+                key={emotion}
+                className="flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-2">
+                  <span
+                    className="inline-block h-2 w-2 rounded-full"
+                    style={{ backgroundColor: color }}
+                  />
+                  <span className="capitalize text-gray-200">{emotion}</span>
+                </div>
+                <span className="font-semibold text-white">
+                  {value.toFixed(1)}%
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    },
+    [t]
+  );
+
   return (
     <div className="w-full">
-      <div
-        className={`mb-4 sm:mb-6 px-2 sm:px-0 ${
-          isMobile ? "-mx-2" : ""
-        }`}
-      >
+      <div className={`mb-4 sm:mb-6 px-2 sm:px-0 ${isMobile ? "-mx-2" : ""}`}>
         <div
           className={`flex w-full gap-3 sm:gap-6 mt-2 sm:mt-4 text-xs sm:text-sm ${
             isMobile ? "flex-nowrap overflow-x-auto pb-2" : "flex-wrap"
@@ -246,7 +307,8 @@ export function EmotionalHighlightsChart({
                   ),
                   fill: "#9CA3AF",
                   style: { textAnchor: "middle" },
-                  offset: -15,
+                  position: "insideBottom",
+                  offset: -20,
                   fontSize: 13,
                 }}
                 tickMargin={8}
@@ -279,6 +341,12 @@ export function EmotionalHighlightsChart({
                 }}
               />
 
+              <Tooltip
+                content={renderTooltip}
+                wrapperStyle={{ outline: "none" }}
+                cursor={{ stroke: "#9CA3AF", strokeDasharray: "3 3" }}
+              />
+
               {emotions.map((emotion) => {
                 const color = getEmotionColor(emotion);
                 return (
@@ -295,7 +363,6 @@ export function EmotionalHighlightsChart({
                   />
                 );
               })}
-
             </AreaChart>
           </ResponsiveContainer>
         </div>
