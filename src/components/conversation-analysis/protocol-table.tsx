@@ -100,7 +100,7 @@ export function ProtocolTable({
               <div className="font-medium text-sm">
                 {item.Timestamp.split(".")[0]} {/* Show only HH:MM:SS part */}
               </div>
-              <div className="text-xs bg-gray-800 px-2 py-1 rounded-full whitespace-nowrap">
+              <div className="text-xs bg-gray-800 p-2 rounded-full whitespace-nowrap">
                 {item.Emotion}
               </div>
             </div>
@@ -168,11 +168,11 @@ export function ProtocolTable({
     <table className="w-full min-w-[1024px] lg:w-full lg:min-w-0">
       <thead>
         <tr className="text-left border-b border-white/20">
-          <th className="px-3 py-3 text-sm w-[8%] whitespace-nowrap">{t("workflows.conversationAnalysis.sections.2.5.table.headers.timestamp")}</th>
-          <th className="px-3 py-3 text-sm w-[12%] whitespace-nowrap">{t("workflows.conversationAnalysis.sections.2.5.table.headers.emotion")}</th>
-          <th className="px-3 py-3 text-sm w-[15%] min-w-[120px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.bodyPosture")}</th>
-          <th className="px-3 py-3 text-sm w-[30%] min-w-[200px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.highlight")}</th>
-          <th className="px-3 py-3 text-sm w-[35%] min-w-[250px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.recommendation")}</th>
+          <th className="p-3 text-sm w-[8%] whitespace-nowrap">{t("workflows.conversationAnalysis.sections.2.5.table.headers.timestamp")}</th>
+          <th className="p-3 text-sm w-[12%] whitespace-nowrap">{t("workflows.conversationAnalysis.sections.2.5.table.headers.emotion")}</th>
+          <th className="p-3 text-sm w-[15%] min-w-[120px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.bodyPosture")}</th>
+          <th className="p-3 text-sm w-[30%] min-w-[200px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.highlight")}</th>
+          <th className="p-3 text-sm w-[35%] min-w-[250px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.recommendation")}</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-white/10">
@@ -181,23 +181,23 @@ export function ProtocolTable({
             key={`desktop-${index}`}
             className="hover:bg-white/5 transition-colors"
           >
-            <td className="px-3 py-3 text-sm align-top whitespace-nowrap">
+            <td className="p-3 text-sm align-top whitespace-nowrap">
               {item.Timestamp.split(".")[0]}
             </td>
-            <td className="px-3 py-3 text-sm align-top">
-              <span className="inline-flex items-center  px-2.5 py-0.5 rounded-full text-xs leading-5 font-medium text-gray-100">
+            <td className="p-3 text-sm align-top">
+              <span className="inline-flex items-center  p-2-0.5 rounded-full text-xs leading-5 font-medium text-gray-100">
                 {item.Emotion}
               </span>
             </td>
-            <td className="px-3 py-3 text-sm text-gray-300 align-top">
+            <td className="p-3 text-sm text-gray-300 align-top">
               {item["Body Posture"]}
             </td>
-            <td className="px-3 py-3 text-sm text-gray-300 align-top ">
+            <td className="p-3 text-sm text-gray-300 align-top ">
               <div className="max-h-24 overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
                 {item.Highlight}
               </div>
             </td>
-            <td className="px-3 py-3 text-sm text-gray-300 align-top">
+            <td className="p-3 text-sm text-gray-300 align-top">
               <div className="max-h-24 overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
                 {item.Recommendation}
               </div>
