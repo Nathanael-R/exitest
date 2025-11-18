@@ -1,5 +1,5 @@
 
-import { withLang } from "@/lib/withLang";
+import { withLang, withLangInit } from "@/lib/withLang";
 
 export type ConversationPersona = "coach" | "CEO" | "speaker" | "salesperson";
 
@@ -52,11 +52,14 @@ export interface FollowUpData {
 }
 
 async function postJson(url: string, body: unknown): Promise<string> {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(body)
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    })
+  );
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`${url} HTTP ${res.status} ${text}`);

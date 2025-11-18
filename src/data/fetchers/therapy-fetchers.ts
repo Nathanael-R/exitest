@@ -104,7 +104,7 @@ async function parseJsonSafe(response: Response) {
   }
 }
 
-import { withLang } from "@/lib/withLang";
+import { withLang, withLangInit } from "@/lib/withLang";
 import { ConversationPersona } from "./conversation-analysis-fetchers";
 
 export const fetchStressAnxiety = async (
@@ -113,11 +113,14 @@ export const fetchStressAnxiety = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.1"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -135,11 +138,14 @@ export const fetchEmotionalPatterns = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.2"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -157,11 +163,14 @@ export const fetchEmotionalIntensity = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.5"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -181,14 +190,17 @@ export const fetchLongTermProgress = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK7.3"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      Accept: "application/json",
-    },
-    body: JSON.stringify({ conversationId, sessionNumber }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Accept: "application/json",
+      },
+      body: JSON.stringify({ conversationId, sessionNumber }),
+    })
+  );
   if (!res.ok) {
     throw new Error(`Long-term progress fetch failed: ${res.status}`);
   }
@@ -204,11 +216,14 @@ export const fetchPromptSuggestions = async (
   const url = withLang(
     `https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-7.4.2?persona=${persona}`
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(

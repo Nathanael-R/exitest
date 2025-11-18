@@ -18,7 +18,7 @@ export interface ObjectRecognitionItem {
   items: string[];
 }
 
-import { withLang } from "@/lib/withLang";
+import { withLang, withLangInit } from "@/lib/withLang";
 
 const TIMELINE_URL = withLang(
   "https://n8n-nzgas-u27047.vm.elestio.app/webhook/95a2b609-3843-4617-b78c-c433ada13777"
@@ -31,11 +31,14 @@ const OBJECT_RECOGNITION_URL = withLang(
 );
 
 async function postJson(url: string, body: unknown): Promise<string> {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    })
+  );
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`${url} HTTP ${res.status} ${text}`);

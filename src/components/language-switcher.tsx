@@ -52,7 +52,6 @@ export function LanguageSwitcher({
         /* ignore */
       }
       
-      window.location.reload()
       onChange?.(next);
     },
     [current, onChange, qc]

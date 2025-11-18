@@ -62,7 +62,7 @@ export interface HiddenEmotionsData {
   analysis: HiddenEmotions[];
 }
 
-import { withLang } from "@/lib/withLang";
+import { withLang, withLangInit } from "@/lib/withLang";
 
 export const fetchDeceptionProbability = async (
   conversationId: string,
@@ -71,11 +71,14 @@ export const fetchDeceptionProbability = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-deception-probability"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId, type }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId, type }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -99,11 +102,14 @@ export const fetchHiddenEmotions = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-hidden-emotion"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId, type }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId, type }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -121,11 +127,14 @@ export const fetchStressDynamics = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-stress-confidence"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId, type }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId, type }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -147,11 +156,14 @@ export const fetchObjectionAuthenticity = async (
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-objection"
   );
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ conversationId, type }),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId, type }),
+    })
+  );
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
