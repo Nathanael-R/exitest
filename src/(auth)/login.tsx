@@ -93,7 +93,7 @@ export default function Login() {
       const oniokoRef = doc(db, "onioko", user.uid);
       const oniokoSnapshot = await getDoc(oniokoRef);
 
-  let userData: UserDocData | null = null;
+      let userData: UserDocData | null = null;
 
       if (oniokoSnapshot.exists()) {
         userData = oniokoSnapshot.data();
@@ -103,7 +103,11 @@ export default function Login() {
 
         if (studentsSnapshot.exists()) {
           const studentsData = (studentsSnapshot.data() ?? {}) as UserDocData;
-          userData = { ...studentsData, role: "student", createdAt: studentsData.createdAt ?? new Date().toISOString() };
+          userData = {
+            ...studentsData,
+            role: "student",
+            createdAt: studentsData.createdAt ?? new Date().toISOString(),
+          };
           await setDoc(oniokoRef, userData);
         } else {
           const tenant = getTenantFromHostname(window.location.hostname);
@@ -167,7 +171,7 @@ export default function Login() {
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
             <div className="">
-              <img src="test-logo.png" alt="" className="h-14"/>
+              <img src="test-logo.png" alt="" className="h-14" />
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
               {t("auth.login.title")}
