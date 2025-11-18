@@ -259,6 +259,7 @@ export function EmotionalHighlightsChart({
               data={chartData}
               margin={{
                 bottom: 20,
+                right: 30,
               }}
             >
               <CartesianGrid
