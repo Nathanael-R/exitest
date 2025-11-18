@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Area,
@@ -6,8 +6,10 @@ import {
   CartesianGrid,
   ResponsiveContainer,
   XAxis,
-  YAxis
+  YAxis,
+  Tooltip,
 } from "recharts";
+import type { TooltipProps } from "recharts";
 
 const EMOTION_COLORS: Record<string, string> = {
   concerned: "#EFD1BDAB",
@@ -91,7 +93,6 @@ function processData(inputData: EmotionalDataPoint[]): {
     return { chartData: [], emotions: [], overall: {} };
   }
 
-  // Calculate overall percentages based on raw confidence values
   const totalConfidence = Object.values(emotionTotals).reduce(
     (sum, val) => sum + val,
     0
@@ -107,30 +108,16 @@ function processData(inputData: EmotionalDataPoint[]): {
         : 0;
   });
 
-  // Process each timestamp to create chart data
   const chartData: DataPoint[] = [];
-
-  // Sort timestamps chronologically
   const sortedTimes = Object.entries(timeMap).sort(([timeA], [timeB]) =>
     timeA.localeCompare(timeB)
   );
-
-  // Process each time point
-  // Process each time point
   sortedTimes.forEach(([time, timePoint]) => {
     const point: DataPoint = { time };
     const emotionsAtTime = timePoint.emotions;
 
-    // Sum of all emotions at this timestamp
-    // const totalAtTime = Object.values(emotionsAtTime).reduce(
-    //   (sum, val) => sum + val,
-    //   0
-    // );
-
     emotions.forEach((emotion) => {
       const raw = emotionsAtTime[emotion] || 0;
-      //const normalized = totalAtTime > 0 ? raw / totalAtTime : 0;
-      // point[emotion] = parseFloat(normalized.toFixed(4));
       point[emotion] = parseFloat((raw * 100).toFixed(1));
     });
 
@@ -170,10 +157,7 @@ export function EmotionalHighlightsChart({
     return time;
   };
 
-  const { chartData, emotions } = useMemo(
-    () => processData(data),
-    [data]
-  );
+  const { chartData, emotions } = useMemo(() => processData(data), [data]);
 
   // Use chartData length for tick interval, not raw data length
   const getXAxisInterval = () => {
@@ -183,13 +167,66 @@ export function EmotionalHighlightsChart({
     return Math.max(interval - 1, 0);
   };
 
+  const renderTooltip = useCallback(
+    ({ active, label, payload }: TooltipProps<number, string>) => {
+      if (!active || !payload?.length) return null;
+      // Find the hovered chart data point
+      const point = payload[0]?.payload as DataPoint | undefined;
+      if (!point) return null;
+
+      // Show all emotions for this timestamp, even if 0%
+      const entries = emotions.map((emotion) => ({
+        emotion,
+        value: Number(point[emotion] ?? 0),
+        color: getEmotionColor(emotion),
+      })).sort((a, b) => b.value - a.value);
+
+      const formattedLabel = typeof label === "string" ? formatTimeTick(label) : label ?? "";
+
+      return (
+        <div className="bg-gray-900/95 border border-gray-700 rounded-lg p-3 text-xs text-white min-w-[200px] shadow-lg">
+          <p className="font-medium text-sm mb-2">
+            {t("xtm.time", "Time")}: {formattedLabel}
+          </p>
+          <div className="space-y-1">
+            {entries.map(({ emotion, value, color }) => (
+              <div key={emotion} className="flex items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
+                  <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+                  <span className="capitalize text-gray-200">{emotion}</span>
+                </div>
+                <span className="font-semibold text-white">{value.toFixed(1)}%</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      );
+    },
+    [emotions, t]
+  );
+
+  // Order emotions so smaller averages render on top (later) and aren't hidden by large areas
+  const orderedEmotions = useMemo(() => {
+    if (!chartData.length || !emotions.length) return emotions;
+    const averages = emotions.map((emotion) => {
+      let sum = 0;
+      let count = 0;
+      chartData.forEach((point) => {
+        const v = Number(point[emotion]);
+        if (Number.isFinite(v)) {
+          sum += v;
+          count++;
+        }
+      });
+      return { emotion, avg: count ? sum / count : 0 };
+    });
+    // Larger first, smaller last so smaller draw on top and stay visible
+    return averages.sort((a, b) => b.avg - a.avg).map((e) => e.emotion);
+  }, [chartData, emotions]);
+
   return (
     <div className="w-full">
-      <div
-        className={`mb-4 sm:mb-6 px-2 sm:px-0 ${
-          isMobile ? "-mx-2" : ""
-        }`}
-      >
+      <div className={`mb-4 sm:mb-6 px-2 sm:px-0 ${isMobile ? "-mx-2" : ""}`}>
         <div
           className={`flex w-full gap-3 sm:gap-6 mt-2 sm:mt-4 text-xs sm:text-sm ${
             isMobile ? "flex-nowrap overflow-x-auto pb-2" : "flex-wrap"
@@ -246,7 +283,8 @@ export function EmotionalHighlightsChart({
                   ),
                   fill: "#9CA3AF",
                   style: { textAnchor: "middle" },
-                  offset: -15,
+                  position: "insideBottom",
+                  offset: -20,
                   fontSize: 13,
                 }}
                 tickMargin={8}
@@ -279,23 +317,30 @@ export function EmotionalHighlightsChart({
                 }}
               />
 
-              {emotions.map((emotion) => {
+              <Tooltip
+                content={renderTooltip}
+                wrapperStyle={{ outline: "none" }}
+                cursor={{ stroke: "#9CA3AF", strokeDasharray: "3 3" }}
+              />
+
+              {(orderedEmotions || emotions).map((emotion) => {
                 const color = getEmotionColor(emotion);
                 return (
                   <Area
                     key={emotion}
-                    type="basis"
+                    type="monotone"
                     dataKey={emotion}
                     stroke={color}
                     fill={color}
-                    fillOpacity={0.3}
+                    fillOpacity={0.25}
                     strokeWidth={isMobile ? 1.5 : 2}
+                    style={{ mixBlendMode: "multiply" }}
+                    activeDot={{ r: 4 }}
                     isAnimationActive={!isMobile}
                     name={emotion.charAt(0).toUpperCase() + emotion.slice(1)}
                   />
                 );
               })}
-
             </AreaChart>
           </ResponsiveContainer>
         </div>
