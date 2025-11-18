@@ -28,7 +28,7 @@ const sectionsData: SectionItem[] = [
   },
   {
     id: "2.4",
-    title: " Behavioral-Based Action Recommendation",
+    title: "Behavioral-Based Action Recommendation",
     description:
       "Uses behavioral and emotional signals to generate actionable suggestions, helping guide next steps or responses.",
   },

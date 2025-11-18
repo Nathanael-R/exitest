@@ -5543,7 +5543,7 @@ title: "Emotionale Einblicke und Analyse",
               },
               "2.5": {
                 title:
-                  "Automatisch generiertes Protokoll mit visuellen/emotionalen Anmerkungen",
+                  "PRO Extended Protocol mit visuellen und emotionalen Anmerkungen",
                 description:
                   "Erstellt eine strukturierte Aufzeichnung der Sitzung mit Schichten von Emotionen, Verhalten, Highlights und Empfehlungen für eine detaillierte Überprüfung.",
               },

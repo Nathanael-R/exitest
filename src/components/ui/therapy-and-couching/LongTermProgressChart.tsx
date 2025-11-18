@@ -197,7 +197,6 @@ export function LongTermProgressChart({
   conversationId,
   sessionNumber = 4,
 }: LongTermProgressChartProps) {
-  // State for user-controlled filters
   const [selectedEmotion, setSelectedEmotion] = useState<string>("all");
   const [hasUserSelectedSessions, setHasUserSelectedSessions] = useState(false);
   const parsedSessionProp = Number(sessionNumber ?? 0);
