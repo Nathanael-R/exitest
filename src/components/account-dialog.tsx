@@ -53,7 +53,7 @@ export default function AccountDialog({
     async function fetchPhotoURL() {
       if (!user?.uid) return;
       try {
-        const docRef = doc(db, "students", user.uid);
+        const docRef = doc(db, "onioko", user.uid);
         let docSnap;
         try {
           docSnap = await getDocFromServer(docRef);
@@ -118,7 +118,7 @@ export default function AccountDialog({
       if (!response.ok) throw new Error("Failed to upload image");
       const data = await response.json();
       setPhotoURL(data.url);
-      await updateDoc(doc(db, "students", auth.currentUser!.uid), {
+      await updateDoc(doc(db, "onioko", auth.currentUser!.uid), {
         profilePicture: data.url,
       });
       toast.success(t("account.profilePicture.uploadSuccess"), { id: toastId });

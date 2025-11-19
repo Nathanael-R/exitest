@@ -3,7 +3,7 @@ export interface VideoItem {
   timestamp?: string;
 }
 
-import { withLang } from "@/lib/withLang";
+import { withLang, withLangInit } from "@/lib/withLang";
 
 interface ApiResponse {
   videos?: Array<{ url?: string; timestamp?: string }>;
@@ -20,12 +20,15 @@ export async function fetchVideoPlaylist(
   const ctrl = new AbortController();
   const timeout = setTimeout(() => ctrl.abort(), fetchTimeoutMs);
   try {
-    const res = await fetch(apiUrl, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ conversationId }),
-      signal: ctrl.signal,
-    });
+    const res = await fetch(
+      apiUrl,
+      withLangInit({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conversationId }),
+        signal: ctrl.signal,
+      })
+    );
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const data: ApiResponse = await res.json();
     return (data.videos || [])
