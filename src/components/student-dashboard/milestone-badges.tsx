@@ -12,6 +12,7 @@ import { useTranslation } from "react-i18next";
 import { useMilestones } from "@/data/hooks/student-dashboard/useMilestones";
 import { useAuthStore } from "@/lib/authStore";
 import { Button } from "../ui/button";
+import GlowingBadge from "./glow-badge";
 
 export default function MilestoneBadges() {
   const user = useAuthStore((s) => s.user);
@@ -42,25 +43,7 @@ export default function MilestoneBadges() {
       ) : (
         <div className="space-y-3 flex flex-col items-center justify-center">
           <Button className="bg-white/5 border border-white/20">{t("student.moreInfo", "More info")}</Button>
-          <div className="relative size-36 flex items-center justify-center">
-            {([0, 3, 6, 9] as const).map((inset, i) => (
-              <div
-                key={inset}
-                className="absolute rounded-full bg-[conic-gradient(red,_orange,_yellow,_green,_cyan,_blue,_violet,_red,_red)]"
-                style={{
-                  inset,
-                  mask: "radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5px))",
-                  WebkitMask:
-                    "radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px))",
-                  opacity: 1 - i * 0.08,
-                  filter: "drop-shadow(0 0 8px rgba(255,255,255,0.6))",
-                }}
-              />
-            ))}
-            <span className=" text-white font-orbitron text-center capitalize">
-              {milestones?.[0]?.badge}
-            </span>
-          </div>
+          <GlowingBadge badge={milestones?.[0]?.badge}/>
         </div>
       )}
     </CardContent>
@@ -85,26 +68,7 @@ export default function MilestoneBadges() {
           </DialogTitle>
         </DialogHeader>
         <div className="space-y-3 flex flex-col items-center justify-center">
-          <div className="relative size-36 flex items-center justify-center">
-            {([0, 3, 6, 9] as const).map((inset, i) => (
-              <div
-                key={inset}
-                className="absolute rounded-full bg-[conic-gradient(red,_orange,_yellow,_green,_cyan,_blue,_violet,_red,_red)]"
-                style={{
-                  inset,
-                  mask: "radial-gradient(closest-side, transparent calc(100% - 6px), black calc(100% - 5px))",
-                  WebkitMask:
-                    "radial-gradient(closest-side, transparent calc(100% - 2px), black calc(100% - 1px))",
-                  opacity: 1 - i * 0.08,
-                  filter: "drop-shadow(0 0 8px rgba(255,255,255,0.6))",
-                }}
-              />
-            ))}
-            <span className=" text-white font-orbitron text-center capitalize">
-              {milestones?.[0]?.badge}
-            </span>
-          </div>
-          <p>{"> 70% confidence"}</p>
+          <GlowingBadge badge={milestones?.[0]?.badge}/>
           <p className="text-white">{milestones?.[0]?.desc}</p>
         </div>
         <DialogFooter className="mt-3 text-sm text-white/80">
