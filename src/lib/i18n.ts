@@ -832,6 +832,15 @@ export const resources = {
                 highlightedWords: "Highlighted Words",
                 seeSpeech: "See Speech",
                 leakage: "Leakage (%)",
+                conviction: {
+                  title: "Speech Conviction Analysis",
+                  desc: "Analyzes speech patterns to determine the level of conviction behind statements.",
+                  table: {
+                    type: "Type",
+                    conviction: "Conviction type",
+                    statement: "Statement type"
+                  }
+                }
               },
               leakageScore: "Leakage Score",
               peak: {
@@ -1304,6 +1313,15 @@ export const resources = {
               note: "Note",
             },
           },
+          conviction: {
+                  title: "Speech Conviction Analysis",
+                  desc: "Analyzes speech patterns to determine the level of conviction behind statements.",
+                  table: {
+                    type: "Type",
+                    conviction: "Conviction type",
+                    statement: "Statement type"
+                  }
+                },
           therapy: {
             title: "Therapy & Coaching",
             subtitle: "Select sections to display, You can add more later",
@@ -2660,6 +2678,16 @@ userStats: {
             confidenceGauge: "Indicador de confianza",
           },
         },
+        conviction: {
+  title: "Análisis de convicción en el discurso",
+  desc: "Analiza los patrones del habla para determinar el nivel de convicción detrás de las declaraciones.",
+  table: {
+    type: "Tipo",
+    conviction: "Tipo de convicción",
+    statement: "Tipo de declaración"
+  }
+},
+
         authenticity: {
           title: "Autenticidad de la objeción",
           desc: "Momentos destacados de la objeción verbal frente al lenguaje facial/corporal",
@@ -4838,6 +4866,16 @@ goToDashboard: "Zum Dashboard gehen",
             note: "Beobachtung",
           },
         },
+        conviction: {
+  title: "Analyse der Überzeugung im Sprachmuster",
+  desc: "Analysiert Sprachmuster, um das Maß an Überzeugung hinter Aussagen zu bestimmen.",
+  table: {
+    type: "Typ",
+    conviction: "Überzeugungsart",
+    statement: "Aussagentyp"
+  }
+},
+
         therapy: {
           title: "Therapie, Coaching und mentale Prozesse",
           subtitle:

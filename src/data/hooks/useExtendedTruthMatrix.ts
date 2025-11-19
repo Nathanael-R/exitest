@@ -8,6 +8,8 @@ import {
   type HiddenEmotionsData,
   ObjectionAuthenticityData,
   fetchObjectionAuthenticity,
+  SpeechConvictionData,
+  fetchSpeechConvictionAnalysis,
 } from "../fetchers/extended-truth-matrix-fetchers";
 
 export const useDeceptionProbability = (conversationId: string) => {
@@ -41,6 +43,15 @@ export const useObjectionAuthenticity = (conversationId: string) => {
   return useQuery<ObjectionAuthenticityData>({
     queryKey: ["objection-authenticity", conversationId],
     queryFn: () => fetchObjectionAuthenticity(conversationId),
+    staleTime: 5 * 60 * 1000,
+    enabled: !!conversationId,
+  });
+};
+
+export const useSpeechConvictionAnalysis = (conversationId: string) => {
+  return useQuery<SpeechConvictionData>({
+    queryKey: ["speech-conviction-analysis", conversationId],
+    queryFn: () => fetchSpeechConvictionAnalysis(conversationId),
     staleTime: 5 * 60 * 1000,
     enabled: !!conversationId,
   });

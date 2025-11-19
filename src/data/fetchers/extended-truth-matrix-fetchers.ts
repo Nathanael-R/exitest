@@ -62,6 +62,20 @@ export interface HiddenEmotionsData {
   analysis: HiddenEmotions[];
 }
 
+export interface SpeechConvictionItem {
+  spokenText: string;
+  statementType: string;
+  convictionType: string;
+  confidence: number;
+  reason: string;
+  followUpAction: string;
+}
+
+export interface SpeechConvictionData {
+  conversationId: string;
+  output: SpeechConvictionItem[];
+}
+
 import { withLang, withLangInit } from "@/lib/withLang";
 
 export const fetchDeceptionProbability = async (
@@ -150,8 +164,7 @@ export const fetchStressDynamics = async (
   return normalized[0];
 };
 export const fetchObjectionAuthenticity = async (
-  conversationId: string,
-  type: string = "objection"
+  conversationId: string
 ): Promise<ObjectionAuthenticityData> => {
   const url = withLang(
     "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-objection"
@@ -161,7 +174,7 @@ export const fetchObjectionAuthenticity = async (
     withLangInit({
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ conversationId, type }),
+      body: JSON.stringify({ conversationId }),
     })
   );
   if (!res.ok) {
@@ -179,4 +192,32 @@ export const fetchObjectionAuthenticity = async (
     throw new Error("Objection authenticity: normalized array empty");
   }
   return normalized[0];
+};
+export const fetchSpeechConvictionAnalysis = async (
+  conversationId: string
+): Promise<SpeechConvictionData> => {
+  const url = withLang(
+    "https://n8n-nzgas-u27047.vm.elestio.app/webhook/speech-conviction-analysis"
+  );
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
+  if (!res.ok) {
+    const body = await res.text();
+    throw new Error(
+      `Speech conviction analysis fetch failed: ${res.status} ${res.statusText} - ${body}`
+    );
+  }
+  const data = await res.json();
+  if (!data)
+    throw new Error("Empty response from speech conviction analysis endpoint");
+
+  // Handle potential array response if n8n returns array
+  const normalized = Array.isArray(data) ? data[0] : data;
+  return normalized;
 };
