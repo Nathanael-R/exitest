@@ -69,15 +69,104 @@ const TrainingAndLearning = lazy(
 );
 const UXProductFeedback = lazy(() => import("@/workflows/ux-product-feedback"));
 
+// Helper for Suspense
+const withSuspense = (Component: React.ComponentType, fallbackText = "Loading…") => (
+  <Suspense fallback={<div className="p-6 text-center text-white/70">{fallbackText}</div>}>
+    <Component />
+  </Suspense>
+);
+
+// Common Workflow Routes
+const workflowRoutes: RouteObject[] = [
+  {
+    index: true,
+    element: (
+      <ProtectedRoute>
+        <OverviewDashboardPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "overview",
+    element: (
+      <ProtectedRoute>
+        <OverviewDashboardPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "observation-transcription",
+    children: [
+      { index: true, element: withSuspense(ObservationTranscription) },
+      { path: "session/:conversationId", element: withSuspense(ObservationDetailPage) },
+    ],
+  },
+  {
+    path: "conversation-analysis",
+    children: [
+      { index: true, element: withSuspense(ConversationAnalysisAndSummary) },
+      { path: "session/:conversationId", element: withSuspense(ConversationAnalysisDetailsPage) },
+    ],
+  },
+  {
+    path: "crm-integration",
+    children: [
+      { index: true, element: withSuspense(CRMIntegration) },
+      { path: "session/:conversationId", element: withSuspense(CrmDetailsPage) },
+    ],
+  },
+  {
+    path: "sales-objections",
+    children: [
+      { index: true, element: withSuspense(SalesObjection) },
+      { path: "session/:conversationId", element: withSuspense(SaleObjectionDetailsPage) },
+    ],
+  },
+  {
+    path: "strategic-decision",
+    children: [
+      { index: true, element: withSuspense(StrategicDecision) },
+      { path: "session/:conversationId", element: withSuspense(StrategicDecisionsDetails) },
+    ],
+  },
+  {
+    path: "ux-product-feedback",
+    children: [
+      { index: true, element: withSuspense(UXProductFeedback) },
+      { path: "session/:conversationId", element: withSuspense(UXProductFeedbackDetails) },
+    ],
+  },
+  {
+    path: "therapy-and-coaching",
+    children: [
+      { index: true, element: withSuspense(TherapyAndCoaching) },
+      { path: "session/:conversationId", element: withSuspense(TherapyDetailPage) },
+    ],
+  },
+  {
+    path: "training-and-learning",
+    children: [
+      { index: true, element: withSuspense(TrainingAndLearning) },
+      { path: "session/:conversationId", element: withSuspense(TrainingAndLearningDetailsPage) },
+    ],
+  },
+  {
+    path: "extended-truth-matrix",
+    children: [
+      { index: true, element: withSuspense(ExtendedTruthMatrix) },
+      { path: "session/:conversationId", element: withSuspense(ExtendedTruthMatrixDetails) },
+    ],
+  },
+];
+
 export const appRoutes: RouteObject[] = [
   {
     path: "/",
     element: <RootLayout />,
     children: [
-      {
-        index: true,
-        element: <LandingPage />,
-      },
+      { index: true, element: <LandingPage /> },
+      
+      // Student Workflows
       {
         path: "student-dashboard/workflows",
         element: (
@@ -85,322 +174,10 @@ export const appRoutes: RouteObject[] = [
             <SessionsDashboardLayout />
           </ProtectedRoute>
         ),
-        children: [
-          {
-            index: true,
-            element: (
-              <ProtectedRoute>
-                <OverviewDashboardPage />
-              </ProtectedRoute>
-            ),
-          },
-          {
-            path: "overview",
-            element: (
-              <ProtectedRoute>
-                <OverviewDashboardPage />
-              </ProtectedRoute>
-            ),
-          },
-          {
-            path: "observation-transcription",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ObservationTranscription />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ObservationDetailPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "conversation-analysis",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ConversationAnalysisAndSummary />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ConversationAnalysisDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "crm-integration",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <CRMIntegration />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <CrmDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "sales-objections",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <SalesObjection />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <SaleObjectionDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "strategic-decision",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <StrategicDecision />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <StrategicDecisionsDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "ux-product-feedback",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <UXProductFeedback />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <UXProductFeedbackDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "therapy-and-coaching",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TherapyAndCoaching />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TherapyDetailPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "training-and-learning",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TrainingAndLearning />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TrainingAndLearningDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "extended-truth-matrix",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ExtendedTruthMatrix />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ExtendedTruthMatrixDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-        ],
+        children: workflowRoutes,
       },
+
+      // Admin Workflows
       {
         path: "admin-dashboard/workflows",
         element: (
@@ -408,322 +185,10 @@ export const appRoutes: RouteObject[] = [
             <SessionsDashboardLayout />
           </ProtectedRoute>
         ),
-        children: [
-          {
-            index: true,
-            element: (
-              <ProtectedRoute>
-                <OverviewDashboardPage />
-              </ProtectedRoute>
-            ),
-          },
-          {
-            path: "overview",
-            element: (
-              <ProtectedRoute>
-                <OverviewDashboardPage />
-              </ProtectedRoute>
-            ),
-          },
-          {
-            path: "observation-transcription",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ObservationTranscription />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ObservationDetailPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "conversation-analysis",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ConversationAnalysisAndSummary />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ConversationAnalysisDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "crm-integration",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <CRMIntegration />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <CrmDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "sales-objections",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <SalesObjection />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <SaleObjectionDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "strategic-decision",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <StrategicDecision />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <StrategicDecisionsDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "ux-product-feedback",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <UXProductFeedback />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <UXProductFeedbackDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "therapy-and-coaching",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TherapyAndCoaching />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TherapyDetailPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "training-and-learning",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TrainingAndLearning />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <TrainingAndLearningDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "extended-truth-matrix",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ExtendedTruthMatrix />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense
-                    fallback={
-                      <div className="p-6 text-center text-white/70">
-                        Loading…
-                      </div>
-                    }
-                  >
-                    <ExtendedTruthMatrixDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-        ],
+        children: workflowRoutes,
       },
+
+      // Admin Dashboard
       {
         path: "/admin-dashboard",
         children: [
@@ -731,15 +196,7 @@ export const appRoutes: RouteObject[] = [
             index: true,
             element: (
               <ProtectedRoute>
-                <Suspense
-                  fallback={
-                    <div className="p-6 text-center text-white/70">
-                      Loading dashboard…
-                    </div>
-                  }
-                >
-                  <AdminDashboard />
-                </Suspense>
+                {withSuspense(AdminDashboard, "Loading dashboard…")}
               </ProtectedRoute>
             ),
           },
@@ -747,44 +204,26 @@ export const appRoutes: RouteObject[] = [
             path: "/admin-dashboard/all-students",
             element: (
               <ProtectedRoute>
-                <Suspense
-                  fallback={
-                    <div className="p-6 text-center text-white/70">
-                      Loading dashboard…
-                    </div>
-                  }
-                >
-                  <ViewStudentsDashboard />
-                </Suspense>
+                {withSuspense(ViewStudentsDashboard, "Loading dashboard…")}
               </ProtectedRoute>
             ),
           },
           {
             path: "/admin-dashboard/topics",
-            element: (
-              <ProtectedRoute>
-                <TopTopicsPage />
-              </ProtectedRoute>
-            ),
+            element: <ProtectedRoute><TopTopicsPage /></ProtectedRoute>,
           },
           {
             path: "/admin-dashboard/emotional-states",
-            element: (
-              <ProtectedRoute>
-                <EmotionalStatesPage />
-              </ProtectedRoute>
-            ),
+            element: <ProtectedRoute><EmotionalStatesPage /></ProtectedRoute>,
           },
           {
             path: "/admin-dashboard/students-progress",
-            element: (
-              <ProtectedRoute>
-                <StudentsProgressPage />
-              </ProtectedRoute>
-            ),
+            element: <ProtectedRoute><StudentsProgressPage /></ProtectedRoute>,
           },
         ],
       },
+
+      // Student Dashboard
       {
         path: "/student-dashboard",
         children: [
@@ -792,85 +231,29 @@ export const appRoutes: RouteObject[] = [
             index: true,
             element: (
               <ProtectedRoute>
-                <Suspense
-                  fallback={
-                    <div className="p-6 text-center text-white/70">
-                      Loading dashboard…
-                    </div>
-                  }
-                >
-                  <StudentDashboard />
-                </Suspense>
+                {withSuspense(StudentDashboard, "Loading dashboard…")}
               </ProtectedRoute>
             ),
           },
           {
             path: "/student-dashboard/weekly-engagement-details",
-            element: (
-              <ProtectedRoute>
-                  <WeeklyEngagementDetails />
-              </ProtectedRoute>
-            ),
-          }
+            element: <ProtectedRoute><WeeklyEngagementDetails /></ProtectedRoute>,
+          },
         ],
       },
-      {
-        path: "/login",
-        element: <Login />,
-      },
-      /**
-       * @deprecated 
-       */
-      {
-        path: "/call",
-        element: (
-          <ProtectedRoute>
-            <CallScreen />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "/call/new",
-        element: (
-          <ProtectedRoute>
-            <NewCallPage />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "/call/end",
-        element: (
-          <ProtectedRoute>
-            <EndCallScreen />
-          </ProtectedRoute>
-        ),
-      },
-      
-      {
-        path: "/user-redirect",
-        element: (
-          <ProtectedRoute>
-            <RedirectPage />
-          </ProtectedRoute>
-        ),
-      },
 
-      {
-        path: "/signup",
-        element: <Signup />,
-      },
-      {
-        path: "/verify-email",
-        element: <VerifyEmail />,
-      },
-      {
-        path: "/deactivated",
-        element: <Deactivated />,
-      },
-      {
-        path: "/landing",
-        element: <LandingPage />,
-      },
+      // Auth & Public
+      { path: "/login", element: <Login /> },
+      { path: "/signup", element: <Signup /> },
+      { path: "/verify-email", element: <VerifyEmail /> },
+      { path: "/deactivated", element: <Deactivated /> },
+      { path: "/landing", element: <LandingPage /> },
+      { path: "/user-redirect", element: <ProtectedRoute><RedirectPage /></ProtectedRoute> },
+
+      // Call Routes (Deprecated?)
+      { path: "/call", element: <ProtectedRoute><CallScreen /></ProtectedRoute> },
+      { path: "/call/new", element: <ProtectedRoute><NewCallPage /></ProtectedRoute> },
+      { path: "/call/end", element: <ProtectedRoute><EndCallScreen /></ProtectedRoute> },
     ],
   },
 ];
