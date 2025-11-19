@@ -21,7 +21,7 @@ const Navbar = ({ theme, onToggleTheme }: NavbarProps) => {
   const showAuthButtons = !initializing && !user;
   const navigate = useNavigate();
   return (
-    <header className="flex flex-col gap-6 border-b border-slate-100/70 py-8 transition-colors dark:border-slate-800/60 sm:flex-row sm:items-center sm:justify-between">
+    <header className="flex flex-col gap-6 py-4 transition-colors sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-1">
           <div className="">
