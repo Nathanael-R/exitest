@@ -43,11 +43,22 @@ export default function LandingPage() {
     <div className={theme === "dark" ? "dark w-full" : `${undefined} w-full`}>
       <main
         data-theme={theme}
-        className="min-h-screen w-full bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-slate-100"
+        className="relative min-h-screen w-full bg-white font-geist text-slate-900 transition-colors duration-300 dark:bg-[#020617] dark:text-slate-100"
       >
-        <div className="relative overflow-hidden">
-          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+        {/* Background Effects */}
+        <div className="absolute inset-0 z-0 pointer-events-none">
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+            <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-indigo-500 opacity-20 blur-[100px]"></div>
+        </div>
+
+        <div className="sticky top-0 z-50 border-b border-white/5 bg-white/5 backdrop-blur-xl transition-all duration-300">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <Navbar theme={theme} onToggleTheme={toggleTheme} />
+          </div>
+        </div>
+
+        <div className="relative z-10 overflow-hidden">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6">
             <HeroSection />
           </div>
         </div>

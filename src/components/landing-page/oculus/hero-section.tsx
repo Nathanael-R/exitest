@@ -12,26 +12,35 @@ const HeroSection = () => {
   //const highlights = t("landing.hero.highlights", { returnObjects: true }) as string[];
 
   return (
-    <section className="relative overflow-hidden py-20 transition-colors sm:py-28">
+    <section className="relative overflow-hidden py-20 transition-colors sm:py-32">
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         {/* <div className="absolute inset-0 bg-gradient-to-b from-white via-white/30 to-transparent dark:from-slate-950 dark:via-slate-900/20" /> */}
-        <img
+        {/* <img
           src="/audio-bg.png"
           alt=""
           role="presentation"
           className="h-full w-full object-cover object-center opacity-15 dark:opacity-20"
           loading="lazy"
-        />
+        /> */}
       </div>
 
-      <div className="mx-auto max-w-4xl text-center">
-        <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-1 text-sm text-slate-600 shadow-sm transition-colors dark:border-slate-700 dark:bg-slate-900/80 dark:text-slate-200">
-          {t("landing.hero.badge")}
-        </span>
-        <h1 className="mt-6 text-4xl font-semibold tracking-tight text-slate-900 transition-colors dark:text-white sm:text-5xl lg:text-6xl">
-          {t("landing.hero.title")}
+      <div className="mx-auto max-w-5xl text-center">
+        <div className="mb-8 flex justify-center">
+          <span className="relative inline-flex overflow-hidden rounded-full p-[1px]">
+            <span className="absolute inset-[-1000%] animate-[spin_2s_linear_infinite] bg-[conic-gradient(from_90deg_at_50%_50%,#E2CBFF_0%,#393BB2_50%,#E2CBFF_100%)]" />
+            <span className="inline-flex h-full w-full cursor-pointer items-center justify-center rounded-full bg-white px-4 py-1 text-sm font-medium text-slate-900 backdrop-blur-3xl dark:bg-slate-950 dark:text-white">
+              {t("landing.hero.badge")}
+            </span>
+          </span>
+        </div>
+        
+        <h1 className="mt-6 text-5xl font-bold tracking-tight text-slate-900 transition-colors dark:text-white sm:text-6xl lg:text-7xl">
+          <span className="block text-slate-900 dark:text-transparent dark:bg-clip-text dark:bg-gradient-to-b dark:from-white dark:to-slate-400">
+            {t("landing.hero.title")}
+          </span>
         </h1>
-        <p className="mt-6 text-lg leading-relaxed text-slate-600 transition-colors dark:text-slate-300">
+        
+        <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-slate-600 transition-colors dark:text-slate-400">
           {t("landing.hero.subtitle")}
         </p>
 
@@ -39,25 +48,22 @@ const HeroSection = () => {
           <Button
             asChild
             size="lg"
-            className="bg-black py-3 text-base font-semibold shadow-lg shadow-slate-900/10 transition-colors dark:bg-white dark:text-slate-900 dark:shadow-slate-900/30 hover:text-slate-600"
+            className="relative h-12 overflow-hidden rounded-full bg-slate-900 px-8 text-base font-semibold text-white shadow-lg transition-all hover:scale-105 hover:shadow-indigo-500/25 dark:bg-white dark:text-slate-900 dark:hover:bg-slate-200"
           >
             <Link to={heroCtas.primary.href}>
               {t(heroCtas.primary.label)}
-              <ChevronRight />
+              <ChevronRight className="ml-2 h-4 w-4" />
             </Link>
           </Button>
         </div>
-        <div className="flex justify-center pt-5 md:pt-10">
-          <video autoPlay loop muted playsInline className="h-48 object-cover" src="/Onioko-anim.mp4"/>
+        
+        <div className="relative mt-16 sm:mt-24 flex items-center justify-center">
+          <div className="relative rounded-2xl border border-slate-200 bg-white/50 p-2 shadow-2xl backdrop-blur-xl dark:border-white/10 dark:bg-white/5">
+            <div className="overflow-hidden rounded-xl bg-slate-900/5 dark:bg-slate-900/50">
+               <video autoPlay loop muted playsInline className="h-48 object-cover rounded-lg shadow-2xl" src="/Onioko-anim.mp4"/>
+            </div>
+          </div>
         </div>
-        {/* <ul className="mt-8 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500">
-          {highlights.map((item) => (
-            <li key={item} className="flex items-center gap-2">
-              <ListIcon className="size-4 text-slate-400" />
-              {item}
-            </li>
-          ))}
-        </ul> */}
       </div>
     </section>
   );
