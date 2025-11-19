@@ -56,13 +56,13 @@ export default function Challenges() {
                   {sessions.slice(0, 3).map((session) => (
                     <li
                       key={session.conversationId}
-                      className="bg-white/5 rounded-md p-3 capitalize border border-white/10"
+                      className="bg-white/5 rounded-md p-3 border border-white/10"
                     >
                       <div className="flex items-center gap-2">
                         <div className="bg-white/20 p-3">
                           <Heart className="w-4 h-4 text-white/70" />
                         </div>
-                        <p className="text-sm leading-snug">{getChallengeTitle(session)}</p>
+                        <p className="text-sm">{getChallengeTitle(session)}</p>
                       </div>
                     </li>
                   ))}
