@@ -73,7 +73,7 @@ export function InfoTable<Row extends Record<string, unknown>>({
                       <TableCell
                         key={col.header}
                         className={cn(
-                          "py-3 px-4 text-white text-sm align-top break-words whitespace-normal",
+                          "py-3 px-4 text-white text-sm break-words whitespace-normal",
                           col.cellClassName
                         )}
                       >
@@ -90,7 +90,7 @@ export function InfoTable<Row extends Record<string, unknown>>({
                     <TableCell
                       key={col.header}
                       className={cn(
-                        "py-3 px-4 align-top break-words whitespace-normal",
+                        "py-3 px-4 break-words whitespace-normal",
                         col.cellClassName
                       )}
                     >
