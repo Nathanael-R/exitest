@@ -12,7 +12,7 @@ import { onAuthStateChanged, User } from "firebase/auth";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 
-const CALL_DOMAIN = "https://awaken.exideus.de/portal";
+const CALL_DOMAIN = "https://oculus-recorder-vercel.app/portal";
 const CODE_TO_LANGUAGE: Record<string, string> = {
   en: "english",
   es: "spanish",
