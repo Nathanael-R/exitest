@@ -320,8 +320,13 @@ export function EmotionalPatternsChart({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="h-80 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div className="overflow-x-auto">
+          {/* inner container gets a dynamic minWidth so chart can scroll horizontally on small screens */}
+          <div
+            className="h-80"
+            style={{ minWidth: `${Math.max(600, chartData.length * 80)}px` }}
+          >
+            <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={chartData}
               margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
@@ -337,20 +342,8 @@ export function EmotionalPatternsChart({
                 tickLine={false}
                 tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
                 tickMargin={8}
-                minTickGap={30}
-                interval="preserveStartEnd"
-                ticks={(() => {
-                  const tickCount = Math.min(6, chartData.length);
-                  const step = Math.max(
-                    1,
-                    Math.floor(chartData.length / tickCount)
-                  );
-                  return chartData
-                    .filter(
-                      (_, i) => i % step === 0 || i === chartData.length - 1
-                    )
-                    .map((item) => item.time);
-                })()}
+                minTickGap={0}
+                
               />
               <YAxis
                 axisLine={false}
@@ -434,6 +427,7 @@ export function EmotionalPatternsChart({
               })}
             </LineChart>
           </ResponsiveContainer>
+          </div>
         </div>
       </CardContent>
     </Card>

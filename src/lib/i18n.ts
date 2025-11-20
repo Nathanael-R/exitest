@@ -1818,7 +1818,7 @@ export const resources = {
         meetingFailed: "Meeting Failed to Load",
         goHome: "Go Home",
         retry: "Retry",
-        ended: "Conversation Ended",
+        ended: "Your call has ended, your session is being processed",
         goXTM: "Go to Extended Truth Matrix",
         leaveConfirm:
           "You have an active meeting. Are you sure you want to leave? The meeting will end.",
@@ -4029,7 +4029,7 @@ topChallenges: {
         meetingFailed: "Error al cargar la reunión",
         goHome: "Ir al inicio",
         retry: "Reintentar",
-        ended: "Conversación terminada",
+        ended: "Tu llamada ha terminado, tu sesión está siendo procesada",
         goXTM: "Ir a Matriz de Verdad Extendida",
         leaveConfirm:
           "Tiene una reunión activa. ¿Seguro que desea salir? La reunión terminará.",
@@ -6196,7 +6196,7 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
         meetingFailed: "Fehler beim Laden des Meetings",
         goHome: "Zur Startseite gehen",
         retry: "Erneut versuchen",
-        ended: "Gespräch beendet",
+        ended: "Dein Anruf ist beendet, deine Sitzung wird verarbeitet",
         goXTM: "Zur Erweiterten Wahrheitsmatrix gehen",
         leaveConfirm:
           "Sie haben ein aktives Meeting. Möchten Sie wirklich gehen? Das Meeting wird beendet.",

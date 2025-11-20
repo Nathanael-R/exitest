@@ -47,6 +47,8 @@ type UserDocData = Record<string, unknown> & {
   role?: string | null;
   deactivated?: boolean;
   createdAt?: string;
+  persona?: string | null;
+  timezone?: string | null;
   superAdmin?: boolean;
 };
 
@@ -115,6 +117,8 @@ export default function Login() {
             displayName: user.displayName,
             role: "student",
             email: user.email,
+            persona: "salesperson",
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
             createdAt: new Date().toISOString(),
           };
           if (tenant) studentData.avatar = tenant;
@@ -140,7 +144,15 @@ export default function Login() {
         return;
       }
 
-      useAuthStore.setState({ role: "student" });
+      // populate persona/timezone into auth store for downstream usage
+      try {
+        const personaVal = (userData?.persona as string) || "salesperson";
+        const timezoneVal = (userData?.timezone as string) || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        useAuthStore.setState({ role: "student", persona: personaVal, timezone: timezoneVal });
+      } catch {
+        // best-effort; don't block login if store shape differs
+        useAuthStore.setState({ role: "student" });
+      }
       try {
         clearUserRoleCache(user.uid);
       } catch (e) {

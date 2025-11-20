@@ -11,12 +11,18 @@ import { useAuth } from "@/lib/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { doc, setDoc } from "firebase/firestore";
 import { Eye, EyeOff } from "lucide-react";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { PersonaSelect } from "@/components/conversation-analysis/persona-select";
+import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
+import { IANATimezones } from "@/data/timezones";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { ScrollArea } from "@/components/ui/scroll-area";
 
 const signupSchema = z
   .object({
@@ -37,6 +43,7 @@ const signupSchema = z
       if (typeof v !== "string") return v;
       return removeControlChars(v).trim();
     }, z.string().min(6, { message: "Confirm your password" })),
+    timezone: z.string().min(1, { message: "Timezone is required" }),
   })
   .refine((data) => data.password === data.confirmPassword, {
     path: ["confirmPassword"],
@@ -60,19 +67,46 @@ export default function Signup() {
   const role = useAuthStore((s) => s.role);
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
-  const {
-    register,
-    handleSubmit,
-    formState: { errors, isSubmitting },
-  } = useForm<SignupForm>({
+  const [persona, setPersona] = useState<ConversationPersona>("salesperson");
+  const [timezone, setTimezone] = useState<string>(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const [timezoneSearch, setTimezoneSearch] = useState("");
+  const availableTimezones = useMemo(() => {
+    const intl = Intl as typeof Intl & {
+      supportedValuesOf?: (key: "timeZone") => string[];
+    };
+    try {
+      const supported = intl.supportedValuesOf?.("timeZone");
+      if (supported && supported.length > 0) {
+        return supported;
+      }
+    } catch (error) {
+      console.warn("Failed to resolve Intl.supportedValuesOf('timeZone')", error);
+    }
+    return IANATimezones;
+  }, []);
+  const filteredTimezones = useMemo(() => {
+    const query = timezoneSearch.trim().toLowerCase();
+    if (!query) {
+      return availableTimezones;
+    }
+    return availableTimezones.filter((tz) => tz.toLowerCase().includes(query));
+  }, [availableTimezones, timezoneSearch]);
+  const form = useForm<SignupForm>({
     resolver: zodResolver(signupSchema) as unknown as Resolver<SignupForm>,
     defaultValues: {
       displayName: "",
       email: "",
       password: "",
       confirmPassword: "",
+      timezone,
     },
   });
+  const {
+    register,
+    control,
+    handleSubmit,
+    formState: { errors, isSubmitting },
+  } = form;
 
   const navigate = useNavigate();
   const { signup, isLoading: authLoading, error: authError } = useSignup(auth);
@@ -86,12 +120,15 @@ export default function Signup() {
     };
 
     try {
+      const selectedTimezone = data.timezone || timezone;
       await signup(payload.email, payload.password, payload.displayName);
       const tenant = getTenantFromHostname(window.location.hostname);
       const studentData: Record<string, unknown> = {
         displayName: payload.displayName,
         role: "student",
         email: payload.email,
+        persona,
+        timezone: selectedTimezone,
         plan: "free",
         createdAt: new Date().toISOString(),
       };
@@ -103,6 +140,11 @@ export default function Signup() {
         console.warn("role cache clear failed", e);
       }
       useAuthStore.setState({ role: "student" });
+      try {
+        useAuthStore.setState({ persona, timezone: selectedTimezone });
+      } catch {
+        // noop if store shape differs in other branches
+      }
       navigate("/verify-email", { replace: true });
     } catch (err) {
       console.error("Signup error", err);
@@ -134,138 +176,217 @@ export default function Signup() {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
-              {authError && (
-                <div className="text-sm text-rose-400">
-                  {String((authError as Error).message || authError)}
-                </div>
-              )}
-              <div>
-                <Label htmlFor="displayName" className="text-sm text-white/90">
-                  {t("common.displayName")}
-                </Label>
-                <Input
-                  id="displayName"
-                  placeholder="Jane Doe"
-                  type="text"
-                  {...register("displayName")}
-                  aria-invalid={errors.displayName ? "true" : "false"}
-                  className="mt-1 text-white"
-                />
-                {errors.displayName && (
-                  <p className="text-sm text-rose-400 mt-1">
-                    {errors.displayName.message}
-                  </p>
+            <Form {...form}>
+              <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
+                {authError && (
+                  <div className="text-sm text-rose-400">
+                    {String((authError as Error).message || authError)}
+                  </div>
                 )}
-              </div>
-              <div>
-                <Label htmlFor="email" className="text-sm text-white/90">
-                  {t("common.email")}
-                </Label>
-                <Input
-                  id="email"
-                  placeholder={t("common.placeholderEmail")}
-                  type="email"
-                  {...register("email")}
-                  aria-invalid={errors.email ? "true" : "false"}
-                  className="mt-1 text-white"
-                />
-                {errors.email && (
-                  <p className="text-sm text-rose-400 mt-1">
-                    {errors.email.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <Label htmlFor="password" className="text-sm text-white/90">
-                  {t("common.password")}
-                </Label>
-                <div className="relative mt-1">
+                <div>
+                  <Label htmlFor="displayName" className="text-sm text-white/90">
+                    {t("common.displayName")}
+                  </Label>
                   <Input
-                    id="password"
-                    placeholder="••••••••"
-                    type={showPassword ? "text" : "password"}
-                    {...register("password")}
-                    aria-invalid={errors.password ? "true" : "false"}
-                    className="text-white pr-10"
+                    id="displayName"
+                    placeholder="Jane Doe"
+                    type="text"
+                    {...register("displayName")}
+                    aria-invalid={errors.displayName ? "true" : "false"}
+                    className="mt-1 text-white"
                   />
-                  <button
-                    type="button"
-                    aria-label={
-                      showPassword
-                        ? t("common.hidePassword")
-                        : t("common.showPassword")
-                    }
-                    aria-pressed={showPassword}
-                    onClick={() => setShowPassword((v) => !v)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
-                  >
-                    {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
+                  {errors.displayName && (
+                    <p className="text-sm text-rose-400 mt-1">
+                      {errors.displayName.message}
+                    </p>
+                  )}
                 </div>
-                {errors.password && (
-                  <p className="text-sm text-rose-400 mt-1">
-                    {errors.password.message}
-                  </p>
-                )}
-              </div>
-
-              <div>
-                <Label
-                  htmlFor="confirmPassword"
-                  className="text-sm text-white/90"
-                >
-                  {t("common.confirmPassword")}
-                </Label>
-                <div className="relative mt-1">
+                <div>
+                  <Label htmlFor="email" className="text-sm text-white/90">
+                    {t("common.email")}
+                  </Label>
                   <Input
-                    id="confirmPassword"
-                    placeholder="••••••••"
-                    type={showConfirm ? "text" : "password"}
-                    {...register("confirmPassword")}
-                    aria-invalid={errors.confirmPassword ? "true" : "false"}
-                    className="text-white pr-10"
+                    id="email"
+                    placeholder={t("common.placeholderEmail")}
+                    type="email"
+                    {...register("email")}
+                    aria-invalid={errors.email ? "true" : "false"}
+                    className="mt-1 text-white"
                   />
-                  <button
-                    type="button"
-                    aria-label={
-                      showConfirm
-                        ? t("common.hidePassword")
-                        : t("common.showPassword")
-                    }
-                    aria-pressed={showConfirm}
-                    onClick={() => setShowConfirm((v) => !v)}
-                    className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
-                  >
-                    {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
-                  </button>
+                  {errors.email && (
+                    <p className="text-sm text-rose-400 mt-1">
+                      {errors.email.message}
+                    </p>
+                  )}
                 </div>
-                {errors.confirmPassword && (
-                  <p className="text-sm text-rose-400 mt-1">
-                    {errors.confirmPassword.message}
-                  </p>
-                )}
-              </div>
+<div>
+                  <Label htmlFor="persona" className="text-sm text-white/90">
+                    {t("persona.title", "Persona")}
+                  </Label>
+                  <div className="mt-1">
+                    <PersonaSelect
+                      value={persona}
+                      onChange={(p) => setPersona(p)}
+                      showDescription={false}
+                      triggerClassName="mt-1"
+                    />
+                  </div>
+                </div>
+                <FormField
+                  control={control}
+                  name="timezone"
+                  render={({ field }) => (
+                    <FormItem>
+                      <FormLabel className="text-white">
+                        {t("form.profile.timezone.label", "Your timezone")}
+                      </FormLabel>
+                      <div className="space-y-2">
+                        <Select
+                          onValueChange={(value) => {
+                            field.onChange(value);
+                            setTimezone(value);
+                            setTimezoneSearch("");
+                          }}
+                          onOpenChange={(open) => {
+                            if (!open) {
+                              setTimezoneSearch("");
+                            }
+                          }}
+                          value={field.value ?? timezone}
+                        >
+                          <FormControl>
+                            <SelectTrigger className="w-full text-white">
+                              <SelectValue
+                                placeholder={t(
+                                  "auth.signupPage.timezonePlaceholder",
+                                  "Change your timezone"
+                                )}
+                              />
+                            </SelectTrigger>
+                          </FormControl>
+                          <SelectContent className="max-h-96">
+                            <div className="sticky top-0 z-10 bg-background p-2">
+                              <Input
+                                type="text"
+                                placeholder={t(
+                                  "form.profile.timezone.searchPlaceholder",
+                                  "Search for timezone..."
+                                )}
+                                value={timezoneSearch}
+                                onChange={(event) => setTimezoneSearch(event.target.value)}
+                                autoFocus
+                              />
+                            </div>
+                            <ScrollArea className="max-h-60">
+                              {filteredTimezones.length > 0 ? (
+                                filteredTimezones.map((tz) => (
+                                  <SelectItem key={tz} value={tz}>
+                                    {tz}
+                                  </SelectItem>
+                                ))
+                              ) : (
+                                <div className="px-3 py-2 text-sm text-muted-foreground">
+                                  {t("form.profile.timezone.noResults", "No matches found")}
+                                </div>
+                              )}
+                            </ScrollArea>
+                          </SelectContent>
+                        </Select>
+                        <FormMessage />
+                      </div>
+                    </FormItem>
+                  )}
+                />
+                <div>
+                  <Label htmlFor="password" className="text-sm text-white/90">
+                    {t("common.password")}
+                  </Label>
+                  <div className="relative mt-1">
+                    <Input
+                      id="password"
+                      placeholder="••••••••"
+                      type={showPassword ? "text" : "password"}
+                      {...register("password")}
+                      aria-invalid={errors.password ? "true" : "false"}
+                      className="text-white pr-10"
+                    />
+                    <button
+                      type="button"
+                      aria-label={
+                        showPassword
+                          ? t("common.hidePassword")
+                          : t("common.showPassword")
+                      }
+                      aria-pressed={showPassword}
+                      onClick={() => setShowPassword((v) => !v)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
+                    >
+                      {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                  {errors.password && (
+                    <p className="text-sm text-rose-400 mt-1">
+                      {errors.password.message}
+                    </p>
+                  )}
+                </div>
 
-              <div className="flex items-center justify-between">
-                <Button
-                  type="submit"
-                  className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
-                  disabled={isSubmitting || authLoading}
-                >
-                  {isSubmitting || authLoading
-                    ? t("auth.creating")
-                    : t("auth.signup")}
-                </Button>
-              </div>
-              <p className="text-sm text-white/80 text-center">
-                {t("auth.signupPage.haveAccount")}{" "}
-                <Link to="/login" className="underline hover:text-white">
-                  {t("app.login")}
-                </Link>
-              </p>
-            </form>
+                <div>
+                  <Label
+                    htmlFor="confirmPassword"
+                    className="text-sm text-white/90"
+                  >
+                    {t("common.confirmPassword")}
+                  </Label>
+                  <div className="relative mt-1">
+                    <Input
+                      id="confirmPassword"
+                      placeholder="••••••••"
+                      type={showConfirm ? "text" : "password"}
+                      {...register("confirmPassword")}
+                      aria-invalid={errors.confirmPassword ? "true" : "false"}
+                      className="text-white pr-10"
+                    />
+                    <button
+                      type="button"
+                      aria-label={
+                        showConfirm
+                          ? t("common.hidePassword")
+                          : t("common.showPassword")
+                      }
+                      aria-pressed={showConfirm}
+                      onClick={() => setShowConfirm((v) => !v)}
+                      className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
+                    >
+                      {showConfirm ? <EyeOff size={18} /> : <Eye size={18} />}
+                    </button>
+                  </div>
+                  {errors.confirmPassword && (
+                    <p className="text-sm text-rose-400 mt-1">
+                      {errors.confirmPassword.message}
+                    </p>
+                  )}
+                </div>
+
+                <div className="flex items-center justify-between">
+                  <Button
+                    type="submit"
+                    className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
+                    disabled={isSubmitting || authLoading}
+                  >
+                    {isSubmitting || authLoading
+                      ? t("auth.creating")
+                      : t("auth.signup")}
+                  </Button>
+                </div>
+                <p className="text-sm text-white/80 text-center">
+                  {t("auth.signupPage.haveAccount")}{" "}
+                  <Link to="/login" className="underline hover:text-white">
+                    {t("app.login")}
+                  </Link>
+                </p>
+              </form>
+            </Form>
           </CardContent>
         </Card>
       </div>
