@@ -182,8 +182,8 @@ export default function Signup() {
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">
       <div className="mx-auto size-full border border-white/30 rounded-4xl flex flex-col items-center justify-center">
-        <div className="flex items-center max-w-lg pb-2 justify-between w-full">
-          <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
+        <div className="flex items-center max-w-lg pb-2 p-5 justify-between w-full">
+          <p className="font-semibold tracking-wider font-zendot text-center text-xl">
             {t("app.brand")}
           </p>
           <LanguageSwitcher />
