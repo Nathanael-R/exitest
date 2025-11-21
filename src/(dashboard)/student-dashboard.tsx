@@ -38,6 +38,9 @@ export default function StudentDashboard() {
   const goToSilentCall = useCallback(() => {
     navigate("/call/new?use_silent_observer=true");
   }, [navigate]);
+  const goToTestCall = useCallback(() => {
+    navigate("/call/test?use_silent_observer=true");
+  }, [navigate]);
   const handleSilentConfirm = useCallback(() => {
     setShowSilentDialog(false);
     goToSilentCall();
@@ -88,7 +91,7 @@ export default function StudentDashboard() {
                   <Button
                     variant="outline"
                     className="bg-white/5 border-white/20 text-white px-6 w-full"
-                    onClick={startSilentObserver}
+                    onClick={goToTestCall}
                   >
                     {t("avatar.oculus.startPerformanceCoach")}
                   </Button>
