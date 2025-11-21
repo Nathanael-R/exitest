@@ -208,7 +208,7 @@ export function StressAnxietyChart({
   ];
 
   const getVisibleTicks = (data: typeof chartData) => {
-    if (data.length <= 5) return data.map((d) => d.time);
+     return data.map((d) => d.time);
 
     const ticks = [];
     const step = Math.ceil(data.length / 5);
@@ -426,8 +426,13 @@ export function StressAnxietyChart({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="h-64 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div className="overflow-x-auto">
+          {/* inner container gets a dynamic minWidth so chart can scroll horizontally on small screens */}
+          <div
+            className="h-64"
+            style={{ minWidth: `${Math.max(600, chartData.length * 80)}px` }}
+          >
+            <ResponsiveContainer width="100%" height="100%">
             <AreaChart
               data={chartData}
               margin={{ top: 10, right: 14, left: 0, bottom: 5 }}
@@ -529,6 +534,7 @@ export function StressAnxietyChart({
               />
             </AreaChart>
           </ResponsiveContainer>
+          </div>
         </div>
       </CardContent>
     </Card>

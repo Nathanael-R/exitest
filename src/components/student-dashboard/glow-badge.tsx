@@ -22,7 +22,7 @@ export default function GlowingBadge({ badge }: { badge?: string }) {
           inset: 0,
           background:
             "conic-gradient(from 0deg, #00d4ff 0deg, #00ffaa 60deg, #88ff00 120deg, #ffcc00 180deg, #ff4400 240deg, #ff0099 300deg, #8800ff 330deg, #00d4ff 360deg)",
-          filter: "blur(40px)",
+          filter: "blur(100px)",
           opacity: 0.6,
           animation: "rotate 10s linear infinite",
         }}
@@ -43,7 +43,7 @@ export default function GlowingBadge({ badge }: { badge?: string }) {
               inset: `${circle.inset}px`,
               border: "3px solid",
               borderColor: circle.color,
-              filter: `blur(1px) drop-shadow(0 0 ${circle.blur}px ${circle.color})`,
+              filter: `blur(0.5px) drop-shadow(0 0 ${circle.blur}px ${circle.color})`,
               boxSizing: "border-box",
             }}
           />

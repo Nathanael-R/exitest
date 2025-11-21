@@ -28,6 +28,7 @@ const mapToSession = (session: ApiSession): Session => {
     baseStart = new Date();
   }
 
+  const startedAt = baseStart.toISOString();
   const date = format(baseStart, "yyyy-MM-dd");
   const time = format(baseStart, "HH:mm");
 
@@ -50,6 +51,7 @@ const mapToSession = (session: ApiSession): Session => {
     fullAnalysis: session.analysis || "",
     displayName: session.displayName || "Unknown User",
     email: session.email || "",
+    startedAt,
   };
 };
 

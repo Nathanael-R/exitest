@@ -11,7 +11,9 @@ import { auth } from "@/lib/firebase";
 import { onAuthStateChanged, User } from "firebase/auth";
 import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 
+//const CALL_DOMAIN = "https://oculus-recorder.vercel.app";
 const CALL_DOMAIN = "https://awaken.exideus.de/portal";
 const CODE_TO_LANGUAGE: Record<string, string> = {
   en: "english",
@@ -32,7 +34,9 @@ function NewCallPage() {
   const { t, i18n } = useTranslation();
   const [user, setUser] = useState<User | null>(null);
 
-  const [language, setLanguage] = useState(() => resolveLanguage(i18n.language));
+  const [language, setLanguage] = useState(() =>
+    resolveLanguage(i18n.language)
+  );
   const [showEndDialog, setShowEndDialog] = useState(false);
 
   const role = useAuthStore.getState()?.role || "unknown";
@@ -50,7 +54,14 @@ function NewCallPage() {
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {
       if (event.data?.type === "conversation_ended") {
-          navigate("/call/end");
+        toast.success(
+          t(
+            "call.ended",
+            "Your call has ended, your session is being processed."
+          ),
+          { duration: 5000 }
+        );
+        navigate("/student-dashboard");
       }
     };
 

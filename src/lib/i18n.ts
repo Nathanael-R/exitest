@@ -53,8 +53,9 @@ export const resources = {
             title: "You have {{minutes}} minutes left to explore all features.",
           },
           expired: {
-            title: "You have used {{used}}/{{total}} mins. Your free Onioko trial has ended.",
-          }
+            title:
+              "You have used {{used}}/{{total}} mins. Your free Onioko trial has ended.",
+          },
         },
         testAdriAvatar: "Test Adri's Avatar",
         testSalesAvatar: "Test Sales Avatar",
@@ -506,7 +507,7 @@ export const resources = {
                 },
               },
             },
-            
+
             2.5: {
               title: "Auto-generated protocol with annotations",
               desc: "Suggests next steps based on user tone, reactions, and objections.",
@@ -520,7 +521,6 @@ export const resources = {
                 },
               },
             },
-            
           },
         },
         crm: {
@@ -776,7 +776,8 @@ export const resources = {
             },
             fifth: {
               title: "Strategic Action Points",
-              description: "We generate targeted points and actionable suggestions based on emotional and behavioral events recognized in a session.",
+              description:
+                "We generate targeted points and actionable suggestions based on emotional and behavioral events recognized in a session.",
               table: {
                 timestamp: "Timestamp",
                 emotion: "Emotion",
@@ -819,43 +820,43 @@ export const resources = {
         title: "Extended Truth Matrix",
         deceptionProbability: "Deception Probability",
         deceptionProbabilityDesc:
-              "Highlights moments for speech vs. facial/body language or lies",
+          "Highlights moments for speech vs. facial/body language or lies",
         hiddenEmotions: {
-              title: "Hidden Emotions",
+          title: "Hidden Emotions",
+          table: {
+            type: "Type",
+            timestamp: "Timestamp",
+            speech: "Speech",
+            facialExpression: "Facial Expression",
+            bodyLanguage: "Body Language",
+            note: "Note",
+            highlightedWords: "Highlighted Words",
+            seeSpeech: "See Speech",
+            leakage: "Leakage (%)",
+            conviction: {
+              title: "Speech Conviction Analysis",
+              desc: "Analyzes speech patterns to determine the level of conviction behind statements.",
               table: {
                 type: "Type",
-                timestamp: "Timestamp",
-                speech: "Speech",
-                facialExpression: "Facial Expression",
-                bodyLanguage: "Body Language",
-                note: "Note",
-                highlightedWords: "Highlighted Words",
-                seeSpeech: "See Speech",
-                leakage: "Leakage (%)",
-                conviction: {
-                  title: "Speech Conviction Analysis",
-                  desc: "Analyzes speech patterns to determine the level of conviction behind statements.",
-                  table: {
-                    type: "Type",
-                    conviction: "Conviction type",
-                    statement: "Statement type"
-                  }
-                }
-              },
-              leakageScore: "Leakage Score",
-              peak: {
-                title: "Peak Mismatch Card",
-                desc: "Highlights moments where verbal and nonverbal signals don't align.",
+                conviction: "Conviction type",
+                statement: "Statement type",
               },
             },
-            hiddenEmotionsDesc:
-              "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
-            stressConfidence: "Stress/Confidence Dynamics",
-            stressConfidenceDesc:
-              "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity.",
-            objectionAuthenticity: "Objection Authenticity",
-            objectionAuthenticityDesc:
-              "Assesses the authenticity of objections by analyzing verbal and non-verbal cues across the conversation.",
+          },
+          leakageScore: "Leakage Score",
+          peak: {
+            title: "Peak Mismatch Card",
+            desc: "Highlights moments where verbal and nonverbal signals don't align.",
+          },
+        },
+        hiddenEmotionsDesc:
+          "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
+        stressConfidence: "Stress/Confidence Dynamics",
+        stressConfidenceDesc:
+          "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity.",
+        objectionAuthenticity: "Objection Authenticity",
+        objectionAuthenticityDesc:
+          "Assesses the authenticity of objections by analyzing verbal and non-verbal cues across the conversation.",
       },
       admin: {
         view: "View",
@@ -1314,14 +1315,14 @@ export const resources = {
             },
           },
           conviction: {
-                  title: "Speech Conviction Analysis",
-                  desc: "Analyzes speech patterns to determine the level of conviction behind statements.",
-                  table: {
-                    type: "Type",
-                    conviction: "Conviction type",
-                    statement: "Statement type"
-                  }
-                },
+            title: "Speech Conviction Analysis",
+            desc: "Analyzes speech patterns to determine the level of conviction behind statements.",
+            table: {
+              type: "Type",
+              conviction: "Conviction type",
+              statement: "Statement type",
+            },
+          },
           therapy: {
             title: "Therapy & Coaching",
             subtitle: "Select sections to display, You can add more later",
@@ -1610,11 +1611,11 @@ export const resources = {
           sessionHeading: "Sessions this topic was mentioned",
           summary: "Summary",
           conversationAnalysis: "View Conversation Analysis for Session",
-          emotionalAnalysis: "View Emotional Analysis for Session"
+          emotionalAnalysis: "View Emotional Analysis for Session",
         },
         topChallenges: {
           title: "Top Challenges",
-          mentioned: "Sessions these challenges were found"
+          mentioned: "Sessions these challenges were found",
         },
         viewSessions: "View Sessions",
         topTopicsSummary:
@@ -1737,6 +1738,7 @@ export const resources = {
           studentButton: "Go to Student Portal",
           adminButton: "Go to Admin Dashboard",
         },
+        timezone: "Timezone",
       },
       common: {
         email: "Email",
@@ -1763,10 +1765,17 @@ export const resources = {
           security: "Security",
         },
         logout: "Log out",
+
         dialogTitle: "Account",
         firstName: {
           label: "First name",
           placeholder: "Your name",
+        },
+        timezone: {
+          label: "Timezone",
+          placeholder: "Select your timezone",
+          description: "Your current timezone is ",
+          search: "Search for your timezone...",
         },
         email: {
           label: "Email",
@@ -1818,7 +1827,7 @@ export const resources = {
         meetingFailed: "Meeting Failed to Load",
         goHome: "Go Home",
         retry: "Retry",
-        ended: "Conversation Ended",
+        ended: "Your call has ended, your session is being processed",
         goXTM: "Go to Extended Truth Matrix",
         leaveConfirm:
           "You have an active meeting. Are you sure you want to leave? The meeting will end.",
@@ -1843,14 +1852,15 @@ export const resources = {
       },
       persona: {
         title: "Persona",
-        description: "These personas influence the generated insights. Choose the one that best matches your context.",
+        description:
+          "These personas influence the generated insights. Choose the one that best matches your context.",
         options: {
           coach: "Coach",
           salesPerson: "Salesperson",
           ceo: "CEO",
           speaker: "Speaker",
-        }
-      }
+        },
+      },
     },
   },
   es: {
@@ -1929,38 +1939,39 @@ export const resources = {
           testSilentObserver: "Activar observador de eventos",
           startPerformanceCoach: "Activar entrenador de rendimiento",
         },
-userStats: {
-  heading: "Aquí están tus estadísticas de Onioko",
-  items: {
-    used: {
-      label: "Usados",
-      value: "0",
-      unit: "minutos",
-    },
-    remaining: {
-      label: "Restantes",
-      value: "0",
-      unit: "minutos",
-    },
-    progress: {
-      label: "Progreso",
-      value: "0",
-      unit: "%",
-      complete: "completo",
-
-    },
-  },
-  trial: {
-    progress: "Progreso de la prueba",
-    minutesInfo: "{{used}} / {{total}} minutos",
-  },
-  remaining: {
-    title: "Te quedan {{minutes}} minutos para explorar todas las funciones.",
-  },
-  expired: {
-    title: "Has usado {{used}}/{{total}} minutos. Tu prueba gratuita de Onioko ha terminado.",
-  }
-},
+        userStats: {
+          heading: "Aquí están tus estadísticas de Onioko",
+          items: {
+            used: {
+              label: "Usados",
+              value: "0",
+              unit: "minutos",
+            },
+            remaining: {
+              label: "Restantes",
+              value: "0",
+              unit: "minutos",
+            },
+            progress: {
+              label: "Progreso",
+              value: "0",
+              unit: "%",
+              complete: "completo",
+            },
+          },
+          trial: {
+            progress: "Progreso de la prueba",
+            minutesInfo: "{{used}} / {{total}} minutos",
+          },
+          remaining: {
+            title:
+              "Te quedan {{minutes}} minutos para explorar todas las funciones.",
+          },
+          expired: {
+            title:
+              "Has usado {{used}}/{{total}} minutos. Tu prueba gratuita de Onioko ha terminado.",
+          },
+        },
 
         silentDialog: {
           title: "Silent Oculus",
@@ -2679,14 +2690,14 @@ userStats: {
           },
         },
         conviction: {
-  title: "Análisis de convicción en el discurso",
-  desc: "Analiza los patrones del habla para determinar el nivel de convicción detrás de las declaraciones.",
-  table: {
-    type: "Tipo",
-    conviction: "Tipo de convicción",
-    statement: "Tipo de declaración"
-  }
-},
+          title: "Análisis de convicción en el discurso",
+          desc: "Analiza los patrones del habla para determinar el nivel de convicción detrás de las declaraciones.",
+          table: {
+            type: "Tipo",
+            conviction: "Tipo de convicción",
+            statement: "Tipo de declaración",
+          },
+        },
 
         authenticity: {
           title: "Autenticidad de la objeción",
@@ -2770,15 +2781,15 @@ userStats: {
           title: "Análisis y Resumen de Conversación",
           sections: {
             "2.2": {
-  title: "Momentos y cambios emocionales",
-  desc: "Rastrea los cambios emocionales para identificar momentos clave de interacción.",
-  chart: {
-    axes: {
-      vertical: "Confianza",
-      horizontal: "Marca de tiempo",
-    },
-  },
-},
+              title: "Momentos y cambios emocionales",
+              desc: "Rastrea los cambios emocionales para identificar momentos clave de interacción.",
+              chart: {
+                axes: {
+                  vertical: "Confianza",
+                  horizontal: "Marca de tiempo",
+                },
+              },
+            },
 
             2.5: {
               title: "Protocolo autogenerado con anotaciones",
@@ -2961,7 +2972,7 @@ userStats: {
               desc: "Destaca momentos en los que las señales verbales y no verbales no se alinean.",
               table: {
                 headers: {
-agreementType: "Señal",
+                  agreementType: "Señal",
                   confidencePercent: "Probabilidad",
 
                   reason: "Razonamiento",
@@ -2990,7 +3001,7 @@ agreementType: "Señal",
 
         strategicDecision: { title: "Soporte de Decisiones Estratégicas" },
         therapy: {
-title: "Perspectivas y análisis emocional",
+          title: "Perspectivas y análisis emocional",
 
           sections: {
             first: {
@@ -3056,7 +3067,8 @@ title: "Perspectivas y análisis emocional",
             },
             fifth: {
               title: "Puntos de acción estratégica",
-              description: "Generamos puntos específicos y sugerencias accionables basados en los eventos emocionales y conductuales reconocidos en una sesión.",
+              description:
+                "Generamos puntos específicos y sugerencias accionables basados en los eventos emocionales y conductuales reconocidos en una sesión.",
               table: {
                 timestamp: "Marca de tiempo",
                 emotion: "Emoción",
@@ -3773,15 +3785,14 @@ title: "Perspectivas y análisis emocional",
           title: "Temas Principales Discutidos",
           common: "Emoción Común",
           sessionHeading: "Sesiones en las que se mencionó este tema",
-summary: "Resumen",
-conversationAnalysis: "Ver análisis de conversación de la sesión",
-emotionalAnalysis: "Ver análisis emocional de la sesión",
-
+          summary: "Resumen",
+          conversationAnalysis: "Ver análisis de conversación de la sesión",
+          emotionalAnalysis: "Ver análisis emocional de la sesión",
         },
-topChallenges: {
-        title: "Principales desafíos",
-  mentioned: "Sesiones en las que se encontraron estos desafíos",
-},
+        topChallenges: {
+          title: "Principales desafíos",
+          mentioned: "Sesiones en las que se encontraron estos desafíos",
+        },
 
         topEmotions: {
           title: "Emociones Principales",
@@ -3945,6 +3956,7 @@ topChallenges: {
           studentButton: "Ir al Portal de Estudiantes",
           adminButton: "Ir al Panel de Administración",
         },
+        timezone: "Zona horaria",
       },
       common: {
         email: "Correo electrónico",
@@ -3981,6 +3993,14 @@ topChallenges: {
           label: "Correo electrónico",
           placeholder: "juan@ejemplo.com",
         },
+        timezone: {
+  label: "Zona horaria",
+  placeholder: "Selecciona tu zona horaria",
+  description: "Tu zona horaria actual es ",
+  search: "Busca tu zona horaria...",
+
+},
+
         profilePicture: {
           title: "Foto de perfil",
           maxSize: "Máximo 5 MB",
@@ -4029,7 +4049,7 @@ topChallenges: {
         meetingFailed: "Error al cargar la reunión",
         goHome: "Ir al inicio",
         retry: "Reintentar",
-        ended: "Conversación terminada",
+        ended: "Tu llamada ha terminado, tu sesión está siendo procesada",
         goXTM: "Ir a Matriz de Verdad Extendida",
         leaveConfirm:
           "Tiene una reunión activa. ¿Seguro que desea salir? La reunión terminará.",
@@ -4053,16 +4073,16 @@ topChallenges: {
           "No se pudo cargar la conversación. Verifique el enlace e inténtelo de nuevo.",
       },
       persona: {
-  title: "Persona",
-  description: "Estas personas influyen en los análisis generados. Elige la que mejor se adapte a tu contexto.",
-  options: {
-    coach: "Coach",
-    salesPerson: "Vendedor",
-    ceo: "CEO",
-    speaker: "Orador",
-  }
-}
-
+        title: "Persona",
+        description:
+          "Estas personas influyen en los análisis generados. Elige la que mejor se adapte a tu contexto.",
+        options: {
+          coach: "Coach",
+          salesPerson: "Vendedor",
+          ceo: "CEO",
+          speaker: "Orador",
+        },
+      },
     },
   },
   de: {
@@ -4144,37 +4164,38 @@ topChallenges: {
           startPerformanceCoach: "Leistungscoach aktivieren",
         },
         userStats: {
-  heading: "Hier sind deine Onioko-Statistiken",
-  items: {
-    used: {
-      label: "Verbraucht",
-      value: "0",
-      unit: "Minuten",
-    },
-    remaining: {
-      label: "Verbleibend",
-      value: "0",
-      unit: "Minuten",
-    },
-    progress: {
-      label: "Fortschritt",
-      value: "0",
-      unit: "%",
-      complete: "vollständig",
-
-    },
-  },
-  trial: {
-    progress: "Testfortschritt",
-    minutesInfo: "{{used}} / {{total}} Minuten",
-  },
-  remaining: {
-    title: "Du hast noch {{minutes}} Minuten, um alle Funktionen zu erkunden.",
-  },
-  expired: {
-    title: "Du hast {{used}}/{{total}} Minuten verwendet. Deine kostenlose Onioko-Testphase ist beendet.",
-  }
-},
+          heading: "Hier sind deine Onioko-Statistiken",
+          items: {
+            used: {
+              label: "Verbraucht",
+              value: "0",
+              unit: "Minuten",
+            },
+            remaining: {
+              label: "Verbleibend",
+              value: "0",
+              unit: "Minuten",
+            },
+            progress: {
+              label: "Fortschritt",
+              value: "0",
+              unit: "%",
+              complete: "vollständig",
+            },
+          },
+          trial: {
+            progress: "Testfortschritt",
+            minutesInfo: "{{used}} / {{total}} Minuten",
+          },
+          remaining: {
+            title:
+              "Du hast noch {{minutes}} Minuten, um alle Funktionen zu erkunden.",
+          },
+          expired: {
+            title:
+              "Du hast {{used}}/{{total}} Minuten verwendet. Deine kostenlose Onioko-Testphase ist beendet.",
+          },
+        },
 
         silentDialog: {
           title: "Silent Oculus",
@@ -4198,9 +4219,7 @@ topChallenges: {
         login: "Anmelden",
         signup: "Registrieren",
         signout: "Abmelden",
-goToDashboard: "Zum Dashboard gehen",
-
-
+        goToDashboard: "Zum Dashboard gehen",
       },
       expressions: {
         facial: {
@@ -4658,7 +4677,8 @@ goToDashboard: "Zum Dashboard gehen",
                 "Verwendet verhaltensbezogene und emotionale Hinweise, um umsetzbare Vorschläge zu generieren, die bei den nächsten Schritten oder Antworten helfen.",
             },
             "2.5": {
-              title: "PRO Extended Protocol mit visuellen und emotionalen Anmerkungen",
+              title:
+                "PRO Extended Protocol mit visuellen und emotionalen Anmerkungen",
               description:
                 "Erstellt ein strukturiertes Protokoll der Sitzung mit Ebenen von Emotionen, Verhalten, Höhepunkten und Empfehlungen für eine detaillierte Überprüfung.",
             },
@@ -4867,14 +4887,14 @@ goToDashboard: "Zum Dashboard gehen",
           },
         },
         conviction: {
-  title: "Analyse der Überzeugung im Sprachmuster",
-  desc: "Analysiert Sprachmuster, um das Maß an Überzeugung hinter Aussagen zu bestimmen.",
-  table: {
-    type: "Typ",
-    conviction: "Überzeugungsart",
-    statement: "Aussagentyp"
-  }
-},
+          title: "Analyse der Überzeugung im Sprachmuster",
+          desc: "Analysiert Sprachmuster, um das Maß an Überzeugung hinter Aussagen zu bestimmen.",
+          table: {
+            type: "Typ",
+            conviction: "Überzeugungsart",
+            statement: "Aussagentyp",
+          },
+        },
 
         therapy: {
           title: "Therapie, Coaching und mentale Prozesse",
@@ -4943,15 +4963,15 @@ goToDashboard: "Zum Dashboard gehen",
           title: "Analyse und Zusammenfassung der Konversation",
           sections: {
             "2.2": {
-  title: "Emotionale Höhepunkte und Veränderungen",
-  desc: "Verfolgt emotionale Veränderungen, um Schlüsselmomente des Engagements zu erkennen.",
-  chart: {
-    axes: {
-      vertical: "Vertrauen",
-      horizontal: "Zeitstempel",
-    },
-  },
-},
+              title: "Emotionale Höhepunkte und Veränderungen",
+              desc: "Verfolgt emotionale Veränderungen, um Schlüsselmomente des Engagements zu erkennen.",
+              chart: {
+                axes: {
+                  vertical: "Vertrauen",
+                  horizontal: "Zeitstempel",
+                },
+              },
+            },
 
             "2.5": {
               title: "Automatisch generiertes Protokoll mit Anmerkungen",
@@ -5131,7 +5151,7 @@ goToDashboard: "Zum Dashboard gehen",
               desc: "Hebt Momente hervor, in denen verbale und nonverbale Signale nicht übereinstimmen.",
               table: {
                 headers: {
-agreementType: "Signal",
+                  agreementType: "Signal",
 
                   confidencePercent: "Wahrscheinlichkeit",
 
@@ -5162,7 +5182,7 @@ agreementType: "Signal",
           title: "Strategische Entscheidungsunterstützung",
         },
         therapy: {
-title: "Emotionale Einblicke und Analyse",
+          title: "Emotionale Einblicke und Analyse",
 
           sections: {
             first: {
@@ -5226,7 +5246,8 @@ title: "Emotionale Einblicke und Analyse",
             },
             fifth: {
               title: "Strategische Handlungspunkte",
-              description: "Wir erstellen gezielte Punkte und umsetzbare Vorschläge basierend auf den in einer Sitzung erkannten emotionalen und verhaltensbezogenen Ereignissen.",
+              description:
+                "Wir erstellen gezielte Punkte und umsetzbare Vorschläge basierend auf den in einer Sitzung erkannten emotionalen und verhaltensbezogenen Ereignissen.",
               table: {
                 timestamp: "Zeitstempel",
                 emotion: "Emotion",
@@ -5942,10 +5963,9 @@ title: "Emotionale Einblicke und Analyse",
           title: "Am häufigsten diskutierte Themen",
           common: "Häufige Emotion",
           sessionHeading: "Sitzungen, in denen dieses Thema erwähnt wurde",
-summary: "Zusammenfassung",
-conversationAnalysis: "Gesprächsanalyse für die Sitzung anzeigen",
-emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
-
+          summary: "Zusammenfassung",
+          conversationAnalysis: "Gesprächsanalyse für die Sitzung anzeigen",
+          emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
         },
         topEmotions: {
           title: "Top-Emotionen",
@@ -5970,7 +5990,8 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
         },
         topChallenges: {
           title: "Größte Herausforderungen",
-          mentioned: "Sitzungen, in denen diese Herausforderungen festgestellt wurden",
+          mentioned:
+            "Sitzungen, in denen diese Herausforderungen festgestellt wurden",
         },
 
         deactivated: {
@@ -6112,6 +6133,7 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
           studentButton: "Zum Studentenportal gehen",
           adminButton: "Zum Admin-Dashboard gehen",
         },
+        timezone: "Zeitzone",
       },
       common: {
         email: "E-Mail-Adresse",
@@ -6148,6 +6170,14 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
           label: "E-Mail-Adresse",
           placeholder: "hans@beispiel.de",
         },
+        timezone: {
+  label: "Zeitzone",
+  placeholder: "Wähle deine Zeitzone",
+  description: "Deine aktuelle Zeitzone ist ",
+  search: "Suche nach deiner Zeitzone...",
+
+},
+
         profilePicture: {
           title: "Profilbild",
           maxSize: "Maximal 5 MB",
@@ -6196,7 +6226,7 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
         meetingFailed: "Fehler beim Laden des Meetings",
         goHome: "Zur Startseite gehen",
         retry: "Erneut versuchen",
-        ended: "Gespräch beendet",
+        ended: "Dein Anruf ist beendet, deine Sitzung wird verarbeitet",
         goXTM: "Zur Erweiterten Wahrheitsmatrix gehen",
         leaveConfirm:
           "Sie haben ein aktives Meeting. Möchten Sie wirklich gehen? Das Meeting wird beendet.",
@@ -6220,16 +6250,16 @@ emotionalAnalysis: "Emotionale Analyse für die Sitzung anzeigen",
           "Das Gespräch konnte nicht geladen werden. Überprüfen Sie den Link und versuchen Sie es erneut.",
       },
       persona: {
-  title: "Persona",
-  description: "Diese Personas beeinflussen die generierten Erkenntnisse. Wähle diejenige, die am besten zu deinem Kontext passt.",
-  options: {
-    coach: "Coach",
-    salesPerson: "Verkäufer",
-    ceo: "CEO",
-    speaker: "Redner",
-  }
-}
-
+        title: "Persona",
+        description:
+          "Diese Personas beeinflussen die generierten Erkenntnisse. Wähle diejenige, die am besten zu deinem Kontext passt.",
+        options: {
+          coach: "Coach",
+          salesPerson: "Verkäufer",
+          ceo: "CEO",
+          speaker: "Redner",
+        },
+      },
     },
   },
 } as const;
