@@ -17,6 +17,7 @@ import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
 import { Suspense, lazy } from "react";
 import type { RouteObject } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
+import TestCallPage from "@/(dashboard)/test-call-page";
 const AdminDashboard = lazy(() => import("@/(dashboard)/admin-dashboard"));
 const StudentDashboard = lazy(() => import("@/(dashboard)/student-dashboard"));
 const ViewStudentsDashboard = lazy(
@@ -70,8 +71,15 @@ const TrainingAndLearning = lazy(
 const UXProductFeedback = lazy(() => import("@/workflows/ux-product-feedback"));
 
 // Helper for Suspense
-const withSuspense = (Component: React.ComponentType, fallbackText = "Loading…") => (
-  <Suspense fallback={<div className="p-6 text-center text-white/70">{fallbackText}</div>}>
+const withSuspense = (
+  Component: React.ComponentType,
+  fallbackText = "Loading…"
+) => (
+  <Suspense
+    fallback={
+      <div className="p-6 text-center text-white/70">{fallbackText}</div>
+    }
+  >
     <Component />
   </Suspense>
 );
@@ -98,63 +106,90 @@ const workflowRoutes: RouteObject[] = [
     path: "observation-transcription",
     children: [
       { index: true, element: withSuspense(ObservationTranscription) },
-      { path: "session/:conversationId", element: withSuspense(ObservationDetailPage) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(ObservationDetailPage),
+      },
     ],
   },
   {
     path: "conversation-analysis",
     children: [
       { index: true, element: withSuspense(ConversationAnalysisAndSummary) },
-      { path: "session/:conversationId", element: withSuspense(ConversationAnalysisDetailsPage) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(ConversationAnalysisDetailsPage),
+      },
     ],
   },
   {
     path: "crm-integration",
     children: [
       { index: true, element: withSuspense(CRMIntegration) },
-      { path: "session/:conversationId", element: withSuspense(CrmDetailsPage) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(CrmDetailsPage),
+      },
     ],
   },
   {
     path: "sales-objections",
     children: [
       { index: true, element: withSuspense(SalesObjection) },
-      { path: "session/:conversationId", element: withSuspense(SaleObjectionDetailsPage) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(SaleObjectionDetailsPage),
+      },
     ],
   },
   {
     path: "strategic-decision",
     children: [
       { index: true, element: withSuspense(StrategicDecision) },
-      { path: "session/:conversationId", element: withSuspense(StrategicDecisionsDetails) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(StrategicDecisionsDetails),
+      },
     ],
   },
   {
     path: "ux-product-feedback",
     children: [
       { index: true, element: withSuspense(UXProductFeedback) },
-      { path: "session/:conversationId", element: withSuspense(UXProductFeedbackDetails) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(UXProductFeedbackDetails),
+      },
     ],
   },
   {
     path: "therapy-and-coaching",
     children: [
       { index: true, element: withSuspense(TherapyAndCoaching) },
-      { path: "session/:conversationId", element: withSuspense(TherapyDetailPage) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(TherapyDetailPage),
+      },
     ],
   },
   {
     path: "training-and-learning",
     children: [
       { index: true, element: withSuspense(TrainingAndLearning) },
-      { path: "session/:conversationId", element: withSuspense(TrainingAndLearningDetailsPage) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(TrainingAndLearningDetailsPage),
+      },
     ],
   },
   {
     path: "extended-truth-matrix",
     children: [
       { index: true, element: withSuspense(ExtendedTruthMatrix) },
-      { path: "session/:conversationId", element: withSuspense(ExtendedTruthMatrixDetails) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(ExtendedTruthMatrixDetails),
+      },
     ],
   },
 ];
@@ -165,7 +200,7 @@ export const appRoutes: RouteObject[] = [
     element: <RootLayout />,
     children: [
       { index: true, element: <LandingPage /> },
-      
+
       // Student Workflows
       {
         path: "student-dashboard/workflows",
@@ -210,15 +245,27 @@ export const appRoutes: RouteObject[] = [
           },
           {
             path: "/admin-dashboard/topics",
-            element: <ProtectedRoute><TopTopicsPage /></ProtectedRoute>,
+            element: (
+              <ProtectedRoute>
+                <TopTopicsPage />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "/admin-dashboard/emotional-states",
-            element: <ProtectedRoute><EmotionalStatesPage /></ProtectedRoute>,
+            element: (
+              <ProtectedRoute>
+                <EmotionalStatesPage />
+              </ProtectedRoute>
+            ),
           },
           {
             path: "/admin-dashboard/students-progress",
-            element: <ProtectedRoute><StudentsProgressPage /></ProtectedRoute>,
+            element: (
+              <ProtectedRoute>
+                <StudentsProgressPage />
+              </ProtectedRoute>
+            ),
           },
         ],
       },
@@ -237,7 +284,11 @@ export const appRoutes: RouteObject[] = [
           },
           {
             path: "/student-dashboard/weekly-engagement-details",
-            element: <ProtectedRoute><WeeklyEngagementDetails /></ProtectedRoute>,
+            element: (
+              <ProtectedRoute>
+                <WeeklyEngagementDetails />
+              </ProtectedRoute>
+            ),
           },
         ],
       },
@@ -248,12 +299,48 @@ export const appRoutes: RouteObject[] = [
       { path: "/verify-email", element: <VerifyEmail /> },
       { path: "/deactivated", element: <Deactivated /> },
       { path: "/landing", element: <LandingPage /> },
-      { path: "/user-redirect", element: <ProtectedRoute><RedirectPage /></ProtectedRoute> },
+      {
+        path: "/user-redirect",
+        element: (
+          <ProtectedRoute>
+            <RedirectPage />
+          </ProtectedRoute>
+        ),
+      },
 
       // Call Routes (Deprecated?)
-      { path: "/call", element: <ProtectedRoute><CallScreen /></ProtectedRoute> },
-      { path: "/call/new", element: <ProtectedRoute><NewCallPage /></ProtectedRoute> },
-      { path: "/call/end", element: <ProtectedRoute><EndCallScreen /></ProtectedRoute> },
+      {
+        path: "/call",
+        element: (
+          <ProtectedRoute>
+            <CallScreen />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/call/new",
+        element: (
+          <ProtectedRoute>
+            <NewCallPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/call/test",
+        element: (
+          <ProtectedRoute>
+            <TestCallPage />
+          </ProtectedRoute>
+        ),
+      },
+      {
+        path: "/call/end",
+        element: (
+          <ProtectedRoute>
+            <EndCallScreen />
+          </ProtectedRoute>
+        ),
+      },
     ],
   },
 ];

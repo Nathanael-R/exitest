@@ -187,11 +187,6 @@ export const SessionsTable: React.FC<Props> = ({
             {items.map((session) => {
               const { date: displayDate, time: displayTime } =
                 formatSessionDateTime(session, timezonePreference);
-              console.log("times", {
-                displayTime,
-                session,
-                timezonePreference,
-              });
               return (
                 <TableRow
                   key={session.id}
