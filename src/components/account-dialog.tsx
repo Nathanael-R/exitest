@@ -348,15 +348,12 @@ export default function AccountDialog({
 
                 <div className="mt-4">
                   <Label htmlFor="timezone">
-                    {t("form.profile.timezone.label", "Timezone")}
+                    {t("auth.timezone", "Timezone")}
                   </Label>
                   <p className="mt-1 text-xs text-white/60">
-                    {t(
-                      "form.profile.timezone.description",
-                      "Your current timezone is"
-                    )}{" "}
+                    {t("account.timezone.description")}
                     <span className="font-medium text-white">
-                      {timezone || t("form.profile.timezone.notSet", "Not set")}
+                      {timezone || t("account.timezone.notSet", "Not set")}
                     </span>
                   </p>
                   <Select
@@ -374,7 +371,7 @@ export default function AccountDialog({
                     <SelectTrigger className="mt-2 bg-white/5 border-white/10 text-white">
                       <SelectValue
                         placeholder={t(
-                          "auth.signupPage.timezonePlaceholder",
+                          "account.timezone.search",
                           "Select your timezone"
                         )}
                       />
@@ -385,7 +382,7 @@ export default function AccountDialog({
                           id="timezone-search"
                           type="text"
                           placeholder={t(
-                            "form.profile.timezone.searchPlaceholder",
+                            "account.timezone.search",
                             "Search for timezone..."
                           )}
                           value={timezoneSearch}

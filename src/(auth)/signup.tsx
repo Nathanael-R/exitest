@@ -188,7 +188,7 @@ export default function Signup() {
           </p>
           <LanguageSwitcher />
         </div>
-        <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
+        <Card className="w-full sm:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
             <div className="">
               <img src="test-logo.png" alt="" className="h-14" />
@@ -208,7 +208,7 @@ export default function Signup() {
                 <div>
                   <Label
                     htmlFor="displayName"
-                    className="text-sm text-white/90"
+                    className="text-lg text-white/90"
                   >
                     {t("common.displayName")}
                   </Label>
@@ -227,7 +227,7 @@ export default function Signup() {
                   )}
                 </div>
                 <div>
-                  <Label htmlFor="email" className="text-sm text-white/90">
+                  <Label htmlFor="email" className="text-lg text-white/90">
                     {t("common.email")}
                   </Label>
                   <Input
@@ -245,9 +245,10 @@ export default function Signup() {
                   )}
                 </div>
                 <div>
-                  <Label htmlFor="persona" className="text-sm text-white/90">
+                  <Label htmlFor="persona" className="text-lg text-white/90">
                     {t("persona.title", "Persona")}
                   </Label>
+                  <p className="text-white/70 text-sm">{t("persona.description", "Select your persona")}</p>
                   <div className="mt-1">
                     <PersonaSelect
                       value={persona}
@@ -262,7 +263,7 @@ export default function Signup() {
                   name="timezone"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel className="text-white">
+                      <FormLabel className="text-white text-lg">
                         {t("auth.timezone", "Your timezone")}
                       </FormLabel>
                       <div className="space-y-2">
@@ -328,7 +329,7 @@ export default function Signup() {
                   )}
                 />
                 <div>
-                  <Label htmlFor="password" className="text-sm text-white/90">
+                  <Label htmlFor="password" className="text-lg text-white/90">
                     {t("common.password")}
                   </Label>
                   <div className="relative mt-1">
@@ -364,7 +365,7 @@ export default function Signup() {
                 <div>
                   <Label
                     htmlFor="confirmPassword"
-                    className="text-sm text-white/90"
+                    className="text-lg text-white/90"
                   >
                     {t("common.confirmPassword")}
                   </Label>

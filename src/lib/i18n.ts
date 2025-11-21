@@ -1765,10 +1765,17 @@ export const resources = {
           security: "Security",
         },
         logout: "Log out",
+
         dialogTitle: "Account",
         firstName: {
           label: "First name",
           placeholder: "Your name",
+        },
+        timezone: {
+          label: "Timezone",
+          placeholder: "Select your timezone",
+          description: "Your current timezone is ",
+          search: "Search for your timezone...",
         },
         email: {
           label: "Email",
@@ -3986,6 +3993,14 @@ export const resources = {
           label: "Correo electrónico",
           placeholder: "juan@ejemplo.com",
         },
+        timezone: {
+  label: "Zona horaria",
+  placeholder: "Selecciona tu zona horaria",
+  description: "Tu zona horaria actual es ",
+  search: "Busca tu zona horaria...",
+
+},
+
         profilePicture: {
           title: "Foto de perfil",
           maxSize: "Máximo 5 MB",
@@ -6155,6 +6170,14 @@ export const resources = {
           label: "E-Mail-Adresse",
           placeholder: "hans@beispiel.de",
         },
+        timezone: {
+  label: "Zeitzone",
+  placeholder: "Wähle deine Zeitzone",
+  description: "Deine aktuelle Zeitzone ist ",
+  search: "Suche nach deiner Zeitzone...",
+
+},
+
         profilePicture: {
           title: "Profilbild",
           maxSize: "Maximal 5 MB",
