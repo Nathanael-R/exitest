@@ -13,7 +13,8 @@ import React, { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 
-const CALL_DOMAIN = "https://oculus-recorder.vercel.app";
+//const CALL_DOMAIN = "https://oculus-recorder.vercel.app";
+const CALL_DOMAIN = "https://awaken.exideus.de/portal";
 const CODE_TO_LANGUAGE: Record<string, string> = {
   en: "english",
   es: "spanish",
@@ -53,7 +54,6 @@ function NewCallPage() {
   useEffect(() => {
     const handlePostMessage = (event: MessageEvent) => {
       if (event.data?.type === "conversation_ended") {
-        navigate("/student-dashboard");
         toast.success(
           t(
             "call.ended",
@@ -61,6 +61,7 @@ function NewCallPage() {
           ),
           { duration: 5000 }
         );
+        navigate("/student-dashboard");
       }
     };
 

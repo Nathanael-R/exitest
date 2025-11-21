@@ -8,19 +8,51 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { ScrollArea } from "@/components/ui/scroll-area";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { useAuthStore } from "@/lib/authStore";
 import { auth, db } from "@/lib/firebase";
-import { sendPasswordResetEmail } from "firebase/auth";
-import { doc, getDoc, getDocFromServer, updateDoc } from "firebase/firestore";
+import { IANATimezones } from "@/data/timezones";
+import { sendPasswordResetEmail, updateProfile } from "firebase/auth";
+import { doc, getDoc, getDocFromServer, setDoc, updateDoc } from "firebase/firestore";
 import { Eye, EyeOff, ImagePlus, LogOut, Pencil, X } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 type AccountDialogProps = {
   trigger: React.ReactNode;
   onLogout: () => void;
 };
+
+function getResolvedTimezone(): string {
+  try {
+    return Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+  } catch {
+    return "UTC";
+  }
+}
+
+function getSupportedTimezones(): string[] {
+  const intl = Intl as typeof Intl & {
+    supportedValuesOf?: (key: "timeZone") => string[];
+  };
+  try {
+    const supported = intl.supportedValuesOf?.("timeZone");
+    if (supported && supported.length > 0) {
+      return supported;
+    }
+  } catch (error) {
+    console.warn("Failed to resolve Intl.supportedValuesOf('timeZone')", error);
+  }
+  return IANATimezones;
+}
 
 export default function AccountDialog({
   trigger,
@@ -29,6 +61,9 @@ export default function AccountDialog({
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
   const user = useAuthStore((s) => s.user);
+  const storedTimezone = useAuthStore((s) => s.timezone);
+  const setStoreUser = useAuthStore((s) => s.setUser);
+  const setStoreTimezone = useAuthStore((s) => s.setTimezone);
   const currentUser = auth.currentUser;
 
   const [values, setValues] = useState({
@@ -36,6 +71,18 @@ export default function AccountDialog({
     email: user?.email || "",
     userId: user?.uid || "",
   });
+  const [timezone, setTimezone] = useState<string>(
+    () => storedTimezone || getResolvedTimezone()
+  );
+  const [timezoneSearch, setTimezoneSearch] = useState("");
+  const availableTimezones = useMemo(() => getSupportedTimezones(), []);
+  const filteredTimezones = useMemo(() => {
+    const query = timezoneSearch.trim().toLowerCase();
+    if (!query) return availableTimezones;
+    return availableTimezones.filter((tz) =>
+      tz.toLowerCase().includes(query)
+    );
+  }, [availableTimezones, timezoneSearch]);
   const [photoURL, setPhotoURL] = useState<string>("");
   const [showNew, setShowNew] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
@@ -48,6 +95,19 @@ export default function AccountDialog({
       confirmPassword &&
       newPassword === confirmPassword
   );
+
+  useEffect(() => {
+    setValues((prev) => ({
+      ...prev,
+      firstName: user?.displayName || "",
+      email: user?.email || "",
+      userId: user?.uid || "",
+    }));
+
+    if (storedTimezone) {
+      setTimezone(storedTimezone);
+    }
+  }, [user?.displayName, user?.email, user?.uid, storedTimezone]);
 
   useEffect(() => {
     async function fetchPhotoURL() {
@@ -65,18 +125,34 @@ export default function AccountDialog({
           const data = docSnap.data();
           if (data.profilePicture) {
             setPhotoURL(data.profilePicture);
-            return;
+          } else if (user?.photoURL) {
+            setPhotoURL(user.photoURL);
           }
+
+          if (typeof data.displayName === "string" && data.displayName.trim()) {
+            setValues((prev) => ({
+              ...prev,
+              firstName: data.displayName.trim(),
+            }));
+          }
+
+          if (typeof data.timezone === "string" && data.timezone) {
+            setTimezone(data.timezone);
+            if (data.timezone !== storedTimezone) {
+              setStoreTimezone(data.timezone);
+            }
+          }
+          return;
         }
         // fallback to auth profile
-        if (user.photoURL) setPhotoURL(user.photoURL);
+        if (user?.photoURL) setPhotoURL(user.photoURL);
       } catch (err) {
         console.error("fetchPhotoURL failed", err);
         if (user?.photoURL) setPhotoURL(user.photoURL);
       }
     }
     fetchPhotoURL();
-  }, [user?.uid, open, user?.photoURL]);
+  }, [user?.uid, open, user?.photoURL, setStoreTimezone, storedTimezone]);
   const [selectedImage, setSelectedImage] = useState<File | null>(null);
   const [previewURL, setPreviewURL] = useState<string>("");
   const [saving, setSaving] = useState(false);
@@ -136,6 +212,37 @@ export default function AccountDialog({
   const onSave = async () => {
     setSaving(true);
     try {
+      const activeUser = auth.currentUser;
+      if (!activeUser) {
+        toast.error(t("account.save.noSession", "No active session found"));
+        return;
+      }
+
+      const trimmedName = values.firstName.trim();
+      const updates: Record<string, unknown> = {};
+
+      if (trimmedName.length > 0) {
+        updates.displayName = trimmedName;
+      }
+
+      if (timezone) {
+        updates.timezone = timezone;
+      }
+
+      if (Object.keys(updates).length > 0) {
+        await setDoc(doc(db, "onioko", activeUser.uid), updates, { merge: true });
+      }
+
+      if (trimmedName.length > 0 && trimmedName !== (activeUser.displayName || "")) {
+        await updateProfile(activeUser, { displayName: trimmedName });
+        setStoreUser(auth.currentUser);
+        setValues((prev) => ({ ...prev, firstName: trimmedName }));
+      }
+
+      if (timezone) {
+        setStoreTimezone(timezone);
+      }
+
       // If a new image is selected, upload it first
       if (selectedImage) {
         await handleUpload(selectedImage);
@@ -152,8 +259,15 @@ export default function AccountDialog({
     }
   };
 
+  const handleDialogOpenChange = (isOpen: boolean) => {
+    setOpen(isOpen);
+    if (!isOpen) {
+      setTimezoneSearch("");
+    }
+  };
+
   return (
-    <Dialog open={open} onOpenChange={setOpen}>
+    <Dialog open={open} onOpenChange={handleDialogOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="w-[95vw] max-w-2xl bg-black text-white border-border/30 p-0 max-h-[90vh] overflow-y-auto">
         <Tabs
@@ -211,8 +325,8 @@ export default function AccountDialog({
                     onChange={(e) =>
                       setValues((v) => ({ ...v, firstName: e.target.value }))
                     }
-                    disabled
-                    className="mt-2 bg-white/5 border-white/10 text-white placeholder:text-white/50"
+                    autoComplete="name"
+                    className="mt-2 bg-white/5 border-white/10 text-white placeholder:text-white/50 focus-visible:ring-white/30"
                     placeholder={t("account.firstName.placeholder")}
                   />
                 </div>
@@ -230,6 +344,70 @@ export default function AccountDialog({
                     className="mt-2 bg-white/5 border-white/10 text-white placeholder:text-white/50"
                     placeholder={t("account.email.placeholder")}
                   />
+                </div>
+
+                <div className="mt-4">
+                  <Label htmlFor="timezone">
+                    {t("form.profile.timezone.label", "Timezone")}
+                  </Label>
+                  <p className="mt-1 text-xs text-white/60">
+                    {t(
+                      "form.profile.timezone.description",
+                      "Your current timezone is"
+                    )}{" "}
+                    <span className="font-medium text-white">
+                      {timezone || t("form.profile.timezone.notSet", "Not set")}
+                    </span>
+                  </p>
+                  <Select
+                    value={timezone}
+                    onValueChange={(value) => {
+                      setTimezone(value);
+                      setTimezoneSearch("");
+                    }}
+                    onOpenChange={(isOpen) => {
+                      if (!isOpen) {
+                        setTimezoneSearch("");
+                      }
+                    }}
+                  >
+                    <SelectTrigger className="mt-2 bg-white/5 border-white/10 text-white">
+                      <SelectValue
+                        placeholder={t(
+                          "auth.signupPage.timezonePlaceholder",
+                          "Select your timezone"
+                        )}
+                      />
+                    </SelectTrigger>
+                    <SelectContent className="max-h-80">
+                      <div className="sticky top-0 z-10 bg-background p-2">
+                        <Input
+                          id="timezone-search"
+                          type="text"
+                          placeholder={t(
+                            "form.profile.timezone.searchPlaceholder",
+                            "Search for timezone..."
+                          )}
+                          value={timezoneSearch}
+                          onChange={(event) => setTimezoneSearch(event.target.value)}
+                          autoFocus
+                        />
+                      </div>
+                      <ScrollArea className="max-h-60">
+                        {filteredTimezones.length > 0 ? (
+                          filteredTimezones.map((tz) => (
+                            <SelectItem key={tz} value={tz}>
+                              {tz}
+                            </SelectItem>
+                          ))
+                        ) : (
+                          <div className="px-3 py-2 text-sm text-muted-foreground">
+                            {t("form.profile.timezone.noResults", "No matches found")}
+                          </div>
+                        )}
+                      </ScrollArea>
+                    </SelectContent>
+                  </Select>
                 </div>
 
                 <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-6">

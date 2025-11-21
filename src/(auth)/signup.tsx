@@ -20,9 +20,23 @@ import { useForm } from "react-hook-form";
 import { useTranslation } from "react-i18next";
 import { Link, Navigate, useNavigate } from "react-router-dom";
 import { z } from "zod";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import LanguageSwitcher from "@/components/language-switcher";
 
 const signupSchema = z
   .object({
@@ -68,7 +82,9 @@ export default function Signup() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
   const [persona, setPersona] = useState<ConversationPersona>("salesperson");
-  const [timezone, setTimezone] = useState<string>(Intl.DateTimeFormat().resolvedOptions().timeZone);
+  const [timezone, setTimezone] = useState<string>(
+    Intl.DateTimeFormat().resolvedOptions().timeZone
+  );
   const [timezoneSearch, setTimezoneSearch] = useState("");
   const availableTimezones = useMemo(() => {
     const intl = Intl as typeof Intl & {
@@ -80,7 +96,10 @@ export default function Signup() {
         return supported;
       }
     } catch (error) {
-      console.warn("Failed to resolve Intl.supportedValuesOf('timeZone')", error);
+      console.warn(
+        "Failed to resolve Intl.supportedValuesOf('timeZone')",
+        error
+      );
     }
     return IANATimezones;
   }, []);
@@ -163,9 +182,12 @@ export default function Signup() {
   return (
     <div className="w-full bg-black/70  bg-blend-overlay text-white bg-[url('/admin-dash-bg.png')] bg-cover bg-center bg-no-repeat ">
       <div className="mx-auto size-full border border-white/30 rounded-4xl flex flex-col items-center justify-center">
-        <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
-          {t("app.brand")}
-        </p>
+        <div className="flex items-center max-w-lg pb-2 justify-between w-full">
+          <p className="font-semibold tracking-wider font-zendot text-center mb-4 text-xl">
+            {t("app.brand")}
+          </p>
+          <LanguageSwitcher />
+        </div>
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
             <div className="">
@@ -184,7 +206,10 @@ export default function Signup() {
                   </div>
                 )}
                 <div>
-                  <Label htmlFor="displayName" className="text-sm text-white/90">
+                  <Label
+                    htmlFor="displayName"
+                    className="text-sm text-white/90"
+                  >
                     {t("common.displayName")}
                   </Label>
                   <Input
@@ -219,7 +244,7 @@ export default function Signup() {
                     </p>
                   )}
                 </div>
-<div>
+                <div>
                   <Label htmlFor="persona" className="text-sm text-white/90">
                     {t("persona.title", "Persona")}
                   </Label>
@@ -238,7 +263,7 @@ export default function Signup() {
                   render={({ field }) => (
                     <FormItem>
                       <FormLabel className="text-white">
-                        {t("form.profile.timezone.label", "Your timezone")}
+                        {t("auth.timezone", "Your timezone")}
                       </FormLabel>
                       <div className="space-y-2">
                         <Select
@@ -258,14 +283,14 @@ export default function Signup() {
                             <SelectTrigger className="w-full text-white">
                               <SelectValue
                                 placeholder={t(
-                                  "auth.signupPage.timezonePlaceholder",
+                                  "auth.timezone",
                                   "Change your timezone"
                                 )}
                               />
                             </SelectTrigger>
                           </FormControl>
-                          <SelectContent className="max-h-96">
-                            <div className="sticky top-0 z-10 bg-background p-2">
+                          <SelectContent className="max-h-96 bg-black text-white">
+                            <div className="sticky top-0 z-10 bg-black px-2 py-4 border-b border-white/30">
                               <Input
                                 type="text"
                                 placeholder={t(
@@ -273,11 +298,13 @@ export default function Signup() {
                                   "Search for timezone..."
                                 )}
                                 value={timezoneSearch}
-                                onChange={(event) => setTimezoneSearch(event.target.value)}
+                                onChange={(event) =>
+                                  setTimezoneSearch(event.target.value)
+                                }
                                 autoFocus
                               />
                             </div>
-                            <ScrollArea className="max-h-60">
+                            <ScrollArea className="max-h-60 overflow-y-auto">
                               {filteredTimezones.length > 0 ? (
                                 filteredTimezones.map((tz) => (
                                   <SelectItem key={tz} value={tz}>
@@ -286,7 +313,10 @@ export default function Signup() {
                                 ))
                               ) : (
                                 <div className="px-3 py-2 text-sm text-muted-foreground">
-                                  {t("form.profile.timezone.noResults", "No matches found")}
+                                  {t(
+                                    "form.profile.timezone.noResults",
+                                    "No matches found"
+                                  )}
                                 </div>
                               )}
                             </ScrollArea>

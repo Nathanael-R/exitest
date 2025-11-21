@@ -16,9 +16,69 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezonePlugin from "dayjs/plugin/timezone";
 import { useTranslation } from "react-i18next";
+import { useAuthStore } from "@/lib/authStore";
 import { Dialog, DialogContent } from "../ui/dialog";
+import {
+  convertDateFromTeacherToStudentTimezone,
+  convertTimeFromTeacherToStudentTimezone,
+} from "@/lib/timezone";
+
+dayjs.extend(utc);
+dayjs.extend(timezonePlugin);
+
+const formatSessionDateTime = (session: Session, timezone?: string | null) => {
+  if (session.startedAt) {
+    const parsed = dayjs(session.startedAt);
+    if (parsed.isValid()) {
+      const preferredTimezone =
+        timezone && timezone.trim() ? timezone : undefined;
+      const sessionTimezone =
+        (session as { sessionTimezone?: string }).sessionTimezone?.trim() ||
+        (session as { timezone?: string }).timezone?.trim() ||
+        "UTC";
+      const baseDate = parsed.toDate();
+
+      try {
+        const convertedDate = convertDateFromTeacherToStudentTimezone({
+          hour: parsed.hour(),
+          minute: parsed.minute(),
+          selectedDate: baseDate,
+          sessionTimezone,
+          studentTimezone: preferredTimezone,
+        });
+        const convertedTime = convertTimeFromTeacherToStudentTimezone({
+          hour: parsed.hour(),
+          minute: parsed.minute(),
+          selectedDate: baseDate,
+          sessionTimezone,
+          studentTimezone: preferredTimezone,
+        });
+
+        return { date: convertedDate, time: convertedTime };
+      } catch (error) {
+        console.warn("Failed to convert session time to timezone", {
+          error,
+          timezone,
+        });
+        const localInstance = parsed.local();
+        return {
+          date: localInstance.format("YYYY-MM-DD"),
+          time: localInstance.format("HH:mm"),
+        };
+      }
+    }
+  }
+
+  return {
+    date: session.date,
+    time: session.time,
+  };
+};
 
 export type ColumnKey =
   | "session"
@@ -61,6 +121,22 @@ export const SessionsTable: React.FC<Props> = ({
   columns = defaultColumns,
 }) => {
   const { t } = useTranslation();
+  const storedTimezone = useAuthStore((state) => state.timezone);
+  const timezonePreference = useMemo(() => {
+    if (storedTimezone && storedTimezone.trim()) {
+      return storedTimezone;
+    }
+    try {
+      return dayjs.tz.guess();
+    } catch (error) {
+      console.warn("Failed to guess timezone", error);
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone;
+      } catch {
+        return undefined;
+      }
+    }
+  }, [storedTimezone]);
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const colVisible = Object.fromEntries(
     columns.map((c) => [c, true])
@@ -108,79 +184,88 @@ export const SessionsTable: React.FC<Props> = ({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {items.map((session) => (
-              <TableRow
-                key={session.id}
-                className="border-white/10 hover:bg-white/10"
-              >
-                {colVisible.session && (
-                  <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
-                    {session.displayName || session.id}
-                  </TableCell>
-                )}
-                {colVisible.summary && (
-                  <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
-                    {session.summary !== "No analysis available"
-                      ? session.summary.substring(0, 100) + "..."
-                      : t(
-                          "workflows.sessionTable.noAnalysis",
-                          "No analysis available"
-                        )}
-                  </TableCell>
-                )}
-                {colVisible.duration && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
-                    {session.duration}
-                  </TableCell>
-                )}
-                {colVisible.status && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
-                    <StatusBadge status={session.status} />
-                  </TableCell>
-                )}
-                {colVisible.date && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
-                    <span>{session.date}</span>
-                  </TableCell>
-                )}
-                {colVisible.time && (
-                  <TableCell className="sm:px-1 whitespace-nowrap text-sm">
-                    {session.time && (
-                      <span className="ml-2 ">{session.time}</span>
-                    )}
-                  </TableCell>
-                )}
-                {colVisible.actions && (
-                  <TableCell className="px-3 py-4 sm:px-6">
-                    <div className="flex items-center gap-2 justify-end">
-                      <Button
-                        variant="outline"
-                        className="bg-transparent"
-                        onClick={() => {
-                          setSelectedSession(session);
-                        }}
-                      >
-                        {t("common.summary", "View Summary")}
-                      </Button>
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onOpen(session.id);
-                          if (action) {
-                            action();
-                          }
-                        }}
-                      >
-                        <ArrowRight className="w-4 h-4" />
-                      </Button>
-                    </div>
-                  </TableCell>
-                )}
-              </TableRow>
-            ))}
+            {items.map((session) => {
+              const { date: displayDate, time: displayTime } =
+                formatSessionDateTime(session, timezonePreference);
+              console.log("times", {
+                displayTime,
+                session,
+                timezonePreference,
+              });
+              return (
+                <TableRow
+                  key={session.id}
+                  className="border-white/10 hover:bg-white/10"
+                >
+                  {colVisible.session && (
+                    <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
+                      {session.displayName || session.id}
+                    </TableCell>
+                  )}
+                  {colVisible.summary && (
+                    <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
+                      {session.summary !== "No analysis available"
+                        ? session.summary.substring(0, 100) + "..."
+                        : t(
+                            "workflows.sessionTable.noAnalysis",
+                            "No analysis available"
+                          )}
+                    </TableCell>
+                  )}
+                  {colVisible.duration && (
+                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
+                      {session.duration}
+                    </TableCell>
+                  )}
+                  {colVisible.status && (
+                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
+                      <StatusBadge status={session.status} />
+                    </TableCell>
+                  )}
+                  {colVisible.date && (
+                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
+                      <span>{displayDate}</span>
+                    </TableCell>
+                  )}
+                  {colVisible.time && (
+                    <TableCell className="sm:px-1 whitespace-nowrap text-sm">
+                      {displayTime && (
+                        <span className="ml-2 ">{displayTime}</span>
+                      )}
+                    </TableCell>
+                  )}
+                  {colVisible.actions && (
+                    <TableCell className="px-3 py-4 sm:px-6">
+                      <div className="flex items-center gap-2 justify-end">
+                        <Button
+                          variant="outline"
+                          className="bg-transparent"
+                          onClick={() => {
+                            setSelectedSession(session);
+                          }}
+                        >
+                          {t("common.summary", "View Summary")}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpen(session.id);
+                            if (action) {
+                              action();
+                            }
+                          }}
+                        >
+                          <ArrowRight className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  )}
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </div>

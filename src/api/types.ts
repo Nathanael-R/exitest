@@ -57,4 +57,5 @@ export type Session = {
   fullAnalysis: string;
   displayName: string;
   email: string;
+  startedAt?: string; // ISO string for the session start time (UTC)
 };
