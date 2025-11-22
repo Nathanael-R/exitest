@@ -173,7 +173,7 @@ export default function Signup() {
 
   // Only redirect when the role has been established to avoid showing the wrong page briefly.
   if (!initializing && user?.emailVerified && role != null) {
-    const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+    const target = "/student-dashboard";
     return <Navigate to={target} replace />;
   }
   if (!initializing && user && !user.emailVerified)
