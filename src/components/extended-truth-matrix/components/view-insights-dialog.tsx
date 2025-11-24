@@ -33,7 +33,11 @@ export type InsightDialogLabels = {
   insightTitle: string;
   noSpeech: string;
   noInsight: string;
-  indexLabel: (current: number, total: number, record: InsightDialogRecord) => string;
+  indexLabel: (
+    current: number,
+    total: number,
+    record: InsightDialogRecord
+  ) => string;
 };
 
 export type InsightDialogTriggerProps = {
@@ -41,7 +45,13 @@ export type InsightDialogTriggerProps = {
   currentIndex: number;
   labels: InsightDialogLabels;
   triggerClassName?: string;
-  triggerVariant?: "default" | "secondary" | "outline" | "ghost" | "link" | "destructive";
+  triggerVariant?:
+    | "default"
+    | "secondary"
+    | "outline"
+    | "ghost"
+    | "link"
+    | "destructive";
 };
 
 export function InsightDialogTrigger({
@@ -109,11 +119,13 @@ export function InsightDialogTrigger({
             <div className="mt-3 rounded-xl bg-black/30 p-4 text-sm leading-relaxed text-white/90">
               {speechHtml ? (
                 <div
-                  className="whitespace-pre-wrap break-words [&>mark]:rounded [&>mark]:px-1"
+                  className="whitespace-pre-wrap break-words [&>mark]:rounded [&>mark]:px-1 overflow-auto max-h-[80px] md:overflow-none md:max-h-none"
                   dangerouslySetInnerHTML={{ __html: speechHtml }}
                 />
               ) : speechFallback ? (
-                <p className="whitespace-pre-wrap break-words">{speechFallback}</p>
+                <p className="whitespace-pre-wrap break-words">
+                  {speechFallback}
+                </p>
               ) : (
                 <p className="text-gray-400">{labels.noSpeech}</p>
               )}
@@ -127,7 +139,11 @@ export function InsightDialogTrigger({
             </header>
             <div className="mt-3 rounded-xl bg-black/30 p-4 text-sm leading-relaxed text-white/90">
               {insightFallback ? (
-                <p className="whitespace-pre-wrap break-words">{insightFallback}</p>
+                <div className="overflow-auto max-h-20 md:max-h-none md:overflow-none">
+                  <p className="whitespace-pre-wrap break-words">
+                    {insightFallback}
+                  </p>
+                </div>
               ) : (
                 <p className="text-gray-400">{labels.noInsight}</p>
               )}
