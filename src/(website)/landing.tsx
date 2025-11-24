@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { motion } from "framer-motion";
 
 import FAQSection from "@/components/landing-page/oculus/faq";
 import FinalAppealSection from "@/components/landing-page/oculus/final-appeal-section";
@@ -23,8 +24,17 @@ const getInitialTheme = (): ThemeMode => {
     return stored;
   }
 
-  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const prefersDark =
+    window.matchMedia &&
+    window.matchMedia("(prefers-color-scheme: dark)").matches;
   return prefersDark ? "dark" : "light";
+};
+
+const fadeInUp = {
+  initial: { opacity: 0, y: 20 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true },
+  transition: { duration: 0.6, ease: "easeOut" } as const,
 };
 
 export default function LandingPage() {
@@ -47,8 +57,8 @@ export default function LandingPage() {
       >
         {/* Background Effects */}
         <div className="absolute inset-0 z-0 pointer-events-none">
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
-            <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-indigo-500 opacity-20 blur-[100px]"></div>
+          <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:24px_24px] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)]"></div>
+          <div className="absolute left-0 right-0 top-0 -z-10 m-auto h-[310px] w-[310px] rounded-full bg-indigo-500 opacity-20 blur-[100px]"></div>
         </div>
 
         <div className="sticky top-0 z-50 border-b border-white/5 bg-white/5 backdrop-blur-xl transition-all duration-300">
@@ -59,20 +69,37 @@ export default function LandingPage() {
 
         <div className="relative z-10 overflow-hidden">
           <div className="mx-auto max-w-7xl px-4 sm:px-6">
-            <HeroSection />
+            <motion.div {...fadeInUp}>
+              <HeroSection />
+            </motion.div>
           </div>
         </div>
 
-      <PrimaryFeaturesSection />
-      <HowItWorksSection />
-      <ValueTwo />
-  {/* <MetricsSection /> */}
-      {/* <TestimonialsSection /> */}
-      {/* <PricingSection /> */}
-      <FAQSection />
-      <FinalAppealSection />
+        <motion.div {...fadeInUp} transition={{ delay: 0.2 }}>
+          <PrimaryFeaturesSection />
+        </motion.div>
 
-      <FooterSection />
+        <motion.div {...fadeInUp}>
+          <HowItWorksSection />
+        </motion.div>
+
+        <motion.div {...fadeInUp}>
+          <ValueTwo />
+        </motion.div>
+
+        {/* <MetricsSection /> */}
+        {/* <TestimonialsSection /> */}
+        {/* <PricingSection /> */}
+
+        <motion.div {...fadeInUp}>
+          <FAQSection />
+        </motion.div>
+
+        <motion.div {...fadeInUp}>
+          <FinalAppealSection />
+        </motion.div>
+
+        <FooterSection />
       </main>
     </div>
   );

@@ -1,3 +1,4 @@
+import { Cpu, Globe, Layers, Shield, Zap } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
 const PrimaryFeaturesSection = () => {
@@ -10,6 +11,8 @@ const PrimaryFeaturesSection = () => {
     columns: [string, string];
     rows: { label: string; description: string }[];
   };
+
+  const icons = [Zap, Shield, Cpu, Globe, Layers];
 
   return (
     <section
@@ -36,54 +39,66 @@ const PrimaryFeaturesSection = () => {
             </p>
           </div>
 
-          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm transition-colors dark:border-slate-800 dark:bg-slate-900">
-            <div className="overflow-x-auto">
-              <table className="w-full min-w-[32rem] table-auto text-left text-sm sm:text-base">
-                <thead className="bg-slate-50 text-slate-700 transition-colors dark:bg-slate-900/80 dark:text-slate-200">
-                  <tr>
-                    <th scope="col" className="px-4 py-3 font-semibold">
-                      {table.columns[0]}
-                    </th>
-                    <th scope="col" className="px-4 py-3 font-semibold">
-                      {table.columns[1]}
-                    </th>
-                  </tr>
-                </thead>
-                <tbody className="divide-y divide-slate-200 text-slate-700 transition-colors dark:divide-slate-800 dark:text-slate-200 ">
-                  {table.rows.map((row) => (
-                    <tr key={row.label} className="align-top">
-                      <th
-                        scope="row"
-                        className="whitespace-nowrap p-4 font-semibold text-slate-900 transition-colors dark:text-white"
-                      >
-                        {row.label}
-                      </th>
-                      <td className="p-4 leading-relaxed transition-colors dark:text-slate-300">
-                        {row.description}
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+          {/* Futuristic Table Container */}
+          <div className="rounded-2xl border border-slate-800 bg-[#0A0A0A] shadow-2xl overflow-hidden">
+            <div className="flex flex-col">
+              {/* Header */}
+              <div className="grid grid-cols-1 md:grid-cols-3 border-b border-slate-800 bg-white/5">
+                <div className="p-6 border-b md:border-b-0 md:border-r border-slate-800">
+                  <span className="text-xs font-mono uppercase tracking-widest text-cyan-400">
+                    {table.columns[0]}
+                  </span>
+                </div>
+                <div className="p-6 md:col-span-2">
+                  <span className="text-xs font-mono uppercase tracking-widest text-indigo-400">
+                    {table.columns[1]}
+                  </span>
+                </div>
+              </div>
+
+              {/* Rows */}
+              <div className="divide-y divide-slate-800">
+                {table.rows.map((row, index) => {
+                  const Icon = icons[index % icons.length];
+                  return (
+                    <div
+                      key={row.label}
+                      className="grid grid-cols-1 md:grid-cols-3 group transition-colors hover:bg-white/[0.02]"
+                    >
+                      {/* Column 1: Feature Name */}
+                      <div className="p-6 border-b md:border-b-0 md:border-r border-slate-800 flex items-center gap-4">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-slate-900 border border-slate-800 text-slate-400 group-hover:text-white group-hover:border-slate-700 transition-colors">
+                          <Icon className="h-5 w-5" />
+                        </div>
+                        <span className="font-medium text-white">
+                          {row.label}
+                        </span>
+                      </div>
+
+                      {/* Column 2: Description */}
+                      <div className="p-6 md:col-span-2 flex items-center">
+                        <p className="text-slate-400 leading-relaxed">
+                          {row.description}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {/* Footer Status Bar */}
+              <div className="border-t border-slate-800 bg-black/40 p-4 px-6 flex items-center justify-between text-[10px] sm:text-xs font-mono tracking-wider">
+                <span className="text-slate-600">SYSTEM: ONLINE</span>
+                <div className="flex items-center gap-2">
+                  <span className="text-slate-600">LATENCY: 12ms</span>
+                  <span className="text-emerald-500 font-bold">
+                    OPERATIONAL
+                  </span>
+                </div>
+              </div>
             </div>
           </div>
         </div>
-
-      
-        {/* <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {primaryFeatures.map((feature) => (
-            <div
-              key={feature.title}
-              className="flex flex-col rounded-3xl border border-slate-200 bg-white p-8 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"
-            >
-              <div className="flex h-12 w-12 items-center justify-center rounded-full bg-slate-900 text-white">
-                <feature.icon className="size-5" />
-              </div>
-              <h3 className="mt-6 text-xl font-semibold text-slate-900">{t(feature.title)}</h3>
-              <p className="mt-3 text-base leading-relaxed text-slate-600">{t(feature.description)}</p>
-            </div>
-          ))}
-        </div> */}
       </div>
     </section>
   );

@@ -36,7 +36,7 @@ export default function StudentDashboard() {
   const signOut = useAuthStore((s) => s.signOut);
   const [showSilentDialog, setShowSilentDialog] = useState(false);
   const goToSilentCall = useCallback(() => {
-    navigate("/call/new?use_silent_observer=true");
+    navigate("/call/test?use_silent_observer=true");
   }, [navigate]);
   const goToTestCall = useCallback(() => {
     navigate("/call/test?use_silent_observer=true");

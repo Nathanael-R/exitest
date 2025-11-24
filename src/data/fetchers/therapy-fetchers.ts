@@ -38,8 +38,8 @@ export interface EmotionalPatternsData {
   conversationId: string;
   summary?: string;
   emotionalMap: EmotionalMapItem[];
-  _id: string;
-  id: string;
+  _id?: string;
+  id?: string;
 }
 
 export interface EmotionalIntensityTopic {
@@ -72,19 +72,20 @@ export interface LongTermSessionData {
 
 export interface LongTermProgressApiResponse {
   data: LongTermSessionData[];
-  notes?: string;
-  summary?: string;
 }
 
 export interface PromptSuggestion {
-  timestamp: string;
-  emotion: string;
-  suggestedPrompt: string;
+    timestamp: string;
+    emotion: string;
+    suggestedPrompt: string;
+    communicationSignal: string;
+    type: string;
 }
 
 export interface PromptSuggestionsApiResponse {
   _id: string;
   conversationId: string;
+  persona: string;
   recommendations: PromptSuggestion[];
 }
 

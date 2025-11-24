@@ -98,8 +98,8 @@ function TestCallPage() {
 
       <iframe
         id="portal-iframe"
-        src={`${CALL_DOMAIN}?domain=${window.location.origin}&user_id=${user.uid}&user_email=${user.email}&user_name=${user.displayName}&language=${language}&portalType=adri&role=${role}&use_silent_observer=true`}
-        title="Adri Portal Iframe"
+        src={`${CALL_DOMAIN}?domain=${window.location.origin}&user_id=${user.uid}&user_email=${user.email}&user_name=${user.displayName}&language=${language}&portalType=Adri&role=${role}&use_silent_observer=true`}
+        title="Silent Oculus"
         className="min-h-screen"
         style={{ width: "100%", height: "100%", border: "none" }}
         allow="camera; microphone; display-capture;"
