@@ -15,15 +15,23 @@ const fetchUserLimits = async (userId: string): Promise<UserLimits> => {
   const userSettingsRef = doc(db, "userSettings", userId);
   const userSettingsSnap = await getDoc(userSettingsRef);
 
+  const TRIAL_MINUTES = 45;
+  const TRIAL_SECONDS = TRIAL_MINUTES * 60; // 2700 seconds
+
   if (userSettingsSnap.exists()) {
     const settings = userSettingsSnap.data();
     // callRemaining is stored in seconds
-    const remainingSeconds = Number(settings.callRemaining) || 0;
+    // If callRemaining doesn't exist (new user), default to full trial amount
+    const remainingSeconds =
+      settings.callRemaining !== undefined
+        ? Number(settings.callRemaining)
+        : TRIAL_SECONDS;
 
     return { remainingSeconds };
   }
 
-  return { remainingSeconds: 0 };
+  // New user without settings document gets full trial
+  return { remainingSeconds: TRIAL_SECONDS };
 };
 
 function WelcomeHeader() {
@@ -46,7 +54,8 @@ function WelcomeHeader() {
   const remainingMinutes = Math.floor((userLimits?.remainingSeconds || 0) / 60);
   const totalMinutes = 45; // do not change per requirements
   const usedMinutes = Math.max(0, totalMinutes - remainingMinutes);
-  const progressPct = totalMinutes > 0 ? Math.round((usedMinutes / totalMinutes) * 100) : 0;
+  const progressPct =
+    totalMinutes > 0 ? Math.round((usedMinutes / totalMinutes) * 100) : 0;
   return (
     <Card className="mt-5 border-white/10 backdrop-blur-xl bg-transparent">
       <CardHeader className="flex flex-col items-center">
@@ -58,7 +67,9 @@ function WelcomeHeader() {
             "Loading usage data..."
           ) : (
             <div className="max-w-6xl mx-auto space-y-7">
-              <p className="text-white text-xl mt-3 text-center">{t("avatar.userStats.heading")}</p>
+              <p className="text-white text-xl mt-3 text-center">
+                {t("avatar.userStats.heading")}
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
                 <div className="text-center">
                   <div className="text-xs uppercase tracking-wider text-white/60 mb-1">
@@ -67,7 +78,9 @@ function WelcomeHeader() {
                   <div className="text-4xl font-semibold text-white">
                     {usedMinutes}
                   </div>
-                  <div className="text-xs text-white/60 mt-1">{t("avatar.userStats.items.used.unit")}</div>
+                  <div className="text-xs text-white/60 mt-1">
+                    {t("avatar.userStats.items.used.unit")}
+                  </div>
                 </div>
                 <div className="text-center">
                   <div className="text-xs uppercase tracking-wider text-white/60 mb-1">
@@ -76,7 +89,9 @@ function WelcomeHeader() {
                   <div className="text-4xl font-semibold text-white">
                     {Math.max(0, remainingMinutes)}
                   </div>
-                  <div className="text-xs text-white/60 mt-1">{t("avatar.userStats.items.remaining.unit")}</div>
+                  <div className="text-xs text-white/60 mt-1">
+                    {t("avatar.userStats.items.remaining.unit")}
+                  </div>
                 </div>
                 <div className="text-center">
                   <div className="text-xs uppercase tracking-wider text-white/60 mb-1">
@@ -85,12 +100,16 @@ function WelcomeHeader() {
                   <div className="text-4xl font-semibold text-white">
                     {Math.max(0, Math.min(100, progressPct))}%
                   </div>
-                  <div className="text-xs text-white/60 mt-1">{t("avatar.userStats.items.progress.complete")}</div>
+                  <div className="text-xs text-white/60 mt-1">
+                    {t("avatar.userStats.items.progress.complete")}
+                  </div>
                 </div>
               </div>
 
               <div className="flex items-center justify-between">
-                <span className="text-sm text-white/80">{t("avatar.userStats.trial.progress")}</span>
+                <span className="text-sm text-white/80">
+                  {t("avatar.userStats.trial.progress")}
+                </span>
                 <span className="text-xs text-white/60">
                   {usedMinutes} / {totalMinutes} minutes
                 </span>
@@ -103,11 +122,16 @@ function WelcomeHeader() {
 
               {remainingMinutes > 0 ? (
                 <p className="text-sm text-white/80">
-                  {t("avatar.userStats.remaining.title", { minutes: remainingMinutes })}
+                  {t("avatar.userStats.remaining.title", {
+                    minutes: remainingMinutes,
+                  })}
                 </p>
               ) : (
                 <p className="text-sm text-white/80">
-                  {t("avatar.userStats.expired.title", { used: usedMinutes, total: totalMinutes })}
+                  {t("avatar.userStats.expired.title", {
+                    used: usedMinutes,
+                    total: totalMinutes,
+                  })}
                 </p>
               )}
             </div>
