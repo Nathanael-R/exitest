@@ -241,7 +241,7 @@ export const resources = {
         howItWorks: {
           title: " Onioko: The Next Evolution of Perception-Beyond Words",
           subtitle:
-            "We don't build tools that automate. We build systems that extend human perception. Onioko is the Silent Oculus—observing and analyzing the three dimensions of human communication in real-time, delivering the Extended Truth Matrix.",
+            "We don't build tools that automate. We build systems that extend human perception. Onioko is the Silent Oculus observing and analyzing the three dimensions of human communication in real-time, delivering the Extended Truth Matrix.",
           steps: [
             {
               title: "The Subconscious Face Micro-Expressions)",
