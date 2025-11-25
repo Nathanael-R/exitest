@@ -23,10 +23,6 @@ import timezonePlugin from "dayjs/plugin/timezone";
 import { useTranslation } from "react-i18next";
 import { useAuthStore } from "@/lib/authStore";
 import { Dialog, DialogContent } from "../ui/dialog";
-import {
-  convertDateFromTeacherToStudentTimezone,
-  convertTimeFromTeacherToStudentTimezone,
-} from "@/lib/timezone";
 
 dayjs.extend(utc);
 dayjs.extend(timezonePlugin);
@@ -36,39 +32,22 @@ const formatSessionDateTime = (session: Session, timezone?: string | null) => {
     const parsed = dayjs(session.startedAt);
     if (parsed.isValid()) {
       const preferredTimezone =
-        timezone && timezone.trim() ? timezone : undefined;
-      const sessionTimezone =
-        (session as { sessionTimezone?: string }).sessionTimezone?.trim() ||
-        (session as { timezone?: string }).timezone?.trim() ||
-        "UTC";
-      const baseDate = parsed.toDate();
+        timezone && timezone.trim() ? timezone : dayjs.tz.guess();
 
       try {
-        const convertedDate = convertDateFromTeacherToStudentTimezone({
-          hour: parsed.hour(),
-          minute: parsed.minute(),
-          selectedDate: baseDate,
-          sessionTimezone,
-          studentTimezone: preferredTimezone,
-        });
-        const convertedTime = convertTimeFromTeacherToStudentTimezone({
-          hour: parsed.hour(),
-          minute: parsed.minute(),
-          selectedDate: baseDate,
-          sessionTimezone,
-          studentTimezone: preferredTimezone,
-        });
-
-        return { date: convertedDate, time: convertedTime };
+        const converted = parsed.tz(preferredTimezone);
+        return {
+          date: converted.format("YYYY-MM-DD"),
+          time: converted.format("HH:mm"),
+        };
       } catch (error) {
         console.warn("Failed to convert session time to timezone", {
           error,
-          timezone,
+          timezone: preferredTimezone,
         });
-        const localInstance = parsed.local();
         return {
-          date: localInstance.format("YYYY-MM-DD"),
-          time: localInstance.format("HH:mm"),
+          date: parsed.format("YYYY-MM-DD"),
+          time: parsed.format("HH:mm"),
         };
       }
     }
