@@ -28,10 +28,13 @@ export interface WalkthroughOptions {
 export const useWalkthrough = (options: WalkthroughOptions) => {
   const introRef = useRef<IntroJs | null>(null);
 
-  useEffect(() => {
+  const start = () => {
+    // Always create a new instance to ensure fresh state
     introRef.current = introJs();
 
     if (introRef.current) {
+      console.log("Starting walkthrough...");
+
       introRef.current.setOptions({
         steps: options.steps,
         showProgress: options.showProgress ?? true,
@@ -51,24 +54,10 @@ export const useWalkthrough = (options: WalkthroughOptions) => {
       if (options.onExit) {
         introRef.current.onexit(options.onExit);
       }
-    }
 
-    return () => {
-      if (introRef.current) {
-        try {
-          introRef.current.exit(true);
-        } catch (e) {
-        }
-      }
-    };
-  }, [options]);
-
-  const start = () => {
-    if (introRef.current) {
-      console.log("Starting walkthrough...");
       introRef.current.start();
     } else {
-      console.error("Intro.js instance not initialized");
+      console.error("Failed to initialize Intro.js");
     }
   };
 
@@ -95,6 +84,19 @@ export const useWalkthrough = (options: WalkthroughOptions) => {
       introRef.current.previousStep();
     }
   };
+
+  // Cleanup on unmount
+  useEffect(() => {
+    return () => {
+      if (introRef.current) {
+        try {
+          introRef.current.exit(true);
+        } catch (e) {
+          // Ignore errors on cleanup
+        }
+      }
+    };
+  }, []);
 
   return {
     start,

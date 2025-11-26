@@ -263,17 +263,9 @@ export default function StudentDashboard() {
               </DropdownMenuContent>
             </DropdownMenu>
 
-            <Button
-              variant="outline"
-              className="bg-white/5 border-white/20 text-white rounded-full p-2 hover:bg-white/10"
-              onClick={startTour}
-              title="Start Dashboard Tour"
-            >
-              <HelpCircle className="size-5" />
-            </Button>
-
             <AccountDialog
               onLogout={signUserOut}
+              onStartTour={startTour}
               trigger={
                 <Button
                   variant="outline"
@@ -396,18 +388,9 @@ export default function StudentDashboard() {
                     </DropdownMenuContent>
                   </DropdownMenu>
 
-                  <Button
-                    variant="outline"
-                    className="bg-white/5 border-white/20 text-white w-full"
-                    onClick={startTour}
-                  >
-                    <span className="inline-flex items-center gap-2">
-                      <HelpCircle className="size-4" /> Dashboard Tour
-                    </span>
-                  </Button>
-
                   <AccountDialog
                     onLogout={signUserOut}
+                    onStartTour={startTour}
                     trigger={
                       <Button
                         variant="outline"

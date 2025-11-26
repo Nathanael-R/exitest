@@ -21,14 +21,29 @@ import { useAuthStore } from "@/lib/authStore";
 import { auth, db } from "@/lib/firebase";
 import { IANATimezones } from "@/data/timezones";
 import { sendPasswordResetEmail, updateProfile } from "firebase/auth";
-import { doc, getDoc, getDocFromServer, setDoc, updateDoc } from "firebase/firestore";
-import { Eye, EyeOff, ImagePlus, LogOut, Pencil, X } from "lucide-react";
+import {
+  doc,
+  getDoc,
+  getDocFromServer,
+  setDoc,
+  updateDoc,
+} from "firebase/firestore";
+import {
+  Eye,
+  EyeOff,
+  ImagePlus,
+  LogOut,
+  Pencil,
+  X,
+  HelpCircle,
+} from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 type AccountDialogProps = {
   trigger: React.ReactNode;
   onLogout: () => void;
+  onStartTour?: () => void;
 };
 
 function getResolvedTimezone(): string {
@@ -57,6 +72,7 @@ function getSupportedTimezones(): string[] {
 export default function AccountDialog({
   trigger,
   onLogout,
+  onStartTour,
 }: AccountDialogProps) {
   const { t } = useTranslation();
   const [open, setOpen] = useState(false);
@@ -79,9 +95,7 @@ export default function AccountDialog({
   const filteredTimezones = useMemo(() => {
     const query = timezoneSearch.trim().toLowerCase();
     if (!query) return availableTimezones;
-    return availableTimezones.filter((tz) =>
-      tz.toLowerCase().includes(query)
-    );
+    return availableTimezones.filter((tz) => tz.toLowerCase().includes(query));
   }, [availableTimezones, timezoneSearch]);
   const [photoURL, setPhotoURL] = useState<string>("");
   const [showNew, setShowNew] = useState(false);
@@ -230,10 +244,15 @@ export default function AccountDialog({
       }
 
       if (Object.keys(updates).length > 0) {
-        await setDoc(doc(db, "onioko", activeUser.uid), updates, { merge: true });
+        await setDoc(doc(db, "onioko", activeUser.uid), updates, {
+          merge: true,
+        });
       }
 
-      if (trimmedName.length > 0 && trimmedName !== (activeUser.displayName || "")) {
+      if (
+        trimmedName.length > 0 &&
+        trimmedName !== (activeUser.displayName || "")
+      ) {
         await updateProfile(activeUser, { displayName: trimmedName });
         setStoreUser(auth.currentUser);
         setValues((prev) => ({ ...prev, firstName: trimmedName }));
@@ -270,10 +289,7 @@ export default function AccountDialog({
     <Dialog open={open} onOpenChange={handleDialogOpenChange}>
       <DialogTrigger asChild>{trigger}</DialogTrigger>
       <DialogContent className="w-[95vw] max-w-2xl bg-black text-white border-border/30 p-0 max-h-[90vh] overflow-y-auto">
-        <Tabs
-          defaultValue="account"
-          className="flex flex-col sm:flex-row"
-        >
+        <Tabs defaultValue="account" className="flex flex-col sm:flex-row">
           <div className="w-full border-b border-white/10 p-4 flex flex-col gap-4 sm:w-48 sm:border-b-0 sm:border-r">
             <TabsList className="flex w-full flex-row items-center justify-center gap-2 bg-transparent sm:flex-col sm:items-stretch sm:justify-start sm:min-h-32">
               <TabsTrigger
@@ -386,7 +402,9 @@ export default function AccountDialog({
                             "Search for timezone..."
                           )}
                           value={timezoneSearch}
-                          onChange={(event) => setTimezoneSearch(event.target.value)}
+                          onChange={(event) =>
+                            setTimezoneSearch(event.target.value)
+                          }
                           autoFocus
                         />
                       </div>
@@ -399,7 +417,10 @@ export default function AccountDialog({
                           ))
                         ) : (
                           <div className="px-3 py-2 text-sm text-muted-foreground">
-                            {t("form.profile.timezone.noResults", "No matches found")}
+                            {t(
+                              "form.profile.timezone.noResults",
+                              "No matches found"
+                            )}
                           </div>
                         )}
                       </ScrollArea>
@@ -514,6 +535,23 @@ export default function AccountDialog({
                 </div>
 
                 <div className="flex flex-col gap-3 mt-8 sm:flex-row sm:items-center sm:justify-end">
+                  {onStartTour && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={() => {
+                        setOpen(false);
+                        // Small delay to allow dialog to close before starting tour
+                        setTimeout(() => onStartTour(), 300);
+                      }}
+                      className="bg-white/5 border-white/20 text-white hover:bg-white/10 rounded-full px-6"
+                    >
+                      <span className="flex items-center gap-2">
+                        <HelpCircle className="h-4 w-4" />
+                        {t("account.startTour", "Start Dashboard Tour")}
+                      </span>
+                    </Button>
+                  )}
                   <Button
                     onClick={onSave}
                     disabled={saving || uploading}
