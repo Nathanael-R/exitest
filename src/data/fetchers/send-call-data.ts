@@ -1,14 +1,19 @@
+import { withLangInit } from "@/lib/withLang";
+
 export async function sendCallData(callId: string, body: unknown) {
-  const res = await fetch(`/api/call/${callId}`, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-    },
-    body: JSON.stringify(body ?? {}),
-  });
+  const res = await fetch(
+    `/api/call/${callId}`,
+    withLangInit({
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(body ?? {}),
+    })
+  );
 
   if (!res.ok) {
-    const text = await res.text().catch(() => '');
+  const text = await res.text().catch(() => "");
     throw new Error(`Failed to send call data: ${res.status} ${text}`);
   }
 

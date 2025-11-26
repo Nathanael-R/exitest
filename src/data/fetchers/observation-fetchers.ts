@@ -18,19 +18,27 @@ export interface ObjectRecognitionItem {
   items: string[];
 }
 
-const TIMELINE_URL =
-  "https://n8n-nzgas-u27047.vm.elestio.app/webhook/95a2b609-3843-4617-b78c-c433ada13777";
-const VISUAL_SUMMARIES_URL =
-  "https://n8n-nzgas-u27047.vm.elestio.app/webhook/0be17074-6561-4595-8e09-3c2d18a88203";
-const OBJECT_RECOGNITION_URL =
-  "https://n8n-nzgas-u27047.vm.elestio.app/webhook/57129afe-3e4b-4259-8ff7-93dd4ab1d20d";
+import { withLang, withLangInit } from "@/lib/withLang";
+
+const TIMELINE_URL = withLang(
+  "https://n8n-nzgas-u27047.vm.elestio.app/webhook/95a2b609-3843-4617-b78c-c433ada13777"
+);
+const VISUAL_SUMMARIES_URL = withLang(
+  "https://n8n-nzgas-u27047.vm.elestio.app/webhook/0be17074-6561-4595-8e09-3c2d18a88203"
+);
+const OBJECT_RECOGNITION_URL = withLang(
+  "https://n8n-nzgas-u27047.vm.elestio.app/webhook/57129afe-3e4b-4259-8ff7-93dd4ab1d20d"
+);
 
 async function postJson(url: string, body: unknown): Promise<string> {
-  const res = await fetch(url, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body),
-  });
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body),
+    })
+  );
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`${url} HTTP ${res.status} ${text}`);

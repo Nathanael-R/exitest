@@ -1,32 +1,57 @@
 import React from "react";
-import { ArrowRight } from "lucide-react";
+import { ArrowDown, ArrowRight } from "lucide-react";
+import { useCrmFollowUpTriggers } from "@/data/hooks/useCrm";
+import { useTranslation } from "react-i18next";
 
-export type SimpleAutomationRuleProps = {
-  trigger: { label: string; value: string }[];
-  action: { label: string; value: string }[];
-};
-
-export function AutomationItem({ trigger, action }: SimpleAutomationRuleProps) {
+export function AutomationItem({ conversationId }: { conversationId: string }) {
+  const { data, error, isError } = useCrmFollowUpTriggers(conversationId);
+  const { t } = useTranslation();
+  if (isError) {
+    return (
+      <div className="text-red-400 p-4 bg-red-500/10 rounded-lg">
+        {String(error)}
+      </div>
+    );
+  }
   return (
-    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-center">
-      <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-        <div className="text-xs uppercase text-gray-400 mb-1">Trigger</div>
-        {trigger.map((t) => (
-          <div key={t.label} className="text-gray-200">
-            {t.label}: <span className="font-semibold">{t.value}</span>
+    <div className="bg-white/5 border border-white/10 rounded-lg p-4 flex items-center gap-3 flex-wrap md:flex-nowrap">
+      <div className="w-full md:w-1/2 backdrop-blur-md bg-white/5 rounded-lg p-4">
+        <div className="text-yellow-500 font-medium mb-2">{t("workflows.crm.sections.3.4.items.trigger")}</div>
+        <div className="text-white space-y-2">
+          <div>
+            {t("workflows.crm.sections.3.4.items.objection")}:{" "}
+            <span className="font-semibold capitalize">
+              {data?.[0]?.output?.trigger?.objection}
+            </span>
           </div>
-        ))}
-      </div>
-      <div className="hidden lg:flex items-center justify-center">
-        <ArrowRight className="w-6 h-6 text-gray-500" />
-      </div>
-      <div className="bg-white/5 border border-white/10 rounded-lg p-4">
-        <div className="text-xs uppercase text-gray-400 mb-1">Action</div>
-        {action.map((a) => (
-          <div key={a.label} className="text-gray-200">
-            {a.label}: <span className="font-semibold">{a.value}</span>
+          <div>
+            {t("workflows.crm.sections.3.4.items.persona")}:{" "}
+            <span className="font-semibold">
+              {data?.[0]?.output?.trigger?.persona}
+            </span>
           </div>
-        ))}
+        </div>
+      </div>
+
+      <div className="hidden md:flex items-center justify-center mx-2">
+        <ArrowRight className="w-6 h-6 text-gray-400" />
+      </div>
+      <div className="flex md:hidden items-center justify-center py-2">
+        <ArrowDown className="w-6 h-6 text-gray-400" />
+      </div>
+
+      <div className="w-full md:w-1/2 backdrop-blur-md bg-white/5 rounded-lg p-4">
+        <div className="text-blue-400 font-medium mb-2">
+          {t("workflows.sales.sections.4.4.table.recommended")}
+        </div>
+        <div className="text-white">
+          <span className="font-semibold capitalize">
+            {data?.[0]?.output?.action?.type}
+          </span>
+          <span className="font-semibold">
+            {data?.[0]?.output?.action?.template}
+          </span>
+        </div>
       </div>
     </div>
   );

@@ -6,6 +6,10 @@ import {
   type StressAnalysisData,
   type DeceptionProbabilityData,
   type HiddenEmotionsData,
+  ObjectionAuthenticityData,
+  fetchObjectionAuthenticity,
+  SpeechConvictionData,
+  fetchSpeechConvictionAnalysis,
 } from "../fetchers/extended-truth-matrix-fetchers";
 
 export const useDeceptionProbability = (conversationId: string) => {
@@ -18,7 +22,7 @@ export const useDeceptionProbability = (conversationId: string) => {
 };
 
 export const useHiddenEmotions = (conversationId: string) => {
-  return useQuery<HiddenEmotionsData>({
+  return useQuery<HiddenEmotionsData[]>({
     queryKey: ["hidden-emotions", conversationId],
     queryFn: () => fetchHiddenEmotions(conversationId),
     staleTime: 5 * 60 * 1000,
@@ -30,6 +34,24 @@ export const useStressAnalysis = (conversationId: string) => {
   return useQuery<StressAnalysisData>({
     queryKey: ["stress-analysis", conversationId],
     queryFn: () => fetchStressDynamics(conversationId),
+    staleTime: 5 * 60 * 1000,
+    enabled: !!conversationId,
+  });
+};
+
+export const useObjectionAuthenticity = (conversationId: string) => {
+  return useQuery<ObjectionAuthenticityData>({
+    queryKey: ["objection-authenticity", conversationId],
+    queryFn: () => fetchObjectionAuthenticity(conversationId),
+    staleTime: 5 * 60 * 1000,
+    enabled: !!conversationId,
+  });
+};
+
+export const useSpeechConvictionAnalysis = (conversationId: string) => {
+  return useQuery<SpeechConvictionData>({
+    queryKey: ["speech-conviction-analysis", conversationId],
+    queryFn: () => fetchSpeechConvictionAnalysis(conversationId),
     staleTime: 5 * 60 * 1000,
     enabled: !!conversationId,
   });

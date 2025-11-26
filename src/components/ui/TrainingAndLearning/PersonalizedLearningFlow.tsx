@@ -2,6 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
 import { useLearningFlow } from "@/data/hooks/useTraining";
 import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
 // types via fetcher
 
 export function PersonalizedLearningFlow({
@@ -11,7 +12,7 @@ export function PersonalizedLearningFlow({
 }) {
   const { data, isLoading, isError, error } = useLearningFlow(conversationId);
 
-  // Row shape used by the table
+  const { t } = useTranslation();
   interface LearningFlowRow extends Record<string, unknown> {
     timestamp: string;
     user_mood: string;
@@ -110,18 +111,18 @@ export function PersonalizedLearningFlow({
   // Define columns for InfoTable (retain original headers semantics)
   const columns: InfoTableColumn<LearningFlowRow>[] = [
     {
-      header: "Timestamp",
+      header: t("workflows.training.sections.8.4.table.headers.time", "Timestamp"),
       accessor: "timestamp",
       render: (val) => (typeof val === 'string' && val ? val : '--:--'),
     },
     {
-      header: "User mood",
+      header: t("workflows.training.sections.8.4.table.headers.mood", "User Mood"),
       accessor: "user_mood",
       cellClassName: "capitalize",
       render: (val) => (typeof val === 'string' && val ? val : '—'),
     },
     {
-      header: "Suggested action",
+      header: t("workflows.training.sections.8.4.table.headers.action", "Suggested Action"),
       accessor: "suggested_action",
       render: (val) => (typeof val === 'string' ? formatAction(val) : '—'),
     },
@@ -131,7 +132,7 @@ export function PersonalizedLearningFlow({
     <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 rounded-2xl overflow-hidden mb-6">
       <CardHeader className="px-4 sm:px-6 pt-4 sm:pt-6 pb-2 sm:pb-4">
         <CardTitle className="text-white text-lg sm:text-xl">
-          8.4 – Personalized Learning Flow Based on Mood
+          8.4 –  {t("workflows.training.sections.8.4.title", "Personalized Learning Flow")}
         </CardTitle>
       </CardHeader>
       <CardContent className="p-4">

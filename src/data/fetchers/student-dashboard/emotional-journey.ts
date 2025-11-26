@@ -1,11 +1,13 @@
+import { withLang, withLangInit } from "@/lib/withLang";
+
 export const fetchStudentEmotionalJourney = async (user_id: string) => {
   const response = await fetch(
-    `https://n8n-nzgas-u27047.vm.elestio.app/webhook/c64127bf-b799-440c-8b74-a8139aafdd56`,
-    {
+    withLang(`https://n8n-nzgas-u27047.vm.elestio.app/webhook/emotional-journey-oculus`),
+    withLangInit({
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ user_id }),
-    }
+    })
   );
   const data = await response.json();
   if (!response.ok) {

@@ -3,7 +3,8 @@ import {
   SidebarGroup,
   SidebarMenu,
   SidebarMenuButton,
-  SidebarMenuItem
+  SidebarMenuItem,
+  useSidebar
 } from "@/components/ui/sidebar";
 import { type LucideIcon } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
@@ -23,12 +24,12 @@ type NavMainProps = {
 
 export function NavMain({ items }: NavMainProps) {
   const location = useLocation();
+  const { isMobile, setOpenMobile } = useSidebar();
   const pathname = location.pathname;
   const matchPath = (itemUrl: string, path: string) => {
     if (!itemUrl) return false;
     if (itemUrl === "/") return path === "/";
     if (path === itemUrl) return true;
-    // match prefix only if followed by a slash to avoid '/workflows' matching '/workflows-other'
     return path.startsWith(itemUrl + "/");
   };
 
@@ -41,7 +42,15 @@ export function NavMain({ items }: NavMainProps) {
       <SidebarMenu>
         {navItems.map((item) => (
           <SidebarMenuItem key={item.title}>
-            <SidebarMenuButton asChild tooltip={item.title} >
+            <SidebarMenuButton
+              asChild
+              tooltip={item.title}
+              onClick={() => {
+                if (isMobile) {
+                  setOpenMobile(false);
+                }
+              }}
+            >
               <Link
                 to={item.url}
                 aria-current={item.isActive ? "page" : undefined}

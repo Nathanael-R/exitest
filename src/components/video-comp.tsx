@@ -262,12 +262,12 @@ export function VideoComp({ conversationId }: VideoCompProps) {
             <div className="relative w-full h-full">
               <video
                 ref={videoRef}
-                src={mediaUrl(selected.url)}
+                src={selected.url}
                 controls
                 playsInline
-                className="w-full aspect-video bg-black object-contain"
+                className="w-full min-h-64 aspect-video bg-black object-contain"
               />
-              {!loadingData && videos.length > 0 && (
+              {/* {!loadingData && videos.length > 0 && (
                 <div className="flex overflow-x-auto space-x-3 scrollbar-hide mt-5">
                   {videos.map((video, idx) => (
                     <div
@@ -294,16 +294,15 @@ export function VideoComp({ conversationId }: VideoCompProps) {
                     </div>
                   ))}
                 </div>
-              )}
+              )} */}
               <div className="absolute top-3 right-3 bg-black/70 text-white text-xs font-medium px-2 py-1 rounded flex items-center space-x-1">
                 <div className="w-2 h-2 bg-red-500 rounded-full animate-pulse"></div>
                 <span>REC</span>
               </div>
             </div>
-              {/* Outer wrapper centers the inner 5px waveform */}
-              <div className="mt-4 h-16 bg-black rounded-xl flex items-center justify-center">
+              {/* <div className="mt-4 h-16 bg-black rounded-xl flex items-center justify-center">
                 <div ref={waveformContainerRef} className="h-[15px] w-full" />
-              </div>
+              </div> */}
           </div>
         ) : (
           <div className="absolute inset-0 flex items-center justify-center text-gray-300">

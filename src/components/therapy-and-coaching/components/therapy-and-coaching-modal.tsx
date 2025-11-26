@@ -1,43 +1,14 @@
 import GenericSectionsModal, {
-    SectionItem,
+  SectionItem,
 } from "@/components/ui/generic-sections-modal";
 import { ModalProps } from "@/types/modal-props";
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-
-const sectionsData: SectionItem[] = [
-   {
-        id: "7.1",
-        title: "Detection of Stress, Anxiety, or Defensive Behavior",
-        description: "Identifies signs of stress, anxiety, or defensive reactions during a session using posture, expression, vocal tone, and speech cues.",
-      },
-      {
-        id: "7.2",
-        title: "Mapping Emotional Patterns Throughout a Session",
-        description: "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
-      },
-      {
-        id: "7.3",
-        title: "Long-Term Visual-Emotional Progress Tracking",
-        description: "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity. ",
-      },
-      {
-        id: "7.4.1",
-        title: "Real-Time Avatar Reactions During Emotional Peaks",
-        description: "Triggers pre-set avatar responses during live sessions when emotional spikes are detected.",
-      },
-      {
-        id: "7.4.2",
-        title: "Post-Session Prompt Selection for Therapist",
-        description: "Generates targeted prompts and follow-up questions for therapists based on emotional and behavioral events recorded in a session.",
-      },
-     
-      {
-        id: "7.5",
-        title: "Emotional Intensity Clustering Across Topics",
-        description: "Calculates average emotional intensity for each, highlighting areas that consistently produce strong emotional responses.",
-      },
-];
+import { useAuthStore } from "@/lib/authStore";
+import { getUserRoleCached } from "@/lib/authRole";
+import { useTranslation } from "react-i18next";
+import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
+import { useOniokoUser } from "@/hooks/useOniokoUser";
 
 export function TherapyAndCoachingModal({
   isOpen,
@@ -48,11 +19,42 @@ export function TherapyAndCoachingModal({
     "7.1",
     "7.2",
     "7.3",
-    "7.4.1",
     "7.4.2",
     "7.5",
   ]);
+  const { t } = useTranslation();
+  const sectionsData: SectionItem[] = [
+    {
+      id: "7.1",
+      title: t("admin.xtm.selection.sections.7.1.title"),
+      description: t("admin.xtm.selection.sections.7.1.description"),
+    },
+    {
+      id: "7.2",
+      title: t("admin.xtm.selection.sections.7.2.title"),
+      description: t("admin.xtm.selection.sections.7.2.description"),
+    },
+    {
+      id: "7.3",
+      title: t("admin.xtm.selection.sections.7.3.title"),
+      description: t("admin.xtm.selection.sections.7.3.description"),
+    },
+    {
+      id: "7.4.2",
+      title: t("admin.xtm.selection.sections.7.4.2.title"),
+      description: t("workflows.therapy.sections.fifth.description"),
+    },
+
+    {
+      id: "7.5",
+      title: t("admin.xtm.selection.sections.7.5.title"),
+      description: t("admin.xtm.selection.sections.7.5.description"),
+    },
+  ];
+  const DEFAULT_PERSONA: ConversationPersona = "salesperson";
+  const [persona, setPersona] = useState<ConversationPersona>(DEFAULT_PERSONA);
   const navigate = useNavigate();
+  const { isSuperAdmin } = useOniokoUser();
 
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
     setSelectedSections((prev) =>
@@ -60,14 +62,25 @@ export function TherapyAndCoachingModal({
     );
   };
 
-  const handleViewSelected = () => {
-    if (conversationId) {
-      const sectionsQuery = selectedSections.join(",");
-      navigate(`/admin-dashboard/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`);
-      onClose();
-    } else {
+  const role = useAuthStore((s) => s.role);
+
+  const handleViewSelected = async () => {
+    if (!conversationId) {
       console.warn("No session ID provided to the modal for navigation.");
+      return;
     }
+    const r = role ?? (await getUserRoleCached());
+    const sectionsQuery = selectedSections.join(",");
+    if (r === "admin") {
+      navigate(
+        `/admin-dashboard/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`
+      );
+    } else {
+      navigate(
+        `/student-dashboard/workflows/therapy-and-coaching/session/${conversationId}?sections=${sectionsQuery}`
+      );
+    }
+    onClose();
   };
 
   return (
@@ -79,9 +92,26 @@ export function TherapyAndCoachingModal({
       onToggle={handleCheckboxChange}
       onCancel={onClose}
       onConfirm={handleViewSelected}
-      confirmLabel={`View Selected Sections(${selectedSections.length})`}
-      title="Therapy and Coaching"
-      subtitle="Select sections to display, You can add more later"
+      confirmLabel={t(
+        "admin.xtm.selection.confirmLabel",
+        `View Selected Sections(${selectedSections.length})`,
+        { count: selectedSections.length }
+      )}
+      title={t("workflows.therapy.title", "Therapy and Coaching")}
+      subtitle={t(
+        "admin.xtm.selection.subtitle",
+        "Select sections to display, You can add more later"
+      )}
+      persona={isSuperAdmin ? persona : undefined}
+      onPersonaChange={isSuperAdmin ? setPersona : undefined}
+      personaDescription={
+        isSuperAdmin
+          ? t(
+              "conversation.detail.persona.description",
+              "Choose a persona to tailor the analysis outcome."
+            )
+          : undefined
+      }
     />
   );
 }

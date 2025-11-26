@@ -1,4 +1,7 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
+import { Loader, RefreshCcw } from "lucide-react";
+import { useTranslation } from "react-i18next";
 import {
   CartesianGrid,
   Line,
@@ -8,7 +11,7 @@ import {
   XAxis,
   YAxis,
 } from "recharts";
-
+import { TherapyStateCard } from "./TherapyStateCard";
 
 interface EmotionalMapItem {
   minute: string;
@@ -21,8 +24,6 @@ interface EmotionalMapItem {
 interface EmotionalPatternsChartProps {
   conversationId: string;
 }
-
-import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
 
 // Extract unique emotions from the emotional map
 const extractEmotions = (
@@ -171,41 +172,125 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
 export function EmotionalPatternsChart({
   conversationId,
 }: EmotionalPatternsChartProps) {
-  const { data, isLoading, isError, error } =
+  const { data, isLoading, isError, error, refetch, isFetching } =
     useEmotionalPatterns(conversationId);
+  const { t } = useTranslation();
+  const isRetrying = !isLoading && isFetching;
+  const actionIcon = isRetrying ? (
+    <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+  ) : (
+    <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+  );
+  const retryLabel = isRetrying
+    ? t("common.retrying", "Retrying...")
+    : t("common.retry", "Try again");
+  const refreshLabel = isRetrying
+    ? t("common.refreshing", "Refreshing...")
+    : t("common.refresh", "Refresh data");
+  const errorMessage = String((error as Error)?.message ?? t("common.error"));
+  const titleText = `7.2 – ${t("workflows.therapy.sections.second.title")}`;
+  const subtitleText = t("workflows.therapy.sections.second.subtitle");
 
   if (isLoading) {
     return (
-      <div className="text-center py-8">Loading emotional patterns data...</div>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="loading"
+        message={t(
+          "workflows.therapy.sections.second.loadingMessage",
+          "Preparing the emotional pattern lines."
+        )}
+        details={t(
+          "workflows.therapy.sections.second.loadingDetails",
+          "We’re mapping each emotion across the session transcript."
+        )}
+      />
     );
   }
 
   if (isError) {
     return (
-      <div className="text-center py-8 text-red-500">
-        Error loading emotional patterns:{" "}
-        {String((error as Error)?.message ?? "Unknown error")}
-      </div>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="error"
+        message={t(
+          "workflows.therapy.sections.second.errorState.title",
+          "We couldn't load the emotional patterns"
+        )}
+        details={
+          <>
+            <span>
+              {t(
+                "workflows.therapy.sections.second.errorBody",
+                "Something interrupted the emotional pattern request. Please try again."
+              )}
+            </span>
+            {errorMessage ? (
+              <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
+                {errorMessage}
+              </span>
+            ) : null}
+          </>
+        }
+        actionLabel={retryLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
-  if (!data || !data.emotionalMap || !Array.isArray(data.emotionalMap)) {
+  const emotionalMap = Array.isArray(data?.[0]?.emotionalMap)
+    ? (data?.[0]?.emotionalMap as EmotionalMapItem[])
+    : undefined;
+
+  if (!emotionalMap || emotionalMap.length === 0) {
     return (
-      <div className="text-center py-8 text-yellow-500">
-        No emotional data available for this session.
-      </div>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="empty"
+        message={t(
+          "workflows.therapy.sections.second.emptyState",
+          "No emotional data is available for this session yet."
+        )}
+        details={t(
+          "workflows.therapy.sections.second.emptyAction",
+          "Refresh or rerun the simulation to capture emotional patterns."
+        )}
+        actionLabel={refreshLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
-  const emotions = extractEmotions(data.emotionalMap);
-  const chartData = prepareChartData(data.emotionalMap);
+  const emotions = extractEmotions(emotionalMap);
+  const chartData = prepareChartData(emotionalMap);
 
   // If no emotions found after processing
   if (emotions.length === 0) {
     return (
-      <div className="text-center py-8 text-yellow-500">
-        No valid emotion data found in the session.
-      </div>
+      <TherapyStateCard
+        title={titleText}
+        subtitle={subtitleText}
+        variant="empty"
+        message={t(
+          "workflows.therapy.sections.second.noEmotionData",
+          "No valid emotion data was found in the session."
+        )}
+        details={t(
+          "workflows.therapy.sections.second.noEmotionAction",
+          "Once more emotion cues are detected, you’ll see them mapped here."
+        )}
+        actionLabel={refreshLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
     );
   }
 
@@ -213,11 +298,10 @@ export function EmotionalPatternsChart({
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/10 mb-6">
       <CardHeader>
         <CardTitle className="text-lg md:text-xl text-white">
-          7.2 – Mapping Emotional Patterns Throughout a Session
+          7.2 – {t('workflows.therapy.sections.second.title')}
         </CardTitle>
         <p className="text-sm text-gray-400">
-          Tracks emotional intensity and type over time to reveal recurring
-          patterns, escalation points, and moments of relief.
+          {t('workflows.therapy.sections.second.subtitle')}
         </p>
         <div className="flex flex-wrap gap-4 text-sm mt-4">
           {emotions.map((emotion, index) => (
@@ -236,8 +320,13 @@ export function EmotionalPatternsChart({
         </div>
       </CardHeader>
       <CardContent>
-        <div className="h-80 w-full">
-          <ResponsiveContainer width="100%" height="100%">
+        <div className="overflow-x-auto">
+          {/* inner container gets a dynamic minWidth so chart can scroll horizontally on small screens */}
+          <div
+            className="h-80"
+            style={{ minWidth: `${Math.max(600, chartData.length * 80)}px` }}
+          >
+            <ResponsiveContainer width="100%" height="100%">
             <LineChart
               data={chartData}
               margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
@@ -253,20 +342,8 @@ export function EmotionalPatternsChart({
                 tickLine={false}
                 tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
                 tickMargin={8}
-                minTickGap={30}
-                interval="preserveStartEnd"
-                ticks={(() => {
-                  const tickCount = Math.min(6, chartData.length);
-                  const step = Math.max(
-                    1,
-                    Math.floor(chartData.length / tickCount)
-                  );
-                  return chartData
-                    .filter(
-                      (_, i) => i % step === 0 || i === chartData.length - 1
-                    )
-                    .map((item) => item.time);
-                })()}
+                minTickGap={0}
+                
               />
               <YAxis
                 axisLine={false}
@@ -293,7 +370,7 @@ export function EmotionalPatternsChart({
                   return (
                     <div className="bg-gray-800 p-4 border border-gray-700 rounded-lg shadow-lg">
                       <p className="font-medium text-white mb-2">
-                        Time: {label}
+                        {t("xtm.time", "Time")}: {label}
                       </p>
                       <div className="space-y-1">
                         {payload.map((entry, index) => (
@@ -350,6 +427,7 @@ export function EmotionalPatternsChart({
               })}
             </LineChart>
           </ResponsiveContainer>
+          </div>
         </div>
       </CardContent>
     </Card>

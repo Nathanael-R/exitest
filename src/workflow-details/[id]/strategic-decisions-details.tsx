@@ -1,12 +1,12 @@
 import StrategicDecisionDashboard from "@/components/strategic-decision/strategic-decision-page";
-import { Button } from "@/components/ui/button";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import { ManageTherapySectionModal } from "@/components/ui/therapy-and-couching/manageTherapySectionModal";
-import { ChevronRight, SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
-import { Link, useParams, useSearchParams } from "react-router-dom";
+import { useTranslation } from "react-i18next";
+import { useParams, useSearchParams } from "react-router-dom";
 
 export default function StrategicDecisionsDetails() {
+  const { t } = useTranslation();
   const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
@@ -24,30 +24,21 @@ export default function StrategicDecisionsDetails() {
     ) {
       setCurrentVisibleSections(newSections);
     }
-  }, [searchParams]);
+  }, [searchParams, currentVisibleSections]);
 
   return (
     <div
       className="relative w-full min-h-screen"
     >
-      <div className="p-6 md:p-10 space-y-6">
+      <div className="p-3 md:p-10 space-y-6">
         <div className="flex items-center justify-between mb-8">
           <PageBreadcrumb
             conversationId={conversationId}
-            pageName="Strategic Decision Support"
+            pageName={t("workflows.strategicDecision.title")}
             pageHref="/workflows/strategic-decision-support"
-            sessionLabel="Session"
+            sessionLabel={t("admin.xtm.sessionLabel", "Session")}
           />
-          <h1 className="text-3xl font-bold">Strategic Decision Support</h1>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsManageModalOpen(true)}
-            className="text-gray-900 hover:text-gray-700 bg-white"
-          >
-            <SlidersHorizontal className="w-5 h-5" />
-            <span className="sr-only">Manage Sections</span>
-          </Button>
+          <h1 className="text-3xl font-bold">{t("workflows.strategicDecision.title")}</h1>
         </div>
         <StrategicDecisionDashboard conversationId={conversationId} selectedSections={currentVisibleSections} />
 

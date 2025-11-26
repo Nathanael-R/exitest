@@ -1,6 +1,5 @@
 "use client";
 
-import { useState, useMemo } from "react";
 import { Button } from "@/components/ui/button";
 import {
   ChevronLeft,
@@ -8,14 +7,8 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
-import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
-} from "@/components/ui/table";
+import { useMemo, useState } from "react";
+import { useTranslation } from "react-i18next";
 
 interface ProtocolItem {
   Timestamp: string;
@@ -38,12 +31,46 @@ export function ProtocolTable({
   itemsPerPage = DEFAULT_ITEMS_PER_PAGE,
 }: ProtocolTableProps) {
   const [currentPage, setCurrentPage] = useState(1);
-  const totalPages = Math.ceil(data.length / itemsPerPage);
+  const {t} = useTranslation();
+
+  const sortedData = useMemo(() => {
+    const parseTimestamp = (timestamp: string) => {
+      const [rawTimePart] = timestamp.trim().split(/\s+/);
+      if (!rawTimePart) {
+        return Number.POSITIVE_INFINITY;
+      }
+
+      const timePart = rawTimePart.replace(/[^0-9:.]/g, "");
+      const segments = timePart.split(":").filter(Boolean);
+
+      if (segments.length < 2) {
+        return Number.POSITIVE_INFINITY;
+      }
+
+      const secondsSegment = segments.pop()!;
+      const minutesSegment = segments.pop()!;
+      const hoursSegment = segments.length ? segments.join("") : "0";
+
+      const [secondsPart, fractionPart] = secondsSegment.split(".");
+      const hours = Number(hoursSegment || "0");
+      const minutes = Number(minutesSegment || "0");
+      const seconds = Number(secondsPart || "0");
+      const fraction = fractionPart ? Number(`0.${fractionPart}`) : 0;
+
+      const asNumber = hours * 3600 + minutes * 60 + seconds + fraction;
+
+      return Number.isFinite(asNumber) ? asNumber : Number.POSITIVE_INFINITY;
+    };
+
+    return [...data].sort((a, b) => parseTimestamp(a.Timestamp) - parseTimestamp(b.Timestamp));
+  }, [data]);
+
+  const totalPages = Math.max(1, Math.ceil(sortedData.length / itemsPerPage));
 
   const currentItems = useMemo(() => {
     const startIndex = (currentPage - 1) * itemsPerPage;
-    return data.slice(startIndex, startIndex + itemsPerPage);
-  }, [data, currentPage, itemsPerPage]);
+    return sortedData.slice(startIndex, startIndex + itemsPerPage);
+  }, [currentPage, itemsPerPage, sortedData]);
 
   const goToPage = (page: number) => {
     setCurrentPage(Math.max(1, Math.min(page, totalPages)));
@@ -57,13 +84,12 @@ export function ProtocolTable({
   return (
     <div className="w-full border border-white/20 p-4 sm:p-5 md:p-6 rounded-2xl">
       <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
-        2.5 Auto-generated protocol with annotations
+        2.5 {t("admin.xtm.selection.sections.2.5.title")}
       </h2>
       <p className="text-gray-400 mb-4 sm:mb-5 text-sm sm:text-base">
-        Suggests next steps based on user tone, reactions, and objections.
+        {t("admin.xtm.selection.sections.2.5.description")}
       </p>
 
-      {/* Mobile View (default) */}
       <div className="sm:hidden space-y-3 w-full">
         {currentItems.map((item, index) => (
           <div
@@ -74,23 +100,23 @@ export function ProtocolTable({
               <div className="font-medium text-sm">
                 {item.Timestamp.split(".")[0]} {/* Show only HH:MM:SS part */}
               </div>
-              <div className="text-xs bg-gray-800 px-2 py-1 rounded-full whitespace-nowrap">
+              <div className="text-xs bg-gray-800 p-2 rounded-full whitespace-nowrap">
                 {item.Emotion}
               </div>
             </div>
             <div className="mt-2 space-y-2">
               <div className="break-words">
-                <div className="text-xs text-gray-400">Body Language</div>
+                <div className="text-xs text-gray-400">{t("workflows.conversationAnalysis.sections.2.5.table.headers.bodyPosture")}</div>
                 <div className="text-sm break-words">
                   {item["Body Posture"]}
                 </div>
               </div>
               <div className="break-words">
-                <div className="text-xs text-gray-400">Highlight</div>
+                <div className="text-xs text-gray-400">{t("workflows.conversationAnalysis.sections.2.5.table.headers.highlight")}</div>
                 <div className="text-sm break-words">{item.Highlight}</div>
               </div>
               <div className="break-words">
-                <div className="text-xs text-gray-400">Recommendation</div>
+                <div className="text-xs text-gray-400">{t("workflows.conversationAnalysis.sections.2.5.table.headers.recommendation")}</div>
                 <div className="text-sm break-words">{item.Recommendation}</div>
               </div>
             </div>
@@ -98,16 +124,15 @@ export function ProtocolTable({
         ))}
       </div>
 
-      {/* Tablet View (sm to md) */}
       <div className="hidden sm:block md:hidden">
         <div className="overflow-x-auto w-full">
           <table className="w-full">
             <thead>
               <tr className="text-left border-b border-white/20">
-                <th className="px-2 py-2 text-xs w-20">Time</th>
-                <th className="px-2 py-2 text-xs w-24">Emotion</th>
-                <th className="px-2 py-2 text-xs min-w-[200px]">Body</th>
-                <th className="px-2 py-2 text-xs min-w-[250px]">Highlight</th>
+                <th className="px-2 py-2 text-xs w-20">{t("workflows.conversationAnalysis.sections.2.5.table.headers.timestamp")}</th>
+                <th className="px-2 py-2 text-xs w-24">{t("workflows.conversationAnalysis.sections.2.5.table.headers.emotion")}</th>
+                <th className="px-2 py-2 text-xs min-w-[200px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.bodyPosture")}</th>
+                <th className="px-2 py-2 text-xs min-w-[250px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.highlight")}</th>
               </tr>
             </thead>
             <tbody>
@@ -138,17 +163,16 @@ export function ProtocolTable({
         </div>
       </div>
 
-      {/* Desktop View (md+) */}
       <div className="hidden md:block">
   <div className="w-full overflow-x-auto">
     <table className="w-full min-w-[1024px] lg:w-full lg:min-w-0">
       <thead>
         <tr className="text-left border-b border-white/20">
-          <th className="px-3 py-3 text-sm w-[8%] whitespace-nowrap">Time</th>
-          <th className="px-3 py-3 text-sm w-[12%] whitespace-nowrap">Emotion</th>
-          <th className="px-3 py-3 text-sm w-[15%] min-w-[120px]">Body</th>
-          <th className="px-3 py-3 text-sm w-[30%] min-w-[200px]">Highlight</th>
-          <th className="px-3 py-3 text-sm w-[35%] min-w-[250px]">Recommendation</th>
+          <th className="p-3 text-sm w-[8%] whitespace-nowrap">{t("workflows.conversationAnalysis.sections.2.5.table.headers.timestamp")}</th>
+          <th className="p-3 text-sm w-[12%] whitespace-nowrap">{t("workflows.conversationAnalysis.sections.2.5.table.headers.emotion")}</th>
+          <th className="p-3 text-sm w-[15%] min-w-[120px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.bodyPosture")}</th>
+          <th className="p-3 text-sm w-[30%] min-w-[200px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.highlight")}</th>
+          <th className="p-3 text-sm w-[35%] min-w-[250px]">{t("workflows.conversationAnalysis.sections.2.5.table.headers.recommendation")}</th>
         </tr>
       </thead>
       <tbody className="divide-y divide-white/10">
@@ -157,23 +181,23 @@ export function ProtocolTable({
             key={`desktop-${index}`}
             className="hover:bg-white/5 transition-colors"
           >
-            <td className="px-3 py-3 text-sm align-top whitespace-nowrap">
+            <td className="p-3 text-sm align-top whitespace-nowrap">
               {item.Timestamp.split(".")[0]}
             </td>
-            <td className="px-3 py-3 text-sm align-top">
-              <span className="inline-flex items-center  px-2.5 py-0.5 rounded-full text-xs leading-5 font-medium text-gray-100">
+            <td className="p-3 text-sm align-top">
+              <span className="inline-flex items-center  p-2-0.5 rounded-full text-xs leading-5 font-medium text-gray-100">
                 {item.Emotion}
               </span>
             </td>
-            <td className="px-3 py-3 text-sm text-gray-300 align-top">
+            <td className="p-3 text-sm text-gray-300 align-top">
               {item["Body Posture"]}
             </td>
-            <td className="px-3 py-3 text-sm text-gray-300 align-top ">
+            <td className="p-3 text-sm text-gray-300 align-top ">
               <div className="max-h-24 overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
                 {item.Highlight}
               </div>
             </td>
-            <td className="px-3 py-3 text-sm text-gray-300 align-top">
+            <td className="p-3 text-sm text-gray-300 align-top">
               <div className="max-h-24 overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
                 {item.Recommendation}
               </div>

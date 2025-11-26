@@ -12,7 +12,7 @@ import {
 import { CheckCircle2, Mail, RefreshCw } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useAuthStore } from "@/lib/authStore";
+import { getUserRoleCached } from "@/lib/authRole";
 import { useTranslation } from "react-i18next";
 
 export default function VerifyEmail() {
@@ -38,11 +38,11 @@ export default function VerifyEmail() {
           setStatus("applied");
           setMessage(t("auth.verify.verifiedRedirecting"));
           if (auth.currentUser) await reload(auth.currentUser);
-          setTimeout(() => {
-            const currentRole = useAuthStore.getState().role;
-            const target = currentRole === "admin" ? "/admin-dashboard" : "/student-dashboard";
+          setTimeout(async () => {
+            const role = await getUserRoleCached();
+            const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
             navigate(target, { replace: true });
-          }, 800);
+          }, 600);
         }
       } catch (e) {
         if (!cancelled) {
@@ -167,9 +167,9 @@ export default function VerifyEmail() {
                 </p>
                 <Button
                   className="rounded-xl bg-white text-black hover:bg-white/90"
-                  onClick={() => {
-                    const currentRole = useAuthStore.getState().role;
-                    const target = currentRole === "admin" ? "/admin-dashboard" : "/student-dashboard";
+                  onClick={async () => {
+                    const role = await getUserRoleCached();
+                    const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
                     navigate(target);
                   }}
                 >

@@ -29,6 +29,4 @@ export const portalsAgents: Record<string, IAgent> = {
 export const CONVERSAION_WEBHOOK_URL =
   "https://n8n-nzgas-u27047.vm.elestio.app/webhook/f387b2d5-0249-4082-979f-9986963d0cf6";
 
-// Note: This endpoint is also hardcoded in public/sw.js for service worker usage
-// If you change this URL, make sure to update it in the service worker file as well
 export const WORKFLOW_END_CONVERSATION_ENDPOINT = "https://n8n-nzgas-u27047.vm.elestio.app/webhook/end-conversation"

@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { InfoTable, InfoTableColumn } from "@/components/ui/info-table";
+import { useTranslation } from "react-i18next";
 
 export interface ObjectionAnalysisData {
   _id?: string;
@@ -14,6 +15,7 @@ export interface ObjectionAnalysisData {
 interface ObjectionAnalysisProps {
   data: ObjectionAnalysisData[];
   loading: boolean;
+  etm?: boolean;
   error: string | null;
 }
 
@@ -25,12 +27,18 @@ interface Row extends Record<string, unknown> {
   followUpAction: string;
 }
 
-export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisProps) {
+export function ObjectionAnalysis({
+  data,
+  loading,
+  error,
+  etm,
+}: ObjectionAnalysisProps) {
+  const { t } = useTranslation();
+
   const rows: Row[] = useMemo(() => {
     if (!data) return [];
 
     const collect: ObjectionAnalysisData[] = [];
-
     const tryPush = (item: unknown) => {
       if (item && typeof item === "object") {
         const obj = item as ObjectionAnalysisData;
@@ -72,16 +80,28 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
 
   const columns: InfoTableColumn<Row>[] = useMemo(
     () => [
-      { header: "Agreement", accessor: "agreementType" },
       {
-        header: "Confidence",
+        header: t("workflows.sales.sections.4.3.table.headers.agreementType"),
+        accessor: "agreementType",
+      },
+      {
+        header: t(
+          "workflows.sales.sections.4.3.table.headers.confidencePercent"
+        ),
         accessor: "confidencePercent",
         render: (v) => <span className="text-gray-300">{String(v)}%</span>,
       },
-      { header: "Reason", accessor: "reason", cellClassName: "max-w-xs" },
-      { header: "Follow Up", accessor: "followUpAction" },
+      {
+        header: t("workflows.sales.sections.4.3.table.headers.reason"),
+        accessor: "reason",
+        cellClassName: "max-w-xs",
+      },
+      {
+        header: t("workflows.sales.sections.4.3.table.headers.followUpAction"),
+        accessor: "followUpAction",
+      },
     ],
-    []
+    [t]
   );
 
   if (loading) {
@@ -97,7 +117,9 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
   if (error) {
     return (
       <div className="rounded-lg p-6">
-        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400">{error}</div>
+        <div className="p-4 bg-red-500/10 border border-red-500/20 rounded-lg text-red-400">
+          {error}
+        </div>
       </div>
     );
   }
@@ -105,17 +127,25 @@ export function ObjectionAnalysis({ data, loading, error }: ObjectionAnalysisPro
   if (!rows.length) {
     return (
       <div className="rounded-lg p-6">
-        <div className="text-gray-400">No objection analysis data available</div>
+        <div className="text-gray-400">
+          No objection analysis data available
+        </div>
       </div>
     );
   }
 
   return (
     <div className="rounded-lg w-full">
-      <div className="mb-6">
-        <h2 className="text-lg font-semibold text-white mb-2">4.3 - Post-Call Objection Analysis</h2>
-        <p className="text-gray-400 text-sm">Highlights moments where verbal and nonverbal signals don't align.</p>
-      </div>
+      {!etm ? (
+        <div className="mb-6">
+          <h2 className="text-lg font-semibold text-white mb-2">
+            4.3 - {t("workflows.sales.sections.4.3.title")}
+          </h2>
+          <p className="text-gray-400 text-sm">
+            {t("workflows.sales.sections.4.3.desc")}
+          </p>
+        </div>
+      ) : null}
       <InfoTable<Row>
         columns={columns}
         data={rows}

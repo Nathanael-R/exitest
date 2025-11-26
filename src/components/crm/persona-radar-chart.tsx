@@ -1,84 +1,64 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import React from "react";
-import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer
-} from "recharts";
+import { PolarAngleAxis, PolarGrid, PolarRadiusAxis, Radar, RadarChart, ResponsiveContainer } from "recharts";
 
 import { useCrmPersonaMap } from "@/data/hooks/useCrm";
 import { ChartContainer, ChartTooltip, ChartTooltipContent } from "../ui/chart";
+import { useTranslation } from "react-i18next";
 
-interface PersonaTrait {
-  subject: string;
-  score: number;
-  fullMark: number;
-}
-
-interface PersonaData {
-  assignedPersona?: string;
-  matchScore?: string | number;
-  matchedTraits?: string;
-  _id?: string;
-  triggeredAutomation?: string;
-  conversationId?: string;
-}
 
 interface PersonaRadarChartProps {
   conversationId: string;
 }
 
 
-// Custom tick formatter for the radar chart
-const renderPolarAngleAxisTick = ({ x, y, payload, cx, cy, ...rest }: any) => {
-  return (
-    <text
-      {...rest}
-      x={x + (x - cx) / 10}
-      y={y + (y - cy) / 10}
-      fill="#9CA3AF"
-      textAnchor="middle"
-      fontSize={10}
-      className="text-xs"
-    >
-      {payload.value}
-    </text>
-  );
-};
-
-const renderPolarRadiusAxisTick = (props: any) => {
-  const { x, y, payload, cx, cy, ...rest } = props;
-
-  return (
-    <text
-      {...rest}
-      x={x + (x - cx) / 10}
-      y={y + (y - cy) / 10}
-      fill="#9CA3AF"
-      textAnchor="middle"
-      fontSize={10}
-      className="text-xs"
-    >
-      {payload.value === 100 ? "100" : `${payload.value}`}
-    </text>
-  );
-};
-
-
 export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
   const { data, isLoading, isError, error } = useCrmPersonaMap(conversationId);
+  const { t } = useTranslation();
   const radarData = React.useMemo(() => {
-    return [
-      { metric: "Tone", value: data?.output.tone },
-      { metric: "Emotion", value: data?.output.emotion },
-      { metric: "Sentiment", value: data?.output.sentiment },
-      { metric: "Engagement", value: data?.output.engagement },
-      { metric: "Risk Aversion", value: data?.output.risk_aversion },
-    ]
-  }, [data])
+    const output: Record<string, unknown> = (data?.output as Record<string, unknown>) ?? {};
+
+    // Helper to pick first existing key
+    const pick = (obj: Record<string, unknown>, keys: string[]): unknown => {
+      for (const k of keys) {
+        if (obj && obj[k] !== undefined && obj[k] !== null) return obj[k];
+      }
+      return undefined;
+    };
+
+    // Clamp and coerce numeric values 0-100
+    const num = (v: unknown): number => {
+      const n = typeof v === "number" ? v : parseFloat(String(v));
+      if (Number.isFinite(n)) return Math.max(0, Math.min(100, n));
+      return 0;
+    };
+
+    type Trait = {
+      keys: [string, string]; // [en, es]
+      labels: { en: string; es: string };
+    };
+
+    const traits: Trait[] = [
+      { keys: ["tone", "tono"], labels: { en: "Tone", es: "Tono" } },
+      { keys: ["emotion", "emoción"], labels: { en: "Emotion", es: "Emoción" } },
+      { keys: ["sentiment", "sentimiento"], labels: { en: "Sentiment", es: "Sentimiento" } },
+      { keys: ["engagement", "compromiso"], labels: { en: "Engagement", es: "Compromiso" } },
+      {
+        keys: ["risk_aversion", "aversión_al_riesgo"],
+        labels: { en: "Risk Aversion", es: "Aversión al Riesgo" },
+      },
+    ];
+
+    // Build data using per-trait language detection (prefer Spanish label if Spanish key exists)
+    const rows = traits.map((t) => {
+      const value = pick(output, t.keys);
+      const hasSpanishKey = output && output[t.keys[1]] !== undefined && output[t.keys[1]] !== null;
+      const metric = hasSpanishKey ? t.labels.es : t.labels.en;
+      return { metric, value: num(value) };
+    });
+
+    return rows;
+  }, [data]);
 
   if (isError) {
     return (
@@ -136,7 +116,7 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
     <div className="">
       <div className="flex justify-between items-start pt-5">
         <CardTitle className="text-white text-lg">
-          3.3 – Persona Mapping
+          3.3 – {t("workflows.crm.sections.3.3.title","Persona Mapping")}
         </CardTitle>
         {/* <Dialog>
             <DialogTrigger asChild>
@@ -240,7 +220,7 @@ export function PersonaRadarChart({ conversationId }: PersonaRadarChartProps) {
           className="h-full w-full"
         >
           <ResponsiveContainer width="100%" height="100%">
-            <RadarChart data={radarData} margin={{ top: 20, right: 20, bottom: 20, left: 20 }}>
+            <RadarChart data={radarData} margin={{ top: 20, right: 50, bottom: 20, left: 100 }}>
               <PolarGrid gridType="circle" />
               <PolarAngleAxis dataKey="metric" tick={{ fontSize: 14, fill: "white" }} className="capitalize"/>
               <PolarRadiusAxis

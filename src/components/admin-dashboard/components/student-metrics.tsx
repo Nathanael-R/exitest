@@ -3,7 +3,7 @@ import {
   Card,
   CardContent,
   CardDescription,
-  CardHeader,
+  CardHeader
 } from "@/components/ui/card";
 import {
   ChartConfig,
@@ -78,6 +78,7 @@ export default function Metric<T extends object>({
           </AreaChart>
         </ChartContainer>
       </CardContent>
+
     </Card>
   );
 }

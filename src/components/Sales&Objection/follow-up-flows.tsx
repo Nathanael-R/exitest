@@ -1,4 +1,5 @@
 import { ArrowDown, ArrowRight } from "lucide-react";
+import { useTranslation } from "react-i18next";
 
 export interface FollowUpData {
   _id: string;
@@ -22,19 +23,19 @@ interface FollowUpFlowsProps {
   error: string | null;
 }
 
-export function FollowUpFlows({ data, loading, error }: FollowUpFlowsProps) {
-
+export function FollowUpFlows({ data }: FollowUpFlowsProps) {
+  const { t } = useTranslation()
   return (
 <div className="rounded-lg md:p-6 p-0">
-  <h2 className="text-lg font-semibold text-white mb-6">4.4 - Personalized Follow-Up Flows</h2>
+  <h2 className="text-lg font-semibold text-white mb-6">4.4 - {t('workflows.sales.sections.4.4.title')}</h2>
 
   {data ? (
     <>
       <div className="mb-6">
         <div className="flex flex-col md:flex-row items-stretch gap-4">
-          {/* Persona Analysis */}
+         
           <div className="w-full md:w-1/2 backdrop-blur-md bg-white/5 rounded-lg p-4">
-            <div className="text-yellow-500 font-medium mb-2">Persona Analysis</div>
+            <div className="text-yellow-500 font-medium mb-2">{t('workflows.sales.sections.4.4.table.title')}</div>
             <div className="text-white space-y-2">
               <div>
                 Persona: <span className="font-semibold">{data.output.persona}</span>
@@ -48,19 +49,16 @@ export function FollowUpFlows({ data, loading, error }: FollowUpFlowsProps) {
             </div>
           </div>
 
-          {/* Arrow - Hidden on mobile, visible on md and up */}
           <div className="hidden md:flex items-center justify-center mx-2">
             <ArrowRight className="w-6 h-6 text-gray-400" />
           </div>
-
-          {/* Arrow - Only shown on mobile */}
           <div className="flex md:hidden items-center justify-center py-2">
             <ArrowDown className="w-6 h-6 text-gray-400" />
           </div>
 
           {/* Recommended Action */}
           <div className="w-full md:w-1/2 backdrop-blur-md bg-white/5 rounded-lg p-4">
-            <div className="text-blue-400 font-medium mb-2">Recommended Action</div>
+            <div className="text-blue-400 font-medium mb-2">{t('workflows.sales.sections.4.4.table.recommended')}</div>
             <div className="text-white space-y-1">
               <div>
                 Type:{" "}
@@ -69,11 +67,11 @@ export function FollowUpFlows({ data, loading, error }: FollowUpFlowsProps) {
                 </span>
               </div>
               <div>
-                Template:{" "}
+                {t('workflows.sales.sections.4.4.table.template')}:{" "}
                 <span className="font-semibold">{data.output.action.template}</span>
               </div>
               <div>
-                Channel:{" "}
+                {t('workflows.sales.sections.4.4.table.channel')}:{" "}
                 <span className="font-semibold capitalize">
                   {data.output.action.channel}
                 </span>
@@ -83,17 +81,15 @@ export function FollowUpFlows({ data, loading, error }: FollowUpFlowsProps) {
         </div>
       </div>
 
-      {/* Action Notes */}
       <div className="mb-6 backdrop-blur-md bg-white/5 rounded-lg p-4">
-        <h3 className="text-white font-medium mb-2">Action Notes</h3>
+        <h3 className="text-white font-medium mb-2">{t('workflows.sales.sections.4.4.table.notes')}</h3>
         <div className="rounded-lg p-4 text-gray-300 text-sm">
           {data.output.action.note}
         </div>
       </div>
 
-      {/* Emotional State */}
       <div>
-        <h3 className="text-white font-medium mb-4">Emotional State</h3>
+        <h3 className="text-white font-medium mb-4">{t('workflows.sales.sections.4.4.table.emotional_state')}</h3>
         <div className="flex flex-wrap gap-2">
           {data.output.emotions.map((emotion, index) => (
             <span

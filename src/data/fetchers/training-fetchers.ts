@@ -54,14 +54,19 @@ async function parseJsonSafe(res: Response) {
   }
 }
 
+import { withLang, withLangInit } from "@/lib/withLang";
+
 const baseHeaders = { "Content-Type": "application/json" };
 
 export async function fetchBodyLanguage(conversationId: string): Promise<BodyLanguageData> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/cb815552-cacb-44fe-9a16-9b70b3ecd555", {
-    method: "POST",
-    headers: baseHeaders,
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/cb815552-cacb-44fe-9a16-9b70b3ecd555"),
+    withLangInit({
+      method: "POST",
+      headers: baseHeaders,
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) throw new Error(`Body language fetch failed: ${res.status}`);
   const data = await parseJsonSafe(res);
   if (!data || !Array.isArray(data.result)) throw new Error("Invalid body language response format");
@@ -69,11 +74,14 @@ export async function fetchBodyLanguage(conversationId: string): Promise<BodyLan
 }
 
 export async function fetchDetectionUncertainty(conversationId: string): Promise<DetectionUncertaintyResponse> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/8df97896-0b37-4a64-af3e-6dda97bfcd03", {
-    method: "POST",
-    headers: baseHeaders,
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/8df97896-0b37-4a64-af3e-6dda97bfcd03"),
+    withLangInit({
+      method: "POST",
+      headers: baseHeaders,
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) throw new Error(`Detection uncertainty fetch failed: ${res.status}`);
   const data = await parseJsonSafe(res);
   if (!data || !Array.isArray(data.output)) throw new Error("Invalid detection response format");
@@ -81,11 +89,14 @@ export async function fetchDetectionUncertainty(conversationId: string): Promise
 }
 
 export async function fetchLearningFlow(conversationId: string): Promise<LearningFlowData[]> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/fff6f1ee-884f-4e8b-96f2-813a417d51a6", {
-    method: "POST",
-    headers: baseHeaders,
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/fff6f1ee-884f-4e8b-96f2-813a417d51a6"),
+    withLangInit({
+      method: "POST",
+      headers: baseHeaders,
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) throw new Error(`Learning flow fetch failed: ${res.status}`);
   const data = await parseJsonSafe(res);
   const arr = Array.isArray(data) ? data : [data];
@@ -93,11 +104,14 @@ export async function fetchLearningFlow(conversationId: string): Promise<Learnin
 }
 
 export async function fetchSalesEmotional(conversationId: string): Promise<SalesEmotionalResponse> {
-  const res = await fetch("https://n8n-nzgas-u27047.vm.elestio.app/webhook/6eb7a33e-26c6-4e42-ba50-96cc32448188", {
-    method: "POST",
-    headers: baseHeaders,
-    body: JSON.stringify({ conversationId }),
-  });
+  const res = await fetch(
+    withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/6eb7a33e-26c6-4e42-ba50-96cc32448188"),
+    withLangInit({
+      method: "POST",
+      headers: baseHeaders,
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) throw new Error(`Sales emotional fetch failed: ${res.status}`);
   const data = await parseJsonSafe(res);
   if (!data || !data.output) throw new Error("Invalid sales emotional response format");

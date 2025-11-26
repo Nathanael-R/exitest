@@ -3,19 +3,22 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { useLogin } from "@/hooks/useLogin";
+import { clearUserRoleCache } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
 import { auth, db } from "@/lib/firebase";
-import { useAuth } from "@/lib/useAuth";
 import { getTenantFromHostname } from "@/lib/tenant";
+import { useAuth } from "@/lib/useAuth";
 import { zodResolver } from "@hookform/resolvers/zod";
 import type { User } from "firebase/auth";
+import { sendPasswordResetEmail } from "firebase/auth";
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { Eye, EyeOff, Key } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 import { useState } from "react";
 import type { Resolver } from "react-hook-form";
 import { useForm } from "react-hook-form";
-import { Link, Navigate, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { Link, Navigate, useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 import { z } from "zod";
 const loginSchema = z.object({
   email: z.preprocess((v) => {
@@ -40,6 +43,15 @@ function removeControlChars(s: string) {
   return out;
 }
 
+type UserDocData = Record<string, unknown> & {
+  role?: string | null;
+  deactivated?: boolean;
+  createdAt?: string;
+  persona?: string | null;
+  timezone?: string | null;
+  superAdmin?: boolean;
+};
+
 export default function Login() {
   const { t } = useTranslation();
   const { user, initializing } = useAuth();
@@ -49,6 +61,7 @@ export default function Login() {
     register,
     handleSubmit,
     formState: { errors, isSubmitting },
+    getValues,
   } = useForm<LoginForm>({
     resolver: zodResolver(loginSchema) as unknown as Resolver<LoginForm>,
     defaultValues: { email: "", password: "" },
@@ -56,6 +69,7 @@ export default function Login() {
 
   const navigate = useNavigate();
   const { login, isLoading: authLoading, error: authError } = useLogin(auth);
+  const [sendingReset, setSendingReset] = useState(false);
 
   async function onSubmit(data: LoginForm) {
     const sanitize = (str: string) => removeControlChars(str).trim();
@@ -65,8 +79,9 @@ export default function Login() {
     };
 
     try {
-  const cred = await login(payload.email, payload.password);
-  const loggedInUser = (cred as unknown as { user?: User })?.user ?? auth.currentUser;
+      const cred = await login(payload.email, payload.password);
+      const loggedInUser =
+        (cred as unknown as { user?: User })?.user ?? auth.currentUser;
       const verified = !!loggedInUser?.emailVerified;
       if (!verified) {
         navigate("/verify-email", { replace: true });
@@ -74,36 +89,86 @@ export default function Login() {
       }
       const user = loggedInUser ?? auth.currentUser;
       if (!user) {
-        console.error("No authenticated user found after login.");
         return;
       }
-      const userDoc = await getDoc(doc(db, "students", user.uid));
-      if (userDoc.exists()) {
-        const userData = userDoc.data();
-        useAuthStore.setState({ role: userData.role || "student" });
-        const target =
-          role === "admin" ? "/admin-dashboard" : "/student-dashboard";
-        navigate(target, { replace: true });
+
+      const oniokoRef = doc(db, "onioko", user.uid);
+      const oniokoSnapshot = await getDoc(oniokoRef);
+
+      let userData: UserDocData | null = null;
+
+      if (oniokoSnapshot.exists()) {
+        userData = oniokoSnapshot.data();
       } else {
+        const studentsRef = doc(db, "students", user.uid);
+        const studentsSnapshot = await getDoc(studentsRef);
+
+        if (studentsSnapshot.exists()) {
+          const studentsData = (studentsSnapshot.data() ?? {}) as UserDocData;
+          userData = {
+            ...studentsData,
+            role: "student",
+            createdAt: studentsData.createdAt ?? new Date().toISOString(),
+          };
+          await setDoc(oniokoRef, userData);
+        } else {
           const tenant = getTenantFromHostname(window.location.hostname);
-          const studentData: Record<string, unknown> = {
+          const studentData: UserDocData = {
             displayName: user.displayName,
             role: "student",
             email: user.email,
+            persona: "salesperson",
+            timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC",
+            createdAt: new Date().toISOString(),
           };
           if (tenant) studentData.avatar = tenant;
-          await setDoc(doc(db, "students", user.uid), studentData);
-          useAuthStore.setState({ role: "student" });
-        navigate("/student-dashboard", { replace: true });
+          await setDoc(oniokoRef, studentData);
+          userData = studentData;
+        }
       }
+
+      if (userData && !userData.createdAt) {
+        const createdAt = new Date().toISOString();
+        await setDoc(oniokoRef, { createdAt }, { merge: true });
+        userData = { ...userData, createdAt };
+      }
+
+      if (!userData) {
+        toast("Unable to load user profile");
+        return;
+      }
+
+      if (userData.deactivated) {
+        await auth.signOut();
+        navigate("/deactivated", { replace: true });
+        return;
+      }
+
+      // populate persona/timezone into auth store for downstream usage
+      try {
+        const personaVal = (userData?.persona as string) || "salesperson";
+        const timezoneVal = (userData?.timezone as string) || Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+        useAuthStore.setState({ role: "student", persona: personaVal, timezone: timezoneVal });
+      } catch {
+        // best-effort; don't block login if store shape differs
+        useAuthStore.setState({ role: "student" });
+      }
+      try {
+        clearUserRoleCache(user.uid);
+      } catch (e) {
+        console.warn("role cache clear failed", e);
+      }
+
+      const target = "/student-dashboard";
+      navigate(target, { replace: true });
     } catch (err) {
       console.error("Login error", err);
     }
     return;
   }
 
-  if (!initializing && user?.emailVerified) {
-    const target = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
+  if (!initializing && user?.emailVerified && role != null) {
+    const target = role === "student" ? "/student-dashboard" : "/user-redirect";
     return <Navigate to={target} replace />;
   }
   if (!initializing && user && !user.emailVerified)
@@ -117,8 +182,8 @@ export default function Login() {
         </p>
         <Card className="md:w-lg bg-transparent border-white/10 backdrop-blur-md">
           <CardHeader className="flex flex-col items-center gap-7">
-            <div className="border p-2 rounded-full">
-              <Key className="text-white" />
+            <div className="">
+              <img src="test-logo.png" alt="" className="h-14" />
             </div>
             <CardTitle className="text-white text-xl font-orbitron font-medium">
               {t("auth.login.title")}
@@ -165,7 +230,11 @@ export default function Login() {
                   />
                   <button
                     type="button"
-                    aria-label={showPassword ? t("common.hidePassword") : t("common.showPassword")}
+                    aria-label={
+                      showPassword
+                        ? t("common.hidePassword")
+                        : t("common.showPassword")
+                    }
                     aria-pressed={showPassword}
                     onClick={() => setShowPassword((v) => !v)}
                     className="absolute right-2 top-1/2 -translate-y-1/2 text-white/80 hover:text-white"
@@ -186,11 +255,43 @@ export default function Login() {
                   className="w-full rounded-xl bg-white text-black hover:bg-white/90 font-semibold"
                   disabled={isSubmitting || authLoading}
                 >
-                  {isSubmitting || authLoading ? t("auth.login.signingIn") : t("auth.login.submit")}
+                  {isSubmitting || authLoading
+                    ? t("auth.login.signingIn")
+                    : t("auth.login.submit")}
+                </Button>
+              </div>
+              <div className="mt-3 flex justify-center">
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="sm"
+                  className="text-white/90 underline"
+                  onClick={async () => {
+                    const email = String(getValues("email") || "").trim();
+                    if (!email) {
+                      toast(t("auth.forgotPassword.enterEmail"));
+                      return;
+                    }
+                    try {
+                      setSendingReset(true);
+                      await sendPasswordResetEmail(auth, email);
+                      toast(t("auth.forgotPassword.sent"));
+                    } catch (e) {
+                      console.error(e);
+                      toast(t("auth.forgotPassword.failed"));
+                    } finally {
+                      setSendingReset(false);
+                    }
+                  }}
+                  disabled={sendingReset}
+                >
+                  {sendingReset
+                    ? t("auth.forgotPassword.sending")
+                    : t("auth.forgotPassword.title")}
                 </Button>
               </div>
               <p className="text-sm text-white/80 text-center">
-                {t("auth.login.noAccount")} {" "}
+                {t("auth.login.noAccount")}{" "}
                 <Link to="/signup" className="underline hover:text-white">
                   {t("app.signup")}
                 </Link>

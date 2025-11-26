@@ -15,7 +15,9 @@ interface FramesApiOptions {
   timeoutMs?: number;
 }
 
-const DEFAULT_API_URL = "https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-frames";
+import { withLang, withLangInit } from "@/lib/withLang";
+
+const DEFAULT_API_URL = withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/get-frames");
 
 export async function fetchConversationFrames(
   conversationId: string,
@@ -24,12 +26,15 @@ export async function fetchConversationFrames(
   const controller = new AbortController();
   const t = setTimeout(() => controller.abort(), timeoutMs);
   try {
-    const res = await fetch(apiUrl, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ conversationId }),
-      signal: controller.signal,
-    });
+    const res = await fetch(
+      apiUrl,
+      withLangInit({
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ conversationId }),
+        signal: controller.signal,
+      })
+    );
     if (!res.ok) {
       throw new Error(`HTTP ${res.status}`);
     }

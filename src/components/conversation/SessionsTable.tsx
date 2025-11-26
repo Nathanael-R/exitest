@@ -16,7 +16,48 @@ import {
   ChevronsLeft,
   ChevronsRight,
 } from "lucide-react";
-import React from "react";
+import React, { useMemo, useState } from "react";
+import dayjs from "dayjs";
+import utc from "dayjs/plugin/utc";
+import timezonePlugin from "dayjs/plugin/timezone";
+import { useTranslation } from "react-i18next";
+import { useAuthStore } from "@/lib/authStore";
+import { Dialog, DialogContent } from "../ui/dialog";
+
+dayjs.extend(utc);
+dayjs.extend(timezonePlugin);
+
+const formatSessionDateTime = (session: Session, timezone?: string | null) => {
+  if (session.startedAt) {
+    const parsed = dayjs(session.startedAt);
+    if (parsed.isValid()) {
+      const preferredTimezone =
+        timezone && timezone.trim() ? timezone : dayjs.tz.guess();
+
+      try {
+        const converted = parsed.tz(preferredTimezone);
+        return {
+          date: converted.format("YYYY-MM-DD"),
+          time: converted.format("HH:mm"),
+        };
+      } catch (error) {
+        console.warn("Failed to convert session time to timezone", {
+          error,
+          timezone: preferredTimezone,
+        });
+        return {
+          date: parsed.format("YYYY-MM-DD"),
+          time: parsed.format("HH:mm"),
+        };
+      }
+    }
+  }
+
+  return {
+    date: session.date,
+    time: session.time,
+  };
+};
 
 export type ColumnKey =
   | "session"
@@ -24,6 +65,7 @@ export type ColumnKey =
   | "duration"
   | "status"
   | "date"
+  | "time"
   | "actions";
 
 type Props = {
@@ -43,6 +85,7 @@ const defaultColumns: ColumnKey[] = [
   "duration",
   "status",
   "date",
+  "time",
   "actions",
 ];
 
@@ -56,11 +99,28 @@ export const SessionsTable: React.FC<Props> = ({
   action,
   columns = defaultColumns,
 }) => {
+  const { t } = useTranslation();
+  const storedTimezone = useAuthStore((state) => state.timezone);
+  const timezonePreference = useMemo(() => {
+    if (storedTimezone && storedTimezone.trim()) {
+      return storedTimezone;
+    }
+    try {
+      return dayjs.tz.guess();
+    } catch (error) {
+      console.warn("Failed to guess timezone", error);
+      try {
+        return Intl.DateTimeFormat().resolvedOptions().timeZone;
+      } catch {
+        return undefined;
+      }
+    }
+  }, [storedTimezone]);
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
   const colVisible = Object.fromEntries(
     columns.map((c) => [c, true])
   ) as Record<ColumnKey, boolean>;
-
+  const [selectedSession, setSelectedSession] = useState<Session | null>(null);
   return (
     <div className="w-full">
       <div className="overflow-x-auto">
@@ -68,91 +128,131 @@ export const SessionsTable: React.FC<Props> = ({
           <TableHeader>
             <TableRow className="border-white/10 hover:bg-transparent">
               {colVisible.session && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Session
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
+                  {t("admin.xtm.sessionLabel", "Session")}
                 </TableHead>
               )}
               {colVisible.summary && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Summary
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
+                  {t("table.summary", "Summary")}
                 </TableHead>
               )}
               {colVisible.duration && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Duration
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
+                  {t("admin.xtm.duration", "Duration")}
                 </TableHead>
               )}
               {colVisible.status && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Status
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
+                  {t("admin.xtm.status", "Status")}
                 </TableHead>
               )}
               {colVisible.date && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 whitespace-nowrap">
-                  Date
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
+                  {t("admin.xtm.date", "Date")}
+                </TableHead>
+              )}
+              {colVisible.time && (
+                <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
+                  {t("admin.xtm.time", "Time")}
                 </TableHead>
               )}
               {colVisible.actions && (
-                <TableHead className="text-gray-400 px-3 py-3 sm:px-6 w-10"></TableHead>
+                <TableHead className="text-gray-400 p-3 sm:px-6 w-10"></TableHead>
               )}
             </TableRow>
           </TableHeader>
           <TableBody>
-            {items.map((session) => (
-              <TableRow
-                key={session.id}
-                className="border-white/10 hover:bg-white/10"
-              >
-                {colVisible.session && (
-                  <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
-                    {session.displayName || session.id}
-                  </TableCell>
-                )}
-                {colVisible.summary && (
-                  <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
-                    {session.summary}
-                  </TableCell>
-                )}
-                {colVisible.duration && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
-                    {session.duration}
-                  </TableCell>
-                )}
-                {colVisible.status && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
-                    <StatusBadge status={session.status} />
-                  </TableCell>
-                )}
-                {colVisible.date && (
-                  <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
-                    {session.date}
-                  </TableCell>
-                )}
-                {colVisible.actions && (
-                  <TableCell className="px-3 py-4 sm:px-6 text-right">
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
-                      onClick={(e) => {
-                        e.stopPropagation();
-                        onOpen(session.id);
-                        if (action) {
-                          action();
-                        }
-                      }}
-                    >
-                      <ArrowRight className="w-4 h-4" />
-                    </Button>
-                  </TableCell>
-                )}
-              </TableRow>
-            ))}
+            {items.map((session) => {
+              const { date: displayDate, time: displayTime } =
+                formatSessionDateTime(session, timezonePreference);
+              return (
+                <TableRow
+                  key={session.id}
+                  className="border-white/10 hover:bg-white/10"
+                >
+                  {colVisible.session && (
+                    <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
+                      {session.displayName || session.id}
+                    </TableCell>
+                  )}
+                  {colVisible.summary && (
+                    <TableCell className="px-3 py-4 sm:px-6 text-gray-300 text-sm">
+                      {session.summary !== "No analysis available"
+                        ? session.summary.substring(0, 100) + "..."
+                        : t(
+                            "workflows.sessionTable.noAnalysis",
+                            "No analysis available"
+                          )}
+                    </TableCell>
+                  )}
+                  {colVisible.duration && (
+                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
+                      {session.duration}
+                    </TableCell>
+                  )}
+                  {colVisible.status && (
+                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
+                      <StatusBadge status={session.status} />
+                    </TableCell>
+                  )}
+                  {colVisible.date && (
+                    <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap text-sm">
+                      <span>{displayDate}</span>
+                    </TableCell>
+                  )}
+                  {colVisible.time && (
+                    <TableCell className="sm:px-1 whitespace-nowrap text-sm">
+                      {displayTime && (
+                        <span className="ml-2 ">{displayTime}</span>
+                      )}
+                    </TableCell>
+                  )}
+                  {colVisible.actions && (
+                    <TableCell className="px-3 py-4 sm:px-6">
+                      <div className="flex items-center gap-2 justify-end">
+                        <Button
+                          variant="outline"
+                          className="bg-transparent"
+                          onClick={() => {
+                            setSelectedSession(session);
+                          }}
+                        >
+                          {t("common.summary", "View Summary")}
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 text-gray-400 hover:text-white hover:bg-white/10"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpen(session.id);
+                            if (action) {
+                              action();
+                            }
+                          }}
+                        >
+                          <ArrowRight className="w-4 h-4" />
+                        </Button>
+                      </div>
+                    </TableCell>
+                  )}
+                </TableRow>
+              );
+            })}
           </TableBody>
         </Table>
       </div>
 
-      {/* Pagination */}
+      <Dialog
+        open={!!selectedSession}
+        onOpenChange={(open) => !open && setSelectedSession(null)}
+      >
+        <DialogContent className="bg-black text-white">
+          <p>{selectedSession?.summary}</p>
+        </DialogContent>
+      </Dialog>
+
       <div className="flex items-center justify-between px-4 py-3 border-t border-gray-700">
         <div className="flex-1 flex justify-between sm:hidden">
           <button
@@ -164,7 +264,7 @@ export const SessionsTable: React.FC<Props> = ({
                 : "bg-gray-900 text-white hover:bg-gray-800"
             }`}
           >
-            Previous
+            {t("pagination.previous", "Previous")}
           </button>
           <button
             onClick={() => onPageChange(Math.min(totalPages, page + 1))}
@@ -175,24 +275,26 @@ export const SessionsTable: React.FC<Props> = ({
                 : "bg-gray-900 text-white hover:bg-gray-800"
             }`}
           >
-            Next
+            {t("pagination.next", "Next")}
           </button>
         </div>
         <div className="hidden sm:flex-1 sm:flex sm:items-center sm:justify-between">
           <div>
             <p className="text-sm text-gray-400">
-              Showing{" "}
+              {t("pagination.showing", "Showing")}{" "}
               <span className="font-medium">
                 {totalItems === 0 ? 0 : (page - 1) * pageSize + 1}
               </span>{" "}
-              to
+              {t("pagination.to", "to")}
               <span className="font-medium">
                 {" "}
                 {Math.min(page * pageSize, totalItems)}
               </span>{" "}
-              of
+              {t("pagination.of", "of")}
               <span className="font-medium"> {totalItems}</span>{" "}
-              {totalItems === 1 ? "result" : "results"}
+              {totalItems === 1
+                ? t("pagination.result", "result")
+                : t("pagination.results", "results")}
             </p>
           </div>
           <div>
@@ -209,7 +311,9 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">First</span>
+                <span className="sr-only">
+                  {t("pagination.first", "First")}
+                </span>
                 <ChevronsLeft className="h-5 w-5" aria-hidden="true" />
               </button>
               <button
@@ -221,7 +325,9 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">Previous</span>
+                <span className="sr-only">
+                  {t("pagination.previous", "Previous")}
+                </span>
                 <ChevronLeft className="h-5 w-5" aria-hidden="true" />
               </button>
 
@@ -261,7 +367,7 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">Next</span>
+                <span className="sr-only">{t("pagination.next", "Next")}</span>
                 <ChevronRight className="h-5 w-5" aria-hidden="true" />
               </button>
               <button
@@ -273,7 +379,7 @@ export const SessionsTable: React.FC<Props> = ({
                     : "bg-gray-900 text-gray-300 hover:bg-gray-800"
                 }`}
               >
-                <span className="sr-only">Last</span>
+                <span className="sr-only">{t("pagination.last", "Last")}</span>
                 <ChevronsRight className="h-5 w-5" aria-hidden="true" />
               </button>
             </nav>

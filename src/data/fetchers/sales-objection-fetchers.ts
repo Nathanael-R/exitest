@@ -7,13 +7,18 @@ export interface WaveformItem {
   contextNote: string;
 }
 
+import { withLang, withLangInit } from "@/lib/withLang";
+
 export async function fetchWaveform(conversationId: string): Promise<WaveformItem[]> {
-  const url = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook/4e9fbddb-f351-4587-a31c-538be044311f';
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ conversationId })
-  });
+  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/4e9fbddb-f351-4587-a31c-538be044311f');
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`Waveform HTTP ${res.status} ${text}`);
@@ -69,12 +74,15 @@ export interface FollowUpDataNorm {
 }
 
 export async function fetchFollowUp(conversationId: string): Promise<FollowUpDataNorm | null> {
-  const url = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook/dc4c07cb-1cbc-4cee-9d92-7d65b2830fe3';
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ conversationId })
-  });
+  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/dc4c07cb-1cbc-4cee-9d92-7d65b2830fe3');
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`FollowUp HTTP ${res.status} ${text}`);
@@ -111,16 +119,19 @@ export interface ObjectionAnalysisData {
 }
 
 export async function fetchObjectionAnalysis(conversationId: string): Promise<ObjectionAnalysisData[]> {
-  const url = 'https://n8n-nzgas-u27047.vm.elestio.app/webhook/7cf96b29-de25-4e20-9fbf-204062138125';
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ conversationId })
-  });
+  const url = withLang('https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-WK4.3');
+  const res = await fetch(
+    url,
+    withLangInit({
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ conversationId }),
+    })
+  );
   if (!res.ok) {
     const text = await res.text();
     throw new Error(`ObjectionAnalysis HTTP ${res.status} ${text}`);
   }
   const data = await res.json();
-  return data
+  return data;
 }

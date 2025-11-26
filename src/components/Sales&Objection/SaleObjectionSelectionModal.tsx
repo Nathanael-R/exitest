@@ -1,51 +1,73 @@
-import GenericSectionsModal, { SectionItem } from "@/components/ui/generic-sections-modal"
-import { useState } from "react"
-import { useNavigate } from "react-router-dom"
+import GenericSectionsModal, {
+  SectionItem,
+} from "@/components/ui/generic-sections-modal";
+import { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useAuthStore } from "@/lib/authStore";
+import { getUserRoleCached } from "@/lib/authRole";
+import { useTranslation } from "react-i18next";
 
 interface SaleObjectionSelectionModalProps {
-  isOpen: boolean
-  onClose: () => void
-  saleId: string | null // Now accepts the session ID
+  isOpen: boolean;
+  onClose: () => void;
+  saleId: string | null; // Now accepts the session ID
 }
 
-const sectionsData: SectionItem[] = [
-  {
-    id: "4.1",
-    title: " Real-Time Detection of Buying Signals",
-    description: "View a timeline of signals like smiles, nods, or tone shifts that indicate buyer interest during the conversation.",
-  },
-  {
-    id: "4.3",
-    title: "Post-Call Analysis of Objections",
-    description: "Explore points of friction by comparing what was said with how it was said, using tone and facial mismatch detection.",
-  },
-  {
-    id: "4.4",
-    title: "Personalized Follow-Up Flows",
-    description: "See suggested follow-up sequences tailored to the persona, objections, and emotional profile of each contact.",
-  },
-]
-
-export function SaleObjectionSelectionModal({ isOpen, onClose, saleId }: SaleObjectionSelectionModalProps) {
-  const [selectedSections, setSelectedSections] = useState<string[]>(["4.1", "4.3", "4.4"]) // Default selected as per screenshot
-  const navigate = useNavigate()
-
+export function SaleObjectionSelectionModal({
+  isOpen,
+  onClose,
+  saleId,
+}: SaleObjectionSelectionModalProps) {
+  const [selectedSections, setSelectedSections] = useState<string[]>([
+    "4.1",
+    "4.3",
+    "4.4",
+  ]); // Default selected as per screenshot
+  const navigate = useNavigate();
+  const { t } = useTranslation();
   const handleCheckboxChange = (sectionId: string, checked: boolean) => {
     setSelectedSections((prev) =>
       checked ? [...prev, sectionId] : prev.filter((id) => id !== sectionId)
-    )
-  }
+    );
+  };
+  const sectionsData: SectionItem[] = [
+    {
+      id: "4.1",
+      title: t("admin.xtm.selection.sections.4.1.title"),
+      description: t("admin.xtm.selection.sections.4.1.description"),
+    },
+    {
+      id: "4.3",
+      title: t("admin.xtm.selection.sections.4.3.title"),
+      description: t("admin.xtm.selection.sections.4.3.description"),
+    },
+    {
+      id: "4.4",
+      title: t("admin.xtm.selection.sections.4.4.title"),
+      description: t("admin.xtm.selection.sections.4.4.description"),
+    },
+  ];
 
-  const handleViewSelected = () => {
-    if (saleId) {
-      const sectionsQuery = selectedSections.join(",")
-      navigate(`/admin-dashboard/workflows/sales-objections/session/${saleId}?sections=${sectionsQuery}`)
-      onClose()
-    } else {
-      // Handle case where conversationId is null (e.g., show an error or prevent navigation)
-      console.warn("No session ID provided to the modal for navigation.")
+  const role = useAuthStore((s) => s.role);
+
+  const handleViewSelected = async () => {
+    if (!saleId) {
+      console.warn("No session ID provided to the modal for navigation.");
+      return;
     }
-  }
+    const r = role ?? (await getUserRoleCached());
+    const sectionsQuery = selectedSections.join(",");
+    if (r === "admin") {
+      navigate(
+        `/admin-dashboard/workflows/sales-objections/session/${saleId}?sections=${sectionsQuery}`
+      );
+    } else {
+      navigate(
+        `/student-dashboard/workflows/sales-objections/session/${saleId}?sections=${sectionsQuery}`
+      );
+    }
+    onClose();
+  };
 
   return (
     <GenericSectionsModal
@@ -57,10 +79,14 @@ export function SaleObjectionSelectionModal({ isOpen, onClose, saleId }: SaleObj
       onCancel={onClose}
       onConfirm={handleViewSelected}
       confirmDisabled={selectedSections.length === 0}
-      confirmLabel={`View Selected Sections(${selectedSections.length})`}
-      title="Sales Objection Analysis and Summary"
-      subtitle="Select sections to display, You can add more later"
+      confirmLabel={t(
+        "admin.xtm.selection.confirmLabel",
+        `View Selected Sections(${selectedSections.length})`,
+        { count: selectedSections.length }
+      )}
+      title={t("admin.xtm.sales.title", "Ventas y Manejo de Objeciones")}
+      subtitle={t("admin.xtm.sales.subtitle", "Seleccione secciones para mostrar. Puede agregar más después")}
       dialogClassName="sm:max-w-[900px]"
     />
-  )
+  );
 }

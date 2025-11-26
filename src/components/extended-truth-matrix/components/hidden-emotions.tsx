@@ -1,23 +1,29 @@
-import SemiCircularGauge from "@/components/gauge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import {
-  ChartConfig,
-  ChartContainer,
-  ChartTooltip,
-  ChartTooltipContent,
-} from "@/components/ui/chart";
 import InfoTable, { type InfoTableColumn } from "@/components/ui/info-table";
-import { useHiddenEmotions } from "@/data/hooks/useExtendedTruthMatrix";
-import { PolarAngleAxis, PolarGrid, Radar, RadarChart } from "recharts";
-import { VisualFrames } from "./visual-frames";
+import {
+  useHiddenEmotions,
+  useSpeechConvictionAnalysis,
+} from "@/data/hooks/useExtendedTruthMatrix";
+import { useMemo } from "react";
+import { useTranslation } from "react-i18next";
+import {
+  InsightDialogTrigger,
+  type InsightDialogRecord,
+} from "./view-insights-dialog";
+import { compareTimestamps } from "@/lib/timestamp";
+import { SpeechConvictionTable } from "./speech-conviction-table";
 
 type HiddenEmotionRow = {
   type: string;
   timestamp: string;
   speech: string;
+  speechHtml?: string;
   facial_expression: string;
+  reasoning: string;
   body_language: string;
-  leakage: string;
+  risk: string;
+  highlighted_words?: string[];
+  rowIndex: number;
 };
 
 export interface HiddenEmotionsProps {
@@ -33,131 +39,272 @@ export interface HiddenEmotionsProps {
   className?: string;
 }
 
+function escapeRegExp(string: string): string {
+  return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 export function HiddenEmotions({
-  leakageValue = 50,
+  //leakageValue = 50,
   conversationId,
   className,
 }: HiddenEmotionsProps) {
+  const { t } = useTranslation();
   const { data, isLoading, isError } = useHiddenEmotions(conversationId);
+  const speechConvictionQuery = useSpeechConvictionAnalysis(conversationId);
+
+  //const mismatchLabel = t("admin.xtm.deception.mismatch", "mismatch").toLowerCase();
+
+  const results = useMemo<HiddenEmotionRow[]>(() => {
+    const ensureString = (value: unknown) =>
+      typeof value === "string" ? value : value == null ? "" : String(value);
+
+    const rawResults = (data?.[0]?.analysis ?? []) as unknown as Array<
+      Record<string, unknown>
+    >;
+
+    const mapped = rawResults.map((item, index) => {
+      const type = ensureString(item["type"]);
+      const timestamp = ensureString(item["timestamp"]);
+      const speech = ensureString(item["speech"]);
+      const facial = ensureString(
+        item["facial_expression"] ?? item["facialExpression"]
+      );
+      const body = ensureString(item["body_language"] ?? item["bodyLanguage"]);
+      const reasoning = ensureString(item["reasoning"] ?? item["Reasoning"]);
+      const risk = ensureString(item["risk"] ?? item["Risk"]);
+
+      const highlightedSource =
+        item["highlighted_words"] ??
+        item["highlightedWords"] ??
+        item["hightlighted_words"];
+      let highlightedWords: string[] = [];
+      if (Array.isArray(highlightedSource)) {
+        highlightedWords = highlightedSource
+          .map((word) => ensureString(word))
+          .filter(Boolean);
+      } else if (typeof highlightedSource === "string") {
+        highlightedWords = highlightedSource
+          .split(",")
+          .map((w) => w.trim())
+          .filter(Boolean);
+      }
+
+      //const isMismatch = type.toLowerCase() === mismatchLabel;
+      const highlightClass = "bg-red-600";
+      const baseSpeechHtml = speech ? speech.replace(/\n/g, "<br />") : "";
+      const speechHtml =
+        speech && highlightedWords.length > 0
+          ? speech.replace(
+              new RegExp(
+                `\\b(${highlightedWords.map(escapeRegExp).join("|")})\\b`,
+                "gi"
+              ),
+              `<mark class="${highlightClass} text-white px-1 rounded">$&</mark>`
+            )
+          : baseSpeechHtml;
+
+      return {
+        type,
+        timestamp,
+        speech,
+        speechHtml,
+        facial_expression: facial,
+        reasoning,
+        body_language: body,
+        risk,
+        highlighted_words: highlightedWords,
+        rowIndex: index,
+      } satisfies HiddenEmotionRow;
+    });
+
+    return mapped
+      .slice()
+      .sort((a, b) => compareTimestamps(a.timestamp, b.timestamp))
+      .map((row, sortedIndex) => ({ ...row, rowIndex: sortedIndex }));
+  }, [data]);
+
+  const viewInsightLabel = t("admin.xtm.insight.viewInsight", "View Insight");
+  const speechSectionLabel = t(
+    "admin.xtm.insight.speechTranscript",
+    "Speech Transcript"
+  );
+  const insightSectionLabel = t("admin.xtm.insight.insightTitle", "Insight");
+  const noSpeechLabel = t(
+    "admin.xtm.deception.noSpeech",
+    "No speech available"
+  );
+  const noInsightLabel = t(
+    "admin.xtm.deception.noReasoning",
+    "No reasoning available"
+  );
+  const defaultInsightTitle = t("admin.xtm.insight.genericTitle", "Insight");
+  const indexPrefix = t("admin.xtm.insight.indexPrefix", "Insight");
+  const ofLabel = t("common.of", "of");
+
+  const insightRecords = useMemo<InsightDialogRecord[]>(
+    () =>
+      results.map((row) => ({
+        id: row.timestamp
+          ? `${row.timestamp}-${row.rowIndex}`
+          : String(row.rowIndex),
+        title: row.type || defaultInsightTitle,
+        timestamp: row.timestamp,
+        speechHtml:
+          row.speechHtml ||
+          (row.speech ? row.speech.replace(/\n/g, "<br />") : ""),
+        speechText: row.speech,
+        reasoning: row.reasoning,
+        typeLabel: row.type || indexPrefix,
+      })),
+    [results, defaultInsightTitle, indexPrefix]
+  );
 
   if (isLoading) {
-    return <div className="w-full">Loading...</div>;
+    return <div className="w-full">{t("common.loading", "Loading...")}</div>;
   }
   if (isError) {
-    return <div>Error loading deception probability data</div>;
+    return (
+      <div>
+        {t("admin.xtm.hidden.loadError", "Error loading hidden emotions data")}
+      </div>
+    );
   }
 
-  const results = data?.analysis ?? [];
-  const leakageValues = (results as HiddenEmotionRow[])
-    .map((r) => {
-      const m = String(r.leakage || "").match(/(\d+(?:\.\d+)?)%/);
-      return m ? parseFloat(m[1]) : NaN;
-    })
-    .filter((n) => !Number.isNaN(n));
-  const avgLeakage = leakageValues.length
-    ? Math.round(
-        leakageValues.reduce((s, v) => s + v, 0) / leakageValues.length
-      )
-    : leakageValue;
   const columns: InfoTableColumn<HiddenEmotionRow>[] = [
     {
-      header: "Type",
+      header: t("admin.xtm.sections.hiddenEmotions.table.type", "Type"),
       accessor: "type",
       render: (val) => {
         const v = String(val || "");
-        const mismatch = v.toLowerCase() === "mismatch";
-        const base = "font-semibold";
-        return (
-          <span
-            className={
-              mismatch ? `${base} text-red-400 ` : `${base}  text-green-400 `
-            }
-          >
-            {v}
-          </span>
-        );
+        // const mismatch = v.toLowerCase() === mismatchLabel;
+        // const base = "font-semibold";
+        return <span className="text-red-400">{v}</span>;
       },
       cellClassName: "align-middle",
     },
     {
-      header: "Timestamp",
+      header: t(
+        "admin.xtm.sections.hiddenEmotions.table.timestamp",
+        "Timestamp"
+      ),
       accessor: "timestamp",
       cellClassName: "whitespace-nowrap",
     },
-    { header: "Speech", accessor: { title: "speech" } },
-    { header: "Facial Expression", accessor: { title: "facial_expression" } },
-    { header: "Body Language", accessor: { title: "body_language" } },
     {
-      header: "Leakage (%)",
-      accessor: { title: "leakage" },
+      header: t(
+        "admin.xtm.sections.hiddenEmotions.table.facialExpression",
+        "Facial Expression"
+      ),
+      accessor: { title: "facial_expression" },
+    },
+    {
+      header: t(
+        "admin.xtm.sections.hiddenEmotions.table.bodyLanguage",
+        "Body Language"
+      ),
+      accessor: { title: "body_language" },
+    },
+    {
+      header: t("admin.xtm.sections.hiddenEmotions.table.leakage", "Leakage"),
+      accessor: { title: "risk" },
+    },
+    {
+      header: t(
+        "admin.xtm.sections.hiddenEmotions.table.highlightedWords",
+        "Highlighted Words"
+      ),
+      accessor: "highlighted_words",
       render: (val) => {
-        const text = String(val || "");
+        const words: string[] = Array.isArray(val)
+          ? val
+          : val
+          ? String(val)
+              .split(/\s*,\s*/g)
+              .filter(Boolean)
+          : [];
+        //const mismatch = String(row.type || "").toLowerCase() === mismatchLabel;
+        const base = "bg-red-600 text-white";
         return (
-          <div className="flex flex-col">
-            <span className="text-white font-medium">{text}</span>
+          <div className="flex flex-wrap gap-2">
+            {words.length === 0 ? (
+              <div className="text-gray-400 text-sm">—</div>
+            ) : (
+              words.map((w, i) => (
+                <span
+                  key={i}
+                  className={`${base} px-2 py-1 rounded-full text-xs`}
+                >
+                  {w}
+                </span>
+              ))
+            )}
           </div>
         );
       },
     },
+    {
+      header: t("admin.xtm.sections.deception.table.actions", "Actions"),
+      accessor: "speech",
+      render: (_, row) => {
+        if (!insightRecords.length) return null;
+        const index = Math.max(
+          0,
+          Math.min(row.rowIndex ?? 0, insightRecords.length - 1)
+        );
+
+        return (
+          <InsightDialogTrigger
+            records={insightRecords}
+            currentIndex={index}
+            labels={{
+              trigger: viewInsightLabel,
+              speechTitle: speechSectionLabel,
+              insightTitle: insightSectionLabel,
+              noSpeech: noSpeechLabel,
+              noInsight: noInsightLabel,
+              indexLabel: (current, total, record) => {
+                const labelBase = record.typeLabel?.length
+                  ? record.typeLabel
+                  : indexPrefix;
+                return `${labelBase} ${current + 1} ${ofLabel} ${total}`;
+              },
+            }}
+            triggerClassName="bg-transparent px-3 border-white/30 text-white hover:bg-white/10"
+          />
+        );
+      },
+      cellClassName: "whitespace-nowrap",
+    },
   ];
 
-  function processEmotionData() {
-    const emotions: { [key: string]: number[] } = {
-      joy: [],
-      anger: [],
-      fear: [],
-    };
-
-    if (!data?.analysis) return [];
-    data?.analysis.forEach((item) => {
-      const match = item.leakage.match(/(\d+)% suppressed (\w+)/);
-      if (match) {
-        const percentage = Number.parseInt(match[1]);
-        const emotion = match[2].toLowerCase();
-        if (emotions[emotion]) {
-          emotions[emotion].push(percentage);
-        }
-      }
-    });
-
-    const averages = Object.entries(emotions).map(([emotion, values]) => ({
-      emotion: `Suppressed ${
-        emotion.charAt(0).toUpperCase() + emotion.slice(1)
-      }`,
-      value:
-        values.length > 0
-          ? Math.round(values.reduce((a, b) => a + b, 0) / values.length)
-          : 0,
-    }));
-
-    return averages;
-  }
-
-  const chartData = processEmotionData();
-
-  const chartConfig = {
-    value: {
-      label: "Suppressed Emotion %",
-      color: "var(--chart-6)",
-    },
-  } satisfies ChartConfig;
   return (
     <div className={`space-y-6 ${className}`}>
       <Card className="bg-transparent border border-gray-700/40">
         <CardHeader className="pb-2">
           <CardTitle className="text-white text-base">
-            Hidden Emotions & Intentions
+            {t(
+              "admin.xtm.sections.hiddenEmotions.title",
+              "Hidden Emotions & Intentions"
+            )}
           </CardTitle>
           <p className="text-xs text-gray-400 mt-1">
-            Highlights moments for hidden emotions and intentions
+            {t(
+              "admin.xtm.sections.hiddenEmotions.desc",
+              "Highlights moments for hidden emotions and intentions"
+            )}
           </p>
         </CardHeader>
         <CardContent className="pt-0">
           {isLoading ? (
-            <div className="text-sm text-gray-400">Loading...</div>
+            <div className="text-sm text-gray-400">
+              {t("common.loading", "Loading...")}
+            </div>
           ) : isError ? (
             <div className="text-sm text-red-400">
-              Failed to load hidden-emotions — showing sample rows
+              {t(
+                "admin.xtm.hidden.loadFailed",
+                "Failed to load hidden-emotions — showing sample rows"
+              )}
             </div>
           ) : null}
           <InfoTable<HiddenEmotionRow>
@@ -167,67 +314,33 @@ export function HiddenEmotions({
         </CardContent>
       </Card>
 
-      <div className="flex flex-col md:flex-row gap-6">
-        <Card className="bg-transparent max-w-4xl aspect-square border border-gray-700/40">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-white text-base">
-              Peak Mismatch Card
-            </CardTitle>
-            <p className="text-xs text-gray-400 mt-1">
-              Highlights moments where verbal and nonverbal signals don't align.
-            </p>
-          </CardHeader>
-          <CardContent>
-            <VisualFrames conversationId={conversationId} />
-          </CardContent>
-        </Card>
-
-        <Card className="bg-transparent border flex-grow border-gray-700/40">
-          <CardHeader className="pb-2">
-            <CardTitle className="text-white text-base">
-              Leakage Score
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <div className="flex flex-col items-center w-full gap-10">
-              <div className="w-full flex flex-col items-center justify-center">
-                <SemiCircularGauge value={avgLeakage} />
-                <p className="text-gray-400 text-center mt-3 max-w-xs">
-                  Below is the detailed leakage score depending on emotion
-                  intensity.
-                </p>
-              </div>
-              <ChartContainer
-                config={chartConfig}
-                className="mx-auto aspect-square max-h-[350px] w-full"
-              >
-                <RadarChart
-                  data={chartData}
-                  margin={{ top: 20, right: 80, bottom: 20, left: 80 }}
-                >
-                  <ChartTooltip
-                    cursor={false}
-                    content={<ChartTooltipContent hideLabel />}
-                  />
-                  <PolarGrid gridType="circle" />
-                  <PolarAngleAxis dataKey="emotion" tick={{ fontSize: 12 }} />
-                  <Radar
-                    dataKey="value"
-                    fill="#C47D3F"
-                    fillOpacity={0.6}
-                    stroke="#C47D3F"
-                    strokeWidth={3}
-                    dot={{
-                      r: 3,
-                      fillOpacity: 1,
-                    }}
-                  />
-                </RadarChart>
-              </ChartContainer>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+      <Card className="bg-transparent border border-gray-700/40">
+        <CardHeader className="pb-2">
+          <CardTitle className="text-white text-base">
+            {t(
+              "xtm.conviction.title",
+              "Speech Conviction Analysis"
+            )}
+          </CardTitle>
+          <p className="text-xs text-gray-400 mt-1">
+            {t(
+              "xtm.conviction.desc",
+              "Analysis of speech conviction and authenticity"
+            )}
+          </p>
+        </CardHeader>
+        <CardContent className="pt-0">
+          <SpeechConvictionTable
+            data={speechConvictionQuery.data?.output || []}
+            loading={speechConvictionQuery.isLoading}
+            error={
+              speechConvictionQuery.isError
+                ? (speechConvictionQuery.error as Error).message
+                : null
+            }
+          />
+        </CardContent>
+      </Card>
     </div>
   );
 }

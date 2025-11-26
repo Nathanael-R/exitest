@@ -5,15 +5,18 @@ import {
   fetchLongTermProgress,
   fetchPromptSuggestions,
   fetchAvatarReactions,
+  fetchEmotionalIntensity,
   type StressAnxietyData,
   type EmotionalPatternsData,
   type LongTermProgressApiResponse,
   type PromptSuggestion,
   type AvatarReactionRow,
+  type EmotionalIntensityResponse,
 } from "../fetchers/therapy-fetchers";
+import { ConversationPersona } from "../fetchers/conversation-analysis-fetchers";
 
 export const useStressAnxiety = (conversationId?: string) =>
-  useQuery<StressAnxietyData>({
+  useQuery<StressAnxietyData[]>({
     queryKey: ["therapy", "stress-anxiety", conversationId],
     queryFn: () => fetchStressAnxiety(conversationId as string),
     enabled: !!conversationId,
@@ -21,28 +24,36 @@ export const useStressAnxiety = (conversationId?: string) =>
   });
 
 export const useEmotionalPatterns = (conversationId?: string) =>
-  useQuery<EmotionalPatternsData>({
+  useQuery<EmotionalPatternsData[]>({
     queryKey: ["therapy", "emotional-patterns", conversationId],
     queryFn: () => fetchEmotionalPatterns(conversationId as string),
     enabled: !!conversationId,
     staleTime: 5 * 60 * 1000,
   });
 
+export const useEmotionalIntensity = (conversationId?: string) =>
+  useQuery<EmotionalIntensityResponse[]>({
+    queryKey: ["therapy", "emotional-intensity", conversationId],
+    queryFn: () => fetchEmotionalIntensity(conversationId as string),
+    enabled: !!conversationId,
+    staleTime: 5 * 60 * 1000,
+  });
+
 export const useLongTermProgress = (
   conversationId?: string,
-  sessionNumber: number = 1
+  sessionNumber: number = 10
 ) =>
-  useQuery<LongTermProgressApiResponse>({
+  useQuery<LongTermProgressApiResponse[]>({
     queryKey: ["therapy", "long-term", conversationId, sessionNumber],
     queryFn: () => fetchLongTermProgress(conversationId as string, sessionNumber),
     enabled: !!conversationId,
     staleTime: 5 * 60 * 1000,
   });
 
-export const usePromptSuggestions = (conversationId?: string) =>
+export const usePromptSuggestions = (conversationId?: string, persona?: ConversationPersona) =>
   useQuery<PromptSuggestion[]>({
-    queryKey: ["therapy", "prompt-suggestions", conversationId],
-    queryFn: () => fetchPromptSuggestions(conversationId as string),
+    queryKey: ["therapy", "prompt-suggestions", conversationId, persona],
+    queryFn: () => fetchPromptSuggestions(conversationId as string, persona),
     enabled: !!conversationId,
     staleTime: 5 * 60 * 1000,
   });

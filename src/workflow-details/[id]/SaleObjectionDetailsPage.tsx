@@ -1,12 +1,12 @@
 import { ManageSaleContentModal } from "@/components/Sales&Objection/ManageSaleContentModal";
 import SaleObjectionDetailsContent from "@/components/Sales&Objection/SaleObjectionDetailsContent";
-import { Button } from "@/components/ui/button";
 import PageBreadcrumb from "@/components/ui/page-breadcrumb";
-import { SlidersHorizontal } from "lucide-react";
 import { useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
 
 export default function SaleObjectionDetailsPage() {
+  const { t } = useTranslation();
   const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
@@ -26,28 +26,19 @@ export default function SaleObjectionDetailsPage() {
     ) {
       setCurrentVisibleSections(newSections);
     }
-  }, [searchParams]);
+  }, [searchParams, currentVisibleSections]);
 
   return (
     <div className="relative w-full min-h-screen">
-      <div className="p-6 md:p-10 space-y-6">
+      <div className="p-3 md:p-10 space-y-6">
         <PageBreadcrumb
           conversationId={conversationId}
-          pageName="Sales & Objection Handling"
+          pageName={t("workflows.sales.title")}
           pageHref="/workflows/sales-objections"
-          sessionLabel="Session"
+          sessionLabel={t("admin.xtm.sessionLabel", "Session")}
         />
         <div className="flex items-center justify-between mb-8">
-          <h1 className="text-3xl font-bold"> Sales & Objection Handling</h1>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsManageModalOpen(true)}
-            className="text-gray-900 hover:text-gray-700 bg-white"
-          >
-            <SlidersHorizontal className="w-5 h-5" />
-            <span className="sr-only">Manage Sections</span>
-          </Button>
+          <h1 className="text-3xl font-bold">{t("workflows.sales.title")}</h1>
         </div>
 
         <SaleObjectionDetailsContent

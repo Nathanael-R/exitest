@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { useAuthStore } from "@/lib/authStore"
 import GenericSectionsModal, { SectionItem } from "../generic-sections-modal"
 
 interface CrmSelectionModalProps {
@@ -51,7 +52,9 @@ export function CrmSelectionModal({ isOpen, onClose, conversationId }: CrmSelect
   const handleViewSelected = () => {
     if (conversationId) {
       const sectionsQuery = selectedSections.join(",")
-      navigate(`/admin-dashboard/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
+      const role = useAuthStore.getState().role
+      const base = role === "admin" ? "/admin-dashboard" : "/student-dashboard"
+      navigate(`${base}/workflows/crm-integration/session/${conversationId}?sections=${sectionsQuery}`)
       onClose()
     } else {
       console.warn("No conversationId provided to the CRM modal for navigation.")

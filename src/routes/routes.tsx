@@ -1,15 +1,28 @@
 import Login from "@/(auth)/login";
 import Signup from "@/(auth)/signup";
 import VerifyEmail from "@/(auth)/verify-email";
+import NewCallPage from "@/(dashboard)/call-page";
+import LandingPage from "@/(website)/landing";
+import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
+import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
+import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
+import Deactivated from "@/components/deactivated";
+import CallScreen from "@/components/extended-avatar";
+import RedirectPage from "@/components/redirect-page";
+import EndCallScreen from "@/components/student-dashboard/end-call-screen";
+import WeeklyEngagementDetails from "@/components/student-dashboard/weekly-engagement/weekly-engagement-details";
+import OverviewDashboardPage from "@/Home";
+import RootLayout from "@/layout/RootLayout";
+import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
 import { Suspense, lazy } from "react";
+import type { RouteObject } from "react-router-dom";
+import ProtectedRoute from "./ProtectedRoute";
+import TestCallPage from "@/(dashboard)/test-call-page";
 const AdminDashboard = lazy(() => import("@/(dashboard)/admin-dashboard"));
 const StudentDashboard = lazy(() => import("@/(dashboard)/student-dashboard"));
 const ViewStudentsDashboard = lazy(
   () => import("@/(dashboard)/view-students-dashboard")
 );
-import OverviewDashboardPage from "@/Home";
-import RootLayout from "@/layout/RootLayout";
-import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
 const SaleObjectionDetailsPage = lazy(
   () => import("@/workflow-details/[id]/SaleObjectionDetailsPage")
 );
@@ -48,36 +61,158 @@ const SalesObjection = lazy(() => import("@/workflows/Sales&Objection"));
 const ExtendedTruthMatrix = lazy(
   () => import("@/workflows/extended-truth-matrix")
 );
-const StrategicDecision = lazy(
-  () => import("@/workflows/strategic-decision")
-);
+const StrategicDecision = lazy(() => import("@/workflows/strategic-decision"));
 const TherapyAndCoaching = lazy(
   () => import("@/workflows/therapy-and-coaching")
 );
 const TrainingAndLearning = lazy(
   () => import("@/workflows/training-and-learning")
 );
-const UXProductFeedback = lazy(
-  () => import("@/workflows/ux-product-feedback")
+const UXProductFeedback = lazy(() => import("@/workflows/ux-product-feedback"));
+
+// Helper for Suspense
+const withSuspense = (
+  Component: React.ComponentType,
+  fallbackText = "Loading…"
+) => (
+  <Suspense
+    fallback={
+      <div className="p-6 text-center text-white/70">{fallbackText}</div>
+    }
+  >
+    <Component />
+  </Suspense>
 );
-import type { RouteObject } from "react-router-dom";
-import ProtectedRoute from "./ProtectedRoute";
-import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics-page";
-import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
-import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
-const ExtendedAvatarTest = lazy(() => import("@/(dashboard)/extended-avatar"));
-import LandingPage from "@/(website)/landing";
-import CallScreen from "@/components/extended-avatar";
+
+// Common Workflow Routes
+const workflowRoutes: RouteObject[] = [
+  {
+    index: true,
+    element: (
+      <ProtectedRoute>
+        <OverviewDashboardPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "overview",
+    element: (
+      <ProtectedRoute>
+        <OverviewDashboardPage />
+      </ProtectedRoute>
+    ),
+  },
+  {
+    path: "observation-transcription",
+    children: [
+      { index: true, element: withSuspense(ObservationTranscription) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(ObservationDetailPage),
+      },
+    ],
+  },
+  {
+    path: "conversation-analysis",
+    children: [
+      { index: true, element: withSuspense(ConversationAnalysisAndSummary) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(ConversationAnalysisDetailsPage),
+      },
+    ],
+  },
+  {
+    path: "crm-integration",
+    children: [
+      { index: true, element: withSuspense(CRMIntegration) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(CrmDetailsPage),
+      },
+    ],
+  },
+  {
+    path: "sales-objections",
+    children: [
+      { index: true, element: withSuspense(SalesObjection) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(SaleObjectionDetailsPage),
+      },
+    ],
+  },
+  {
+    path: "strategic-decision",
+    children: [
+      { index: true, element: withSuspense(StrategicDecision) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(StrategicDecisionsDetails),
+      },
+    ],
+  },
+  {
+    path: "ux-product-feedback",
+    children: [
+      { index: true, element: withSuspense(UXProductFeedback) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(UXProductFeedbackDetails),
+      },
+    ],
+  },
+  {
+    path: "therapy-and-coaching",
+    children: [
+      { index: true, element: withSuspense(TherapyAndCoaching) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(TherapyDetailPage),
+      },
+    ],
+  },
+  {
+    path: "training-and-learning",
+    children: [
+      { index: true, element: withSuspense(TrainingAndLearning) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(TrainingAndLearningDetailsPage),
+      },
+    ],
+  },
+  {
+    path: "extended-truth-matrix",
+    children: [
+      { index: true, element: withSuspense(ExtendedTruthMatrix) },
+      {
+        path: "session/:conversationId",
+        element: withSuspense(ExtendedTruthMatrixDetails),
+      },
+    ],
+  },
+];
 
 export const appRoutes: RouteObject[] = [
   {
     path: "/",
     element: <RootLayout />,
     children: [
+      { index: true, element: <LandingPage /> },
+
+      // Student Workflows
       {
-        index: true,
-        element: <LandingPage />,
+        path: "student-dashboard/workflows",
+        element: (
+          <ProtectedRoute>
+            <SessionsDashboardLayout />
+          </ProtectedRoute>
+        ),
+        children: workflowRoutes,
       },
+
+      // Admin Workflows
       {
         path: "admin-dashboard/workflows",
         element: (
@@ -85,200 +220,10 @@ export const appRoutes: RouteObject[] = [
             <SessionsDashboardLayout />
           </ProtectedRoute>
         ),
-        children: [
-          { index: true, element: <OverviewDashboardPage /> },
-          { path: "overview", element: <OverviewDashboardPage /> },
-          {
-            path: "observation-transcription",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <ObservationTranscription />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <ObservationDetailPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "conversation-analysis",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <ConversationAnalysisAndSummary />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <ConversationAnalysisDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "crm-integration",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <CRMIntegration />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <CrmDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "sales-objections",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <SalesObjection />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <SaleObjectionDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "strategic-decision",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <StrategicDecision />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <StrategicDecisionsDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "ux-product-feedback",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <UXProductFeedback />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <UXProductFeedbackDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "therapy-and-coaching",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <TherapyAndCoaching />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <TherapyDetailPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "training-and-learning",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <TrainingAndLearning />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <TrainingAndLearningDetailsPage />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-          {
-            path: "extended-truth-matrix",
-            children: [
-              {
-                index: true,
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <ExtendedTruthMatrix />
-                  </Suspense>
-                ),
-              },
-              {
-                path: "session/:conversationId",
-                element: (
-                  <Suspense fallback={<div className="p-6 text-center text-white/70">Loading…</div>}>
-                    <ExtendedTruthMatrixDetails />
-                  </Suspense>
-                ),
-              },
-            ],
-          },
-        ],
+        children: workflowRoutes,
       },
+
+      // Admin Dashboard
       {
         path: "/admin-dashboard",
         children: [
@@ -286,9 +231,7 @@ export const appRoutes: RouteObject[] = [
             index: true,
             element: (
               <ProtectedRoute>
-                <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
-                  <AdminDashboard />
-                </Suspense>
+                {withSuspense(AdminDashboard, "Loading dashboard…")}
               </ProtectedRoute>
             ),
           },
@@ -296,9 +239,7 @@ export const appRoutes: RouteObject[] = [
             path: "/admin-dashboard/all-students",
             element: (
               <ProtectedRoute>
-                <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
-                  <ViewStudentsDashboard />
-                </Suspense>
+                {withSuspense(ViewStudentsDashboard, "Loading dashboard…")}
               </ProtectedRoute>
             ),
           },
@@ -328,49 +269,78 @@ export const appRoutes: RouteObject[] = [
           },
         ],
       },
+
+      // Student Dashboard
       {
         path: "/student-dashboard",
         children: [
           {
             index: true,
             element: (
-              <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
-                <StudentDashboard />
-              </Suspense>
+              <ProtectedRoute>
+                {withSuspense(StudentDashboard, "Loading dashboard…")}
+              </ProtectedRoute>
+            ),
+          },
+          {
+            path: "/student-dashboard/weekly-engagement-details",
+            element: (
+              <ProtectedRoute>
+                <WeeklyEngagementDetails />
+              </ProtectedRoute>
             ),
           },
         ],
       },
+
+      // Auth & Public
+      { path: "/login", element: <Login /> },
+      { path: "/signup", element: <Signup /> },
+      { path: "/verify-email", element: <VerifyEmail /> },
+      { path: "/deactivated", element: <Deactivated /> },
+      { path: "/landing", element: <LandingPage /> },
       {
-        path: "/extended-avatar",
+        path: "/user-redirect",
         element: (
           <ProtectedRoute>
-            <Suspense fallback={<div className="p-6 text-center text-white/70">Loading dashboard…</div>}>
-              <ExtendedAvatarTest />
-            </Suspense>
+            <RedirectPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // Call Routes (Deprecated?)
+      {
+        path: "/call",
+        element: (
+          <ProtectedRoute>
+            <CallScreen />
           </ProtectedRoute>
         ),
       },
       {
-        path: "/login",
-        element: <Login />,
+        path: "/call/new",
+        element: (
+          <ProtectedRoute>
+            <NewCallPage />
+          </ProtectedRoute>
+        ),
       },
       {
-        path: "/call",
-        element: <CallScreen />
+        path: "/call/test",
+        element: (
+          <ProtectedRoute>
+            <TestCallPage />
+          </ProtectedRoute>
+        ),
       },
       {
-        path: "/signup",
-        element: <Signup />,
+        path: "/call/end",
+        element: (
+          <ProtectedRoute>
+            <EndCallScreen />
+          </ProtectedRoute>
+        ),
       },
-      {
-        path: "/verify-email",
-        element: <VerifyEmail />,
-      },
-      {
-        path: "/landing",
-        element: <LandingPage />,
-      }
     ],
   },
 ];

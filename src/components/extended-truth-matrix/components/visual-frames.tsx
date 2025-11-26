@@ -1,6 +1,6 @@
-import NewFaceLandmarkerComponent from "@/components/face-detector";
 import { useFrames } from "@/data/hooks/useFrames";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { compareTimestamps } from "@/lib/timestamp";
 
 interface VisualFrameProps {
   conversationId?: string;
@@ -10,13 +10,30 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const { frames, isLoading, error } = useFrames({ conversationId });
 
+  const orderedFrames = useMemo(() => {
+    return frames
+      .slice()
+      .sort((a, b) => {
+        const relativeComparison = compareTimestamps(
+          a.relativeTimestamp,
+          b.relativeTimestamp
+        );
+
+        if (relativeComparison !== 0) {
+          return relativeComparison;
+        }
+
+        return compareTimestamps(a.timestamp, b.timestamp);
+      });
+  }, [frames]);
+
   const thumbnailRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
-    if (selectedImageIndex >= frames.length) {
+    if (selectedImageIndex >= orderedFrames.length) {
       setSelectedImageIndex(0);
     }
-  }, [frames, selectedImageIndex]);
+  }, [orderedFrames, selectedImageIndex]);
 
   useEffect(() => {
     if (thumbnailRefs.current[selectedImageIndex]) {
@@ -44,11 +61,11 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
     return <div className="p-4 text-red-400">Error: {error}</div>;
   }
 
-  if (!frames.length) {
+  if (!orderedFrames.length) {
     return <div className="p-4 text-gray-400">No frame data available</div>;
   }
 
-  const selectedFrame = frames[selectedImageIndex];
+  const selectedFrame = orderedFrames[selectedImageIndex];
 
   return (
     <div className="max-w-xl h-full flex flex-col">
@@ -58,11 +75,10 @@ export function VisualFrames({ conversationId }: VisualFrameProps) {
           alt={`Analysis snapshot ${selectedImageIndex + 1}`}
           className="w-full h-[400px] object-contain mx-auto"
         />
-        <NewFaceLandmarkerComponent imageUrl={selectedFrame.image} />
       </div>
 
       <div className="flex overflow-x-auto pb-3 space-x-2 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
-        {frames.map((frame, index) => (
+        {orderedFrames.map((frame, index) => (
           <button
             key={frame._id}
             ref={(el) => {

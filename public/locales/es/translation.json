@@ -1,0 +1,259 @@
+{
+  "app": {
+    "brand": "Exideus",
+    "goToDashboard": "Ir al panel"
+  },
+  "expressions": {
+    "facial": {
+      "neutral": "No se detecta una emoción fuerte; el rostro está calmado y relajado.",
+      "smiling": "Comisuras hacia arriba, señal de amabilidad, felicidad o acuerdo.",
+      "frowning": "Comisuras hacia abajo, sugiere tristeza, desagrado o desaprobación.",
+      "raisedEyebrows": "Cejas elevadas, indica sorpresa, curiosidad o atención.",
+      "furrowedBrow": "Cejas juntas, muestra preocupación, confusión o concentración.",
+      "surprised": "Ojos abiertos, cejas elevadas y boca abierta, refleja sorpresa repentina.",
+      "confused": "Gesto de duda o incertidumbre, tal vez con la cabeza ladeada o ceño fruncido.",
+      "disgusted": "Nariz arrugada o labio doblado, muestra aversión o disgusto.",
+      "eyeContact": "Mirada directa a la otra persona, señala compromiso o confianza.",
+      "lookingAway": "Mirada desviada, puede mostrar distracción, incomodidad o reflexión.",
+      "blinking": "Parpadeo rápido o frecuente, a veces indica estrés, fatiga o nerviosismo."
+    },
+    "body": {
+      "relaxed": "El cuerpo se ve tranquilo, señal de comodidad y apertura.",
+      "tense": "Músculos tensos o rígidos, suele reflejar estrés o incomodidad.",
+      "leaningForward": "El cuerpo se inclina hacia delante, mostrando interés, participación o acuerdo.",
+      "leaningBack": "El cuerpo se reclina hacia atrás, tal vez señal de desinterés, defensa o relajación.",
+      "crossedArms": "Brazos cruzados frente al pecho, suele indicar defensa, resistencia o autoprotección.",
+      "openPosture": "Brazos y cuerpo abiertos y expansivos, señal de confianza y receptividad.",
+      "restless": "Movimiento constante, indica impaciencia, aburrimiento o energía nerviosa.",
+      "fidgeting": "Pequeños movimientos repetitivos, como golpear o ajustar objetos, a menudo por ansiedad.",
+      "nodding": "Cabeza arriba y abajo, suele señalar acuerdo, ánimo o atención.",
+      "shakingHead": "Cabeza de lado a lado, indica desacuerdo, desaprobación o incredulidad.",
+      "neutral": "Sin movimientos o gestos distintivos; el cuerpo está en reposo natural."
+    }
+  },
+  "sidebar": {
+    "overview": "Resumen",
+    "observation_and_transcription": "Observación y Transcripción",
+    "conversation_analysis": "Análisis de Conversación",
+    "crm_integration": "Integración de CRM y Calificación",
+    "sales_objection_handling": "Ventas y Manejo de Objeciones",
+    "training_and_learning": "Formación y Aprendizaje",
+    "extended_truth_matrix": "Matriz de Verdad Extendida"
+  },
+  "admin": {
+    "studentActivityWeek": "Actividad del estudiante esta semana",
+    "xtm": {
+      "title": "Matriz de Verdad Extendida",
+      "sessionLabel": "Sesión",
+      "flagsTitle": "Banderas de Verdad Extendida",
+      "flagsDescription": "% de coincidencias y discrepancias a lo largo de las sesiones",
+      "matches": "Coincidencias",
+      "mismatches": "Discrepancias",
+      "labels": {
+        "type": "Tipo",
+        "timestamp": "Marca temporal",
+        "speech": "Discurso",
+        "facialExpression": "Expresión facial",
+        "bodyLanguage": "Lenguaje corporal",
+        "leakagePercent": "Fuga (%)",
+        "confidenceGauge": "Indicador de confianza",
+        "noEvents": "No se encontraron eventos.",
+        "matchOccurrence": "Ocurrencia de coincidencia",
+        "mismatchOccurrence": "Ocurrencia de discrepancia",
+        "hiddenEmotionsTitle": "Emociones e intenciones ocultas",
+        "hiddenEmotionsSubtitle": "Destaca momentos de emociones e intenciones ocultas",
+        "peakMismatchCard": "Tarjeta de máximas discrepancias",
+        "peakMismatchSubtitle": "Destaca momentos donde las señales verbales y no verbales no coinciden.",
+        "objectionAuthenticitySubtitle": "Destaca momentos de objeciones en el discurso frente a lenguaje facial/corporal"
+      },
+      "selection": {
+        "sections": {
+          "3.2": {
+            "title": "3.2 - Asignación de etiquetas CRM"
+          }
+        }
+      },
+      "training": {
+        "selection": {
+          "sections": {
+            "8.1": { "title": "Detección en tiempo real de señales de compra" },
+            "8.2": { "title": "Análisis posterior a la llamada de objeciones" },
+            "8.3": { "title": "Flujos de seguimiento personalizados" },
+            "8.4": { "title": "Flujos de seguimiento personalizados" },
+            "8.5": { "title": "Calibración emocional enfocada en ventas" }
+          }
+        }
+      },
+      "viewSelected": "Ver secciones seleccionadas ({{count}})",
+      "selectSections": "Selecciona secciones para mostrar. Puedes añadir más después",
+      "sections": {
+        "deceptionProbability": "Probabilidad de engaño",
+        "hiddenEmotions": "Emociones ocultas",
+        "objectionAuthenticity": "Autenticidad de objeción"
+      }
+    },
+    "observation": {
+      "manageSections": {
+        "title": "Gestionar secciones de contenido",
+        "subtitle": "Selecciona qué secciones mostrar en esta página.",
+        "apply": "Aplicar cambios"
+      },
+      "sessionDetails": {
+        "noConversation": "No se ha seleccionado ninguna conversación. Por favor, selecciona una conversación para ver los detalles."
+      },
+      "sections": {
+        "1.1": {
+          "title": "Transcripción en vivo del lenguaje corporal y expresiones faciales",
+          "description": "Identifica las principales preocupaciones y sugerencias del usuario a partir de las transcripciones."
+        },
+        "1.1.1": {
+          "title": "Tabla de lenguaje corporal y expresiones faciales",
+          "description": "Analiza postura, gestos y patrones de movimiento para inferir niveles de compromiso, tensión o apertura."
+        },
+        "1.2": {
+          "title": "Destacados y cambios emocionales",
+          "description": "Rastrea cambios emocionales para identificar momentos clave de compromiso."
+        },
+        "1.3": {
+          "title": "Reconocimiento de objetos para enriquecer el contexto",
+          "description": "Destaca momentos en los que se detectan objetos."
+        },
+        "1.4": {
+          "title": "Resúmenes visuales",
+          "description": "Crea un resumen corto y legible a partir de las señales visuales."
+        },
+        "1.5": {
+          "title": "Etiquetado de capturas de pantalla",
+          "description": "Guarda capturas de pantalla etiquetadas según disparadores de emoción o comportamiento."
+        }
+      }
+    }
+  },
+  "common": {
+    "cancel": "Cancelar"
+  },
+  "workflows": {
+    "observationTranscription": {
+      "title": "Observación y Transcripción"
+    },
+    "conversationAnalysis": {
+      "title": "Análisis de Conversación"
+    },
+    "crmIntegration": {
+      "title": "Integración de CRM y Calificación"
+    },
+    "crm": {
+      "sections": {
+        "3.2": {
+          "empty": "No hay etiquetas asignadas"
+        }
+      }
+    },
+    "salesAndObjection": {
+      "title": "Ventas y Manejo de Objeciones"
+    },
+    "trainingAndLearning": {
+      "title": "Formación y Aprendizaje"
+    },
+    "therapyAndCoaching": {
+      "title": "Terapia y Coaching"
+    },
+    "uxProductFeedback": {
+      "title": "Retroalimentación de Producto (UX)"
+    },
+    "strategicDecision": {
+      "title": "Apoyo a Decisiones Estratégicas"
+    }
+  },
+  "xtm": {
+    "selection": {
+      "sections": {
+        "1.1": {
+          "title": "Transcripción en vivo de lenguaje corporal y expresiones faciales",
+          "description": "Analiza postura, gestos y patrones de movimiento para inferir niveles de compromiso, tensión u apertura."
+        },
+        "1.0": {
+          "title": "Tabla de lenguaje corporal y expresiones faciales",
+          "description": "Analiza postura, gestos y patrones de movimiento para inferir niveles de compromiso, tensión u apertura."
+        },
+        "1.2": {
+          "title": "Reconocimiento de emociones",
+          "description": "Detecta estados emocionales a partir de expresiones faciales como felicidad, frustración y confusión a lo largo del tiempo."
+        },
+        "1.3": {
+          "title": "Conciencia de objetos y entorno",
+          "description": "Identifica objetos, herramientas o elementos del entorno presentes o usados durante la sesión."
+        },
+        "1.4": {
+          "title": "Resúmenes visuales",
+          "description": "Crea un resumen breve y legible del comportamiento no verbal usando señales de emoción, postura y objetos de la sesión."
+        },
+        "1.5": {
+          "title": "Etiquetado de comentarios basado en capturas",
+          "description": "Guarda capturas de pantalla etiquetadas de momentos clave emocionales o conductuales para revisión o análisis rápido."
+        }
+      }
+    }
+  },
+  "observation": {
+    "objectRecognition": {
+      "title": "1.3 Reconocimiento de objetos para enriquecer el contexto",
+      "subtitle": "Destaca momentos en los que se detectan objetos."
+    }
+    ,
+    "errors": {
+      "failedToLoadEmotionalData": "No se pudo cargar datos emocionales",
+      "failedToLoadVisualSummaries": "No se pudieron cargar los resúmenes visuales"
+    },
+    "empty": {
+      "noEmotionalData": "No hay datos emocionales disponibles",
+      "noVisualSummaries": "No hay datos de resúmenes visuales disponibles"
+    },
+    "loading": {
+      "emotionalData": "Cargando datos emocionales..."
+    },
+    "titles": {
+      "emotionalObservation": "Observación emocional"
+    },
+    "hint": {
+      "checkBackLater": "Vuelve más tarde o actualiza la página"
+    }
+  },
+  "student": {
+    "moreInfo": "Más información",
+    "summarizedInsight": "Resumen",
+    "emotionalJourney": {
+      "dialogDescription": "A continuación se muestra cómo te has sentido a lo largo de tus sesiones. Tus estados emocionales más comunes revelan cuándo rindes mejor y cuándo tiendes a perder foco. Entender estos patrones puede ayudarte a mantener el equilibrio y la confianza en futuras llamadas."
+    },
+    "close": "Cerrar",
+    "startNewSession": "Iniciar una nueva sesión",
+    "testAvatar": "Probar avatar",
+    "emotionalJourneyTitle": "Viaje emocional",
+    "focus": "Enfoque",
+    "emotionalJourneyError": "No se pudo cargar el viaje emocional",
+    "noDataFound": "No se encontraron datos",
+    "emotionalJourneySummary": "Resumen del viaje emocional de tus sesiones recientes.",
+    "noEngagement": "No tienes participación esta semana",
+    "topTopicsData": {
+      "title": "Temas recientes",
+      "subtitle": "Frecuencia"
+    },
+    "topChallenges": "Principales desafíos",
+    "topChallengesSummary": "Resumen de los principales desafíos y temas de tus sesiones recientes."
+  }
+    ,
+  "table": {
+    "timestamp": "Marca temporal",
+    "objectDetected": "Objeto detectado",
+    "behaviorTag": "Etiqueta de comportamiento",
+    "loading": "Cargando...",
+    "failedToLoadBehavior": "No se pudieron cargar los datos de comportamiento",
+    "noBehaviorData": "No hay datos de comportamiento disponibles"
+  },
+  "landing": {
+    "themeToggle": {
+      "darkLabel": "Activar modo oscuro",
+      "lightLabel": "Cambiar a modo claro"
+    }
+  }
+}

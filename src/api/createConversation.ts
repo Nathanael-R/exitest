@@ -38,7 +38,6 @@ export const createConversation = async (
       webhook_url: CONVERSAION_WEBHOOK_URL,
     };
 
-    console.log("Create Conversation With:", body);
     const response = await fetch("https://tavusapi.com/v2/conversations", {
       method: "POST",
       headers: {
