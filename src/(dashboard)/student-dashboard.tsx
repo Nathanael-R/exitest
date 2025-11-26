@@ -30,6 +30,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useWalkthrough } from "@/hooks/useWalkthrough";
 import "@/styles/walkthrough.css";
+import FeedbackWidget from "@/components/feedback-widget";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
@@ -87,6 +88,7 @@ export default function StudentDashboard() {
         intro: `<div>
           <h3>View Your Insights 📊</h3>
           <p>Access detailed analytics about your performance, including the Whistle Blower analysis and Extended Truth Matrix for deep insights into your communication patterns.</p>
+          <p style="font-size: 12px; margin-top: 8px; opacity: 0.7;">(On mobile, find this in the menu)</p>
         </div>`,
         position: "bottom",
       },
@@ -351,7 +353,10 @@ export default function StudentDashboard() {
 
                   {/* Mobile insights dropdown */}
                   <DropdownMenu>
-                    <DropdownMenuTrigger className="flex items-center justify-between gap-1 h-10 px-3 rounded-md bg-white text-black hover:bg-white/80 text-xs w-full">
+                    <DropdownMenuTrigger
+                      data-tour="insights"
+                      className="flex items-center justify-between gap-1 h-10 px-3 rounded-md bg-white text-black hover:bg-white/80 text-xs w-full"
+                    >
                       {t("student.viewYourInsights", "View your insights")}
                       <ChevronDown className="size-4" />
                     </DropdownMenuTrigger>
@@ -450,6 +455,7 @@ export default function StudentDashboard() {
         onOpenChange={(next) => setShowSilentDialog(next)}
         onConfirm={handleSilentConfirm}
       />
+      <FeedbackWidget />
     </div>
   );
 }
