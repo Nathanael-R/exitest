@@ -7,11 +7,29 @@ import { BrowserRouter } from "react-router-dom";
 import App from "./App";
 import { TooltipProvider } from "./components/ui/tooltip";
 import "./index.css";
+import * as Sentry from "@sentry/react";
+
+Sentry.init({
+  dsn: import.meta.env.VITE_SENTRY_DSN,
+  sendDefaultPii: true,
+  integrations: [
+    Sentry.replayIntegration({
+      maskAllText: false,
+      blockAllMedia: false,
+      maskAllInputs: true,
+    }),
+    //Sentry.browserTracingIntegration(),
+  ],
+  //tracesSampleRate: 1.0,
+  replaysSessionSampleRate: 1.0,
+  replaysOnErrorSampleRate: 1.0,
+  // environment: import.meta.env.MODE,
+  // enabled: import.meta.env.PROD,
+});
 
 setupI18n();
 
 const queryClient = new QueryClient();
-// Restore scroll position if saved (e.g., after language switch reload)
 try {
   const savedY = sessionStorage.getItem("__scrollY__");
   if (savedY) {
