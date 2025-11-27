@@ -32,7 +32,7 @@ export function StudentLevelCard({
   level?: Level;
 }) {
   const { t } = useTranslation();
-  
+
   const imageSrc =
     level === "advanced"
       ? "/advanced.png"
@@ -57,7 +57,9 @@ export function StudentLevelCard({
       <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/30 to-transparent" />
       <div className="absolute top-15 md:top-10 left-0 right-0 flex items-center justify-center">
         <div className="text-white/80 text-center pt-2">
-          {sessions ?? 0} {sessions === 1 ? texts.sessionSingular : texts.sessionPlural} {texts.completedSuffix}
+          {sessions ?? 0}{" "}
+          {sessions === 1 ? texts.sessionSingular : texts.sessionPlural}{" "}
+          {texts.completedSuffix}
         </div>
       </div>
       <div className="absolute left-0 right-0 bottom-4 p-4 flex items-center justify-center">
@@ -65,7 +67,9 @@ export function StudentLevelCard({
           <div className="font-bold text-lg md:text-2xl text-white text-center">
             {label}
           </div>
-          <Button className="whitespace-nowrap">{t("student.moreInfo", "More info")}</Button>
+          <Button className="whitespace-nowrap">
+            {t("student.moreInfo", "More info")}
+          </Button>
         </div>
       </div>
     </div>
@@ -161,7 +165,17 @@ export function StudentCardComponent({ texts }: { texts?: StudentCardTexts }) {
   }
 
   const sessions = data?.count;
-  const level = data?.level as Level | undefined;
+  // const level = data?.level as Level | undefined;
+
+  const getLevelFromCount = (
+    count: number
+  ): "beginner" | "advanced" | "pro" => {
+    if (count >= 30) return "pro";
+    if (count >= 10) return "advanced";
+    return "beginner";
+  };
+
+  const level = getLevelFromCount(sessions ?? 0);
 
   return (
     <div>
