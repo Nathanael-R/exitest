@@ -2,6 +2,21 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="
+  default-src 'self';
+  script-src 'self' 'unsafe-inline' 'unsafe-eval' https://browser.sentry-cdn.com https://js.sentry-cdn.com https://s1.sentry-cdn.com https://replay.sentry-cdn.com;
+  connect-src 'self' https://*.ingest.sentry.io https://o*.ingest.sentry.io;
+  img-src 'self' data: blob:;
+  style-src 'self' 'unsafe-inline';
+  worker-src blob: https://replay.sentry-cdn.com;
+  child-src blob: https://replay.sentry-cdn.com;
+  frame-src 'self';
+  media-src 'self' blob:;
+"
+    />
+
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
