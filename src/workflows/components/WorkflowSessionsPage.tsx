@@ -24,7 +24,8 @@ import {
 } from "@/hooks/useSessionFilters";
 import { useSessions, type Session } from "@/hooks/useSessions";
 import { format } from "date-fns";
-import { Calendar, ChevronDown, Filter, X } from "lucide-react";
+import { useWalkthrough } from "@/hooks/useWalkthrough";
+import { Calendar, ChevronDown, Filter, HelpCircle, X } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import type { RangeKeyDict } from "react-date-range";
@@ -338,10 +339,7 @@ const FilterDropdown: React.FC<FilterDropdownProps> = ({
           </label>
           <div className="space-y-2">
             {durationOptions.map((option) => (
-              <label
-                key={option.label}
-                className="flex items-center space-x-2"
-              >
+              <label key={option.label} className="flex items-center space-x-2">
                 <input
                   type="radio"
                   checked={filtersState.durationFilter === option.label}
@@ -437,7 +435,9 @@ const MobileFiltersSheet: React.FC<MobileFiltersSheetProps> = ({
                   <input
                     type="radio"
                     checked={filtersState.durationFilter === option.label}
-                    onChange={() => filtersState.setDurationFilter(option.label)}
+                    onChange={() =>
+                      filtersState.setDurationFilter(option.label)
+                    }
                     className="h-4 w-4 border-gray-600 text-blue-600 focus:ring-blue-500"
                   />
                   <span className="text-sm text-gray-300">
@@ -471,7 +471,10 @@ const filterBadgeCount = (
   ].filter(Boolean).length;
 
 const mobileBadgeCount = (
-  filtersState: Pick<SessionFiltersState, "statusFilter" | "durationFilter" | "dateRange" | "searchQuery">
+  filtersState: Pick<
+    SessionFiltersState,
+    "statusFilter" | "durationFilter" | "dateRange" | "searchQuery"
+  >
 ) =>
   [
     filtersState.statusFilter !== "All",
@@ -504,7 +507,9 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
   const filtersState = useSessionFilters(sessions, itemsPerPage);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
-  const [selectedConversationId, setSelectedConversationId] = useState<string | null>(null);
+  const [selectedConversationId, setSelectedConversationId] = useState<
+    string | null
+  >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
   const filterCount = filterBadgeCount(filtersState);
   const mobileFilterCount = mobileBadgeCount(filtersState);
@@ -537,6 +542,33 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
 
   const openMobileFilters = () => setIsMobileFilterOpen(true);
   const closeMobileFilters = () => setIsMobileFilterOpen(false);
+
+  const { start } = useWalkthrough({
+    steps: [
+      {
+        intro: `Welcome to the ${title} workflow! Here you can manage your sessions.`,
+        element: '[data-tour="workflow-title"]',
+      },
+      {
+        intro:
+          "Use these filters to find specific sessions by date, status, or duration.",
+        element: '[data-tour="workflow-filters"]',
+      },
+      {
+        intro:
+          "Click on any session in the table to view its detailed analysis.",
+        element: '[data-tour="workflow-table"]',
+      },
+    ],
+  });
+
+  useEffect(() => {
+    const hasSeenTour = localStorage.getItem("hasSeenWorkflowSessionsTour");
+    if (!hasSeenTour) {
+      start();
+      localStorage.setItem("hasSeenWorkflowSessionsTour", "true");
+    }
+  }, []);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
@@ -585,11 +617,28 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
     <div className="hidden lg:block">
       <div className="flex flex-col space-y-4 mb-6">
         <div className="flex justify-between items-center">
-          <CardTitle className="text-white text-xl sm:text-2xl font-bold">
-            {title}
-          </CardTitle>
+          <div className="flex items-center gap-2">
+            <CardTitle
+              className="text-white text-xl sm:text-2xl font-bold"
+              data-tour="workflow-title"
+            >
+              {title}
+            </CardTitle>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-8 w-8 text-white/50 hover:text-white hover:bg-white/10 rounded-full"
+              onClick={start}
+              title="Start Tour"
+            >
+              <HelpCircle className="h-5 w-5" />
+            </Button>
+          </div>
 
-          <div className="flex items-center space-x-3">
+          <div
+            className="flex items-center space-x-3"
+            data-tour="workflow-filters"
+          >
             {headerActions}
             <DateRangeSelector
               dateRange={filtersState.dateRange}
@@ -619,7 +668,10 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
         {description}
       </div>
 
-      <Card className="w-full backdrop-blur-md bg-white/5 border border-white/20 text-white">
+      <Card
+        className="w-full backdrop-blur-md bg-white/5 border border-white/20 text-white"
+        data-tour="workflow-table"
+      >
         <CardContent className="p-0">
           {filtersState.totalItems === 0 && emptyState ? (
             emptyState
@@ -702,13 +754,13 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
         {desktopView}
         {mobileView}
       </div>
-      {renderModal && selectedConversationId && (
+      {renderModal &&
+        selectedConversationId &&
         renderModal({
           conversationId: selectedConversationId,
           isOpen: isModalOpen,
           onClose: closeModal,
-        })
-      )}
+        })}
     </div>
   );
 };

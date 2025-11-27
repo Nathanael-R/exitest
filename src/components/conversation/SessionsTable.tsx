@@ -9,14 +9,16 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import type { Session } from "@/hooks/useSessions";
+import { useWalkthrough } from "@/hooks/useWalkthrough";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
+  HelpCircle,
 } from "lucide-react";
-import React, { useMemo, useState } from "react";
+import React, { useMemo, useState, useEffect } from "react";
 import dayjs from "dayjs";
 import utc from "dayjs/plugin/utc";
 import timezonePlugin from "dayjs/plugin/timezone";
@@ -121,11 +123,43 @@ export const SessionsTable: React.FC<Props> = ({
     columns.map((c) => [c, true])
   ) as Record<ColumnKey, boolean>;
   const [selectedSession, setSelectedSession] = useState<Session | null>(null);
+
+  const { start } = useWalkthrough({
+    steps: [
+      {
+        intro: "This table shows all your sessions with key details.",
+        element: '[data-tour="table-header"]',
+      },
+      {
+        intro: "Each row represents a session. Click to view more details.",
+        element: '[data-tour="table-row-0"]',
+      },
+      {
+        intro:
+          "Click 'View Summary' for a quick overview or the arrow to see full analysis.",
+        element: '[data-tour="table-actions"]',
+      },
+      {
+        intro:
+          "Use these controls to navigate through multiple pages of sessions.",
+        element: '[data-tour="table-pagination"]',
+      },
+    ],
+  });
+
+  useEffect(() => {
+    const hasSeenTour = localStorage.getItem("hasSeenSessionsTableTour");
+    if (!hasSeenTour && items.length > 0) {
+      start();
+      localStorage.setItem("hasSeenSessionsTableTour", "true");
+    }
+  }, [items.length]);
+
   return (
     <div className="w-full">
       <div className="overflow-x-auto">
         <Table>
-          <TableHeader>
+          <TableHeader data-tour="table-header">
             <TableRow className="border-white/10 hover:bg-transparent">
               {colVisible.session && (
                 <TableHead className="text-gray-400 p-3 sm:px-6 whitespace-nowrap">
@@ -163,13 +197,14 @@ export const SessionsTable: React.FC<Props> = ({
             </TableRow>
           </TableHeader>
           <TableBody>
-            {items.map((session) => {
+            {items.map((session, idx) => {
               const { date: displayDate, time: displayTime } =
                 formatSessionDateTime(session, timezonePreference);
               return (
                 <TableRow
                   key={session.id}
                   className="border-white/10 hover:bg-white/10"
+                  data-tour={idx === 0 ? "table-row-0" : undefined}
                 >
                   {colVisible.session && (
                     <TableCell className="px-3 py-4 sm:px-6 font-medium text-sm sm:text-base whitespace-nowrap">
@@ -209,7 +244,10 @@ export const SessionsTable: React.FC<Props> = ({
                     </TableCell>
                   )}
                   {colVisible.actions && (
-                    <TableCell className="px-3 py-4 sm:px-6">
+                    <TableCell
+                      className="px-3 py-4 sm:px-6"
+                      data-tour={idx === 0 ? "table-actions" : undefined}
+                    >
                       <div className="flex items-center gap-2 justify-end">
                         <Button
                           variant="outline"
@@ -253,7 +291,10 @@ export const SessionsTable: React.FC<Props> = ({
         </DialogContent>
       </Dialog>
 
-      <div className="flex items-center justify-between px-4 py-3 border-t border-gray-700">
+      <div
+        className="flex items-center justify-between px-4 py-3 border-t border-gray-700"
+        data-tour="table-pagination"
+      >
         <div className="flex-1 flex justify-between sm:hidden">
           <button
             onClick={() => onPageChange(Math.max(1, page - 1))}

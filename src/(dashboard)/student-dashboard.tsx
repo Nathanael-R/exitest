@@ -30,7 +30,7 @@ import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
 import { useWalkthrough } from "@/hooks/useWalkthrough";
 import "@/styles/walkthrough.css";
-import FeedbackWidget from "@/components/feedback-widget";
+import FloatingWidgetMenu from "@/components/feedback-widget";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
@@ -455,7 +455,7 @@ export default function StudentDashboard() {
         onOpenChange={(next) => setShowSilentDialog(next)}
         onConfirm={handleSilentConfirm}
       />
-      <FeedbackWidget />
+      <FloatingWidgetMenu />
     </div>
   );
 }
