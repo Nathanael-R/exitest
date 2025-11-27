@@ -9,8 +9,16 @@ import { TooltipProvider } from "./components/ui/tooltip";
 import "./index.css";
 import * as Sentry from "@sentry/react";
 
+// Log Sentry configuration status (will be removed by build in production if needed)
+const sentryDsn = import.meta.env.VITE_SENTRY_DSN;
+const isEnabled = import.meta.env.PROD && !!sentryDsn;
+
+if (import.meta.env.PROD && !sentryDsn) {
+  console.warn("Sentry DSN not configured - session replays will not work");
+}
+
 Sentry.init({
-  dsn: import.meta.env.VITE_SENTRY_DSN,
+  dsn: sentryDsn,
   sendDefaultPii: true,
   integrations: [
     Sentry.replayIntegration({
@@ -23,8 +31,15 @@ Sentry.init({
   //tracesSampleRate: 1.0,
   replaysSessionSampleRate: 1.0,
   replaysOnErrorSampleRate: 1.0,
-  // environment: import.meta.env.MODE,
-  // enabled: import.meta.env.PROD,
+  environment: import.meta.env.MODE,
+  enabled: isEnabled,
+  beforeSend(event) {
+    // Log that Sentry is capturing events (helps with debugging)
+    if (import.meta.env.DEV) {
+      console.log("Sentry event captured:", event);
+    }
+    return event;
+  },
 });
 
 setupI18n();
