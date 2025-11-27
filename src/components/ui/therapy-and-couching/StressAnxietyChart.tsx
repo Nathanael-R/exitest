@@ -1,4 +1,10 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import {
   Area,
   AreaChart,
@@ -36,15 +42,8 @@ interface StressAnxietyChartProps {
 export function StressAnxietyChart({
   conversationId,
 }: StressAnxietyChartProps) {
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-    refetch,
-    isFetching,
-    isRefetching,
-  } = useStressAnxiety(conversationId);
+  const { data, isLoading, isError, error, refetch, isFetching, isRefetching } =
+    useStressAnxiety(conversationId);
   const cardClassName =
     "rounded-2xl backdrop-blur-md bg-white/10 border border-white/20 mb-6";
   const isRetrying = !isLoading && (isFetching || isRefetching);
@@ -63,10 +62,7 @@ export function StressAnxietyChart({
     ? (analysisTimelineSource as unknown[])
     : [];
 
-  const getMetricValue = (
-    item: Record<string, unknown>,
-    keys: string[]
-  ) => {
+  const getMetricValue = (item: Record<string, unknown>, keys: string[]) => {
     for (const key of keys) {
       if (!Object.prototype.hasOwnProperty.call(item, key)) continue;
       const raw = item[key];
@@ -94,7 +90,8 @@ export function StressAnxietyChart({
     const numericMatch = /^\d+$/.test(rawValue);
     if (numericMatch) {
       const numericValue = Number(rawValue);
-      const milliseconds = rawValue.length >= 13 ? numericValue : numericValue * 1000;
+      const milliseconds =
+        rawValue.length >= 13 ? numericValue : numericValue * 1000;
       const date = new Date(milliseconds);
       if (!Number.isNaN(date.getTime())) {
         return {
@@ -118,7 +115,8 @@ export function StressAnxietyChart({
   const chartData = analysisTimeline.map((item) => {
     const record = item as Record<string, unknown>;
     const rawTimestamp =
-      typeof record.timestamp === "string" || typeof record.timestamp === "number"
+      typeof record.timestamp === "string" ||
+      typeof record.timestamp === "number"
         ? record.timestamp
         : undefined;
     const timestampInfo = formatTimestamp(rawTimestamp);
@@ -126,15 +124,11 @@ export function StressAnxietyChart({
     return {
       time: timestampInfo.display,
       fullTime: timestampInfo.full || timestampInfo.display,
-      stress:
-        getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
-      anxiety:
-        getMetricValue(record, ["anxiety", "ansiedad"]) ?? 0,
+      stress: getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
+      anxiety: getMetricValue(record, ["anxiety", "ansiedad"]) ?? 0,
       defensive:
-        getMetricValue(record, [
-          "defensive_behaviour",
-          "conducta_defensiva",
-        ]) ?? 0,
+        getMetricValue(record, ["defensive_behaviour", "conducta_defensiva"]) ??
+        0,
     };
   });
   const hasChartData = chartData.length > 0;
@@ -179,11 +173,7 @@ export function StressAnxietyChart({
       key: "posture",
       label: t("workflows.therapy.sections.first.insightBlock.posture"),
       colorClass: "bg-blue-500",
-      value: resolveInsightValue([
-        "posture",
-        "postura",
-        "postura_es",
-      ]),
+      value: resolveInsightValue(["posture", "postura", "postura_es"]),
     },
     {
       key: "presence",
@@ -200,15 +190,12 @@ export function StressAnxietyChart({
       key: "wording",
       label: t("workflows.therapy.sections.first.insightBlock.wording"),
       colorClass: "bg-purple-500",
-      value: resolveInsightValue([
-        "wording",
-        "palabras",
-      ]),
+      value: resolveInsightValue(["wording", "palabras"]),
     },
   ];
 
   const getVisibleTicks = (data: typeof chartData) => {
-     return data.map((d) => d.time);
+    return data.map((d) => d.time);
 
     const ticks = [];
     const step = Math.ceil(data.length / 5);
@@ -226,88 +213,88 @@ export function StressAnxietyChart({
     return ticks;
   };
 
-    const titleText = `7.1 – ${t("workflows.therapy.sections.first.title")}`;
-    const loadingMessage = t(
-      "workflows.therapy.sections.first.loadingMessage",
-      "Fetching the stress, anxiety, and defensive timeline."
-    );
-    const loadingDetails = t(
-      "workflows.therapy.sections.first.loadingDetails",
-      "This typically only takes a moment."
-    );
-    const errorMessageTitle = t(
-      "workflows.therapy.sections.first.errorState.title",
-      "We couldn't load this insight"
-    );
-    const errorDetails = t(
-      "workflows.therapy.sections.first.errorState.details",
-      "Something interrupted the stress and anxiety timeline. You can try again, or check back in a moment."
-    );
-    const errorFooter = t(
-      "workflows.therapy.sections.first.error.support",
-      "If this keeps happening, contact your coach or support team."
-    );
-    const retryLabel = isRetrying
-      ? t("common.retrying", "Retrying...")
-      : t("common.retry", "Try again");
-    const refreshLabel = isRetrying
-      ? t("common.refreshing", "Refreshing...")
-      : t("common.refresh", "Refresh data");
-    const actionIcon = isRetrying ? (
-      <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
-    ) : (
-      <RefreshCcw className="h-4 w-4" aria-hidden="true" />
-    );
+  const titleText = `7.1 – ${t("workflows.therapy.sections.first.title")}`;
+  const loadingMessage = t(
+    "workflows.therapy.sections.first.loadingMessage",
+    "Fetching the stress, anxiety, and defensive timeline."
+  );
+  const loadingDetails = t(
+    "workflows.therapy.sections.first.loadingDetails",
+    "This typically only takes a moment."
+  );
+  const errorMessageTitle = t(
+    "workflows.therapy.sections.first.errorState.title",
+    "We couldn't load this insight"
+  );
+  const errorDetails = t(
+    "workflows.therapy.sections.first.errorState.details",
+    "Something interrupted the stress and anxiety timeline. You can try again, or check back in a moment."
+  );
+  const errorFooter = t(
+    "workflows.therapy.sections.first.error.support",
+    "If this keeps happening, contact your coach or support team."
+  );
+  const retryLabel = isRetrying
+    ? t("common.retrying", "Retrying...")
+    : t("common.retry", "Try again");
+  const refreshLabel = isRetrying
+    ? t("common.refreshing", "Refreshing...")
+    : t("common.refresh", "Refresh data");
+  const actionIcon = isRetrying ? (
+    <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+  ) : (
+    <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+  );
 
   if (isLoading) {
-      return (
-        <TherapyStateCard
-          title={titleText}
-          variant="loading"
-          message={loadingMessage}
-          details={loadingDetails}
-        />
-      );
+    return (
+      <TherapyStateCard
+        title={titleText}
+        variant="loading"
+        message={loadingMessage}
+        details={loadingDetails}
+      />
+    );
   }
 
   if (isError) {
-      return (
-        <TherapyStateCard
-          title={titleText}
-          variant="error"
-          message={errorMessageTitle}
-          details={
-            <>
-              <span>{errorDetails}</span>
-              {errorMessage ? (
-                <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
-                  {errorMessage}
-                </span>
-              ) : null}
-            </>
-          }
-          actionLabel={retryLabel}
-          actionIcon={actionIcon}
-          disableAction={isRetrying}
-          onAction={() => refetch()}
-          footer={errorFooter}
-        />
-      );
+    return (
+      <TherapyStateCard
+        title={titleText}
+        variant="error"
+        message={errorMessageTitle}
+        details={
+          <>
+            <span>{errorDetails}</span>
+            {errorMessage ? (
+              <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
+                {errorMessage}
+              </span>
+            ) : null}
+          </>
+        }
+        actionLabel={retryLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+        footer={errorFooter}
+      />
+    );
   }
 
-    if (!hasChartData) {
-      return (
-        <TherapyStateCard
-          title={titleText}
-          variant="empty"
-          message={emptyStateMessage}
-          actionLabel={refreshLabel}
-          actionIcon={actionIcon}
-          disableAction={isRetrying}
-          onAction={() => refetch()}
-        />
-      );
-    }
+  if (!hasChartData) {
+    return (
+      <TherapyStateCard
+        title={titleText}
+        variant="empty"
+        message={emptyStateMessage}
+        actionLabel={refreshLabel}
+        actionIcon={actionIcon}
+        disableAction={isRetrying}
+        onAction={() => refetch()}
+      />
+    );
+  }
 
   return (
     <Card className={cardClassName}>
@@ -427,113 +414,106 @@ export function StressAnxietyChart({
       </CardHeader>
       <CardContent>
         <div className="overflow-x-auto">
-          {/* inner container gets a dynamic minWidth so chart can scroll horizontally on small screens */}
-          <div
-            className="h-64"
-            style={{ minWidth: `${Math.max(600, chartData.length * 80)}px` }}
-          >
+          <div className="h-64 min-w-[1000px] sm:min-w-[900px]">
             <ResponsiveContainer width="100%" height="100%">
-            <AreaChart
-              data={chartData}
-              margin={{ top: 10, right: 14, left: 0, bottom: 5 }}
-            >
-              <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
-              <XAxis
-                dataKey="time"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: "#9CA3AF", fontSize: 10 }}
-                tickMargin={8}
-                minTickGap={10}
-                interval={0}
-                ticks={getVisibleTicks(chartData)}
-              />
-              <YAxis
-                domain={[0, 100]}
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: "#9CA3AF", fontSize: 10 }}
-                label={{
-                  value: "Intensity (%)",
-                  angle: -90,
-                  position: "insideLeft",
-                  fill: "#9CA3AF",
-                  fontSize: 12,
-                  textAnchor: "middle",
-                }}
-              />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: "rgba(17, 24, 39, 0.95)",
-                  borderColor: "rgba(255, 255, 255, 0.15)",
-                  borderRadius: "0.5rem",
-                  fontSize: "12px",
-                  padding: "8px 12px",
-                  boxShadow:
-                    "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
-                }}
-                labelStyle={{
-                  color: "#E5E7EB",
-                  fontWeight: 500,
-                  marginBottom: "4px",
-                }}
-                labelFormatter={(label, payload) => {
-                  if (!payload || payload.length === 0) return label;
-                  const fullTime = payload[0]?.payload?.fullTime || label;
-                  return `${t(
-                    "xtm.time",
-                    "Time"
-                  )}: ${fullTime}`;
-                }}
-                formatter={(value: number, name: string) => {
-                  const formattedValue = `${Math.round(value)}%`;
-                  return [formattedValue, name];
-                }}
-              />
-              <Area
-                type="monotone"
-                dataKey="defensive"
-                name={t(
-                  "workflows.therapy.sections.first.graph.defensive",
-                  "Defensive"
-                )}
-                stroke="#22c55e"
-                fill="#22c55e"
-                fillOpacity={0.2}
-                strokeWidth={2}
-                dot={false}
-                activeDot={{ r: 4 }}
-              />
-              <Area
-                type="monotone"
-                dataKey="anxiety"
-                name={t(
-                  "workflows.therapy.sections.first.graph.anxiety",
-                  "Anxiety"
-                )}
-                stroke="#eab308"
-                fill="#F1E15B33"
-                fillOpacity={0.2}
-                strokeWidth={2}
-                dot={false}
-                activeDot={{ r: 4 }}
-              />
-              <Area
-                type="monotone"
-                dataKey="stress"
-                name={t(
-                  "workflows.therapy.sections.first.graph.stress",
-                  "Stress"
-                )}
-                stroke="#ef4444"
-                fill="#C9514C33"
-                fillOpacity={0.2}
-                strokeWidth={2}
-                dot={false}
-                activeDot={{ r: 4 }}
-              />
-            </AreaChart>
-          </ResponsiveContainer>
+              <AreaChart
+                data={chartData}
+                margin={{ top: 10, right: 14, left: 0, bottom: 5 }}
+              >
+                <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
+                <XAxis
+                  dataKey="time"
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "#9CA3AF", fontSize: 10 }}
+                  tickMargin={8}
+                  minTickGap={10}
+                  interval={0}
+                  ticks={getVisibleTicks(chartData)}
+                />
+                <YAxis
+                  domain={[0, 100]}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "#9CA3AF", fontSize: 10 }}
+                  label={{
+                    value: "Intensity (%)",
+                    angle: -90,
+                    position: "insideLeft",
+                    fill: "#9CA3AF",
+                    fontSize: 12,
+                    textAnchor: "middle",
+                  }}
+                />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: "rgba(17, 24, 39, 0.95)",
+                    borderColor: "rgba(255, 255, 255, 0.15)",
+                    borderRadius: "0.5rem",
+                    fontSize: "12px",
+                    padding: "8px 12px",
+                    boxShadow:
+                      "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+                  }}
+                  labelStyle={{
+                    color: "#E5E7EB",
+                    fontWeight: 500,
+                    marginBottom: "4px",
+                  }}
+                  labelFormatter={(label, payload) => {
+                    if (!payload || payload.length === 0) return label;
+                    const fullTime = payload[0]?.payload?.fullTime || label;
+                    return `${t("xtm.time", "Time")}: ${fullTime}`;
+                  }}
+                  formatter={(value: number, name: string) => {
+                    const formattedValue = `${Math.round(value)}%`;
+                    return [formattedValue, name];
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="defensive"
+                  name={t(
+                    "workflows.therapy.sections.first.graph.defensive",
+                    "Defensive"
+                  )}
+                  stroke="#22c55e"
+                  fill="#22c55e"
+                  fillOpacity={0.2}
+                  strokeWidth={2}
+                  dot={false}
+                  activeDot={{ r: 4 }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="anxiety"
+                  name={t(
+                    "workflows.therapy.sections.first.graph.anxiety",
+                    "Anxiety"
+                  )}
+                  stroke="#eab308"
+                  fill="#F1E15B33"
+                  fillOpacity={0.2}
+                  strokeWidth={2}
+                  dot={false}
+                  activeDot={{ r: 4 }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="stress"
+                  name={t(
+                    "workflows.therapy.sections.first.graph.stress",
+                    "Stress"
+                  )}
+                  stroke="#ef4444"
+                  fill="#C9514C33"
+                  fillOpacity={0.2}
+                  strokeWidth={2}
+                  dot={false}
+                  activeDot={{ r: 4 }}
+                />
+              </AreaChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </CardContent>
