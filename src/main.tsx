@@ -23,8 +23,8 @@ Sentry.init({
   //tracesSampleRate: 1.0,
   replaysSessionSampleRate: 1.0,
   replaysOnErrorSampleRate: 1.0,
-  // environment: import.meta.env.MODE,
-  // enabled: import.meta.env.PROD,
+  environment: import.meta.env.MODE,
+  enabled: import.meta.env.PROD,
 });
 
 setupI18n();
