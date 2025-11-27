@@ -25,6 +25,7 @@ Sentry.init({
       maskAllText: false,
       blockAllMedia: false,
       maskAllInputs: true,
+      useCompression: false
     }),
     //Sentry.browserTracingIntegration(),
   ],
@@ -34,7 +35,6 @@ Sentry.init({
   environment: import.meta.env.MODE,
   enabled: isEnabled,
   beforeSend(event) {
-    // Log that Sentry is capturing events (helps with debugging)
     if (import.meta.env.DEV) {
       console.log("Sentry event captured:", event);
     }
