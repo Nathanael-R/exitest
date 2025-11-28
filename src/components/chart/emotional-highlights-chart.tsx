@@ -83,11 +83,9 @@ function processData(inputData: EmotionalDataPoint[]): {
       timeMap[time].emotions[emotion] = confidence;
     }
 
-    // Track total confidence for each emotion across all timestamps
     emotionTotals[emotion] = (emotionTotals[emotion] || 0) + confidence;
   });
 
-  // Get all unique emotions
   const emotions = Object.keys(emotionTotals);
   if (emotions.length === 0) {
     return { chartData: [], emotions: [], overall: {} };
@@ -146,7 +144,6 @@ export function EmotionalHighlightsChart({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  // Format time to show only minutes and seconds
   const formatTimeTick = (time: string) => {
     const timeParts = time.split(":");
     if (timeParts.length >= 2) {
@@ -159,7 +156,6 @@ export function EmotionalHighlightsChart({
 
   const { chartData, emotions } = useMemo(() => processData(data), [data]);
 
-  // Use chartData length for tick interval, not raw data length
   const getXAxisInterval = () => {
     const len = chartData.length || 1;
     const maxTicks = isMobile ? 4 : 8;
@@ -170,18 +166,20 @@ export function EmotionalHighlightsChart({
   const renderTooltip = useCallback(
     ({ active, label, payload }: TooltipProps<number, string>) => {
       if (!active || !payload?.length) return null;
-      // Find the hovered chart data point
       const point = payload[0]?.payload as DataPoint | undefined;
       if (!point) return null;
 
-      // Show all emotions for this timestamp, even if 0%
-      const entries = emotions.map((emotion) => ({
-        emotion,
-        value: Number(point[emotion] ?? 0),
-        color: getEmotionColor(emotion),
-      })).sort((a, b) => b.value - a.value);
+      const entries = emotions
+        .map((emotion) => ({
+          emotion,
+          value: Number(point[emotion] ?? 0),
+          color: getEmotionColor(emotion),
+        }))
+        .filter((entry) => entry.value > 0)
+        .sort((a, b) => b.value - a.value);
 
-      const formattedLabel = typeof label === "string" ? formatTimeTick(label) : label ?? "";
+      const formattedLabel =
+        typeof label === "string" ? formatTimeTick(label) : label ?? "";
 
       return (
         <div className="bg-gray-900/95 border border-gray-700 rounded-lg p-3 text-xs text-white min-w-[200px] shadow-lg">
@@ -190,12 +188,20 @@ export function EmotionalHighlightsChart({
           </p>
           <div className="space-y-1">
             {entries.map(({ emotion, value, color }) => (
-              <div key={emotion} className="flex items-center justify-between gap-3">
+              <div
+                key={emotion}
+                className="flex items-center justify-between gap-3"
+              >
                 <div className="flex items-center gap-2">
-                  <span className="inline-block h-2 w-2 rounded-full" style={{ backgroundColor: color }} />
+                  <span
+                    className="inline-block h-2 w-2 rounded-full"
+                    style={{ backgroundColor: color }}
+                  />
                   <span className="capitalize text-gray-200">{emotion}</span>
                 </div>
-                <span className="font-semibold text-white">{value.toFixed(1)}%</span>
+                <span className="font-semibold text-white">
+                  {value.toFixed(1)}%
+                </span>
               </div>
             ))}
           </div>
@@ -205,7 +211,6 @@ export function EmotionalHighlightsChart({
     [emotions, t]
   );
 
-  // Order emotions so smaller averages render on top (later) and aren't hidden by large areas
   const orderedEmotions = useMemo(() => {
     if (!chartData.length || !emotions.length) return emotions;
     const averages = emotions.map((emotion) => {
@@ -220,7 +225,6 @@ export function EmotionalHighlightsChart({
       });
       return { emotion, avg: count ? sum / count : 0 };
     });
-    // Larger first, smaller last so smaller draw on top and stay visible
     return averages.sort((a, b) => b.avg - a.avg).map((e) => e.emotion);
   }, [chartData, emotions]);
 
