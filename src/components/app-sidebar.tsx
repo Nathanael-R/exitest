@@ -21,27 +21,27 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     title: t(it.title),
   }));
 
-  const { start } = useWalkthrough({
-    steps: [
-      {
-        intro:
-          "Welcome! Use this sidebar to navigate between different sections of the app.",
-        element: '[data-tour="sidebar-brand"]',
-      },
-      {
-        intro: "Click on any workflow to view and manage your sessions.",
-        element: '[data-tour="sidebar-nav"]',
-      },
-    ],
-  });
+  // const { start } = useWalkthrough({
+  //   steps: [
+  //     {
+  //       intro:
+  //         "Welcome! Use this sidebar to navigate between different sections of the app.",
+  //       element: '[data-tour="sidebar-brand"]',
+  //     },
+  //     {
+  //       intro: "Click on any workflow to view and manage your sessions.",
+  //       element: '[data-tour="sidebar-nav"]',
+  //     },
+  //   ],
+  // });
 
-  useEffect(() => {
-    const hasSeenTour = localStorage.getItem("hasSeenSidebarTour");
-    if (!hasSeenTour) {
-      start();
-      localStorage.setItem("hasSeenSidebarTour", "true");
-    }
-  }, []);
+  // useEffect(() => {
+  //   const hasSeenTour = localStorage.getItem("hasSeenSidebarTour");
+  //   if (!hasSeenTour) {
+  //     start();
+  //     localStorage.setItem("hasSeenSidebarTour", "true");
+  //   }
+  // }, []);
 
   return (
     <Sidebar collapsible="icon" {...props} className="">
@@ -57,13 +57,6 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             {t("app.brand")}
           </span>
         </div>
-        <button
-          onClick={start}
-          className="flex items-center justify-center h-8 w-8 text-white/50 hover:text-white hover:bg-white/10 rounded-full transition-colors"
-          title="Start Tour"
-        >
-          <HelpCircle className="h-4 w-4" />
-        </button>
       </SidebarHeader>
       <SidebarContent className="bg-black text-white" data-tour="sidebar-nav">
         <NavMain items={items} />
