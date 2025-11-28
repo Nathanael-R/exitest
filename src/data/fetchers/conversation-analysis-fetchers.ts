@@ -20,12 +20,12 @@ export interface NeedsObjectionsIdeas {
 }
 
 export interface ProtocolItem {
-  Timestamp: string;
-  Transcript: string;
-  Emotion: string;
-  "Body Posture": string;
-  Highlight: string;
-  Recommendation: string;
+  timestamp: string;
+  transcript: string;
+  emotion: string;
+  body_posture: string;
+  highlight: string;
+  recommendation: string;
 }
 
 export interface ProtocolData {
@@ -175,25 +175,25 @@ export async function fetchProtocolData(
     if (o && typeof o === "object") {
       const r = o as Record<string, unknown>;
       return {
-        Timestamp: typeof r.Timestamp === "string" ? r.Timestamp : "",
-        Transcript: typeof r.Transcript === "string" ? r.Transcript : "",
-        Emotion: typeof r.Emotion === "string" ? r.Emotion : "",
-        "Body Posture":
-          typeof r["Body Posture"] === "string"
-            ? (r["Body Posture"] as string)
+        timestamp: typeof r.timestamp === "string" ? r.timestamp : "",
+        transcript: typeof r.transcript === "string" ? r.transcript : "",
+        emotion: typeof r.emotion === "string" ? r.emotion : "",
+        body_posture:
+          typeof r.body_posture === "string"
+            ? (r.body_posture as string)
             : "",
-        Highlight: typeof r.Highlight === "string" ? r.Highlight : "",
-        Recommendation:
-          typeof r.Recommendation === "string" ? r.Recommendation : "",
+        highlight: typeof r.highlight === "string" ? r.highlight : "",
+        recommendation:
+          typeof r.recommendation === "string" ? r.recommendation : "",
       };
     }
     return {
-      Timestamp: "",
-      Transcript: "",
-      Emotion: "",
-      "Body Posture": "",
-      Highlight: "",
-      Recommendation: "",
+      timestamp: "",
+      transcript: "",
+      emotion: "",
+      body_posture: "",
+      highlight: "",
+      recommendation: "",
     };
   });
   return {
