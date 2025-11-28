@@ -64,10 +64,12 @@ export async function fetchNeedsObjectionsIdeas(
   conversationId: string,
   persona?: ConversationPersona
 ): Promise<NeedsObjectionsIdeas | null> {
-  const payload = persona ? { conversationId, persona } : { conversationId };
   const text = await postJson(
-    withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-2.3"),
-    payload
+    withLang(
+      "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-2.3?persona=" +
+        persona
+    ),
+    { conversationId }
   );
   if (!text.trim()) return null;
   let parsed: unknown;
@@ -147,7 +149,7 @@ export async function fetchEmotionalHighlights(
     }
     return { timestamp: "", emotional_state: null, confidence: 0, type: "" };
   });
-  console.log("output", {obj});
+  console.log("output", { obj });
   return { output };
 }
 
@@ -208,10 +210,12 @@ export async function fetchFollowUpRecommendations(
   conversationId: string,
   persona?: ConversationPersona
 ): Promise<FollowUpData | null> {
-  const payload = persona ? { conversationId, persona } : { conversationId };
   const text = await postJson(
-    withLang("https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-2.4"),
-    payload
+    withLang(
+      "https://n8n-nzgas-u27047.vm.elestio.app/webhook/oculus-tg-2.4?persona=" +
+        persona
+    ),
+    { conversationId }
   );
   if (!text.trim()) return null;
   let parsed: unknown;
