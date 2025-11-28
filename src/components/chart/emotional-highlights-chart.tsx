@@ -45,8 +45,22 @@ interface EmotionalDataPoint {
   timestamp: string;
 }
 
+const parseTimeToSeconds = (time: string): number => {
+  const parts = time.split(":").map(Number);
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+};
+
+const formatSecondsToTime = (seconds: number): string => {
+  const m = Math.floor(seconds / 60);
+  const s = seconds % 60;
+  return `${m}:${s.toString().padStart(2, "0")}`;
+};
+
 interface DataPoint {
   time: string;
+  seconds: number;
   [key: string]: number | string;
 }
 
@@ -54,12 +68,14 @@ function processData(inputData: EmotionalDataPoint[]): {
   chartData: DataPoint[];
   emotions: string[];
   overall: Record<string, number>;
+  maxSeconds: number;
 } {
   interface TimePoint {
     emotions: Record<string, number>;
   }
   const timeMap: Record<string, TimePoint> = {};
   const emotionTotals: Record<string, number> = {};
+  let maxSeconds = 0;
 
   inputData.forEach((item) => {
     if (!item || item.emotional_state === null || "body_lang_context" in item) {
@@ -71,6 +87,8 @@ function processData(inputData: EmotionalDataPoint[]): {
 
     const confidence = Math.max(0, Math.min(Number(item.confidence) || 0, 1));
     const time = String(item.timestamp);
+    const seconds = parseTimeToSeconds(time);
+    maxSeconds = Math.max(maxSeconds, seconds);
 
     if (!timeMap[time]) {
       timeMap[time] = { emotions: {} };
@@ -88,7 +106,7 @@ function processData(inputData: EmotionalDataPoint[]): {
 
   const emotions = Object.keys(emotionTotals);
   if (emotions.length === 0) {
-    return { chartData: [], emotions: [], overall: {} };
+    return { chartData: [], emotions: [], overall: {}, maxSeconds: 0 };
   }
 
   const totalConfidence = Object.values(emotionTotals).reduce(
@@ -107,11 +125,27 @@ function processData(inputData: EmotionalDataPoint[]): {
   });
 
   const chartData: DataPoint[] = [];
-  const sortedTimes = Object.entries(timeMap).sort(([timeA], [timeB]) =>
-    timeA.localeCompare(timeB)
+  const sortedTimes = Object.entries(timeMap).sort(
+    ([timeA], [timeB]) => parseTimeToSeconds(timeA) - parseTimeToSeconds(timeB)
   );
+
+  // Add start tapering point if needed
+  if (sortedTimes.length > 0) {
+    const firstTime = parseTimeToSeconds(sortedTimes[0][0]);
+    if (firstTime > 0) {
+      const startPoint: DataPoint = {
+        time: formatSecondsToTime(0),
+        seconds: 0,
+      };
+      emotions.forEach((emotion) => {
+        startPoint[emotion] = 0;
+      });
+      chartData.push(startPoint);
+    }
+  }
+
   sortedTimes.forEach(([time, timePoint]) => {
-    const point: DataPoint = { time };
+    const point: DataPoint = { time, seconds: parseTimeToSeconds(time) };
     const emotionsAtTime = timePoint.emotions;
 
     emotions.forEach((emotion) => {
@@ -122,7 +156,21 @@ function processData(inputData: EmotionalDataPoint[]): {
     chartData.push(point);
   });
 
-  return { chartData, emotions, overall };
+  // Add tapering point
+  if (maxSeconds > 0) {
+    const taperTime = Math.ceil((maxSeconds + 10) / 15) * 15;
+    const taperPoint: DataPoint = {
+      time: formatSecondsToTime(taperTime),
+      seconds: taperTime,
+    };
+    emotions.forEach((emotion) => {
+      taperPoint[emotion] = 0;
+    });
+    chartData.push(taperPoint);
+    maxSeconds = taperTime;
+  }
+
+  return { chartData, emotions, overall, maxSeconds };
 }
 
 export function EmotionalHighlightsChart({
@@ -144,24 +192,18 @@ export function EmotionalHighlightsChart({
     return () => window.removeEventListener("resize", handleResize);
   }, []);
 
-  const formatTimeTick = (time: string) => {
-    const timeParts = time.split(":");
-    if (timeParts.length >= 2) {
-      return `${timeParts[timeParts.length - 2]}:${
-        timeParts[timeParts.length - 1]
-      }`;
+  const { chartData, emotions, maxSeconds } = useMemo(
+    () => processData(data),
+    [data]
+  );
+
+  const ticks = useMemo(() => {
+    const t = [];
+    for (let i = 0; i <= maxSeconds; i += 30) {
+      t.push(i);
     }
-    return time;
-  };
-
-  const { chartData, emotions } = useMemo(() => processData(data), [data]);
-
-  const getXAxisInterval = () => {
-    const len = chartData.length || 1;
-    const maxTicks = isMobile ? 4 : 8;
-    const interval = Math.ceil(len / maxTicks);
-    return Math.max(interval - 1, 0);
-  };
+    return t;
+  }, [maxSeconds]);
 
   const renderTooltip = useCallback(
     ({ active, label, payload }: TooltipProps<number, string>) => {
@@ -178,8 +220,7 @@ export function EmotionalHighlightsChart({
         .filter((entry) => entry.value > 0)
         .sort((a, b) => b.value - a.value);
 
-      const formattedLabel =
-        typeof label === "string" ? formatTimeTick(label) : label ?? "";
+      const formattedLabel = formatSecondsToTime(Number(label));
 
       return (
         <div className="bg-gray-900/95 border border-gray-700 rounded-lg p-3 text-xs text-white min-w-[200px] shadow-lg">
@@ -244,9 +285,6 @@ export function EmotionalHighlightsChart({
               />
               <span className="text-gray-300 whitespace-nowrap capitalize">
                 {emotion}
-                {/* {Number.isFinite(overall[emotion]) && (
-                  <span className="text-gray-400"> · {overall[emotion]}%</span>
-                )} */}
               </span>
             </div>
           ))}
@@ -274,7 +312,10 @@ export function EmotionalHighlightsChart({
               />
 
               <XAxis
-                dataKey="time"
+                dataKey="seconds"
+                type="number"
+                domain={[0, "dataMax"]}
+                ticks={ticks}
                 tickLine={false}
                 axisLine={{ stroke: "#6B7280", strokeWidth: 1 }}
                 tick={{
@@ -293,9 +334,7 @@ export function EmotionalHighlightsChart({
                   fontSize: 13,
                 }}
                 tickMargin={8}
-                interval={getXAxisInterval()}
-                minTickGap={isMobile ? 30 : 10}
-                tickFormatter={formatTimeTick}
+                tickFormatter={formatSecondsToTime}
               />
 
               <YAxis
