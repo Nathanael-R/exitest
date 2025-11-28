@@ -105,7 +105,7 @@ export function ProtocolTable({
           >
             <div className="flex justify-between items-start">
               <div className="font-medium text-sm">
-                {item.timestamp?.split(".")[0] || ""}
+                {item.timestamp}
               </div>
               <div className="text-xs bg-gray-800 p-2 rounded-full whitespace-nowrap">
                 {item.emotion}
@@ -175,8 +175,7 @@ export function ProtocolTable({
                   className="border-b border-white/10"
                 >
                   <td className="px-2 py-2 text-sm align-top">
-                    {item.timestamp?.split(".")[0] || ""}{" "}
-                    {/* Show only HH:MM:SS part */}
+                    {item.timestamp}
                   </td>
                   <td className="px-2 py-2 text-sm align-top">
                     <span className="inline-block bg-gray-800 px-2 py-0.5 rounded-full text-xs">
@@ -235,7 +234,7 @@ export function ProtocolTable({
                   className="hover:bg-white/5 transition-colors"
                 >
                   <td className="p-3 text-sm align-top whitespace-nowrap">
-                    {item.timestamp.split(":")[0]}
+                    {item.timestamp}
                   </td>
                   <td className="p-3 text-sm align-top">
                     <span className="inline-flex items-center  p-2-0.5 rounded-full text-xs leading-5 font-medium text-gray-100">
