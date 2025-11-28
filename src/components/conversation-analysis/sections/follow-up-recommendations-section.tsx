@@ -66,7 +66,7 @@ export function FollowUpRecommendationsSection({
                   "Final Sentiment"
                 )}
               </h3>
-              <p className="text-white">{followUpQuery.data.overallDelivery}</p>
+              <p className="text-white">{followUpQuery.data.finalSentiment}</p>
             </div>
             <div>
               <h3 className="text-sm font-medium text-gray-400 mb-1">
