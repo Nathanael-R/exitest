@@ -1,6 +1,16 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  DialogFooter,
+  DialogClose,
+} from "@/components/ui/dialog";
+import {
   Area,
   AreaChart,
   CartesianGrid,
@@ -10,6 +20,7 @@ import {
   Tooltip,
 } from "recharts";
 import type { TooltipProps } from "recharts";
+import { Button } from "../ui/button";
 
 const EMOTION_COLORS: Record<string, string> = {
   concerned: "#EFD1BDAB",
@@ -37,6 +48,75 @@ const getEmotionColor = (emotion: string): string => {
     EMOTION_COLORS[normalizedEmotion] ||
     generateColorForEmotion(normalizedEmotion)
   );
+};
+
+const EMOTION_INFO: Record<string, string> = {
+  concerned:
+    "Indicates worry, apprehension, or mild anxiety about a topic or situation. May signal the need for reassurance or clarification.",
+  defensive:
+    "Shows resistance or protective behavior, often in response to perceived criticism or challenge. May indicate disagreement or discomfort.",
+  excited:
+    "Reflects enthusiasm, eagerness, or high energy about a subject. Often accompanies positive engagement and interest.",
+  neutral:
+    "Represents a calm, balanced emotional state without strong positive or negative feelings. Indicates objective or measured responses.",
+  sad: "Conveys feelings of unhappiness, disappointment, or low mood. May require empathetic responses or emotional support.",
+  happy:
+    "Demonstrates joy, satisfaction, or positive feelings. Indicates successful engagement or agreement.",
+  angry:
+    "Shows frustration, irritation, or strong displeasure. May signal conflict, disagreement, or unmet needs.",
+  surprised:
+    "Reflects unexpected reactions, either positive or negative. Can indicate new information or unforeseen developments.",
+};
+
+const EMOTION_CATEGORIES: Record<string, string[]> = {
+  affective: [
+    "calmness",
+    "relaxed",
+    "contentment",
+    "positive",
+    "negative",
+    "excited",
+    "frustrated",
+    "irritated",
+    "anger",
+    "disgust",
+    "anxious",
+    "surprise",
+    "joy",
+    "contempt",
+    "micro-surprise",
+  ],
+  engagement: [
+    "focused",
+    "attentive",
+    "engaged",
+    "cognitive load",
+    "congnitive load",
+    "problem solving",
+    "evaluative thinking",
+    "reflective thinking",
+    "decision-making",
+  ],
+  conflict: [
+    "confusion",
+    "overwhelmed",
+    "uncertain",
+    "curious",
+    "motivated",
+    "determined",
+    "hesitant",
+    "disengaged",
+    "bored",
+  ],
+  control: ["emotional suppression", "micro-expression leakage"],
+  stress: [
+    "micro-stress",
+    "stress",
+    "high stress",
+    "fatigue",
+    "drowsy",
+    "tense",
+  ],
 };
 
 interface EmotionalDataPoint {
@@ -181,6 +261,7 @@ export function EmotionalHighlightsChart({
 }) {
   const [isMobile, setIsMobile] = useState(false);
   const [chartHeight, setChartHeight] = useState(250);
+  const [selectedEmotions, setSelectedEmotions] = useState<string[]>([]);
   const { t } = useTranslation();
   useEffect(() => {
     const handleResize = () => {
@@ -197,6 +278,33 @@ export function EmotionalHighlightsChart({
     [data]
   );
 
+  // Initialize selected emotions when emotions change
+  useEffect(() => {
+    if (emotions.length > 0 && selectedEmotions.length === 0) {
+      setSelectedEmotions(emotions);
+    }
+  }, [emotions, selectedEmotions.length]);
+
+  // Filter chart data based on selected emotions
+  const filteredChartData = useMemo(() => {
+    if (selectedEmotions.length === 0) return chartData;
+
+    return chartData.map((point) => {
+      const filteredPoint: DataPoint = {
+        time: point.time,
+        seconds: point.seconds,
+      };
+
+      selectedEmotions.forEach((emotion) => {
+        if (emotion in point) {
+          filteredPoint[emotion] = point[emotion];
+        }
+      });
+
+      return filteredPoint;
+    });
+  }, [chartData, selectedEmotions]);
+
   const ticks = useMemo(() => {
     const t = [];
     for (let i = 0; i <= maxSeconds; i += 30) {
@@ -205,13 +313,25 @@ export function EmotionalHighlightsChart({
     return t;
   }, [maxSeconds]);
 
+  const toggleEmotion = useCallback((emotion: string) => {
+    setSelectedEmotions((prev) => {
+      if (prev.includes(emotion)) {
+        // Don't allow deselecting all emotions
+        if (prev.length === 1) return prev;
+        return prev.filter((e) => e !== emotion);
+      } else {
+        return [...prev, emotion];
+      }
+    });
+  }, []);
+
   const renderTooltip = useCallback(
     ({ active, label, payload }: TooltipProps<number, string>) => {
       if (!active || !payload?.length) return null;
       const point = payload[0]?.payload as DataPoint | undefined;
       if (!point) return null;
 
-      const entries = emotions
+      const entries = selectedEmotions
         .map((emotion) => ({
           emotion,
           value: Number(point[emotion] ?? 0),
@@ -249,12 +369,12 @@ export function EmotionalHighlightsChart({
         </div>
       );
     },
-    [emotions, t]
+    [selectedEmotions, t]
   );
 
   const orderedEmotions = useMemo(() => {
-    if (!chartData.length || !emotions.length) return emotions;
-    const averages = emotions.map((emotion) => {
+    if (!chartData.length || !selectedEmotions.length) return selectedEmotions;
+    const averages = selectedEmotions.map((emotion) => {
       let sum = 0;
       let count = 0;
       chartData.forEach((point) => {
@@ -267,27 +387,157 @@ export function EmotionalHighlightsChart({
       return { emotion, avg: count ? sum / count : 0 };
     });
     return averages.sort((a, b) => b.avg - a.avg).map((e) => e.emotion);
-  }, [chartData, emotions]);
+  }, [chartData, selectedEmotions]);
+
+  const toggleCategory = useCallback(
+    (category: string) => {
+      const categoryEmotions = EMOTION_CATEGORIES[category];
+      if (!categoryEmotions) return;
+
+      setSelectedEmotions((prev) => {
+        // Find which emotions from this category are currently available in the chart data
+        const availableCategoryEmotions = categoryEmotions.filter((e) =>
+          emotions.includes(e)
+        );
+
+        if (availableCategoryEmotions.length === 0) return prev;
+
+        // Check if all available emotions in this category are currently selected
+        const allSelected = availableCategoryEmotions.every((e) =>
+          prev.includes(e)
+        );
+
+        if (allSelected) {
+          // Deselect all
+          const newSelection = prev.filter(
+            (e) => !availableCategoryEmotions.includes(e)
+          );
+          // Prevent empty selection if needed, consistent with toggleEmotion
+          if (newSelection.length === 0 && emotions.length > 0) {
+            return prev;
+          }
+          return newSelection;
+        } else {
+          // Select all
+          const toAdd = availableCategoryEmotions.filter(
+            (e) => !prev.includes(e)
+          );
+          return [...prev, ...toAdd];
+        }
+      });
+    },
+    [emotions]
+  );
 
   return (
     <div className="w-full">
       <div className={`mb-4 sm:mb-6 px-2 sm:px-0 ${isMobile ? "-mx-2" : ""}`}>
+        {/* Category Filters */}
+        <div className="mb-4">
+          <span className="text-sm text-gray-400 block mb-2">
+            {t("common.filterByCategory", "Filter by category:")}
+          </span>
+          <div
+            className={`flex w-full gap-2 sm:gap-3 text-xs sm:text-sm ${
+              isMobile ? "flex-nowrap overflow-x-auto pb-2" : "flex-wrap"
+            }`}
+          >
+            {Object.keys(EMOTION_CATEGORIES).map((category) => {
+              const categoryEmotions = EMOTION_CATEGORIES[category];
+              const availableCategoryEmotions = categoryEmotions.filter((e) =>
+                emotions.includes(e)
+              );
+              const isAvailable = availableCategoryEmotions.length > 0;
+
+              // Determine state: all selected, some selected, none selected
+              const selectedCount = availableCategoryEmotions.filter((e) =>
+                selectedEmotions.includes(e)
+              ).length;
+              const isAllSelected =
+                isAvailable &&
+                selectedCount === availableCategoryEmotions.length;
+              const isSomeSelected =
+                isAvailable && selectedCount > 0 && !isAllSelected;
+
+              return (
+                <button
+                  key={category}
+                  onClick={() => toggleCategory(category)}
+                  disabled={!isAvailable}
+                  className={`flex items-center gap-2 shrink-0 px-3 py-1.5 rounded-full transition-all border-2 ${
+                    !isAvailable
+                      ? "bg-gray-800/20 border-gray-800/20 text-gray-600 cursor-not-allowed"
+                      : isAllSelected
+                      ? "bg-blue-600/20 border-blue-500 text-blue-100 shadow-md"
+                      : isSomeSelected
+                      ? "bg-blue-900/20 border-blue-500/50 text-blue-200"
+                      : "bg-gray-800/30 border-gray-700/50 text-gray-400 hover:border-gray-600"
+                  }`}
+                >
+                  <span className="whitespace-nowrap capitalize">
+                    {category}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 mb-2">
+          <span className="text-sm text-gray-400">
+            {t("common.filterBy", "Filter by emotions:")}
+          </span>
+          <button
+            onClick={() => setSelectedEmotions(emotions)}
+            className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
+          >
+            {t("common.selectAll", "Select All")}
+          </button>
+          <button
+            onClick={() => {
+              if (selectedEmotions.length > 1) {
+                setSelectedEmotions([emotions[0]]);
+              }
+            }}
+            className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
+          >
+            {t("common.clearAll", "Clear All")}
+          </button>
+        </div>
         <div
-          className={`flex w-full gap-3 sm:gap-6 mt-2 sm:mt-4 text-xs sm:text-sm ${
+          className={`flex w-full gap-3 sm:gap-3 mt-2 sm:mt-3 text-xs sm:text-sm ${
             isMobile ? "flex-nowrap overflow-x-auto pb-2" : "flex-wrap"
           }`}
         >
-          {emotions.map((emotion) => (
-            <div key={emotion} className="flex items-center gap-2 shrink-0">
-              <div
-                className="w-3 h-3 rounded-full shrink-0"
-                style={{ backgroundColor: getEmotionColor(emotion) }}
-              />
-              <span className="text-gray-300 whitespace-nowrap capitalize">
-                {emotion}
-              </span>
-            </div>
-          ))}
+          {emotions.map((emotion) => {
+            const isSelected = selectedEmotions.includes(emotion);
+            return (
+              <button
+                key={emotion}
+                onClick={() => toggleEmotion(emotion)}
+                className={`flex items-center gap-2 shrink-0 px-3 py-1.5 rounded-full transition-all ${
+                  isSelected
+                    ? "bg-gray-700/50 border-2 border-gray-600 shadow-md"
+                    : "bg-gray-800/30 border-2 border-gray-700/50 opacity-40 hover:opacity-70"
+                }`}
+              >
+                <div
+                  className="w-3 h-3 rounded-full shrink-0"
+                  style={{
+                    backgroundColor: getEmotionColor(emotion),
+                    opacity: isSelected ? 1 : 0.5,
+                  }}
+                />
+                <span
+                  className={`whitespace-nowrap capitalize ${
+                    isSelected ? "text-gray-200" : "text-gray-500"
+                  }`}
+                >
+                  {emotion}
+                </span>
+              </button>
+            );
+          })}
         </div>
       </div>
 
@@ -298,7 +548,7 @@ export function EmotionalHighlightsChart({
         >
           <ResponsiveContainer width="100%" height="100%">
             <AreaChart
-              data={chartData}
+              data={filteredChartData}
               margin={{
                 bottom: 20,
                 right: 30,
@@ -367,7 +617,7 @@ export function EmotionalHighlightsChart({
                 cursor={{ stroke: "#9CA3AF", strokeDasharray: "3 3" }}
               />
 
-              {(orderedEmotions || emotions).map((emotion) => {
+              {(orderedEmotions || selectedEmotions).map((emotion) => {
                 const color = getEmotionColor(emotion);
                 return (
                   <Area
