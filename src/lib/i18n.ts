@@ -746,8 +746,8 @@ export const resources = {
               },
             },
             third: {
-              title: "Long-Term Emotion & Confidence Feedback",
-              subtitle: "Showing emotion distribution across sessions",
+              title: "Long-Term Emotional Intensity Feedback",
+              subtitle: "Showing emotional intensity distribution across sessions",
               view: "View more details",
               summary: "Session summary",
               table: {
@@ -755,8 +755,8 @@ export const resources = {
                 date: "Date",
                 duration: "Duration",
                 peakEmotion: "Peak Emotion",
-                avgConfidence: "Avg Confidence",
-                perSession: "Average confidence per session",
+                avgConfidence: "Avg Emotional Intensity",
+                perSession: "Average emotional intensity per session",
                 intensity: "Intensity",
               },
               filters: {
@@ -3033,28 +3033,27 @@ export const resources = {
               subtitle:
                 "Rastrea la intensidad y el tipo de emociones a lo largo del tiempo para revelar patrones recurrentes, puntos de escalada y momentos de alivio.",
             },
-            third: {
-              title:
-                "Retroalimentación a largo plazo sobre emoción y confianza",
-              subtitle:
-                "Mostrando la distribución de emociones a lo largo de las sesiones",
-              view: "Ver más detalles",
-              summary: "Resumen de la sesión",
-              table: {
-                sessions: "Sesiones",
-                date: "Fecha",
-                duration: "Duración",
-                peakEmotion: "Emoción Principal",
-                avgConfidence: "Confianza Promedio",
-                perSession: "Confianza promedio por sesión",
-                intensity: "Intensidad",
-              },
-              filters: {
-                lastSessions: "Últimas {{count}} sesiones",
-                allEmotions: "Todas las emociones",
-                filterByEmotions: "Filtrar por emociones",
-              },
-            },
+third: {
+  title: "Retroalimentación de intensidad emocional a largo plazo",
+  subtitle: "Mostrando la distribución de intensidad emocional a través de las sesiones",
+  view: "Ver más detalles",
+  summary: "Resumen de la sesión",
+  table: {
+    sessions: "Sesiones",
+    date: "Fecha",
+    duration: "Duración",
+    peakEmotion: "Emoción pico",
+    avgConfidence: "Intensidad emocional promedio",
+    perSession: "Intensidad emocional promedio por sesión",
+    intensity: "Intensidad",
+  },
+  filters: {
+    allEmotions: "Todas las emociones",
+    lastSessions: "Últimas {{count}} sesiones",
+    filterByEmotions: "Filtrar por emociones",
+  },
+},
+
             fourth: {
               title:
                 "Reacciones del avatar en tiempo real durante picos emocionales",
@@ -5213,27 +5212,27 @@ export const resources = {
               subtitle:
                 "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
             },
-            third: {
-              title: "Langfristiges Feedback zu Emotionen und Vertrauen",
-              subtitle:
-                "Zeigt die Verteilung der Emotionen über die Sitzungen hinweg",
-              view: "Weitere Details anzeigen",
-              summary: "Sitzungszusammenfassung",
-              table: {
-                sessions: "Sitzungen",
-                date: "Datum",
-                duration: "Dauer",
-                peakEmotion: "Hauptemotion",
-                avgConfidence: "Durchschnittliche Zuversicht",
-                perSession: "Durchschnittliche Zuversicht pro Sitzung",
-                intensity: "Intensität",
-              },
-              filters: {
-                lastSessions: "Letzte {{count}} Sitzungen",
-                allEmotions: "Alle Emotionen",
-                filterByEmotions: "Nach Emotionen filtern",
-              },
-            },
+third: {
+  title: "Langfristiges Feedback zur emotionalen Intensität",
+  subtitle: "Verteilung der emotionalen Intensität über die Sitzungen hinweg",
+  view: "Weitere Details anzeigen",
+  summary: "Sitzungsübersicht",
+  table: {
+    sessions: "Sitzungen",
+    date: "Datum",
+    duration: "Dauer",
+    peakEmotion: "Höchstemotion",
+    avgConfidence: "Durchschnittliche emotionale Intensität",
+    perSession: "Durchschnittliche emotionale Intensität pro Sitzung",
+    intensity: "Intensität",
+  },
+  filters: {
+    allEmotions: "Alle Emotionen",
+    lastSessions: "Letzte {{count}} Sitzungen",
+    filterByEmotions: "Nach Emotionen filtern",
+  },
+},
+
             fourth: {
               title:
                 "Echtzeit-Avatar-Reaktionen während emotionaler Höhepunkte",
