@@ -7,49 +7,97 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { MessageSquarePlus, Sparkles, History, Star } from "lucide-react";
+import {
+  MessageSquarePlus,
+  Sparkles,
+  History,
+  Star,
+  Bot,
+  X,
+  Map,
+} from "lucide-react";
 import { ChangelogTab } from "./feedback/changelog-tab";
 import { FeatureRequestTab } from "./feedback/feature-request-tab";
 import { SurveyTab } from "./feedback/survey-tab";
 
 export default function FloatingWidgetMenu() {
-  const [open, setOpen] = useState(false);
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
+  const [isAssistantOpen, setIsAssistantOpen] = useState(false);
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("changelog");
 
   return (
     <>
-      <style>{`
-        elevenlabs-convai::part(widget),
-        elevenlabs-convai::part(window),
-        elevenlabs-convai::part(chat),
-        elevenlabs-convai::part(container) {
-          min-height: 600px;
-          height: 600px;
-          min-width: 350px;
-        }
-      `}</style>
+      <div className="fixed bottom-12 right-6 z-50 flex flex-col items-end gap-3">
+        {isMenuOpen && (
+          <>
+            <div className="group flex items-center gap-3 animate-in slide-in-from-bottom-2 fade-in duration-200">
+              <span className="bg-black/80 text-white text-xs px-2 py-1 rounded opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md border border-white/10">
+                AI Assistant
+              </span>
+              <Button
+                className="h-10 w-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 shadow-lg hover:bg-black/80 transition-all duration-300"
+                size="icon"
+                onClick={() => {
+                  setIsAssistantOpen(true);
+                  setIsMenuOpen(false);
+                }}
+              >
+                <Bot className="h-4 w-4 text-white/80" />
+              </Button>
+            </div>
 
-      {/* ElevenLabs Widget */}
-      {/* @ts-ignore */}
-      <elevenlabs-convai agent-id="agent_6401kagvpg9jfjx80feczda8ntce"></elevenlabs-convai>
+            <div className="group flex items-center gap-3 animate-in slide-in-from-bottom-1 fade-in duration-200">
+              <span className="bg-black/80 text-white text-xs px-2 py-1 rounded opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md border border-white/10">
+                Feedback
+              </span>
+              <Button
+                className="h-10 w-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 shadow-lg hover:bg-black/80 transition-all duration-300"
+                size="icon"
+                onClick={() => {
+                  setIsFeedbackOpen(true);
+                  setIsMenuOpen(false);
+                }}
+              >
+                <MessageSquarePlus className="h-4 w-4 text-white/80" />
+              </Button>
+            </div>
+          </>
+        )}
 
-      {/* Floating Feedback Button */}
-      <div className="fixed bottom-24 right-6 z-50">
-        <div className="relative group flex items-center justify-end">
-          <span className="absolute right-14 bg-black/80 text-white text-xs px-2 py-1 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md border border-white/10">
-            Feedback
-          </span>
-          <Button
-            className="h-12 w-12 rounded-full bg-black/60 backdrop-blur-md border border-white/10 shadow-lg hover:bg-black/80 transition-all duration-300"
-            size="icon"
-            onClick={() => setOpen(true)}
+        <Button
+          className={`h-12 rounded-full bg-transparent backdrop-blur-xl border border-white/50  hover:shadow-[0_0_25px_rgba(139,92,246,0.7)] transition-all duration-300 ${
+            isMenuOpen ? "w-12 px-0 rotate-90" : "w-auto px-5"
+          }`}
+          onClick={() => setIsMenuOpen(!isMenuOpen)}
+        >
+          <Map
+            className={`h-5 w-5 text-white transition-all duration-300 ${
+              isMenuOpen
+                ? "rotate-90 scale-0 opacity-0 absolute"
+                : "scale-100 opacity-100"
+            }`}
+          />
+          <span
+            className={`text-white font-orbitron font-bold tracking-wider whitespace-nowrap overflow-hidden transition-all duration-300 ${
+              isMenuOpen
+                ? "max-w-0 opacity-0 ml-0"
+                : "max-w-[150px] opacity-100 ml-2"
+            }`}
           >
-            <MessageSquarePlus className="h-5 w-5 text-white/80" />
-          </Button>
-        </div>
+            EXPLORE
+          </span>
+          <X
+            className={`h-5 w-5 text-white transition-all duration-300 absolute ${
+              isMenuOpen
+                ? "scale-100 opacity-100 rotate-0"
+                : "scale-0 opacity-0 -rotate-90"
+            }`}
+          />
+        </Button>
       </div>
 
-      <Dialog open={open} onOpenChange={setOpen}>
+      <Dialog open={isFeedbackOpen} onOpenChange={setIsFeedbackOpen}>
         <DialogContent className="sm:max-w-[500px] bg-black/80 border-white/10 text-white backdrop-blur-2xl shadow-[0_0_50px_rgba(0,0,0,0.5),inset_0_0_20px_rgba(255,255,255,0.02)]">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">
@@ -98,6 +146,24 @@ export default function FloatingWidgetMenu() {
               <SurveyTab />
             </TabsContent>
           </Tabs>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isAssistantOpen} onOpenChange={setIsAssistantOpen}>
+        <DialogContent className="sm:max-w-[400px] h-[650px] bg-black/80 border-white/10 text-white backdrop-blur-2xl shadow-[0_0_50px_rgba(0,0,0,0.5),inset_0_0_20px_rgba(255,255,255,0.02)] p-0 overflow-hidden">
+          <style>{`
+            elevenlabs-convai::part(widget),
+            elevenlabs-convai::part(window),
+            elevenlabs-convai::part(chat),
+            elevenlabs-convai::part(container) {
+              height: 100%;
+              width: 100%;
+              border: none;
+              background: transparent;
+            }
+          `}</style>
+          {/* @ts-ignore */}
+          <elevenlabs-convai agent-id="agent_6401kagvpg9jfjx80feczda8ntce"></elevenlabs-convai>
         </DialogContent>
       </Dialog>
     </>
