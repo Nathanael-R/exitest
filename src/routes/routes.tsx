@@ -69,6 +69,9 @@ const TrainingAndLearning = lazy(
   () => import("@/workflows/training-and-learning")
 );
 const UXProductFeedback = lazy(() => import("@/workflows/ux-product-feedback"));
+const FeatureRequestsPage = lazy(
+  () => import("@/(dashboard)/feature-requests")
+);
 
 // Helper for Suspense
 const withSuspense = (
@@ -304,6 +307,16 @@ export const appRoutes: RouteObject[] = [
         element: (
           <ProtectedRoute>
             <RedirectPage />
+          </ProtectedRoute>
+        ),
+      },
+
+      // Feature Requests Page
+      {
+        path: "/feature-requests",
+        element: (
+          <ProtectedRoute>
+            {withSuspense(FeatureRequestsPage, "Loading feature requests…")}
           </ProtectedRoute>
         ),
       },
