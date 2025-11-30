@@ -21,7 +21,7 @@ Sentry.init({
     //Sentry.browserTracingIntegration(),
   ],
   //tracesSampleRate: 1.0,
-  replaysSessionSampleRate: 1.0,
+  replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
   // environment: import.meta.env.MODE,
   // enabled: import.meta.env.PROD,
