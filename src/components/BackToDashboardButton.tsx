@@ -4,19 +4,19 @@ import { useNavigate } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 import React from "react";
 
-export function BackToDashboardButton({ className = "" }: { className?: string }) {
-  const role = useAuthStore((s) => s.role);
+export function BackToDashboardButton({
+  className = "",
+}: {
+  className?: string;
+}) {
   const navigate = useNavigate();
-
-  const dashboardPath = role === "admin" ? "/admin-dashboard" : "/student-dashboard";
 
   return (
     <Button
-      onClick={() => navigate(dashboardPath)}
-      variant="outline"
-      className={`inline-flex items-center gap-2 ${className}`}
+      onClick={() => navigate("/student-dashboard")}
+      className={`mb-6 text-white/80 hover:text-white hover:bg-white/5 transition-all border border-white/50 duration-300 group ${className}`}
     >
-      <ArrowLeft className="h-4 w-4" />
+      <ArrowLeft className="w-4 h-4 mr-2 group-hover:-translate-x-1 transition-transform" />
       <span>Back to Dashboard</span>
     </Button>
   );

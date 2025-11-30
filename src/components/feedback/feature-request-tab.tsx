@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Sparkles, Send, ThumbsUp } from "lucide-react";
+import { Sparkles, Send, ThumbsUp, Eye } from "lucide-react";
 import { toast } from "sonner";
 import {
   Popover,
@@ -26,6 +26,7 @@ import {
   limit,
 } from "firebase/firestore";
 import { useAuthStore } from "@/lib/authStore";
+import { useNavigate } from "react-router-dom";
 
 interface FeatureRequest {
   id: string;
@@ -39,6 +40,7 @@ interface FeatureRequest {
 
 export function FeatureRequestTab() {
   const { user } = useAuthStore();
+  const navigate = useNavigate();
   const [featureTitle, setFeatureTitle] = useState("");
   const [featureDesc, setFeatureDesc] = useState("");
   const [isSubmittingFeature, setIsSubmittingFeature] = useState(false);
@@ -129,77 +131,88 @@ export function FeatureRequestTab() {
             Check if it's already requested before submitting.
           </p>
         </div>
-        <Popover>
-          <PopoverTrigger asChild>
-            <Button
-              variant="outline"
-              size="sm"
-              className="h-8 text-xs bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
-            >
-              View Top 5
-            </Button>
-          </PopoverTrigger>
-          <PopoverContent
-            className="w-80 bg-black/90 border-white/10 text-white backdrop-blur-xl p-0 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.8)]"
-            align="end"
+        <div className="flex gap-2">
+          <Button
+            variant="outline"
+            size="sm"
+            onClick={() => navigate("/feature-requests")}
+            className="h-8 text-xs bg-blue-500/10 border-blue-500/30 text-blue-300 hover:bg-blue-500/20 hover:border-blue-500/50 transition-all duration-300"
           >
-            <div className="p-4 border-b border-white/10 bg-white/5">
-              <h4 className="font-medium text-sm text-white">
-                Top Requested Features
-              </h4>
-            </div>
-            <div className="p-2 space-y-1">
-              {topRequests.length === 0 ? (
-                <div className="p-4 text-center text-xs text-white/40">
-                  No requests yet. Be the first!
-                </div>
-              ) : (
-                topRequests.map((req, i) => (
-                  <div
-                    key={req.id}
-                    className="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors group cursor-default border border-transparent hover:border-white/5"
-                  >
-                    <span className="text-xs font-mono text-white/30 w-5 group-hover:text-white/60 transition-colors">
-                      #{i + 1}
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-sm font-medium truncate text-white/80 group-hover:text-white transition-colors">
-                        {req.title}
-                      </p>
-                      <div className="flex items-center gap-3 mt-1">
-                        <span
-                          className={`text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-white/5 text-white/50 capitalize ${
-                            req.status === "in-progress"
-                              ? "border-emerald-500/20 text-emerald-400/80"
-                              : req.status === "planned"
-                              ? "border-blue-500/20 text-blue-400/80"
-                              : ""
-                          }`}
-                        >
-                          {req.status.replace("-", " ")}
-                        </span>
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleVote(req);
-                          }}
-                          className={`flex items-center gap-1.5 text-[10px] transition-all ${
-                            user && req.votedBy.includes(user.uid)
-                              ? "text-white font-bold drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]"
-                              : "text-white/30 hover:text-white/70"
-                          }`}
-                        >
-                          <ThumbsUp className="w-3 h-3" />
-                          {req.votes}
-                        </button>
+            <Eye className="w-3 h-3 mr-1.5" />
+            View All Ideas
+          </Button>
+          <Popover>
+            <PopoverTrigger asChild>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-8 text-xs bg-white/5 border-white/10 text-white/70 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
+              >
+                View Top 5
+              </Button>
+            </PopoverTrigger>
+            <PopoverContent
+              className="w-80 bg-black/90 border-white/10 text-white backdrop-blur-xl p-0 shadow-[0_20px_60px_-10px_rgba(0,0,0,0.8)]"
+              align="end"
+            >
+              <div className="p-4 border-b border-white/10 bg-white/5">
+                <h4 className="font-medium text-sm text-white">
+                  Top Requested Features
+                </h4>
+              </div>
+              <div className="p-2 space-y-1">
+                {topRequests.length === 0 ? (
+                  <div className="p-4 text-center text-xs text-white/40">
+                    No requests yet. Be the first!
+                  </div>
+                ) : (
+                  topRequests.map((req, i) => (
+                    <div
+                      key={req.id}
+                      className="flex items-center gap-3 p-3 rounded-lg hover:bg-white/5 transition-colors group cursor-default border border-transparent hover:border-white/5"
+                    >
+                      <span className="text-xs font-mono text-white/30 w-5 group-hover:text-white/60 transition-colors">
+                        #{i + 1}
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        <p className="text-sm font-medium truncate text-white/80 group-hover:text-white transition-colors">
+                          {req.title}
+                        </p>
+                        <div className="flex items-center gap-3 mt-1">
+                          <span
+                            className={`text-[10px] px-1.5 py-0.5 rounded bg-white/5 border border-white/5 text-white/50 capitalize ${
+                              req.status === "in-progress"
+                                ? "border-emerald-500/20 text-emerald-400/80"
+                                : req.status === "planned"
+                                ? "border-blue-500/20 text-blue-400/80"
+                                : ""
+                            }`}
+                          >
+                            {req.status.replace("-", " ")}
+                          </span>
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleVote(req);
+                            }}
+                            className={`flex items-center gap-1.5 text-[10px] transition-all ${
+                              user && req.votedBy.includes(user.uid)
+                                ? "text-white font-bold drop-shadow-[0_0_5px_rgba(255,255,255,0.5)]"
+                                : "text-white/30 hover:text-white/70"
+                            }`}
+                          >
+                            <ThumbsUp className="w-3 h-3" />
+                            {req.votes}
+                          </button>
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))
-              )}
-            </div>
-          </PopoverContent>
-        </Popover>
+                  ))
+                )}
+              </div>
+            </PopoverContent>
+          </Popover>
+        </div>
       </div>
 
       <form onSubmit={handleFeatureSubmit} className="space-y-5">
