@@ -472,11 +472,11 @@ export const resources = {
           title: "Conversation Analysis and Summary",
           sections: {
             2.2: {
-              title: "Emotional hihlights and shifts",
+              title: "Emotional highlights and shifts",
               desc: "Tracks emotion changes to pinpoint key engagement moments.",
               chart: {
                 axes: {
-                  vertical: "Confidence",
+                  vertical: "Intensity",
                   horizontal: "Timestamp",
                 },
               },
@@ -2785,7 +2785,7 @@ export const resources = {
               desc: "Rastrea los cambios emocionales para identificar momentos clave de interacción.",
               chart: {
                 axes: {
-                  vertical: "Confianza",
+                  vertical: "Intensidad",
                   horizontal: "Marca de tiempo",
                 },
               },
@@ -4966,7 +4966,7 @@ third: {
               desc: "Verfolgt emotionale Veränderungen, um Schlüsselmomente des Engagements zu erkennen.",
               chart: {
                 axes: {
-                  vertical: "Vertrauen",
+                  vertical: "Intensität",
                   horizontal: "Zeitstempel",
                 },
               },
