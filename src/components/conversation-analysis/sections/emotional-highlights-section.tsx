@@ -96,7 +96,7 @@ export function EmotionalHighlightsSection({
                       titleColor: "text-amber-400",
                     },
                     {
-                      category: "Cognitive Status",
+                      category: "Emotional Control",
                       emotions:
                         "Emotional suppression, micro-expression leakage",
                       className:
