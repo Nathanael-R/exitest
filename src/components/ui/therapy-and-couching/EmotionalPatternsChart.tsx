@@ -19,19 +19,15 @@ interface EmotionalMapItem {
   intensity: number;
 }
 
-// Types come from API; local helpers operate on EmotionalMapItem
-
 interface EmotionalPatternsChartProps {
   conversationId: string;
 }
 
-// Extract unique emotions from the emotional map
 const extractEmotions = (
   emotionalMap: EmotionalMapItem[] | undefined | null
 ): string[] => {
   const emotions = new Set<string>();
 
-  // Handle null/undefined or empty array
   if (
     !emotionalMap ||
     !Array.isArray(emotionalMap) ||
@@ -40,7 +36,6 @@ const extractEmotions = (
     return [];
   }
 
-  // Safely process each item
   emotionalMap.forEach((item) => {
     if (item && item.emotion && typeof item.emotion === "string") {
       emotions.add(item.emotion.toLowerCase());
@@ -52,9 +47,9 @@ const extractEmotions = (
 
 const getColorForEmotion = (emotion: string, index: number) => {
   const emotionToColor: Record<string, string> = {
-    happy: "#FF4D6D", 
-    sad: "#4A9EFF", 
-    angry: "#00D084", 
+    happy: "#FF4D6D",
+    sad: "#4A9EFF",
+    angry: "#00D084",
     surprised: "#FFD93D",
   };
 
@@ -62,10 +57,10 @@ const getColorForEmotion = (emotion: string, index: number) => {
   return (
     emotionToColor[lowerEmotion] ||
     [
-      "#FF4D6D", // Red/pink for Happy
-      "#4A9EFF", // Blue for Sad
-      "#00D084", // Green for Angry
-      "#FFD93D", // Yellow for Surprised
+      "#FF4D6D", 
+      "#4A9EFF", 
+      "#00D084", 
+      "#FFD93D", 
       "#8B5CF6",
       "#EC4899",
       "#F97316",
@@ -75,20 +70,30 @@ const getColorForEmotion = (emotion: string, index: number) => {
   );
 };
 
-// Get bar color based on intensity
-// Note: unused helper removed after refactor
-
-// Helper function to parse time string to minutes
-const parseTimeToMinutes = (timeStr: string): number => {
-  const [hours, minutes] = timeStr.split(":").map(Number);
-  return hours * 60 + minutes;
+const parseTimeToSeconds = (timeStr: string): number => {
+  const parts = timeStr.split(":").map(Number);
+  if (parts.length === 3) {
+    const [hours, minutes, seconds] = parts;
+    return hours * 3600 + minutes * 60 + seconds;
+  }
+  if (parts.length === 2) {
+    const [minutes, seconds] = parts;
+    return minutes * 60 + seconds;
+  }
+  return 0;
 };
 
-// Helper function to format minutes to time string
-const formatMinutesToTime = (minutes: number): string => {
-  const hours = Math.floor(minutes / 60);
-  const mins = minutes % 60;
-  return `${hours.toString().padStart(2, "0")}:${mins
+const formatSecondsToTime = (seconds: number): string => {
+  const hours = Math.floor(seconds / 3600);
+  const mins = Math.floor((seconds % 3600) / 60);
+  const secs = seconds % 60;
+
+  if (hours > 0) {
+    return `${hours.toString().padStart(2, "0")}:${mins
+      .toString()
+      .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+  }
+  return `${mins.toString().padStart(2, "0")}:${secs
     .toString()
     .padStart(2, "0")}`;
 };
@@ -96,65 +101,54 @@ const formatMinutesToTime = (minutes: number): string => {
 const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
   if (!emotionalMap?.length) return [];
 
-  // Normalize data
-  const dataWithMinutes = emotionalMap.map((item) => ({
+  const dataWithSeconds = emotionalMap.map((item) => ({
     ...item,
-    minutes: parseTimeToMinutes(item.minute),
+    seconds: parseTimeToSeconds(item.minute),
     emotion: item.emotion.toLowerCase(),
     intensity: Math.round(item.intensity * 100),
   }));
 
-  // Get all unique emotions and time points
-  const emotions = [...new Set(dataWithMinutes.map((item) => item.emotion))];
+  const emotions = [...new Set(dataWithSeconds.map((item) => item.emotion))];
   const timePoints = [
-    ...new Set(dataWithMinutes.map((item) => item.minutes)),
+    ...new Set(dataWithSeconds.map((item) => item.seconds)),
   ].sort((a, b) => a - b);
 
-  // If we have less than 2 time points, duplicate the only point to create a line
   if (timePoints.length === 1) {
-    timePoints.push(timePoints[0] + 5); // Add a point 5 minutes later
+    timePoints.push(timePoints[0] + 5); 
   }
-
-  // Create a map for quick lookup with proper typing
-  type EmotionMap = Map<number, number>; // minutes -> intensity
+  type EmotionMap = Map<number, number>;
   const emotionMap = new Map<string, EmotionMap>();
 
-  dataWithMinutes.forEach((item) => {
+  dataWithSeconds.forEach((item) => {
     if (!emotionMap.has(item.emotion)) {
       emotionMap.set(item.emotion, new Map());
     }
-    const emotionMinutes = emotionMap.get(item.emotion);
-    if (emotionMinutes) {
-      emotionMinutes.set(item.minutes, item.intensity);
+    const emotionSeconds = emotionMap.get(item.emotion);
+    if (emotionSeconds) {
+      emotionSeconds.set(item.seconds, item.intensity);
     }
   });
 
-  // Build chart data with all time points
-  const chartData = timePoints.map((minutes) => {
-    // Initialize with all emotions set to 0
+  const chartData = timePoints.map((seconds) => {
     const timeData: { [key: string]: number | string } = {
-      time: formatMinutesToTime(minutes),
-      minutes,
+      time: formatSecondsToTime(seconds),
+      seconds,
     };
 
-    // Initialize all emotions to 0 first
     emotions.forEach((emotion) => {
       timeData[emotion] = 0;
     });
 
-    // For each emotion, set its intensity at this time point
     emotions.forEach((emotion) => {
       const emotionData = emotionMap.get(emotion);
       if (emotionData) {
-        // If we have data for this emotion at this exact time, use it
-        if (emotionData.has(minutes)) {
-          timeData[emotion] = emotionData.get(minutes) ?? 0;
+        if (emotionData.has(seconds)) {
+          timeData[emotion] = emotionData.get(seconds) ?? 0;
         }
-        // Otherwise, find the closest previous data point
         else {
           const prevTimes = Array.from(emotionData.keys())
-            .filter((t) => t <= minutes)
-            .sort((a, b) => b - a); // Sort descending to get the closest previous time
+            .filter((t) => t <= seconds)
+            .sort((a, b) => b - a);
 
           if (prevTimes.length > 0) {
             timeData[emotion] = emotionData.get(prevTimes[0]) || 0;
@@ -165,6 +159,24 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
 
     return timeData;
   });
+
+  if (chartData.length > 0) {
+    const lastPoint = chartData[chartData.length - 1];
+    const lastSeconds = lastPoint.seconds as number;
+
+    const taperSeconds = Math.ceil((lastSeconds + 10) / 15) * 15;
+
+    const taperPoint: { [key: string]: number | string } = {
+      time: formatSecondsToTime(taperSeconds),
+      seconds: taperSeconds,
+    };
+
+    emotions.forEach((emotion) => {
+      taperPoint[emotion] = 0;
+    });
+
+    chartData.push(taperPoint);
+  }
 
   return chartData;
 };
@@ -271,6 +283,18 @@ export function EmotionalPatternsChart({
   const emotions = extractEmotions(emotionalMap);
   const chartData = prepareChartData(emotionalMap);
 
+  // Calculate max seconds for the timeline
+  const maxSeconds =
+    chartData.length > 0
+      ? Math.max(...chartData.map((d) => d.seconds as number))
+      : 0;
+
+  // Generate ticks every 30 seconds
+  const ticks = [];
+  for (let i = 0; i <= maxSeconds + 30; i += 30) {
+    ticks.push(i);
+  }
+
   // If no emotions found after processing
   if (emotions.length === 0) {
     return (
@@ -298,10 +322,10 @@ export function EmotionalPatternsChart({
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/10 mb-6">
       <CardHeader>
         <CardTitle className="text-lg md:text-xl text-white">
-          7.2 – {t('workflows.therapy.sections.second.title')}
+          7.2 – {t("workflows.therapy.sections.second.title")}
         </CardTitle>
         <p className="text-sm text-gray-400">
-          {t('workflows.therapy.sections.second.subtitle')}
+          {t("workflows.therapy.sections.second.subtitle")}
         </p>
         <div className="flex flex-wrap gap-4 text-sm mt-4">
           {emotions.map((emotion, index) => (
@@ -324,109 +348,112 @@ export function EmotionalPatternsChart({
           {/* inner container gets a dynamic minWidth so chart can scroll horizontally on small screens */}
           <div
             className="h-80"
-            style={{ minWidth: `${Math.max(600, chartData.length * 80)}px` }}
+            style={{ minWidth: `${Math.max(600, ticks.length * 50)}px` }}
           >
             <ResponsiveContainer width="100%" height="100%">
-            <LineChart
-              data={chartData}
-              margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
-            >
-              <CartesianGrid
-                strokeDasharray="2 2"
-                stroke="rgba(255, 255, 255, 0.2)"
-                vertical={false}
-              />
-              <XAxis
-                dataKey="time"
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
-                tickMargin={8}
-                minTickGap={0}
-                
-              />
-              <YAxis
-                axisLine={false}
-                tickLine={false}
-                tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
-                tickMargin={8}
-                domain={[0, 100]}
-                label={{
-                  value: "Intensity (%)",
-                  angle: -90,
-                  position: "insideLeft",
-                  style: {
-                    textAnchor: "middle",
-                    fill: "rgba(255, 255, 255, 0.6)",
-                    fontSize: 12,
-                  },
-                  offset: -10,
-                }}
-              />
-              <Tooltip
-                content={({ active, payload, label }) => {
-                  if (!active || !payload || !payload.length) return null;
+              <LineChart
+                data={chartData}
+                margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
+              >
+                <CartesianGrid
+                  strokeDasharray="2 2"
+                  stroke="rgba(255, 255, 255, 0.2)"
+                  vertical={false}
+                />
+                <XAxis
+                  dataKey="seconds"
+                  type="number"
+                  domain={[0, "dataMax"]}
+                  ticks={ticks}
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
+                  tickMargin={8}
+                  minTickGap={0}
+                  tickFormatter={formatSecondsToTime}
+                />
+                <YAxis
+                  axisLine={false}
+                  tickLine={false}
+                  tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
+                  tickMargin={8}
+                  domain={[0, 100]}
+                  label={{
+                    value: "Intensity (%)",
+                    angle: -90,
+                    position: "insideLeft",
+                    style: {
+                      textAnchor: "middle",
+                      fill: "rgba(255, 255, 255, 0.6)",
+                      fontSize: 12,
+                    },
+                    offset: -10,
+                  }}
+                />
+                <Tooltip
+                  content={({ active, payload, label }) => {
+                    if (!active || !payload || !payload.length) return null;
 
-                  return (
-                    <div className="bg-gray-800 p-4 border border-gray-700 rounded-lg shadow-lg">
-                      <p className="font-medium text-white mb-2">
-                        {t("xtm.time", "Time")}: {label}
-                      </p>
-                      <div className="space-y-1">
-                        {payload.map((entry, index) => (
-                          <div
-                            key={`item-${index}`}
-                            className="flex items-center"
-                          >
+                    return (
+                      <div className="bg-gray-800 p-4 border border-gray-700 rounded-lg shadow-lg">
+                        <p className="font-medium text-white mb-2">
+                          {t("xtm.time", "Time")}: {formatSecondsToTime(label)}
+                        </p>
+                        <div className="space-y-1">
+                          {payload.map((entry, index) => (
                             <div
-                              className="w-3 h-3 rounded-full mr-2"
-                              style={{ backgroundColor: entry.color }}
-                            />
-                            <span className="text-sm text-white">
-                              {entry.name}:{" "}
-                              <span className="font-medium">
-                                {entry.value}%
+                              key={`item-${index}`}
+                              className="flex items-center"
+                            >
+                              <div
+                                className="w-3 h-3 rounded-full mr-2"
+                                style={{ backgroundColor: entry.color }}
+                              />
+                              <span className="text-sm text-white">
+                                {entry.name}:{" "}
+                                <span className="font-medium">
+                                  {entry.value}%
+                                </span>
                               </span>
-                            </span>
-                          </div>
-                        ))}
+                            </div>
+                          ))}
+                        </div>
                       </div>
-                    </div>
+                    );
+                  }}
+                />
+                {emotions.map((emotion, index) => {
+                  const color = getColorForEmotion(emotion, index);
+                  return (
+                    <Line
+                      key={emotion}
+                      type="monotone"
+                      dataKey={emotion}
+                      name={emotion.charAt(0).toUpperCase() + emotion.slice(1)}
+                      stroke={color}
+                      strokeWidth={2.5}
+                      dot={false}
+                      activeDot={{
+                        r: 4,
+                        fill: color,
+                        stroke: "#fff",
+                        strokeWidth: 1.5,
+                      }}
+                      connectNulls={true}
+                      isAnimationActive={true}
+                      animationDuration={1500}
+                      animationEasing="ease-out"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeDasharray=""
+                      strokeDashoffset={0}
+                      strokeOpacity={1}
+                      strokeMiterlimit={4}
+                    />
                   );
-                }}
-              />
-              {emotions.map((emotion, index) => {
-                const color = getColorForEmotion(emotion, index);
-                return (
-                  <Line
-                    key={emotion}
-                    type="monotone"
-                    dataKey={emotion}
-                    name={emotion.charAt(0).toUpperCase() + emotion.slice(1)}
-                    stroke={color}
-                    strokeWidth={2.5}
-                    dot={false}
-                    activeDot={{
-                      r: 4,
-                      fill: color,
-                      stroke: "#fff",
-                      strokeWidth: 1.5,
-                    }}
-                    connectNulls={true}
-                    isAnimationActive={true}
-                    animationDuration={1500}
-                    animationEasing="ease-out"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeDasharray=""
-                    strokeDashoffset={0}
-                    strokeOpacity={1}
-                    strokeMiterlimit={4}
-                  />
-                );
-              })}
-            </LineChart>
-          </ResponsiveContainer>
+                })}
+              </LineChart>
+            </ResponsiveContainer>
           </div>
         </div>
       </CardContent>
