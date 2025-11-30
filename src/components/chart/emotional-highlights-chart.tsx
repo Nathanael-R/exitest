@@ -1,26 +1,15 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-  DialogFooter,
-  DialogClose,
-} from "@/components/ui/dialog";
+import type { TooltipProps } from "recharts";
 import {
   Area,
   AreaChart,
   CartesianGrid,
   ResponsiveContainer,
+  Tooltip,
   XAxis,
   YAxis,
-  Tooltip,
 } from "recharts";
-import type { TooltipProps } from "recharts";
-import { Button } from "../ui/button";
 
 const EMOTION_COLORS: Record<string, string> = {
   concerned: "#EFD1BDAB",

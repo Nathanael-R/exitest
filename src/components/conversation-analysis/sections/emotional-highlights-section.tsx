@@ -61,21 +61,18 @@ export function EmotionalHighlightsSection({
                 <DialogDescription className="text-gray-300 text-sm">
                   {t(
                     "emotions.infoDialog.subtitle",
-                    "We analyze emotional states throughout conversations. Here's what each emotion indicates:"
+                    "We track your real-time Emotional Status and Cognitive Status during conversations."
                   )}
                 </DialogDescription>
+                <p className="mt-2">
+                  These are divided into five categories
+                </p>
               </DialogHeader>
               <div className="space-y-6">
-                <p className="text-gray-400">
-                  {t(
-                    "emotions.infoDialog.description",
-                    "Here are the classifications of emotions based on their categories:"
-                  )}
-                </p>
                 <div className="grid gap-4 sm:grid-cols-2">
                   {[
                     {
-                      category: "Affective",
+                      category: "Mood",
                       emotions:
                         "Calm, relaxed, content, positive, negative, excited, frustrated, irritated, anxious, surprised, micro-surprise",
                       className:
@@ -91,7 +88,7 @@ export function EmotionalHighlightsSection({
                       titleColor: "text-emerald-400",
                     },
                     {
-                      category: "Conflict",
+                      category: "Tension & Conflict",
                       emotions:
                         "Confusion, overwhelmed, uncertain, curious, motivated, determined, hesitant, disengaged, bored",
                       className:
@@ -99,7 +96,7 @@ export function EmotionalHighlightsSection({
                       titleColor: "text-amber-400",
                     },
                     {
-                      category: "Control",
+                      category: "Cognitive Status",
                       emotions:
                         "Emotional suppression, micro-expression leakage",
                       className:
@@ -107,7 +104,7 @@ export function EmotionalHighlightsSection({
                       titleColor: "text-purple-400",
                     },
                     {
-                      category: "Stress",
+                      category: "Stress & Energy",
                       emotions:
                         "Micro-stress, stress, high stress, fatigue, drowsy, tense",
                       className:
