@@ -58,7 +58,7 @@ const EMOTION_INFO: Record<string, string> = {
 };
 
 const EMOTION_CATEGORIES: Record<string, string[]> = {
-  affective: [
+  mood: [
     "calmness",
     "relaxed",
     "contentment",
@@ -86,7 +86,7 @@ const EMOTION_CATEGORIES: Record<string, string[]> = {
     "reflective thinking",
     "decision-making",
   ],
-  conflict: [
+  "Tension & conflict": [
     "confusion",
     "overwhelmed",
     "uncertain",
@@ -97,8 +97,8 @@ const EMOTION_CATEGORIES: Record<string, string[]> = {
     "disengaged",
     "bored",
   ],
-  control: ["emotional suppression", "micro-expression leakage"],
-  stress: [
+  "emotional control": ["emotional suppression", "micro-expression leakage"],
+  "stress & energy": [
     "micro-stress",
     "stress",
     "high stress",
