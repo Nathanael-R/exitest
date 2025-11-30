@@ -421,7 +421,7 @@ export function EmotionalHighlightsChart({
   return (
     <div className="w-full">
       <div className={`mb-4 sm:mb-6 px-2 sm:px-0 ${isMobile ? "-mx-2" : ""}`}>
-        {/* Category Filters */}
+        
         <div className="mb-4">
           <span className="text-sm text-gray-400 block mb-2">
             {t("common.filterByCategory", "Filter by category:")}
