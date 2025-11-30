@@ -112,6 +112,36 @@ export function StressAnxietyChart({
     return { display: rawValue, full: rawValue } as const;
   };
 
+  // Helper function to parse time string to seconds
+  const parseTimeToSeconds = (timeStr: string): number => {
+    const parts = timeStr.split(":").map(Number);
+    if (parts.length === 3) {
+      const [hours, minutes, seconds] = parts;
+      return hours * 3600 + minutes * 60 + seconds;
+    }
+    if (parts.length === 2) {
+      const [minutes, seconds] = parts;
+      return minutes * 60 + seconds;
+    }
+    return 0;
+  };
+
+  // Helper function to format seconds to time string
+  const formatSecondsToTime = (seconds: number): string => {
+    const hours = Math.floor(seconds / 3600);
+    const mins = Math.floor((seconds % 3600) / 60);
+    const secs = seconds % 60;
+
+    if (hours > 0) {
+      return `${hours.toString().padStart(2, "0")}:${mins
+        .toString()
+        .padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
+    }
+    return `${mins.toString().padStart(2, "0")}:${secs
+      .toString()
+      .padStart(2, "0")}`;
+  };
+
   const chartData = analysisTimeline.map((item) => {
     const record = item as Record<string, unknown>;
     const rawTimestamp =
@@ -121,9 +151,22 @@ export function StressAnxietyChart({
         : undefined;
     const timestampInfo = formatTimestamp(rawTimestamp);
 
+    // Use the display time (usually MM:SS or HH:MM:SS) to parse seconds
+    // If formatTimestamp returns a date string, we might need to adjust,
+    // but assuming consistency with other charts for now.
+    // Ideally, we should parse rawTimestamp directly if it's a string like "00:00:05"
+    let seconds = 0;
+    if (typeof rawTimestamp === "string" && rawTimestamp.includes(":")) {
+      seconds = parseTimeToSeconds(rawTimestamp);
+    } else {
+      // Fallback to parsing the display string if raw is not in expected format
+      seconds = parseTimeToSeconds(timestampInfo.display);
+    }
+
     return {
       time: timestampInfo.display,
       fullTime: timestampInfo.full || timestampInfo.display,
+      seconds,
       stress: getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
       anxiety: getMetricValue(record, ["anxiety", "ansiedad"]) ?? 0,
       defensive:
@@ -131,6 +174,37 @@ export function StressAnxietyChart({
         0,
     };
   });
+
+  // Calculate max seconds for the timeline
+  const maxSeconds =
+    chartData.length > 0 ? Math.max(...chartData.map((d) => d.seconds)) : 0;
+
+  // Generate ticks every 30 seconds
+  const ticks = [];
+  for (let i = 0; i <= maxSeconds + 30; i += 30) {
+    ticks.push(i);
+  }
+
+  // Add tapering point to prevent abrupt ending
+  if (chartData.length > 0) {
+    const lastPoint = chartData[chartData.length - 1];
+    const lastSeconds = lastPoint.seconds;
+
+    // Taper out to the next 15-second mark after a small buffer
+    const taperSeconds = Math.ceil((lastSeconds + 10) / 15) * 15;
+
+    const taperPoint = {
+      time: formatSecondsToTime(taperSeconds),
+      fullTime: formatSecondsToTime(taperSeconds),
+      seconds: taperSeconds,
+      stress: 0,
+      anxiety: 0,
+      defensive: 0,
+    };
+
+    chartData.push(taperPoint);
+  }
+
   const hasChartData = chartData.length > 0;
 
   const fallbackInsightText = t(
@@ -193,25 +267,6 @@ export function StressAnxietyChart({
       value: resolveInsightValue(["wording", "palabras"]),
     },
   ];
-
-  const getVisibleTicks = (data: typeof chartData) => {
-    return data.map((d) => d.time);
-
-    const ticks = [];
-    const step = Math.ceil(data.length / 5);
-
-    ticks.push(data[0].time);
-
-    for (let i = step; i < data.length - 1; i += step) {
-      ticks.push(data[i].time);
-    }
-
-    if (data.length > 1) {
-      ticks.push(data[data.length - 1].time);
-    }
-
-    return ticks;
-  };
 
   const titleText = `7.1 – ${t("workflows.therapy.sections.first.title")}`;
   const loadingMessage = t(
@@ -422,14 +477,16 @@ export function StressAnxietyChart({
               >
                 <CartesianGrid strokeDasharray="3 3" stroke="#374151" />
                 <XAxis
-                  dataKey="time"
+                  dataKey="seconds"
+                  type="number"
+                  domain={[0, "dataMax"]}
+                  ticks={ticks}
                   axisLine={false}
                   tickLine={false}
                   tick={{ fill: "#9CA3AF", fontSize: 10 }}
                   tickMargin={8}
-                  minTickGap={10}
-                  interval={0}
-                  ticks={getVisibleTicks(chartData)}
+                  minTickGap={0}
+                  tickFormatter={formatSecondsToTime}
                 />
                 <YAxis
                   domain={[0, 100]}
@@ -461,9 +518,11 @@ export function StressAnxietyChart({
                     marginBottom: "4px",
                   }}
                   labelFormatter={(label, payload) => {
-                    if (!payload || payload.length === 0) return label;
-                    const fullTime = payload[0]?.payload?.fullTime || label;
-                    return `${t("xtm.time", "Time")}: ${fullTime}`;
+                    if (!payload || payload.length === 0)
+                      return formatSecondsToTime(label as number);
+                    return `${t("xtm.time", "Time")}: ${formatSecondsToTime(
+                      label as number
+                    )}`;
                   }}
                   formatter={(value: number, name: string) => {
                     const formattedValue = `${Math.round(value)}%`;
