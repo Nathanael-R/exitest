@@ -58,7 +58,7 @@ const EMOTION_INFO: Record<string, string> = {
 };
 
 const EMOTION_CATEGORIES: Record<string, string[]> = {
-  affective: [
+  mood: [
     "calmness",
     "relaxed",
     "contentment",
@@ -86,7 +86,7 @@ const EMOTION_CATEGORIES: Record<string, string[]> = {
     "reflective thinking",
     "decision-making",
   ],
-  conflict: [
+  "Tension & conflict": [
     "confusion",
     "overwhelmed",
     "uncertain",
@@ -97,8 +97,8 @@ const EMOTION_CATEGORIES: Record<string, string[]> = {
     "disengaged",
     "bored",
   ],
-  control: ["emotional suppression", "micro-expression leakage"],
-  stress: [
+  "emotional control": ["emotional suppression", "micro-expression leakage"],
+  "stress & energy": [
     "micro-stress",
     "stress",
     "high stress",
@@ -421,7 +421,7 @@ export function EmotionalHighlightsChart({
   return (
     <div className="w-full">
       <div className={`mb-4 sm:mb-6 px-2 sm:px-0 ${isMobile ? "-mx-2" : ""}`}>
-        {/* Category Filters */}
+        
         <div className="mb-4">
           <span className="text-sm text-gray-400 block mb-2">
             {t("common.filterByCategory", "Filter by category:")}

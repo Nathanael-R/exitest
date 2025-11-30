@@ -2,6 +2,7 @@ import Login from "@/(auth)/login";
 import Signup from "@/(auth)/signup";
 import VerifyEmail from "@/(auth)/verify-email";
 import NewCallPage from "@/(dashboard)/call-page";
+import TestCallPage from "@/(dashboard)/test-call-page";
 import LandingPage from "@/(website)/landing";
 import EmotionalStatesPage from "@/components/admin-dashboard/table-details/emotional-states-page";
 import StudentsProgressPage from "@/components/admin-dashboard/table-details/students-progress-page";
@@ -9,7 +10,6 @@ import TopTopicsPage from "@/components/admin-dashboard/table-details/top-topics
 import Deactivated from "@/components/deactivated";
 import CallScreen from "@/components/extended-avatar";
 import RedirectPage from "@/components/redirect-page";
-import EndCallScreen from "@/components/student-dashboard/end-call-screen";
 import WeeklyEngagementDetails from "@/components/student-dashboard/weekly-engagement/weekly-engagement-details";
 import OverviewDashboardPage from "@/Home";
 import RootLayout from "@/layout/RootLayout";
@@ -17,7 +17,6 @@ import SessionsDashboardLayout from "@/layout/sessions-dashboard-layout";
 import { Suspense, lazy } from "react";
 import type { RouteObject } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
-import TestCallPage from "@/(dashboard)/test-call-page";
 const AdminDashboard = lazy(() => import("@/(dashboard)/admin-dashboard"));
 const StudentDashboard = lazy(() => import("@/(dashboard)/student-dashboard"));
 const ViewStudentsDashboard = lazy(
@@ -343,14 +342,6 @@ export const appRoutes: RouteObject[] = [
         element: (
           <ProtectedRoute>
             <TestCallPage />
-          </ProtectedRoute>
-        ),
-      },
-      {
-        path: "/call/end",
-        element: (
-          <ProtectedRoute>
-            <EndCallScreen />
           </ProtectedRoute>
         ),
       },
