@@ -22,7 +22,7 @@ export interface NeedsObjectionsIdeas {
 export interface ProtocolItem {
   timestamp: string;
   transcript: string;
-  emotion: string;
+  category: string;
   observed_signal: string;
   highlight: string;
   recommendation: string;
@@ -177,7 +177,7 @@ export async function fetchProtocolData(
       return {
         timestamp: typeof r.timestamp === "string" ? r.timestamp : "",
         transcript: typeof r.transcript === "string" ? r.transcript : "",
-        emotion: typeof r.emotion === "string" ? r.emotion : "",
+        category: typeof r.category === "string" ? r.category : "",
         observed_signal:
           typeof r.observed_signal === "string"
             ? (r.observed_signal as string)
@@ -190,7 +190,7 @@ export async function fetchProtocolData(
     return {
       timestamp: "",
       transcript: "",
-      emotion: "",
+      category: "",
       observed_signal: "",
       highlight: "",
       recommendation: "",

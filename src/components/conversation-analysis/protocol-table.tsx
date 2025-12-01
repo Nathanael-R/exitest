@@ -38,9 +38,7 @@ export function ProtocolTable({
 }: ProtocolTableProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const { t } = useTranslation();
-  useEffect(() => {
-    console.log("data", data);
-  }, [data]);
+
   const sortedData = useMemo(() => {
     const parseTimestamp = (timestamp: string) => {
       if (!timestamp) {
@@ -96,7 +94,7 @@ export function ProtocolTable({
 
   return (
     <div className="w-full border border-white/20 p-4 sm:p-5 md:p-6 rounded-2xl">
-      <div className="flex justify-between items-center mb-4 sm:mb-5">
+      <div className="mb-3 space-y-3">
         <div>
           <h2 className="text-lg sm:text-xl font-semibold mb-2">
             2.5 {t("admin.xtm.selection.sections.2.5.title")}
@@ -107,7 +105,7 @@ export function ProtocolTable({
         </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline" className="border-white/20">
+            <Button variant="outline" className="border-white/20 bg-transparent">
               {t("common.moreInfo", "More Info")}
             </Button>
           </DialogTrigger>
@@ -116,11 +114,12 @@ export function ProtocolTable({
               <DialogTitle className="text-xl font-semibold text-white">
                 Understanding Protocol Categories
               </DialogTitle>
-              <DialogDescription className="text-gray-300 text-sm">
-                Choose EXACTLY ONE based on the dominant issue:
+              <DialogDescription>
+                These are visual tells that can be used to identify the speaker's emotional state and intent.
               </DialogDescription>
+              <p className="mt-3">These categories are</p>
             </DialogHeader>
-            <div className="grid gap-4 sm:grid-cols-2 mt-4">
+            <div className="grid gap-4 sm:grid-cols-2">
               {[
                 {
                   category: "Authority",
@@ -229,7 +228,8 @@ export function ProtocolTable({
                 </th>
                 <th className="px-2 py-2 text-xs w-24">
                   {t(
-                    "workflows.conversationAnalysis.sections.2.5.table.headers.emotion"
+                    "workflows.conversationAnalysis.sections.2.5.table.headers.category",
+                    "category"
                   )}
                 </th>
                 <th className="px-2 py-2 text-xs min-w-[200px]">
@@ -283,7 +283,7 @@ export function ProtocolTable({
                 </th>
                 <th className="p-3 text-sm w-[12%] whitespace-nowrap">
                   {t(
-                    "workflows.conversationAnalysis.sections.2.5.table.headers.emotion"
+                    "workflows.conversationAnalysis.sections.2.5.table.headers.category"
                   )}
                 </th>
                 <th className="p-3 text-sm w-[15%] min-w-[120px]">

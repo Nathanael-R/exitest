@@ -515,6 +515,7 @@ export const resources = {
                 headers: {
                   timestamp: "Timestamp",
                   emotion: "Emotion",
+                  category: "Category",
                   bodyPosture: "Body Posture",
                   highlight: "Contextual Observation",
                   recommendation: "Recommendation",
@@ -2799,6 +2800,7 @@ export const resources = {
                 headers: {
                   timestamp: "Marca de tiempo",
                   emotion: "Emoción",
+                  category: "Categoría",
                   bodyPosture: "Postura corporal",
                   highlight: "Observación contextual",
                   recommendation: "Recomendación",
@@ -4980,6 +4982,7 @@ export const resources = {
                 headers: {
                   timestamp: "Zeitstempel",
                   emotion: "Emotion",
+                  category: "Kategorie",
                   bodyPosture: "Körperhaltung",
                   highlight: "Kontextuelle Beobachtung",
                   recommendation: "Empfehlung",
