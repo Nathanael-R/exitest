@@ -33,7 +33,7 @@ export default function FloatingWidgetMenu() {
           <>
             <div className="group flex items-center gap-3 animate-in slide-in-from-bottom-2 fade-in duration-200">
               <span className="bg-black/80 text-white text-xs px-2 py-1 rounded opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md border border-white/10">
-                AI Assistant
+                Speak with Loki
               </span>
               <Button
                 className="h-10 w-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 shadow-lg hover:bg-black/80 transition-all duration-300"
@@ -49,7 +49,7 @@ export default function FloatingWidgetMenu() {
 
             <div className="group flex items-center gap-3 animate-in slide-in-from-bottom-1 fade-in duration-200">
               <span className="bg-black/80 text-white text-xs px-2 py-1 rounded opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md border border-white/10">
-                Feedback
+                Build with us
               </span>
               <Button
                 className="h-10 w-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 shadow-lg hover:bg-black/80 transition-all duration-300"
