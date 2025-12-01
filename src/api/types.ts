@@ -59,3 +59,9 @@ export type Session = {
   email: string;
   startedAt?: string; // ISO string for the session start time (UTC)
 };
+
+export type SessionStatusResponse = {
+  conversationId: string;
+  processed: boolean;
+  status: string;
+};

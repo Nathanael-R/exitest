@@ -23,6 +23,7 @@ import {
   useSessionFilters,
 } from "@/hooks/useSessionFilters";
 import { useSessions, type Session } from "@/hooks/useSessions";
+import { checkSessionStatus } from "@/api/conversation";
 import { format } from "date-fns";
 import { useWalkthrough } from "@/hooks/useWalkthrough";
 import { Calendar, ChevronDown, Filter, HelpCircle, X } from "lucide-react";
@@ -33,6 +34,9 @@ import { DateRangePicker } from "react-date-range";
 import "react-date-range/dist/styles.css";
 import "react-date-range/dist/theme/default.css";
 import dateRangePickerStyles from "../DateRangePicker.module.css";
+import { useMutation } from "@tanstack/react-query";
+import { toast } from "sonner";
+import type { SessionStatusResponse } from "@/api/types";
 
 type WorkflowBreadcrumb = {
   pageName: string;
@@ -511,6 +515,13 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
     string | null
   >(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const sessionStatusMutation = useMutation<
+    SessionStatusResponse,
+    Error,
+    string
+  >({
+    mutationFn: (conversationId) => checkSessionStatus(conversationId),
+  });
   const filterCount = filterBadgeCount(filtersState);
   const mobileFilterCount = mobileBadgeCount(filtersState);
   const hasDateRangeSelection = Boolean(
@@ -568,7 +579,7 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
       start();
       localStorage.setItem("hasSeenWorkflowSessionsTour", "true");
     }
-  }, []);
+  }, [start]);
 
   useEffect(() => {
     if (typeof window !== "undefined" && window.innerWidth < 768) {
@@ -581,11 +592,27 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
     return undefined;
   }, []);
 
-  const handleSessionOpen = (conversationId: string) => {
-    setSelectedConversationId(conversationId);
-    onSessionOpen?.(conversationId);
-    if (renderModal) {
-      setIsModalOpen(true);
+  const handleSessionOpen = async (conversationId: string) => {
+    try {
+      const result = await sessionStatusMutation.mutateAsync(conversationId);
+      if (!result.processed) {
+        toast(result.status || t("workflows.sessionTable.notReady", "This session is not ready for viewing yet."));
+        return;
+      }
+
+      setSelectedConversationId(conversationId);
+      onSessionOpen?.(conversationId);
+      if (renderModal) {
+        setIsModalOpen(true);
+      }
+    } catch (mutationError) {
+      console.error("Failed to check session status", mutationError);
+      toast.error(
+        t(
+          "workflows.sessionTable.statusError",
+          "We couldn't check this session's status. Please try again."
+        )
+      );
     }
   };
 

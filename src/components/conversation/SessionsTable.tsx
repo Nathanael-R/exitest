@@ -10,21 +10,24 @@ import {
 } from "@/components/ui/table";
 import type { Session } from "@/hooks/useSessions";
 import { useWalkthrough } from "@/hooks/useWalkthrough";
+import { useAuthStore } from "@/lib/authStore";
+import dayjs from "dayjs";
+import timezonePlugin from "dayjs/plugin/timezone";
+import utc from "dayjs/plugin/utc";
 import {
   ArrowRight,
   ChevronLeft,
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-  HelpCircle,
+  Loader
 } from "lucide-react";
-import React, { useMemo, useState, useEffect } from "react";
-import dayjs from "dayjs";
-import utc from "dayjs/plugin/utc";
-import timezonePlugin from "dayjs/plugin/timezone";
+import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { useAuthStore } from "@/lib/authStore";
 import { Dialog, DialogContent } from "../ui/dialog";
+import { useQueries } from "@tanstack/react-query";
+import { checkSessionStatus } from "@/api/conversation";
+import type { SessionStatusResponse } from "@/api/types";
 
 dayjs.extend(utc);
 dayjs.extend(timezonePlugin);
@@ -124,6 +127,25 @@ export const SessionsTable: React.FC<Props> = ({
   ) as Record<ColumnKey, boolean>;
   const [selectedSession, setSelectedSession] = useState<Session | null>(null);
 
+  const statusQueries = useQueries({
+    queries: items.map((session) => ({
+      queryKey: ["session-status", session.id] as const,
+      queryFn: () => checkSessionStatus(session.id),
+      staleTime: 15_000,
+      refetchInterval: 5_000,
+    })),
+  });
+
+  const statusMap = useMemo(() => {
+    const map = new Map<string, SessionStatusResponse | undefined>();
+    statusQueries.forEach((query, index) => {
+      const id = items[index]?.id;
+      if (!id) return;
+      map.set(id, query.data as SessionStatusResponse | undefined);
+    });
+    return map;
+  }, [items, statusQueries]);
+
   const { start } = useWalkthrough({
     steps: [
       {
@@ -153,7 +175,7 @@ export const SessionsTable: React.FC<Props> = ({
       start();
       localStorage.setItem("hasSeenSessionsTableTour", "true");
     }
-  }, [items.length]);
+  }, [items.length, start]);
 
   return (
     <div className="w-full">
@@ -200,10 +222,17 @@ export const SessionsTable: React.FC<Props> = ({
             {items.map((session, idx) => {
               const { date: displayDate, time: displayTime } =
                 formatSessionDateTime(session, timezonePreference);
+              const statusInfo = statusMap.get(session.id);
+              const isProcessing = statusInfo
+                ? statusInfo.processed === false
+                : session.status !== "Completed";
+              const statusLabel = isProcessing
+                ? t("workflows.sessionTable.processing", "Analyzing")
+                : session.status;
               return (
                 <TableRow
                   key={session.id}
-                  className="border-white/10 hover:bg-white/10"
+                  className={`border-white/10 ${isProcessing ? "bg-white/5" : "hover:bg-white/10"}`}
                   data-tour={idx === 0 ? "table-row-0" : undefined}
                 >
                   {colVisible.session && (
@@ -228,7 +257,12 @@ export const SessionsTable: React.FC<Props> = ({
                   )}
                   {colVisible.status && (
                     <TableCell className="px-3 py-4 sm:px-6 whitespace-nowrap">
-                      <StatusBadge status={session.status} />
+                      <div className="flex items-center gap-2">
+                        <StatusBadge status={statusLabel} />
+                        {isProcessing && (
+                          <Loader className="animate-spin size-4"/>
+                        )}
+                      </div>
                     </TableCell>
                   )}
                   {colVisible.date && (
@@ -252,6 +286,7 @@ export const SessionsTable: React.FC<Props> = ({
                         <Button
                           variant="outline"
                           className="bg-transparent"
+                          disabled={isProcessing}
                           onClick={() => {
                             setSelectedSession(session);
                           }}
