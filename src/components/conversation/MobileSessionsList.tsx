@@ -67,7 +67,7 @@ const MobileSessionsList: React.FC<Props> = ({
           ? statusInfo.processed === false
           : session.status !== "Completed";
         const statusLabel = isProcessing
-          ? t("workflows.sessionTable.processing", "Processing")
+          ? t("workflows.sessionTable.processing", "Analyzing")
           : session.status;
         return (
         <Card
