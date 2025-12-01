@@ -1,4 +1,4 @@
-import type { EmotionResponse, ObjectRecognitionResponse, StudentSessionResponse } from "./types";
+import type { EmotionResponse, ObjectRecognitionResponse, SessionStatusResponse, StudentSessionResponse } from "./types";
 import type { ApiSession } from "./types";
 import { withLang } from "@/lib/withLang";
 
@@ -22,6 +22,21 @@ export const fetchSessions = async (): Promise<ApiSession[]> => {
   const res = await fetch(withLang(`${BASE_URL}/53e5bacf-5dbc-4a47-9806-7ed768499182`));
   if (!res.ok) throw new Error("Failed to fetch sessions");
   return res.json();
+};
+
+export const checkSessionStatus = async (
+  conversationId: string
+): Promise<SessionStatusResponse> => {
+  const res = await fetch(withLang(`${BASE_URL}/n8n_oculus_status`), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ conversationId }),
+  });
+  const payload = (await res.json()) as SessionStatusResponse;
+  if (!res.ok) {
+    throw new Error(payload?.status || "Failed to check session status");
+  }
+  return payload;
 };
 export const fetchStudentSessions = async (
   user_id: string

@@ -1,5 +1,6 @@
 import AccountDialog from "@/components/account-dialog";
 import WelcomeHeader from "@/components/admin-dashboard/welcome-comp";
+import FloatingWidgetMenu from "@/components/feedback-widget";
 import LanguageSwitcher from "@/components/language-switcher";
 import SilentObserverDialog from "@/components/silent-observer-dialog";
 import MilestoneBadges from "@/components/student-dashboard/milestone-badges";
@@ -22,15 +23,14 @@ import {
   SheetTitle,
   SheetTrigger,
 } from "@/components/ui/sheet";
+import { useWalkthrough } from "@/hooks/useWalkthrough";
 import { useEnforceDashboardRole } from "@/lib/authRole";
 import { useAuthStore } from "@/lib/authStore";
-import { ChevronDown, Menu, User, HelpCircle } from "lucide-react";
-import { useCallback, useState, useEffect } from "react";
+import "@/styles/walkthrough.css";
+import { ChevronDown, Menu, User } from "lucide-react";
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { useWalkthrough } from "@/hooks/useWalkthrough";
-import "@/styles/walkthrough.css";
-import FloatingWidgetMenu from "@/components/feedback-widget";
 
 export default function StudentDashboard() {
   const navigate = useNavigate();
@@ -156,16 +156,13 @@ export default function StudentDashboard() {
     doneLabel: "Get Started! ✓",
     skipLabel: "Skip Tour",
     onComplete: () => {
-      // Save that user has completed the tour
       localStorage.setItem("dashboard-tour-completed", "true");
     },
   });
 
-  // Auto-start tour for first-time users
   useEffect(() => {
     const tourCompleted = localStorage.getItem("dashboard-tour-completed");
     if (!tourCompleted) {
-      // Delay to ensure all elements are rendered
       const timer = setTimeout(() => {
         walkthrough.start();
       }, 1000);

@@ -2,8 +2,11 @@ import { Button } from "@/components/ui/button";
 import StatusBadge from "@/components/ui/StatusBadge";
 import { Card, CardContent } from "@/components/ui/card";
 import { ChevronRight } from "lucide-react";
-import React from "react";
+import React, { useMemo } from "react";
 import { useTranslation } from "react-i18next";
+import { useQueries } from "@tanstack/react-query";
+import { checkSessionStatus } from "@/api/conversation";
+import type { SessionStatusResponse } from "@/api/types";
 
 export type StatusValue = "Completed" | "In Progress" | "Pending" | string;
 
@@ -37,9 +40,36 @@ const MobileSessionsList: React.FC<Props> = ({
   const { t } = useTranslation();
   const totalPages = Math.max(1, Math.ceil(totalItems / pageSize));
 
+  const statusQueries = useQueries({
+    queries: items.map((session) => ({
+      queryKey: ["session-status", session.id] as const,
+      queryFn: () => checkSessionStatus(session.id),
+      staleTime: 15_000,
+      refetchInterval: 5_000,
+    })),
+  });
+
+  const statusMap = useMemo(() => {
+    const map = new Map<string, SessionStatusResponse | undefined>();
+    statusQueries.forEach((query, index) => {
+      const id = items[index]?.id;
+      if (!id) return;
+      map.set(id, query.data as SessionStatusResponse | undefined);
+    });
+    return map;
+  }, [items, statusQueries]);
+
   return (
     <div className="">
-      {items.map((session) => (
+      {items.map((session) => {
+        const statusInfo = statusMap.get(session.id);
+        const isProcessing = statusInfo
+          ? statusInfo.processed === false
+          : session.status !== "Completed";
+        const statusLabel = isProcessing
+          ? t("workflows.sessionTable.processing", "Processing")
+          : session.status;
+        return (
         <Card
           key={session.id}
           className="backdrop-blur-md bg-white/5 mb-4 border-white/20 text-white"
@@ -66,7 +96,14 @@ const MobileSessionsList: React.FC<Props> = ({
                   </span>
                 )}
               </div>
-              <StatusBadge status={session.status as StatusValue} />
+              <div className="flex items-center gap-2">
+                <StatusBadge status={statusLabel as StatusValue} />
+                {isProcessing && (
+                  <span className="h-3 w-3">
+                    <span className="block h-full w-full animate-spin rounded-full border-2 border-white/40 border-t-transparent" />
+                  </span>
+                )}
+              </div>
             </div>
             <Button
               variant="outline"
@@ -75,13 +112,15 @@ const MobileSessionsList: React.FC<Props> = ({
                 onOpen(session.id);
               }}
               className="rounded-full bg-transparent mt-3 text-xs"
+              disabled={isProcessing}
             >
               {t("student.viewSession", "View Session")}
               <ChevronRight />
             </Button>
           </CardContent>
         </Card>
-      ))}
+      );
+      })}
 
       <div className="mt-4">
         <div className="flex items-center justify-between py-2 rounded-lg">
