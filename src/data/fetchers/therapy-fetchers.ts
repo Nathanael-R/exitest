@@ -225,6 +225,8 @@ export const fetchPromptSuggestions = async (
       body: JSON.stringify({ conversationId }),
     })
   );
+  
+  console.log("Prompt suggestions response status:", res.json());
   if (!res.ok) {
     const body = await res.text();
     throw new Error(

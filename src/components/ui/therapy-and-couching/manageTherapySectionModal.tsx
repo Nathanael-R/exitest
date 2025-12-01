@@ -33,7 +33,7 @@ const allContentSections = [
   //   description: "Triggers pre-set avatar responses during live sessions when emotional spikes are detected.",
   // },
   {
-    id: "7.4.2",
+    id: "7.4",
     title: "Post-Session Prompt Selection for Therapist",
     description: "Generates targeted prompts and follow-up questions for therapists based on emotional and behavioral events recorded in a session.",
   },

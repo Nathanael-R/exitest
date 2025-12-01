@@ -87,7 +87,7 @@ export default function TherapyDashboard({
       ) : null,
     },
     {
-      id: "7.4.2",
+      id: "7.4",
       comp: conversationId ? (
         <PromptSuggestions conversationId={conversationId} persona={persona} />
       ) : null,

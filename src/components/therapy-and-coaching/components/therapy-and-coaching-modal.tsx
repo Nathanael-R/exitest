@@ -19,7 +19,7 @@ export function TherapyAndCoachingModal({
     "7.1",
     "7.2",
     "7.3",
-    "7.4.2",
+    "7.4",
     "7.5",
   ]);
   const { t } = useTranslation();
@@ -40,8 +40,8 @@ export function TherapyAndCoachingModal({
       description: t("admin.xtm.selection.sections.7.3.description"),
     },
     {
-      id: "7.4.2",
-      title: t("admin.xtm.selection.sections.7.4.2.title"),
+      id: "7.4",
+      title: t("admin.xtm.selection.sections.7.4.title"),
       description: t("workflows.therapy.sections.fifth.description"),
     },
 

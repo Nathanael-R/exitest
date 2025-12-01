@@ -33,7 +33,7 @@ export default function OverviewDashboardPage() {
         { id: "7.1", text: t("workflows.therapy.sections.first.title") },
         { id: "7.2", text: t("workflows.therapy.sections.second.title") },
         { id: "7.3", text: t("workflows.therapy.sections.third.title") },
-        { id: "7.4.2", text: t("workflows.therapy.sections.fifth.title") },
+        { id: "7.4", text: t("workflows.therapy.sections.fifth.title") },
       ],
       imageSrc: "/one.png",
       viewLink: "/student-dashboard/workflows/therapy-and-coaching",

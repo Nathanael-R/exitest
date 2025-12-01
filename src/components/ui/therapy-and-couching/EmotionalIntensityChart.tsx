@@ -157,7 +157,7 @@ export function EmotionalIntensityChart({
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-6">
           {topicClusters.map((topic, index) => {
             const emotions = getEmotionData(topic).sort(
               (a, b) => b.value - a.value

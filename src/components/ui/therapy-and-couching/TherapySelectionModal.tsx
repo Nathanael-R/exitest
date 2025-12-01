@@ -39,7 +39,7 @@ const sectionsData: SectionItem[] = [
       "Triggers pre-set avatar responses during live sessions when emotional spikes are detected.",
   },
   {
-    id: "7.4.2",
+    id: "7.4",
     title: "Post-Session Prompt Selection for Therapist",
     description:
       "Generates targeted prompts and follow-up questions for therapists based on emotional and behavioral events recorded in a session.",
@@ -65,7 +65,7 @@ export function TherapySelectionModal({
     "7.2",
     "7.3",
     "7.4.1",
-    "7.4.2",
+    "7.4",
     "7.5",
   ]);
   const navigate = useNavigate();
