@@ -2,6 +2,8 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
 import { Loader, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { useRef } from "react";
+import { createPortal } from "react-dom";
 import {
   CartesianGrid,
   Line,
@@ -184,6 +186,7 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
 export function EmotionalPatternsChart({
   conversationId,
 }: EmotionalPatternsChartProps) {
+  const chartRef = useRef<HTMLDivElement>(null);
   const { data, isLoading, isError, error, refetch, isFetching } =
     useEmotionalPatterns(conversationId);
   const { t } = useTranslation();
@@ -347,6 +350,7 @@ export function EmotionalPatternsChart({
         <div className="overflow-x-auto">
           {/* inner container gets a dynamic minWidth so chart can scroll horizontally on small screens */}
           <div
+            ref={chartRef}
             className="h-80"
             style={{ minWidth: `${Math.max(600, ticks.length * 50)}px` }}
           >
@@ -391,34 +395,62 @@ export function EmotionalPatternsChart({
                   }}
                 />
                 <Tooltip
-                  content={({ active, payload, label }) => {
+                  cursor={{ stroke: "rgba(255,255,255,0.1)", strokeWidth: 1 }}
+                  content={({ active, payload, label, coordinate }) => {
                     if (!active || !payload || !payload.length) return null;
 
-                    return (
-                      <div className="bg-gray-800 p-4 border border-gray-700 rounded-lg shadow-lg">
-                        <p className="font-medium text-white mb-2">
+                    const chartRect = chartRef.current?.getBoundingClientRect();
+                    
+                    // If we can't get the chart rect, fallback to inline rendering (though it might clip)
+                    // But usually we can.
+                    if (!chartRect) return null;
+
+                    // Calculate position relative to viewport
+                    // coordinate.x/y are relative to the chart container
+                    const left = chartRect.left + (coordinate?.x || 0) + 20; // Offset a bit
+                    const top = chartRect.top + (coordinate?.y || 0) - 10;
+
+                    const activeEmotions = payload.filter((entry) => Number(entry.value) > 0);
+
+                    if (activeEmotions.length === 0) return null;
+
+                    return createPortal(
+                      <div 
+                        className="fixed z-50 pointer-events-none backdrop-blur-xl bg-black/80 border border-white/10 p-3 rounded-xl shadow-2xl min-w-[180px]"
+                        style={{
+                          left: `${left}px`,
+                          top: `${top}px`,
+                        }}
+                      >
+                        <p className="text-xs font-medium text-white/60 mb-3 uppercase tracking-wider border-b border-white/10 pb-2">
                           {t("xtm.time", "Time")}: {formatSecondsToTime(label)}
                         </p>
-                        <div className="space-y-1">
-                          {payload.map((entry, index) => (
+                        <div className="space-y-2">
+                          {activeEmotions.map((entry, index) => (
                             <div
                               key={`item-${index}`}
-                              className="flex items-center"
+                              className="flex items-center justify-between gap-4"
                             >
-                              <div
-                                className="w-3 h-3 rounded-full mr-2"
-                                style={{ backgroundColor: entry.color }}
-                              />
-                              <span className="text-sm text-white">
-                                {entry.name}:{" "}
-                                <span className="font-medium">
-                                  {entry.value}%
+                              <div className="flex items-center gap-2">
+                                <div
+                                  className="w-2 h-2 rounded-full"
+                                  style={{ 
+                                    backgroundColor: entry.color,
+                                    boxShadow: `0 0 8px ${entry.color}80`
+                                  }}
+                                />
+                                <span className="text-sm text-white font-medium capitalize">
+                                  {entry.name}
                                 </span>
+                              </div>
+                              <span className="text-sm font-bold text-white/90 tabular-nums">
+                                {entry.value}%
                               </span>
                             </div>
                           ))}
                         </div>
-                      </div>
+                      </div>,
+                      document.body
                     );
                   }}
                 />
