@@ -291,7 +291,7 @@ function TopTopicsDialog() {
                                             className="w-full rounded-full bg-transparent border-white/30 text-white hover:bg-white/10 hover:text-white/80"
                                             onClick={() =>
                                               navigate(
-                                                `/student-dashboard/workflows/therapy-and-coaching/session/${conversationId}?sections=7.1,7.2,7.3,7.4.2,7.5`
+                                                `/student-dashboard/workflows/therapy-and-coaching/session/${conversationId}?sections=7.1,7.2,7.3,7.4,7.5`
                                               )
                                             }
                                           >

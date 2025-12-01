@@ -70,7 +70,7 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
     });
   }, [data]);
   const { t } = useTranslation();
-  const titleText = `7.4.2 – ${t("workflows.therapy.sections.fifth.title")}`;
+  const titleText = `7.4 – ${t("workflows.therapy.sections.fifth.title")}`;
   const subtitleText = t(
     "workflows.therapy.sections.fifth.subtitle",
     "Suggested coaching prompts"
@@ -197,7 +197,7 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/20">
       <CardHeader>
         <CardTitle className="text-white">
-          7.4.2 – {t("workflows.therapy.sections.fifth.title")}
+          7.4 – {t("workflows.therapy.sections.fifth.title")}
         </CardTitle>
         <CardDescription className="text-white/80">
           {t("workflows.therapy.sections.fifth.description")}

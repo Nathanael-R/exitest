@@ -1203,7 +1203,7 @@ export const resources = {
                 description:
                   "Analyzes trends across multiple sessions to measure changes in emotional stability, expressiveness, and topic-related intensity.",
               },
-              "7.4.2": {
+              "7.4": {
                 title: "Strategic Action Points",
                 description:
                   "Generates targeted points and follow-up questions for therapists based on emotional and behavioral events recorded in a session.",
@@ -2556,7 +2556,7 @@ export const resources = {
               description:
                 "Analiza tendencias en múltiples sesiones para medir cambios en la estabilidad emocional, la expresividad y la intensidad relacionada con los temas.",
             },
-            "7.4.2": {
+            "7.4": {
               title: "Selección de Indicaciones Post-Sesión para Terapeutas",
               description:
                 "Genera indicaciones específicas y preguntas de seguimiento para terapeutas, basadas en eventos emocionales y conductuales registrados en la sesión.",
@@ -3484,7 +3484,7 @@ export const resources = {
                 description:
                   "Analiza tendencias en múltiples sesiones para medir cambios en la estabilidad emocional, la expresividad y la intensidad relacionada con los temas.",
               },
-              "7.4.2": {
+              "7.4": {
                 title: "Puntos de acción estratégica",
                 description:
                   "Genera puntos específicos y preguntas de seguimiento para terapeutas basados en los eventos emocionales y conductuales registrados en una sesión.",
@@ -4739,7 +4739,7 @@ export const resources = {
               description:
                 "Analysiert Trends über mehrere Sitzungen hinweg, um Veränderungen in der emotionalen Stabilität, der Ausdrucksfähigkeit und der themenbezogenen Intensität zu messen.",
             },
-            "7.4.2": {
+            "7.4": {
               title: "Auswahl von Hinweisen für Therapeuten nach der Sitzung",
               description:
                 "Generiert spezifische Hinweise und Anschlussfragen für Therapeuten, basierend auf den während der Sitzung aufgezeichneten emotionalen und verhaltensbezogenen Ereignissen.",
@@ -5666,7 +5666,7 @@ export const resources = {
                 description:
                   "Analysiert Trends über mehrere Sitzungen hinweg, um Veränderungen der emotionalen Stabilität, Ausdruckskraft und Intensität in Bezug auf Themen zu messen.",
               },
-              "7.4.2": {
+              "7.4": {
                 title: "Strategische Handlungspunkte",
                 description:
                   "Erzeugt gezielte Punkte und Folgefragen für Therapeuten auf Grundlage der in einer Sitzung aufgezeichneten emotionalen und verhaltensbezogenen Ereignisse.",
