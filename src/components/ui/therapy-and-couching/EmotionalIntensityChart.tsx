@@ -1,16 +1,14 @@
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
 import { useEmotionalIntensity } from "@/data/hooks/useTherapy";
 import { Loader, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-  ResponsiveContainer,
-  Tooltip,
-} from "recharts";
+
 import type { EmotionalIntensityTopic } from "@/data/fetchers/therapy-fetchers";
 import { TherapyStateCard } from "./TherapyStateCard";
 
@@ -28,14 +26,8 @@ export function EmotionalIntensityChart({
   conversationId,
 }: EmotionalIntensityChartProps) {
   const { t } = useTranslation();
-  const {
-    data,
-    isLoading,
-    isError,
-    error,
-    refetch,
-    isFetching,
-  } = useEmotionalIntensity(conversationId);
+  const { data, isLoading, isError, error, refetch, isFetching } =
+    useEmotionalIntensity(conversationId);
 
   const topicClusters = data?.[0]?.topicClusters ?? [];
   const recommendation = data?.[0]?.recommendation ?? "";
@@ -58,82 +50,8 @@ export function EmotionalIntensityChart({
     : t("common.refresh", "Refresh data");
   const titleText = `7.5 – ${t("workflows.therapy.sections.sixth.title")}`;
 
-  // Custom tick formatter to add percentage sign
-  interface PolarTickProps {
-    x: number;
-    y: number;
-    cx: number;
-    cy: number;
-    payload: { value: string | number };
-    [key: string]: unknown;
-  }
-
-  const renderPolarAngleAxisTick = ({
-    x,
-    y,
-    payload,
-    cx,
-    cy,
-    ...rest
-  }: PolarTickProps) => {
-    return (
-      <text
-        {...rest}
-        x={x + (x - cx) / 10}
-        y={y + (y - cy) / 10}
-        fill="#9CA3AF"
-        textAnchor="middle"
-        fontSize={10}
-        className="text-xs"
-      >
-        {payload.value}
-      </text>
-    );
-  };
-
-  // Custom radial axis tick with percentage
-  const renderPolarRadiusAxisTick = (props: PolarTickProps) => {
-    const { x, y, payload, cx, cy, ...rest } = props;
-
-    return (
-      <text
-        {...rest}
-        x={x + (x - cx) / 10}
-        y={y + (y - cy) / 10}
-        fill="#9CA3AF"
-        textAnchor="middle"
-        fontSize={10}
-        className="text-xs"
-      >
-        {payload.value === 100 ? "100" : `${payload.value}`}
-      </text>
-    );
-  };
-
-  // Custom tooltip
-  interface TooltipPayloadItem {
-    value: number;
-    payload: { emotion: string };
-  }
-
-  interface TooltipProps {
-    active?: boolean;
-    payload?: TooltipPayloadItem[];
-  }
-
-  const CustomTooltip = ({ active, payload }: TooltipProps) => {
-    if (!active || !payload || !payload.length) return null;
-
-    return (
-      <div className="bg-gray-900/90 backdrop-blur-xs text-white text-xs p-2 rounded border border-white/10">
-        <p className="font-medium">{payload[0].payload.emotion}</p>
-        <p>{`${payload[0].value}%`}</p>
-      </div>
-    );
-  };
-
-  // Transform data for radar chart
-  const getRadarData = (topic: EmotionalIntensityTopic) => {
+  // Transform data for emotion display
+  const getEmotionData = (topic: EmotionalIntensityTopic) => {
     return [
       {
         emotion: t("workflows.therapy.sections.sixth.emotions.sad"),
@@ -240,59 +158,75 @@ export function EmotionalIntensityChart({
       </CardHeader>
       <CardContent>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-6">
-          {topicClusters.map((topic, index) => (
-            <div key={index} className="text-center">
-              <div className=" bg-white/10 border mb-3 border-white/10 rounded-xl p-3">
-                <h3 className="text-lg font-medium text-white ">
-                  {t("workflows.therapy.sections.sixth.topic")} {index + 1}:{" "}
-                  {topic.topic}
-                </h3>
-              </div>
-              <div className="h-64">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart data={getRadarData(topic)}>
-                    <PolarGrid stroke="#374151" gridType="circle" />
-                    <PolarAngleAxis
-                      dataKey="emotion"
-                      tick={renderPolarAngleAxisTick}
-                      tickLine={false}
-                      axisLineType="circle"
-                    />
-                    <PolarRadiusAxis
-                      angle={60}
-                      domain={[0, 100]}
-                      tickCount={6}
-                      tick={renderPolarRadiusAxisTick}
-                      axisLine={false}
-                      tickFormatter={(value) => `${value}%`}
-                      type="number"
-                      tickLine={false}
-                    />
-                    <Tooltip content={<CustomTooltip />} />
-                    <Radar
-                      name={topic.topic}
-                      dataKey="value"
-                      stroke={COLORS[index % COLORS.length].stroke}
-                      fill={COLORS[index % COLORS.length].fill}
-                      fillOpacity={0.2}
-                      strokeWidth={2}
-                      dot={{
-                        fill: COLORS[index % COLORS.length].stroke,
-                        strokeWidth: 2,
-                        r: 3,
+          {topicClusters.map((topic, index) => {
+            const emotions = getEmotionData(topic).sort(
+              (a, b) => b.value - a.value
+            );
+            const top3 = emotions.slice(0, 3);
+            const dominant = top3[0];
+            const others = top3.slice(1);
+            const topicColor = COLORS[index % COLORS.length].fill;
+
+            return (
+              <div key={index} className="flex flex-col h-full">
+                <div className="bg-white/10 border mb-3 border-white/10 rounded-xl p-3 flex items-center gap-1">
+                  <h3 className="text-lg font-medium text-white">
+                    {t("workflows.therapy.sections.sixth.topic")} {index + 1}:{" "}
+                  </h3>
+                  <p className="text-white first-letter:uppercase">{topic.topic}</p>
+                </div>
+
+                <div
+                  className="flex-1 flex flex-col justify-center bg-black/50 rounded-xl p-6 border border-white/10 transition-all duration-300"
+                  style={{
+                    boxShadow: `0 0 20px -5px ${topicColor}80`,
+                    borderColor: `${topicColor}70`,
+                  }}
+                >
+                  <div className="text-center mb-6">
+                    <div className="text-sm text-white/60 uppercase tracking-wider mb-1">
+                      Dominant Emotion
+                    </div>
+                    <div
+                      className="text-3xl font-bold mb-1"
+                      style={{
+                        color: topicColor,
+                        textShadow: `0 0 15px ${topicColor}50`,
                       }}
-                      activeDot={{
-                        fill: COLORS[index % COLORS.length].stroke,
-                        stroke: "#fff",
-                        strokeWidth: 2,
-                        r: 4,
+                    >
+                      {dominant.emotion}
+                    </div>
+                    <div
+                      className="text-5xl font-black"
+                      style={{
+                        color: topicColor,
+                        textShadow: `0 0 30px ${topicColor}, 0 0 5px ${topicColor}`,
                       }}
-                    />
-                  </RadarChart>
-                </ResponsiveContainer>
+                    >
+                      {dominant.value}%
+                    </div>
+                  </div>
+
+                  {/* Secondary Emotions */}
+                  <div className="grid grid-cols-2 gap-4 mt-auto">
+                    {others.map((emotion, i) => (
+                      <div
+                        key={i}
+                        className="text-center p-3 bg-white/5 rounded-lg"
+                      >
+                        <div className="text-xs text-white/60 mb-1">
+                          {emotion.emotion}
+                        </div>
+                        <div className="text-xl font-bold text-white">
+                          {emotion.value}%
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {recommendation && (

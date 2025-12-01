@@ -49,13 +49,18 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
   };
 
   const suggestions = useMemo(() => {
-    if (!data) {
+    if (!Array.isArray(data) || data.length === 0) {
       return [];
     }
 
-    return [...data].sort((a, b) => {
-      const timeA = parseTimestamp(a.timestamp);
-      const timeB = parseTimestamp(b.timestamp);
+    const safeEntries = data.filter(
+      (entry): entry is NonNullable<(typeof data)[number]> =>
+        entry != null && typeof entry === "object"
+    );
+
+    return [...safeEntries].sort((a, b) => {
+      const timeA = parseTimestamp((a as { timestamp?: unknown }).timestamp);
+      const timeB = parseTimestamp((b as { timestamp?: unknown }).timestamp);
 
       if (timeA === timeB) {
         return 0;
@@ -85,9 +90,9 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
   const errorMessage = error instanceof Error ? error.message : t("common.error");
   const rows = useMemo(() =>
     suggestions.map((s) => ({
-      timestamp: s.timestamp,
-      emotion: s.emotion,
-      prompt: s.suggestedPrompt,
+      timestamp: (s as { timestamp?: unknown }).timestamp ?? "",
+      emotion: (s as { emotion?: unknown }).emotion ?? "",
+      prompt: (s as { suggestedPrompt?: unknown }).suggestedPrompt ?? "",
     })),
   [suggestions]);
   const formatTime = (timeString: string) => {
