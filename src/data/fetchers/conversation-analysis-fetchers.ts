@@ -23,7 +23,7 @@ export interface ProtocolItem {
   timestamp: string;
   transcript: string;
   emotion: string;
-  body_posture: string;
+  observed_signal: string;
   highlight: string;
   recommendation: string;
 }
@@ -178,9 +178,9 @@ export async function fetchProtocolData(
         timestamp: typeof r.timestamp === "string" ? r.timestamp : "",
         transcript: typeof r.transcript === "string" ? r.transcript : "",
         emotion: typeof r.emotion === "string" ? r.emotion : "",
-        body_posture:
-          typeof r.body_posture === "string"
-            ? (r.body_posture as string)
+        observed_signal:
+          typeof r.observed_signal === "string"
+            ? (r.observed_signal as string)
             : "",
         highlight: typeof r.highlight === "string" ? r.highlight : "",
         recommendation:
@@ -191,7 +191,7 @@ export async function fetchProtocolData(
       timestamp: "",
       transcript: "",
       emotion: "",
-      body_posture: "",
+      observed_signal: "",
       highlight: "",
       recommendation: "",
     };

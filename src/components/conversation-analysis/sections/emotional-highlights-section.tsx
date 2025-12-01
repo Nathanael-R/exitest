@@ -1,19 +1,15 @@
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger
+} from "@/components/ui/dialog";
 import { useEmotionalHighlights } from "@/data/hooks/useConversationAnalysis";
 import { useTranslation } from "react-i18next";
 import { EmotionalHighlightsChart } from "../../chart/emotional-highlights-chart";
-import {
-  Dialog,
-  DialogClose,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { ChevronRight } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
 
 interface EmotionalHighlightsSectionProps {
   conversationId?: string;
@@ -38,7 +34,7 @@ export function EmotionalHighlightsSection({
           <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
             {t(
               "conversation.detail.emotional.title",
-              "2.2 Emotional highlights and shifts"
+              "2.2 Emotional and Cognitive highlights and shifts"
             )}
           </h2>
           <p className="text-sm sm:text-base text-gray-400 mb-4 sm:mb-5 md:mb-6">
@@ -74,6 +70,7 @@ export function EmotionalHighlightsSection({
                     <p className="text-white">Emotional Status</p>
                     <p className="text-sm text-gray-400">
                       How you feel right now
+                      (what you feel in your gut, the mood)
                     </p>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
@@ -112,7 +109,7 @@ export function EmotionalHighlightsSection({
                 <div className="">
                   <div className="mb-2">
                     <p className="text-white">Cognitive Status</p>
-                    <p className="text-sm text-gray-400">What's happening in your head</p>
+                    <p className="text-sm text-gray-400">What's happening in your head (thoughts, attention, inner struggles)</p>
                   </div>
                   <div className="grid gap-4 sm:grid-cols-2">
                     {[

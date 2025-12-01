@@ -7,12 +7,20 @@ import {
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
 
 interface ProtocolItem {
   timestamp: string;
   transcript: string;
-  emotion: string;
-  body_posture: string;
+  category: string;
+  observed_signal: string;
   highlight: string;
   recommendation: string;
 }
@@ -88,12 +96,82 @@ export function ProtocolTable({
 
   return (
     <div className="w-full border border-white/20 p-4 sm:p-5 md:p-6 rounded-2xl">
-      <h2 className="text-lg sm:text-xl font-semibold mb-2 sm:mb-3 md:mb-4">
-        2.5 {t("admin.xtm.selection.sections.2.5.title")}
-      </h2>
-      <p className="text-gray-400 mb-4 sm:mb-5 text-sm sm:text-base">
-        {t("admin.xtm.selection.sections.2.5.description")}
-      </p>
+      <div className="flex justify-between items-center mb-4 sm:mb-5">
+        <div>
+          <h2 className="text-lg sm:text-xl font-semibold mb-2">
+            2.5 {t("admin.xtm.selection.sections.2.5.title")}
+          </h2>
+          <p className="text-gray-400 text-sm sm:text-base">
+            {t("admin.xtm.selection.sections.2.5.description")}
+          </p>
+        </div>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="outline" className="border-white/20">
+              {t("common.moreInfo", "More Info")}
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="bg-black text-white max-w-2xl max-h-[80vh] overflow-y-auto">
+            <DialogHeader>
+              <DialogTitle className="text-xl font-semibold text-white">
+                Understanding Protocol Categories
+              </DialogTitle>
+              <DialogDescription className="text-gray-300 text-sm">
+                Choose EXACTLY ONE based on the dominant issue:
+              </DialogDescription>
+            </DialogHeader>
+            <div className="grid gap-4 sm:grid-cols-2 mt-4">
+              {[
+                {
+                  category: "Authority",
+                  description: "Posture, stability, space usage",
+                  className: "bg-blue-500/10 border-blue-500/20 text-blue-200",
+                  titleColor: "text-blue-400",
+                },
+                {
+                  category: "Engagement",
+                  description: "Eye contact, smiling, animation",
+                  className:
+                    "bg-emerald-500/10 border-emerald-500/20 text-emerald-200",
+                  titleColor: "text-emerald-400",
+                },
+                {
+                  category: "Congruence",
+                  description: "Match between Face/Body and Words",
+                  className:
+                    "bg-purple-500/10 border-purple-500/20 text-purple-200",
+                  titleColor: "text-purple-400",
+                },
+                {
+                  category: "Clarity",
+                  description: "Pacing, pauses, filler words visible in text",
+                  className:
+                    "bg-amber-500/10 border-amber-500/20 text-amber-200",
+                  titleColor: "text-amber-400",
+                },
+                {
+                  category: "Confidence",
+                  description: "Nervous signals, fidgeting, blinking",
+                  className: "bg-rose-500/10 border-rose-500/20 text-rose-200",
+                  titleColor: "text-rose-400",
+                },
+              ].map((item) => (
+                <div
+                  key={item.category}
+                  className={`p-4 rounded-xl border ${item.className} transition-all hover:bg-opacity-20`}
+                >
+                  <h4 className={`font-semibold mb-2 ${item.titleColor}`}>
+                    {item.category}
+                  </h4>
+                  <p className="text-sm leading-relaxed opacity-90">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </DialogContent>
+        </Dialog>
+      </div>
 
       <div className="sm:hidden space-y-3 w-full">
         {currentItems.map((item, index) => (
@@ -102,11 +180,9 @@ export function ProtocolTable({
             className="bg-gray-900/50 rounded-lg p-3 border border-white/10 w-full"
           >
             <div className="flex justify-between items-start">
-              <div className="font-medium text-sm">
-                {item.timestamp}
-              </div>
+              <div className="font-medium text-sm">{item.timestamp}</div>
               <div className="text-xs bg-gray-800 p-2 rounded-full whitespace-nowrap">
-                {item.emotion}
+                {item.category}
               </div>
             </div>
             <div className="mt-2 space-y-2">
@@ -116,7 +192,9 @@ export function ProtocolTable({
                     "workflows.conversationAnalysis.sections.2.5.table.headers.bodyPosture"
                   )}
                 </div>
-                <div className="text-sm break-words">{item.body_posture}</div>
+                <div className="text-sm break-words">
+                  {item.observed_signal}
+                </div>
               </div>
               <div className="break-words">
                 <div className="text-xs text-gray-400">
@@ -177,11 +255,11 @@ export function ProtocolTable({
                   </td>
                   <td className="px-2 py-2 text-sm align-top">
                     <span className="inline-block bg-gray-800 px-2 py-0.5 rounded-full text-xs">
-                      {item.emotion}
+                      {item.category}
                     </span>
                   </td>
                   <td className="px-2 py-2 text-sm break-words min-w-[200px]">
-                    {item.body_posture}
+                    {item.observed_signal}
                   </td>
                   <td className="px-2 py-2 text-sm break-words min-w-[250px]">
                     {item.highlight}
@@ -236,11 +314,11 @@ export function ProtocolTable({
                   </td>
                   <td className="p-3 text-sm align-top">
                     <span className="inline-flex items-center  p-2-0.5 rounded-full text-xs leading-5 font-medium text-gray-100">
-                      {item.emotion}
+                      {item.category}
                     </span>
                   </td>
                   <td className="p-3 text-sm text-gray-300 align-top">
-                    {item.body_posture}
+                    {item.observed_signal}
                   </td>
                   <td className="p-3 text-sm text-gray-300 align-top ">
                     <div className="max-h-24 overflow-y-auto pr-2 overflow-scroll [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden ">
