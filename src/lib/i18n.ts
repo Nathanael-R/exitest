@@ -515,6 +515,7 @@ export const resources = {
                 headers: {
                   timestamp: "Timestamp",
                   emotion: "Emotion",
+                  category: "Category",
                   bodyPosture: "Body Posture",
                   highlight: "Contextual Observation",
                   recommendation: "Recommendation",
@@ -747,7 +748,8 @@ export const resources = {
             },
             third: {
               title: "Long-Term Emotional Intensity Feedback",
-              subtitle: "Showing emotional intensity distribution across sessions",
+              subtitle:
+                "Showing emotional intensity distribution across sessions",
               view: "View more details",
               summary: "Session summary",
               table: {
@@ -2798,6 +2800,7 @@ export const resources = {
                 headers: {
                   timestamp: "Marca de tiempo",
                   emotion: "Emoción",
+                  category: "Categoría",
                   bodyPosture: "Postura corporal",
                   highlight: "Observación contextual",
                   recommendation: "Recomendación",
@@ -3033,26 +3036,27 @@ export const resources = {
               subtitle:
                 "Rastrea la intensidad y el tipo de emociones a lo largo del tiempo para revelar patrones recurrentes, puntos de escalada y momentos de alivio.",
             },
-third: {
-  title: "Retroalimentación de intensidad emocional a largo plazo",
-  subtitle: "Mostrando la distribución de intensidad emocional a través de las sesiones",
-  view: "Ver más detalles",
-  summary: "Resumen de la sesión",
-  table: {
-    sessions: "Sesiones",
-    date: "Fecha",
-    duration: "Duración",
-    peakEmotion: "Emoción pico",
-    avgConfidence: "Intensidad emocional promedio",
-    perSession: "Intensidad emocional promedio por sesión",
-    intensity: "Intensidad",
-  },
-  filters: {
-    allEmotions: "Todas las emociones",
-    lastSessions: "Últimas {{count}} sesiones",
-    filterByEmotions: "Filtrar por emociones",
-  },
-},
+            third: {
+              title: "Retroalimentación de intensidad emocional a largo plazo",
+              subtitle:
+                "Mostrando la distribución de intensidad emocional a través de las sesiones",
+              view: "Ver más detalles",
+              summary: "Resumen de la sesión",
+              table: {
+                sessions: "Sesiones",
+                date: "Fecha",
+                duration: "Duración",
+                peakEmotion: "Emoción pico",
+                avgConfidence: "Intensidad emocional promedio",
+                perSession: "Intensidad emocional promedio por sesión",
+                intensity: "Intensidad",
+              },
+              filters: {
+                allEmotions: "Todas las emociones",
+                lastSessions: "Últimas {{count}} sesiones",
+                filterByEmotions: "Filtrar por emociones",
+              },
+            },
 
             fourth: {
               title:
@@ -3693,7 +3697,7 @@ third: {
       conversation: {
         detail: {
           emotional: {
-            title: "2.2 Puntos destacados emocionales y cambios",
+            title: "2.2 Aspectos destacados y cambios emocionales y cognitivos",
             desc: "Rastrea cambios emocionales para identificar momentos clave de compromiso.",
             error: "Error al cargar los puntos emocionales",
             noData: "No hay datos de puntos emocionales disponibles",
@@ -3993,12 +3997,11 @@ third: {
           placeholder: "juan@ejemplo.com",
         },
         timezone: {
-  label: "Zona horaria",
-  placeholder: "Selecciona tu zona horaria",
-  description: "Tu zona horaria actual es ",
-  search: "Busca tu zona horaria...",
-
-},
+          label: "Zona horaria",
+          placeholder: "Selecciona tu zona horaria",
+          description: "Tu zona horaria actual es ",
+          search: "Busca tu zona horaria...",
+        },
 
         profilePicture: {
           title: "Foto de perfil",
@@ -4979,6 +4982,7 @@ third: {
                 headers: {
                   timestamp: "Zeitstempel",
                   emotion: "Emotion",
+                  category: "Kategorie",
                   bodyPosture: "Körperhaltung",
                   highlight: "Kontextuelle Beobachtung",
                   recommendation: "Empfehlung",
@@ -5212,26 +5216,28 @@ third: {
               subtitle:
                 "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
             },
-third: {
-  title: "Langfristiges Feedback zur emotionalen Intensität",
-  subtitle: "Verteilung der emotionalen Intensität über die Sitzungen hinweg",
-  view: "Weitere Details anzeigen",
-  summary: "Sitzungsübersicht",
-  table: {
-    sessions: "Sitzungen",
-    date: "Datum",
-    duration: "Dauer",
-    peakEmotion: "Höchstemotion",
-    avgConfidence: "Durchschnittliche emotionale Intensität",
-    perSession: "Durchschnittliche emotionale Intensität pro Sitzung",
-    intensity: "Intensität",
-  },
-  filters: {
-    allEmotions: "Alle Emotionen",
-    lastSessions: "Letzte {{count}} Sitzungen",
-    filterByEmotions: "Nach Emotionen filtern",
-  },
-},
+            third: {
+              title: "Langfristiges Feedback zur emotionalen Intensität",
+              subtitle:
+                "Verteilung der emotionalen Intensität über die Sitzungen hinweg",
+              view: "Weitere Details anzeigen",
+              summary: "Sitzungsübersicht",
+              table: {
+                sessions: "Sitzungen",
+                date: "Datum",
+                duration: "Dauer",
+                peakEmotion: "Höchstemotion",
+                avgConfidence: "Durchschnittliche emotionale Intensität",
+                perSession:
+                  "Durchschnittliche emotionale Intensität pro Sitzung",
+                intensity: "Intensität",
+              },
+              filters: {
+                allEmotions: "Alle Emotionen",
+                lastSessions: "Letzte {{count}} Sitzungen",
+                filterByEmotions: "Nach Emotionen filtern",
+              },
+            },
 
             fourth: {
               title:
@@ -5872,7 +5878,7 @@ third: {
       conversation: {
         detail: {
           emotional: {
-            title: "2.2 Emotionale Höhepunkte und Veränderungen",
+            title: "2.2 Emotionale und kognitive Höhepunkte und Veränderungen",
             desc: "Verfolgt emotionale Veränderungen, um Schlüsselmomente des Engagements zu identifizieren.",
             error: "Fehler beim Laden der emotionalen Höhepunkte",
             noData: "Keine Daten zu emotionalen Höhepunkten verfügbar",
@@ -6170,12 +6176,11 @@ third: {
           placeholder: "hans@beispiel.de",
         },
         timezone: {
-  label: "Zeitzone",
-  placeholder: "Wähle deine Zeitzone",
-  description: "Deine aktuelle Zeitzone ist ",
-  search: "Suche nach deiner Zeitzone...",
-
-},
+          label: "Zeitzone",
+          placeholder: "Wähle deine Zeitzone",
+          description: "Deine aktuelle Zeitzone ist ",
+          search: "Suche nach deiner Zeitzone...",
+        },
 
         profilePicture: {
           title: "Profilbild",
