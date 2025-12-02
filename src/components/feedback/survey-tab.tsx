@@ -7,13 +7,14 @@ import { toast } from "sonner";
 import { db } from "@/lib/firebase";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { useAuthStore } from "@/lib/authStore";
+import { useTranslation } from "react-i18next";
 
 export function SurveyTab() {
   const { user } = useAuthStore();
   const [rating, setRating] = useState(0);
   const [feedbackText, setFeedbackText] = useState("");
   const [isSubmittingFeedback, setIsSubmittingFeedback] = useState(false);
-
+  const { t } = useTranslation();
   const handleFeedbackSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!user) return;
@@ -50,7 +51,7 @@ export function SurveyTab() {
     <form onSubmit={handleFeedbackSubmit} className="space-y-6">
       <div className="space-y-3 text-center py-6 bg-white/5 rounded-xl border border-white/5 shadow-[inset_0_0_30px_rgba(0,0,0,0.5)]">
         <Label className="text-sm text-white/80 font-medium">
-          How would you rate your experience?
+          {t("exploreTab.feedback.tabs.survey.items.rating")}
         </Label>
         <div className="flex justify-center gap-3 mt-4">
           {[1, 2, 3, 4, 5].map((star) => (
@@ -77,7 +78,7 @@ export function SurveyTab() {
           htmlFor="feedback"
           className="text-white/60 text-xs uppercase tracking-wider"
         >
-          Tell us more (optional)
+          {t("exploreTab.feedback.tabs.survey.items.desc")}
         </Label>
         <Textarea
           id="feedback"
@@ -93,7 +94,7 @@ export function SurveyTab() {
         className="w-full bg-white text-black hover:bg-white/90 shadow-[0_0_20px_rgba(255,255,255,0.1)] hover:shadow-[0_0_30px_rgba(255,255,255,0.2)] transition-all duration-300 font-medium h-11"
         disabled={isSubmittingFeedback}
       >
-        {isSubmittingFeedback ? "Sending..." : "Send Feedback"}
+        {isSubmittingFeedback ? t("exploreTab.feedback.tabs.survey.items.sending") : t("exploreTab.feedback.tabs.survey.items.send")}
         {!isSubmittingFeedback && <Send className="w-4 h-4 ml-2" />}
       </Button>
     </form>

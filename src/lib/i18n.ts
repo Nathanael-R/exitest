@@ -17,6 +17,37 @@ export const resources = {
         advanced: "Advanced",
         pro: "Pro",
       },
+      exploreTab: {
+        title: "Explore",
+        assistant: "Speak with Loki",
+        feedback: {
+          title: "Speak your truth",
+          tabs: {
+            survey: {
+              title: "Survey",
+              items: {
+                rating: "How would you rate your experience",
+                desc: "Tell us more (optional)",
+                sending: "Sending...",
+                send: "Send Feedback",
+              },
+            },
+            featureRequest: {
+              title: "Feature Request",
+              items: {
+                title: "Have an idea?",
+                desc: "Check if it's already requested before submitting.",
+                featureTitle: "Feature Title",
+                featureDesc: "Feature Description",
+                cta: "Submit Request",
+                top5: "View Top 5",
+                all: "View all requests",
+              },
+            },
+            changelog: { title: "Changelog" },
+          },
+        },
+      },
       avatar: {
         heading: "Select an Avatar",
         newHeading: "Start your Silent Oculus",
@@ -479,6 +510,89 @@ export const resources = {
                   vertical: "Intensity",
                   horizontal: "Timestamp",
                 },
+                dialog: {
+                  title: "Understanding Emotions",
+                  description:
+                    "We track your real-time Emotional Status and Cognitive Status during conversations.",
+                  text: "These are divided into five categories",
+                  emotionalStatusTitle: {
+                    title: "Emotional Status",
+                    description:
+                      "How you feel right now (what you feel in your gut, the mood)",
+                  },
+                  cognitiveStatusTitle: {
+                    title: "Cognitive Status",
+                    description:
+                      "What's happening in your head (thoughts, attention, inner struggles)",
+                  },
+                },
+                filters: {
+                  mood: {
+                    title: "Mood",
+                    emotions: [
+                      "calmness",
+                      "relaxed",
+                      "contentment",
+                      "positive",
+                      "negative",
+                      "excited",
+                      "frustrated",
+                      "irritated",
+                      "anger",
+                      "disgust",
+                      "anxious",
+                      "surprise",
+                      "joy",
+                      "contempt",
+                      "micro-surprise",
+                    ],
+                  },
+                  stress: {
+                    title: "Stress & Energy",
+                    emotions: [
+                      "micro-stress",
+                      "stress",
+                      "high stress",
+                      "fatigue",
+                      "drowsy",
+                      "tense",
+                    ],
+                  },
+                  engagement: {
+                    title: "Engagement",
+                    emotions: [
+                      "focused",
+                      "attentive",
+                      "engaged",
+                      "cognitive load",
+                      "problem solving",
+                      "evaluative thinking",
+                      "reflective thinking",
+                      "decision-making",
+                    ],
+                  },
+                  tension: {
+                    title: "Tension & Conflict",
+                    emotions: [
+                      "confusion",
+                      "overwhelmed",
+                      "uncertain",
+                      "curious",
+                      "motivated",
+                      "determined",
+                      "hesitant",
+                      "disengaged",
+                      "bored",
+                    ],
+                  },
+                  control: {
+                    title: "Emotional Control",
+                    emotions: [
+                      "emotional suppression",
+                      "micro-expression leakage",
+                    ],
+                  },
+                },
               },
             },
             2.3: {
@@ -519,6 +633,34 @@ export const resources = {
                   bodyPosture: "Body Posture",
                   highlight: "Contextual Observation",
                   recommendation: "Recommendation",
+                },
+              },
+              dialog: {
+                title: "Understanding Protocol Categories",
+                description:
+                  "These are visual tells that can be used to identify the speaker's emotional state and intent.",
+                text: "These categories are",
+                categories: {
+                  authority: {
+                    title: "Authority",
+                    points: "Posture, stability, space usage",
+                  },
+                  engagement: {
+                    title: "Engagement",
+                    points: "Eye contact, smiling, animation",
+                  },
+                  congruence: {
+                    title: "Congruence",
+                    points: "Match between Face/Body and Words",
+                  },
+                  clarity: {
+                    title: "Clarity",
+                    points: "Pacing, pauses, filler words visible in text",
+                  },
+                  confidence: {
+                    title: "Confidence",
+                    points: "Nervous signals, fidgeting, blinking",
+                  },
                 },
               },
             },
@@ -789,6 +931,8 @@ export const resources = {
             sixth: {
               title: "Emotional Intensity Clustering Across Topics",
               topic: "Topic",
+              dominant: "Dominant Emotion",
+              intensity: "Intensity",
               emotions: {
                 sad: "Sad",
                 excited: "Excited",
@@ -1767,7 +1911,73 @@ export const resources = {
           security: "Security",
         },
         logout: "Log out",
-
+        walkthrough: {
+          start: "Start Dashboard Tour",
+          skip: "Skip Tour",
+          previous: "Previous",
+          next: "Next",
+          finish: "Finish Tour",
+          dashboard: {
+            intro: {
+              title: "Welcome to your Dashboard",
+              description:
+                "Let's take a quick tour to help you get started with all the amazing features available to you",
+            },
+            header: {
+              title: "Your Usage Statistics",
+              description:
+                "Here you can track your track trial minutes, see how much time you've used, and monitor your progress. Keep an eye on your remaining minutes!",
+            },
+            startCall: {
+              title: "Start a New Session",
+              description:
+                "Tap to enter your Onioko environment. Your Silent Observer uncovers what you don't notice. Your Performance Coach challenges how you communicate.",
+              extra: "1 session = sharper perception, stronger presence",
+            },
+            insights: {
+              title: "Your Insights",
+              description:
+                "View your deep insights, this is where the illusion ends.",
+              extra:
+                "Your Whistle-blower and Extended Truth Matrix reveal the emotional breaks, strengths, and patterns behind your performance. All decoded through your Silent Oculus",
+            },
+            emotionalJourney: {
+              title: "Emotional Journey",
+              description:
+                "Track your emotional patterns during conversations. This chart shows how your emotions evolve over time, helping you understand your communication style better",
+            },
+            studentCard: {
+              title: "Your Growth Level",
+              description:
+                "Monitor your growth level based on your sessions. Start new sessions to improve your skills and reach higher levels",
+            },
+            milestoneBadges: {
+              title: "Milestone Badges",
+              description:
+                "Earn badges as you reach important milestones in your learning journey. These badges recognize your progress and achievements",
+            },
+            coreSkills: {
+              title: "Mismatch Analysis",
+              description:
+                "Quickly access key mismatch analysis to identify areas for improvement in your communication",
+            },
+            weeklyEngagement: {
+              title: "Weekly Engagement",
+              description:
+                "Keep track of your weekly activity and stay motivated to maintain a consistent learning routine",
+            },
+            progressEngagement: {
+              title: "Top topics & Challenges",
+              description:
+                "Discover the most discussed topics and challenges from your recent sessions, along with suggestions to help you improve",
+            },
+            end: {
+              title: "You're all set!",
+              description:
+                "You can restart this tour anytime by clicking the help button in the top navigation. Happy learning!",
+            },
+          },
+        },
         dialogTitle: "Account",
         firstName: {
           label: "First name",
@@ -1927,6 +2137,38 @@ export const resources = {
           },
         },
       },
+      exploreTab: {
+        title: "Explorar",
+        assistant: "Habla con Loki",
+        feedback: {
+          title: "Exprésate con sinceridad",
+          tabs: {
+            survey: {
+              title: "Encuesta",
+              items: {
+                rating: "¿Cómo calificarías tu experiencia?",
+                desc: "Cuéntanos más (opcional)",
+                sending: "Enviando...",
+                send: "Enviar comentarios",
+              },
+            },
+            featureRequest: {
+              title: "Solicitud de Función",
+              items: {
+                title: "¿Tienes una idea?",
+                desc: "Revisa si ya ha sido solicitada antes de enviarla.",
+                featureTitle: "Título de la función",
+                featureDesc: "Descripción de la función",
+                cta: "Enviar solicitud",
+                top5: "Ver las 5 principales",
+                all: "Ver todas las solicitudes",
+              },
+            },
+            changelog: { title: "Registro de cambios" },
+          },
+        },
+      },
+
       overview: {
         title: "Resumen",
       },
@@ -2790,6 +3032,92 @@ export const resources = {
                   vertical: "Intensidad",
                   horizontal: "Marca de tiempo",
                 },
+                dialog: {
+                  title: "Comprendiendo las emociones",
+                  description:
+                    "Rastreámos tu Estado Emocional y Estado Cognitivo en tiempo real durante las conversaciones.",
+                  text: "Estos se dividen en cinco categorías",
+                  emotionalStatusTitle: {
+                    title: "Estado emocional",
+                    description:
+                      "Cómo te sientes en este momento (lo que sientes en el estómago, tu estado de ánimo)",
+                  },
+                  cognitiveStatusTitle: {
+                    title: "Estado cognitivo",
+                    description:
+                      "Lo que ocurre en tu mente (pensamientos, atención, luchas internas)",
+                  },
+                },
+
+                filters: {
+                  mood: {
+                    title: "Estado de ánimo",
+                    emotions: [
+                      "calma",
+                      "relajado",
+                      "satisfacción",
+                      "positivo",
+                      "negativo",
+                      "emocionado",
+                      "frustrado",
+                      "irritado",
+                      "ira",
+                      "asco",
+                      "ansioso",
+                      "sorpresa",
+                      "alegría",
+                      "desprecio",
+                      "micro-sorpresa",
+                      "microestrés",
+                    ],
+                  },
+                  stress: {
+                    title: "Estrés y energía",
+                    emotions: [
+                      "micro-estrés",
+                      "estrés",
+                      "alto estrés",
+                      "fatiga",
+                      "somnoliento",
+                      "tenso",
+                    ],
+                  },
+                  engagement: {
+                    title: "Compromiso",
+                    emotions: [
+                      "enfocado",
+                      "atento",
+                      "comprometido",
+                      "carga cognitiva",
+                      "carga cognitiva",
+                      "resolución de problemas",
+                      "pensamiento evaluativo",
+                      "pensamiento reflexivo",
+                      "toma de decisiones",
+                    ],
+                  },
+                  tension: {
+                    title: "Tensión y conflicto",
+                    emotions: [
+                      "confusión",
+                      "abrumado",
+                      "incierto",
+                      "curioso",
+                      "motivado",
+                      "determinado",
+                      "dudoso",
+                      "desconectado",
+                      "aburrido",
+                    ],
+                  },
+                  control: {
+                    title: "Control emocional",
+                    emotions: [
+                      "supresión emocional",
+                      "fuga de microexpresiones",
+                    ],
+                  },
+                },
               },
             },
 
@@ -2804,6 +3132,19 @@ export const resources = {
                   bodyPosture: "Postura corporal",
                   highlight: "Observación contextual",
                   recommendation: "Recomendación",
+                },
+              },
+              dialog: {
+                title: "Comprendiendo las Categorías del Protocolo",
+                description:
+                  "Estos son indicios visuales que pueden usarse para identificar el estado emocional e intención del hablante.",
+                text: "Estas categorías son",
+                categories: {
+                  Authority: "Postura, estabilidad, uso del espacio",
+                  Engagement: "Contacto visual, sonrisas, expresividad",
+                  Congruence: "Coincidencia entre rostro/cuerpo y palabras",
+                  Clarity: "Ritmo, pausas, muletillas visibles en el texto",
+                  Confidence: "Señales nerviosas, inquietud, parpadeo",
                 },
               },
             },
@@ -3081,6 +3422,7 @@ export const resources = {
             sixth: {
               title: "Agrupamiento de intensidad emocional por temas",
               topic: "Tema",
+              dominant: "Emoción dominante",
               emotions: {
                 sad: "Triste",
                 excited: "Emocionado",
@@ -3987,6 +4329,74 @@ export const resources = {
           security: "Seguridad",
         },
         logout: "Cerrar sesión",
+        walkthrough: {
+          start: "Iniciar recorrido del panel",
+          skip: "Saltar recorrido",
+          previous: "Anterior",
+          next: "Siguiente",
+          finish: "Finalizar recorrido",
+          dashboard: {
+            intro: {
+              title: "Bienvenido a tu Panel",
+              description:
+                "Hagamos un recorrido rápido para ayudarte a comenzar con todas las increíbles funciones disponibles para ti",
+            },
+            header: {
+              title: "Tus Estadísticas de Uso",
+              description:
+                "Aquí puedes hacer seguimiento de tus minutos de prueba, ver cuánto tiempo has usado y monitorear tu progreso. ¡Mantente atento a tus minutos restantes!",
+            },
+            startCall: {
+              title: "Iniciar una Nueva Sesión",
+              description:
+                "Toca para entrar en tu entorno Onioko. Tu Observador Silencioso revela lo que no notas. Tu Entrenador de Rendimiento desafía cómo te comunicas.",
+              extra: "1 sesión = percepción más aguda, presencia más fuerte",
+            },
+            insights: {
+              title: "Tus Insights",
+              description:
+                "Visualiza tus insights profundos, aquí es donde termina la ilusión.",
+              extra:
+                "Tu Whistle-blower y la Extended Truth Matrix revelan las rupturas emocionales, fortalezas y patrones detrás de tu desempeño. Todo descifrado por tu Silent Oculus",
+            },
+            emotionalJourney: {
+              title: "Viaje Emocional",
+              description:
+                "Sigue tus patrones emocionales durante las conversaciones. Este gráfico muestra cómo evolucionan tus emociones con el tiempo, ayudándote a comprender mejor tu estilo de comunicación",
+            },
+            studentCard: {
+              title: "Tu Nivel de Crecimiento",
+              description:
+                "Supervisa tu nivel de crecimiento basado en tus sesiones. Inicia nuevas sesiones para mejorar tus habilidades y alcanzar niveles más altos",
+            },
+            milestoneBadges: {
+              title: "Insignias de Logros",
+              description:
+                "Gana insignias al alcanzar hitos importantes en tu camino de aprendizaje. Estas insignias reconocen tu progreso y logros",
+            },
+            coreSkills: {
+              title: "Análisis de Desajustes",
+              description:
+                "Accede rápidamente al análisis clave de desajustes para identificar áreas de mejora en tu comunicación",
+            },
+            weeklyEngagement: {
+              title: "Compromiso Semanal",
+              description:
+                "Haz seguimiento de tu actividad semanal y mantente motivado para mantener una rutina de aprendizaje constante",
+            },
+            progressEngagement: {
+              title: "Temas Principales y Desafíos",
+              description:
+                "Descubre los temas más discutidos y los desafíos de tus sesiones recientes, junto con sugerencias para ayudarte a mejorar",
+            },
+            end: {
+              title: "¡Todo listo!",
+              description:
+                "Puedes reiniciar este recorrido en cualquier momento haciendo clic en el botón de ayuda en la navegación superior. ¡Feliz aprendizaje!",
+            },
+          },
+        },
+
         dialogTitle: "Cuenta",
         firstName: {
           label: "Nombre",
@@ -4151,6 +4561,38 @@ export const resources = {
           },
         },
       },
+      exploreTab: {
+        title: "Entdecken",
+        assistant: "Sprich mit Loki",
+        feedback: {
+          title: "Sprich deine Wahrheit aus",
+          tabs: {
+            survey: {
+              title: "Umfrage",
+              items: {
+                rating: "Wie würdest du deine Erfahrung bewerten?",
+                desc: "Erzähl uns mehr (optional)",
+                sending: "Wird gesendet...",
+                send: "Feedback senden",
+              },
+            },
+            featureRequest: {
+              title: "Funktionsanfrage",
+              items: {
+                title: "Hast du eine Idee?",
+                desc: "Prüfe zuerst, ob sie bereits angefragt wurde.",
+                featureTitle: "Funktionsname",
+                featureDesc: "Funktionsbeschreibung",
+                cta: "Anfrage einreichen",
+                top5: "Top 5 ansehen",
+                all: "Alle Anfragen anzeigen",
+              },
+            },
+            changelog: { title: "Änderungsprotokoll" },
+          },
+        },
+      },
+
       overview: {
         title: "Übersicht",
       },
@@ -4972,6 +5414,91 @@ export const resources = {
                   vertical: "Intensität",
                   horizontal: "Zeitstempel",
                 },
+                dialog: {
+                  title: "Emotionen verstehen",
+                  description:
+                    "Wir verfolgen deinen emotionalen und kognitiven Status in Echtzeit während Gesprächen.",
+                  text: "Diese sind in fünf Kategorien unterteilt",
+                  emotionalStatusTitle: {
+                    title: "Emotionaler Status",
+                    description:
+                      "Wie du dich gerade fühlst (Gefühl im Bauch, Stimmung)",
+                  },
+                  cognitiveStatusTitle: {
+                    title: "Kognitiver Status",
+                    description:
+                      "Was in deinem Kopf passiert (Gedanken, Aufmerksamkeit, innere Konflikte)",
+                  },
+                },
+
+                filters: {
+                  mood: {
+                    title: "Stimmung",
+                    emotions: [
+                      "ruhe",
+                      "entspannt",
+                      "zufriedenheit",
+                      "positiv",
+                      "negativ",
+                      "aufgeregt",
+                      "frustriert",
+                      "gereizt",
+                      "wut",
+                      "ekel",
+                      "ängstlich",
+                      "überraschung",
+                      "freude",
+                      "verachtung",
+                      "mikro-überraschung",
+                    ],
+                  },
+                  stress: {
+                    title: "Stress & Energie",
+                    emotions: [
+                      "mikro-stress",
+                      "stress",
+                      "hoher stress",
+                      "ermüdung",
+                      "schläfrig",
+                      "angespannt",
+                    ],
+                  },
+                  engagement: {
+                    title: "Engagement",
+                    emotions: [
+                      "fokussiert",
+                      "aufmerksam",
+                      "engagiert",
+                      "kognitive belastung",
+                      "kognitive belastung",
+                      "problemlösung",
+                      "evaluatives denken",
+                      "reflektierendes denken",
+                      "entscheidungsfindung",
+                    ],
+                  },
+                  tension: {
+                    title: "Spannung & Konflikt",
+                    emotions: [
+                      "verwirrung",
+                      "überfordert",
+                      "unsicher",
+                      "neugierig",
+                      "motiviert",
+                      "entschlossen",
+                      "zögerlich",
+                      "disengagiert",
+                      "gelangweilt",
+                    ],
+                  },
+                  control: {
+                    title: "Emotionale Kontrolle",
+                    emotions: [
+                      "emotionale unterdrückung",
+                      "mikroexpression-leckage",
+                    ],
+                  },
+                },
               },
             },
 
@@ -4986,6 +5513,20 @@ export const resources = {
                   bodyPosture: "Körperhaltung",
                   highlight: "Kontextuelle Beobachtung",
                   recommendation: "Empfehlung",
+                },
+              },
+              dialog: {
+                title: "Verstehen der Protokollkategorien",
+                description:
+                  "Dies sind visuelle Hinweise, die verwendet werden können, um den emotionalen Zustand und die Absicht des Sprechers zu erkennen.",
+                text: "Diese Kategorien sind",
+                categories: {
+                  Authority: "Haltung, Stabilität, Raumnutzung",
+                  Engagement: "Augenkontakt, Lächeln, Animation",
+                  Congruence:
+                    "Übereinstimmung zwischen Gesicht/Körper und Worten",
+                  Clarity: "Sprechtempo, Pausen, Füllwörter im Text",
+                  Confidence: "Nervositätssignale, Zappeln, Blinzeln",
                 },
               },
             },
@@ -5262,6 +5803,8 @@ export const resources = {
             sixth: {
               title: "Gruppierung emotionaler Intensität nach Themen",
               topic: "Thema",
+              dominant: "Dominante Emotion",
+
               emotions: {
                 sad: "Traurig",
                 excited: "Aufgeregt",
@@ -6166,6 +6709,74 @@ export const resources = {
           security: "Sicherheit",
         },
         logout: "Abmelden",
+        walkthrough: {
+          start: "Dashboard-Tour starten",
+          skip: "Tour überspringen",
+          previous: "Zurück",
+          next: "Weiter",
+          finish: "Tour beenden",
+          dashboard: {
+            intro: {
+              title: "Willkommen in deinem Dashboard",
+              description:
+                "Lass uns eine kurze Tour machen, um dir den Einstieg in all die großartigen Funktionen zu erleichtern, die dir zur Verfügung stehen",
+            },
+            header: {
+              title: "Deine Nutzungsstatistiken",
+              description:
+                "Hier kannst du deine Testminuten verfolgen, sehen wie viel Zeit du genutzt hast und deinen Fortschritt überwachen. Behalte deine verbleibenden Minuten im Blick!",
+            },
+            startCall: {
+              title: "Neue Sitzung starten",
+              description:
+                "Tippe, um deine Onioko-Umgebung zu betreten. Dein Stiller Beobachter enthüllt, was dir entgeht. Dein Performance Coach stellt deine Kommunikationsweise auf die Probe.",
+              extra: "1 Sitzung = schärfere Wahrnehmung, stärkere Präsenz",
+            },
+            insights: {
+              title: "Deine Insights",
+              description:
+                "Sieh dir deine tiefen Insights an — hier endet die Illusion.",
+              extra:
+                "Dein Whistle-blower und die Extended Truth Matrix enthüllen emotionale Brüche, Stärken und Muster hinter deiner Performance. Alles entschlüsselt durch dein Silent Oculus",
+            },
+            emotionalJourney: {
+              title: "Emotionale Reise",
+              description:
+                "Verfolge deine emotionalen Muster während Gesprächen. Dieses Diagramm zeigt, wie sich deine Emotionen im Laufe der Zeit entwickeln und hilft dir, deinen Kommunikationsstil besser zu verstehen",
+            },
+            studentCard: {
+              title: "Dein Wachstumslevel",
+              description:
+                "Überwache dein Wachstumslevel basierend auf deinen Sitzungen. Starte neue Sitzungen, um deine Fähigkeiten zu verbessern und höhere Level zu erreichen",
+            },
+            milestoneBadges: {
+              title: "Meilenstein-Abzeichen",
+              description:
+                "Verdiene Abzeichen, wenn du wichtige Meilensteine auf deinem Lernweg erreichst. Diese Abzeichen würdigen deinen Fortschritt und deine Leistungen",
+            },
+            coreSkills: {
+              title: "Mismatch-Analyse",
+              description:
+                "Greife schnell auf die wichtigsten Mismatch-Analysen zu, um Verbesserungsmöglichkeiten in deiner Kommunikation zu identifizieren",
+            },
+            weeklyEngagement: {
+              title: "Wöchentliche Aktivität",
+              description:
+                "Verfolge deine wöchentliche Aktivität und bleibe motiviert, eine konstante Lernroutine aufrechtzuerhalten",
+            },
+            progressEngagement: {
+              title: "Top-Themen & Herausforderungen",
+              description:
+                "Entdecke die am häufigsten besprochenen Themen und Herausforderungen aus deinen letzten Sitzungen, zusammen mit Vorschlägen zur Verbesserung",
+            },
+            end: {
+              title: "Alles bereit!",
+              description:
+                "Du kannst diese Tour jederzeit neu starten, indem du oben in der Navigation auf die Hilfe-Schaltfläche klickst. Viel Erfolg beim Lernen!",
+            },
+          },
+        },
+
         dialogTitle: "Konto",
         firstName: {
           label: "Vorname",

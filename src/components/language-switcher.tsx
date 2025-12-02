@@ -71,7 +71,7 @@ export function LanguageSwitcher({
           </span>
         </SelectValue>
       </SelectTrigger>
-      <SelectContent className="min-w-[160px] bg-black text-white border-white/20">
+      <SelectContent className="min-w-40 bg-black text-white border-white/20">
         <p className="text-sm px-2">Select Language</p>
         <Separator className="h-1 bg-white/50 my-2" />
         {LANGS.map(({ code, label, flag }) => (

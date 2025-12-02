@@ -26,6 +26,7 @@ export interface ProtocolItem {
   observed_signal: string;
   highlight: string;
   recommendation: string;
+    [key: string]: unknown;
 }
 
 export interface ProtocolData {

@@ -548,7 +548,7 @@ export default function AccountDialog({
                     >
                       <span className="flex items-center gap-2">
                         <HelpCircle className="h-4 w-4" />
-                        {t("account.startTour", "Start Dashboard Tour")}
+                        {t("account.walkthrough.start", "Start Dashboard Tour")}
                       </span>
                     </Button>
                   )}
