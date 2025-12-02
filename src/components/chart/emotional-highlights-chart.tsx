@@ -438,13 +438,13 @@ export function EmotionalHighlightsChart({
 
         <div className="flex items-center gap-2 mb-2">
           <span className="text-sm text-gray-400">
-            {t("common.filterBy", "Filter by emotions:")}
+            {t("common.filterByEmotions", "Filter by emotions:")}
           </span>
           <button
             onClick={() => setSelectedEmotions(emotions)}
             className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
           >
-            {t("common.selectAll", "Select All")}
+            {t("common.filterButtons.select", "Select All")}
           </button>
           <button
             onClick={() => {
@@ -454,7 +454,7 @@ export function EmotionalHighlightsChart({
             }}
             className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
           >
-            {t("common.clearAll", "Clear All")}
+            {t("common.filterButtons.clear", "Clear All")}
           </button>
         </div>
         <div

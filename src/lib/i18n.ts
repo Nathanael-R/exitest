@@ -1904,6 +1904,12 @@ export const resources = {
         refresh: "Refresh data",
         refreshing: "Refreshing...",
         summary: "View Summary",
+        filterByCategory: "Filter by Category",
+        filterByEmotions: "Filter by Emotions",
+        filterButtons: {
+          select: "Select All",
+          clear: "Clear All",
+        },
       },
       account: {
         tabs: {
@@ -4322,6 +4328,12 @@ export const resources = {
         delete: "Eliminar",
         refresh: "Actualizar datos",
         refreshing: "Actualizando...",
+        filterByCategory: "Filtrar por categoría",
+        filterByEmotions: "Filtrar por emociones",
+        filterButtons: {
+          select: "Seleccionar todo",
+          clear: "Limpiar todo",
+        },
       },
       account: {
         tabs: {
@@ -6702,6 +6714,12 @@ export const resources = {
 
         refresh: "Daten aktualisieren",
         refreshing: "Aktualisiere...",
+        filterByCategory: "Nach Kategorie filtern",
+        filterByEmotions: "Nach Emotionen filtern",
+        filterButtons: {
+          select: "Alle auswählen",
+          clear: "Alle löschen",
+        },
       },
       account: {
         tabs: {
