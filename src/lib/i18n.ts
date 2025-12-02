@@ -926,6 +926,8 @@ export const resources = {
                 timestamp: "Timestamp",
                 emotion: "Emotion",
                 prompt: "Actionable Suggestion",
+                behavior: "Behavior",
+                persona: "Persona",
               },
             },
             sixth: {
@@ -3423,6 +3425,8 @@ export const resources = {
                 timestamp: "Marca de tiempo",
                 emotion: "Emoción",
                 prompt: "Sugerencia accionable",
+                behavior: "Comportamiento",
+                persona: "Persona",
               },
             },
             sixth: {
@@ -5810,6 +5814,8 @@ export const resources = {
                 timestamp: "Zeitstempel",
                 emotion: "Emotion",
                 prompt: "Umsetzbarer Vorschlag",
+                behavior: "Verhalten",
+                persona: "Persona",
               },
             },
             sixth: {

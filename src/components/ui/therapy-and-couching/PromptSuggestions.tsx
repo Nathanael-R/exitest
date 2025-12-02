@@ -91,8 +91,9 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
   const rows = useMemo(() =>
     suggestions.map((s) => ({
       timestamp: (s as { timestamp?: unknown }).timestamp ?? "",
-      emotion: (s as { emotion?: unknown }).emotion ?? "",
-      prompt: (s as { suggestedPrompt?: unknown }).suggestedPrompt ?? "",
+      persona_context: (s as { persona_context?: unknown }).persona_context ?? "",
+      observed_signal: (s as { observed_signal?: unknown }).observed_signal ?? "",
+      actionable_suggestion: (s as { actionable_suggestion?: unknown }).actionable_suggestion ?? "",
     })),
   [suggestions]);
   const formatTime = (timeString: string) => {
@@ -139,6 +140,7 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
   }
 
   if (isError) {
+    console.log("got an error", error)
     return (
       <TherapyStateCard
         title={titleText}
@@ -219,10 +221,21 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
               },
               {
                 header: t(
-                  "workflows.therapy.sections.fifth.table.emotion",
-                  "Emotion"
+                  "workflows.therapy.sections.fifth.table.persona",
+                  "Persona"
                 ),
-                accessor: "emotion",
+                accessor: "persona_context",
+                render: (v: unknown) => (
+                  <span className="capitalize">{String(v ?? "")}</span>
+                ),
+              },
+              
+              {
+                header: t(
+                  "workflows.therapy.sections.fifth.table.behavior",
+                  "Behavior"
+                ),
+                accessor: "observed_signal",
                 render: (v: unknown) => (
                   <span className="capitalize">{String(v ?? "")}</span>
                 ),
@@ -232,7 +245,7 @@ export function PromptSuggestions({ conversationId, persona }: PromptSuggestions
                   "workflows.therapy.sections.fifth.table.prompt",
                   "Prompt"
                 ),
-                accessor: "prompt",
+                accessor: "actionable_suggestion",
                 render: (v: unknown) => String(v ?? ""),
               },
             ]}

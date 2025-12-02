@@ -76,9 +76,9 @@ export interface LongTermProgressApiResponse {
 
 export interface PromptSuggestion {
     timestamp: string;
-    emotion: string;
-    suggestedPrompt: string;
-    communicationSignal: string;
+    persona_context: string;
+    actionable_suggestion: string;
+    observed_signal: string;
     type: string;
 }
 
@@ -86,7 +86,7 @@ export interface PromptSuggestionsApiResponse {
   _id: string;
   conversationId: string;
   persona: string;
-  recommendations: PromptSuggestion[];
+  output: PromptSuggestion[];
 }
 
 export interface AvatarReactionRow {
@@ -226,7 +226,6 @@ export const fetchPromptSuggestions = async (
     })
   );
   
-  console.log("Prompt suggestions response status:", res.json());
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -236,7 +235,7 @@ export const fetchPromptSuggestions = async (
   const text = await res.text();
   if (!text.trim()) return [];
   const parsed = JSON.parse(text) as PromptSuggestionsApiResponse[];
-  return parsed.flatMap((p) => p.recommendations) || [];
+  return parsed.flatMap((p) => p.output) || [];
 };
 
 export const fetchAvatarReactions = async (): Promise<AvatarReactionRow[]> => {
