@@ -39,74 +39,23 @@ const getEmotionColor = (emotion: string): string => {
   );
 };
 
-const EMOTION_INFO: Record<string, string> = {
-  concerned:
-    "Indicates worry, apprehension, or mild anxiety about a topic or situation. May signal the need for reassurance or clarification.",
-  defensive:
-    "Shows resistance or protective behavior, often in response to perceived criticism or challenge. May indicate disagreement or discomfort.",
-  excited:
-    "Reflects enthusiasm, eagerness, or high energy about a subject. Often accompanies positive engagement and interest.",
-  neutral:
-    "Represents a calm, balanced emotional state without strong positive or negative feelings. Indicates objective or measured responses.",
-  sad: "Conveys feelings of unhappiness, disappointment, or low mood. May require empathetic responses or emotional support.",
-  happy:
-    "Demonstrates joy, satisfaction, or positive feelings. Indicates successful engagement or agreement.",
-  angry:
-    "Shows frustration, irritation, or strong displeasure. May signal conflict, disagreement, or unmet needs.",
-  surprised:
-    "Reflects unexpected reactions, either positive or negative. Can indicate new information or unforeseen developments.",
-};
-
-const EMOTION_CATEGORIES: Record<string, string[]> = {
-  mood: [
-    "calmness",
-    "relaxed",
-    "contentment",
-    "positive",
-    "negative",
-    "excited",
-    "frustrated",
-    "irritated",
-    "anger",
-    "disgust",
-    "anxious",
-    "surprise",
-    "joy",
-    "contempt",
-    "micro-surprise",
-  ],
-  engagement: [
-    "focused",
-    "attentive",
-    "engaged",
-    "cognitive load",
-    "congnitive load",
-    "problem solving",
-    "evaluative thinking",
-    "reflective thinking",
-    "decision-making",
-  ],
-  "Tension & conflict": [
-    "confusion",
-    "overwhelmed",
-    "uncertain",
-    "curious",
-    "motivated",
-    "determined",
-    "hesitant",
-    "disengaged",
-    "bored",
-  ],
-  "emotional control": ["emotional suppression", "micro-expression leakage"],
-  "stress & energy": [
-    "micro-stress",
-    "stress",
-    "high stress",
-    "fatigue",
-    "drowsy",
-    "tense",
-  ],
-};
+// const EMOTION_INFO: Record<string, string> = {
+//   concerned:
+//     "Indicates worry, apprehension, or mild anxiety about a topic or situation. May signal the need for reassurance or clarification.",
+//   defensive:
+//     "Shows resistance or protective behavior, often in response to perceived criticism or challenge. May indicate disagreement or discomfort.",
+//   excited:
+//     "Reflects enthusiasm, eagerness, or high energy about a subject. Often accompanies positive engagement and interest.",
+//   neutral:
+//     "Represents a calm, balanced emotional state without strong positive or negative feelings. Indicates objective or measured responses.",
+//   sad: "Conveys feelings of unhappiness, disappointment, or low mood. May require empathetic responses or emotional support.",
+//   happy:
+//     "Demonstrates joy, satisfaction, or positive feelings. Indicates successful engagement or agreement.",
+//   angry:
+//     "Shows frustration, irritation, or strong displeasure. May signal conflict, disagreement, or unmet needs.",
+//   surprised:
+//     "Reflects unexpected reactions, either positive or negative. Can indicate new information or unforeseen developments.",
+// };
 
 interface EmotionalDataPoint {
   confidence: number;
@@ -252,6 +201,22 @@ export function EmotionalHighlightsChart({
   const [chartHeight, setChartHeight] = useState(250);
   const [selectedEmotions, setSelectedEmotions] = useState<string[]>([]);
   const { t } = useTranslation();
+  const EMOTION_CATEGORIES: Record<string, string[]> = useMemo(() => ({
+    [t("workflows.conversationAnalysis.sections.2.2.chart.filters.mood.title")]:
+      t("workflows.conversationAnalysis.sections.2.2.chart.filters.mood.emotions", { returnObjects: true }) as string[],
+    [t(
+      "workflows.conversationAnalysis.sections.2.2.chart.filters.engagement.title"
+    )]: t("workflows.conversationAnalysis.sections.2.2.chart.filters.engagement.emotions", { returnObjects: true }) as string[],
+    [t(
+      "workflows.conversationAnalysis.sections.2.2.chart.filters.tension.title"
+    )]: t("workflows.conversationAnalysis.sections.2.2.chart.filters.tension.emotions", { returnObjects: true }) as string[],
+    [t(
+      "workflows.conversationAnalysis.sections.2.2.chart.filters.control.title"
+    )]: t("workflows.conversationAnalysis.sections.2.2.chart.filters.control.emotions", { returnObjects: true }) as string[],
+    [t(
+      "workflows.conversationAnalysis.sections.2.2.chart.filters.stress.title"
+    )]: t("workflows.conversationAnalysis.sections.2.2.chart.filters.stress.emotions", { returnObjects: true }) as string[],
+  }), [t]);
   useEffect(() => {
     const handleResize = () => {
       setIsMobile(window.innerWidth < 640);
@@ -415,13 +380,12 @@ export function EmotionalHighlightsChart({
         }
       });
     },
-    [emotions]
+    [emotions, EMOTION_CATEGORIES]
   );
 
   return (
     <div className="w-full">
       <div className={`mb-4 sm:mb-6 px-2 sm:px-0 ${isMobile ? "-mx-2" : ""}`}>
-        
         <div className="mb-4">
           <span className="text-sm text-gray-400 block mb-2">
             {t("common.filterByCategory", "Filter by category:")}

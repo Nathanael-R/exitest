@@ -184,8 +184,8 @@ export function EmotionalIntensityChart({
                   }}
                 >
                   <div className="text-center mb-6">
-                    <div className="text-sm text-white/60 uppercase tracking-wider mb-1">
-                      Dominant Emotion
+                    <div className="text-sm text-white/60 tracking-wider mb-1">
+                      {t("workflows.therapy.sections.sixth.dominant")}
                     </div>
                     <div
                       className="text-3xl font-bold mb-1"

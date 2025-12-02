@@ -63,31 +63,33 @@ export default function StudentDashboard() {
     steps: [
       {
         intro: `<div>
-          <h2>Welcome to Your Dashboard! 🎉</h2>
-          <p>Let's take a quick tour to help you get started with all the amazing features available to you.</p>
+          <h2>${t("account.walkthrough.dashboard.intro.title", "Welcome to Your Dashboard!")} 🎉</h2>
+          <p>${t("account.walkthrough.dashboard.intro.description", "Let's take a quick tour to help you get started with all the amazing features available to you.")}</p>
         </div>`,
       },
       {
         element: '[data-tour="welcome-header"]',
         intro: `<div>
-          <h3>Your Usage Statistics</h3>
-          <p>Here you can track your trial minutes, see how much time you've used, and monitor your progress. Keep an eye on your remaining minutes!</p>
+          <h3>${t("account.walkthrough.dashboard.header.title", "Your Usage Statistics")}</h3>
+          <p>${t("account.walkthrough.dashboard.header.description", "Here you can track your trial minutes, see how much time you've used, and monitor your progress. Keep an eye on your remaining minutes!")}</p>
         </div>`,
         position: "bottom",
       },
       {
         element: '[data-tour="start-call"]',
         intro: `<div>
-          <h3>Start a New Call 📞</h3>
-          <p>Click here to start a conversation with our AI avatars. Choose between the Silent Observer or Performance Coach to practice your communication skills.</p>
+          <h3>${t("account.walkthrough.dashboard.startCall.title", "Start a New Call 📞")}</h3>
+          <p>${t("account.walkthrough.dashboard.startCall.description", "Tap to enter your Onioko environment. Your Silent Observer uncovers what you don't notice. Your Performance Coach challenges how you communicate. ")}</p>
+          <p>${t("account.walkthrough.dashboard.startCall.extra", "1 session = sharper perception, stronger presence")}</p>
         </div>`,
         position: "bottom",
       },
       {
         element: '[data-tour="insights"]',
         intro: `<div>
-          <h3>View Your Insights 📊</h3>
-          <p>Access detailed analytics about your performance, including the Whistle Blower analysis and Extended Truth Matrix for deep insights into your communication patterns.</p>
+          <h3>${t("account.walkthrough.dashboard.insights.title", "View Your Insights 📊")}</h3>
+          <p>${t("account.walkthrough.dashboard.insights.description", "View your deep insights, this is where the illusion ends.")}</p>
+          <p>${t("account.walkthrough.dashboard.insights.extra", "Your Whistle-blower and Extended Truth Matrix reveal the emotional breaks, strengths, and patterns behind your performance. All decoded through your Silent Oculus")}</p>
           <p style="font-size: 12px; margin-top: 8px; opacity: 0.7;">(On mobile, find this in the menu)</p>
         </div>`,
         position: "bottom",
@@ -95,55 +97,55 @@ export default function StudentDashboard() {
       {
         element: '[data-tour="emotional-journey"]',
         intro: `<div>
-          <h3>Emotional Journey 💭</h3>
-          <p>Track your emotional patterns during conversations. This chart shows how your emotions evolve over time, helping you understand your communication style better.</p>
+          <h3>${t("account.walkthrough.dashboard.emotionalJourney.title", "Emotional Journey 💭")}</h3>
+          <p>${t("account.walkthrough.dashboard.emotionalJourney.description", "Track your emotional patterns during conversations. This chart shows how your emotions evolve over time, helping you understand your communication style better.")}</p>
         </div>`,
         position: "top",
       },
       {
         element: '[data-tour="student-card"]',
         intro: `<div>
-          <h3>Your Profile 👤</h3>
-          <p>View your profile information and overall performance metrics at a glance.</p>
+          <h3>${t("account.walkthrough.dashboard.studentCard.title", "Your Profile 👤")}</h3>
+          <p>${t("account.walkthrough.dashboard.studentCard.description", "View your profile information and overall performance metrics at a glance.")}</p>
         </div>`,
         position: "left",
       },
       {
         element: '[data-tour="milestone-badges"]',
         intro: `<div>
-          <h3>Achievement Badges 🏆</h3>
-          <p>Earn badges as you progress! Complete challenges and improve your skills to unlock new achievements.</p>
+          <h3>${t("account.walkthrough.dashboard.milestoneBadges.title", "Achievement Badges 🏆")}</h3>
+          <p>${t("account.walkthrough.dashboard.milestoneBadges.description", "Earn badges as you progress! Complete challenges and improve your skills to unlock new achievements.")}</p>
         </div>`,
         position: "left",
       },
       {
         element: '[data-tour="core-skills"]',
         intro: `<div>
-          <h3>Core Skills Analysis 🎯</h3>
-          <p>See detailed breakdowns of your communication skills, including areas where you excel and opportunities for improvement.</p>
+          <h3>${t("account.walkthrough.dashboard.coreSkills.title", "Core Skills Analysis 🎯")}</h3>
+          <p>${t("account.walkthrough.dashboard.coreSkills.description", "See detailed breakdowns of your communication skills, including areas where you excel and opportunities for improvement.")}</p>
         </div>`,
         position: "top",
       },
       {
         element: '[data-tour="weekly-engagement"]',
         intro: `<div>
-          <h3>Weekly Engagement 📅</h3>
-          <p>Track your activity over the week. Consistency is key to improvement!</p>
+          <h3>${t("account.walkthrough.dashboard.weeklyEngagement.title", "Weekly Engagement 📅")}</h3>
+          <p>${t("account.walkthrough.dashboard.weeklyEngagement.description", "Track your activity over the week. Consistency is key to improvement!")}</p>
         </div>`,
         position: "top",
       },
       {
         element: '[data-tour="progress-engagement"]',
         intro: `<div>
-          <h3>Overall Progress 📈</h3>
-          <p>Monitor your long-term progress and engagement trends. Watch yourself grow over time!</p>
+          <h3>${t("account.walkthrough.dashboard.progressEngagement.title", "Overall Progress 📈")}</h3>
+          <p>${t("account.walkthrough.dashboard.progressEngagement.description", "Monitor your long-term progress and engagement trends. Watch yourself grow over time!")}</p>
         </div>`,
         position: "top",
       },
       {
         intro: `<div>
-          <h2>You're All Set! ✨</h2>
-          <p>You can restart this tour anytime by clicking the help button in the top navigation. Happy learning!</p>
+          <h2>${t("account.walkthrough.dashboard.end.title", "You're All Set! ✨")}</h2>
+          <p>${t("account.walkthrough.dashboard.end.description", "You can restart this tour anytime by clicking the help button in the top navigation. Happy learning!")}</p>
         </div>`,
       },
     ],
@@ -151,10 +153,10 @@ export default function StudentDashboard() {
     showBullets: true,
     exitOnOverlayClick: false,
     exitOnEsc: true,
-    nextLabel: "Next →",
-    prevLabel: "← Back",
-    doneLabel: "Get Started! ✓",
-    skipLabel: "Skip Tour",
+    nextLabel: t("account.walkthrough.next", "Next →"),
+    prevLabel: t("account.walkthrough.previous", "← Back"),
+    doneLabel: t("account.walkthrough.finish", "Get Started! ✓"),
+    skipLabel: t("account.walkthrough.skip", "Skip Tour"),
     onComplete: () => {
       localStorage.setItem("dashboard-tour-completed", "true");
     },

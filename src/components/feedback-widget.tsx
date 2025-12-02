@@ -19,13 +19,14 @@ import {
 import { ChangelogTab } from "./feedback/changelog-tab";
 import { FeatureRequestTab } from "./feedback/feature-request-tab";
 import { SurveyTab } from "./feedback/survey-tab";
+import { useTranslation } from "react-i18next";
 
 export default function FloatingWidgetMenu() {
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false);
   const [isAssistantOpen, setIsAssistantOpen] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeTab, setActiveTab] = useState("changelog");
-
+  const { t } = useTranslation()
   return (
     <>
       <div className="fixed bottom-12 right-6 z-50 flex flex-col items-end gap-3">
@@ -33,7 +34,7 @@ export default function FloatingWidgetMenu() {
           <>
             <div className="group flex items-center gap-3 animate-in slide-in-from-bottom-2 fade-in duration-200">
               <span className="bg-black/80 text-white text-xs px-2 py-1 rounded opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md border border-white/10">
-                Speak with Loki
+                {t("exploreTab.assistant")}
               </span>
               <Button
                 className="h-10 w-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 shadow-lg hover:bg-black/80 transition-all duration-300"
@@ -49,7 +50,7 @@ export default function FloatingWidgetMenu() {
 
             <div className="group flex items-center gap-3 animate-in slide-in-from-bottom-1 fade-in duration-200">
               <span className="bg-black/80 text-white text-xs px-2 py-1 rounded opacity-100 md:opacity-0 md:group-hover:opacity-100 transition-opacity whitespace-nowrap backdrop-blur-md border border-white/10">
-                Build with us
+                {t("exploreTab.feedback.title")}
               </span>
               <Button
                 className="h-10 w-10 rounded-full bg-black/60 backdrop-blur-md border border-white/10 shadow-lg hover:bg-black/80 transition-all duration-300"
@@ -85,7 +86,7 @@ export default function FloatingWidgetMenu() {
                 : "max-w-[150px] opacity-100 ml-2"
             }`}
           >
-            EXPLORE
+            {t("exploreTab.title")}
           </span>
           <X
             className={`h-5 w-5 text-white transition-all duration-300 absolute ${
@@ -101,7 +102,7 @@ export default function FloatingWidgetMenu() {
         <DialogContent className="sm:max-w-[500px] bg-black/80 border-white/10 text-white backdrop-blur-2xl shadow-[0_0_50px_rgba(0,0,0,0.5),inset_0_0_20px_rgba(255,255,255,0.02)]">
           <DialogHeader>
             <DialogTitle className="text-xl font-bold text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.3)]">
-              Feedback & Updates
+              {t("exploreTab.feedback.title")}
             </DialogTitle>
           </DialogHeader>
 
@@ -116,21 +117,21 @@ export default function FloatingWidgetMenu() {
                 className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=active]:border-white/10 data-[state=active]:shadow-[0_0_15px_rgba(255,255,255,0.05)] transition-all duration-300 rounded-md border border-transparent"
               >
                 <History className="w-4 h-4 mr-2" />
-                Updates
+                {t("exploreTab.feedback.tabs.changelog.title")}
               </TabsTrigger>
               <TabsTrigger
                 value="feature"
                 className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=active]:border-white/10 data-[state=active]:shadow-[0_0_15px_rgba(255,255,255,0.05)] transition-all duration-300 rounded-md border border-transparent"
               >
                 <Sparkles className="w-4 h-4 mr-2" />
-                Request
+                {t("exploreTab.feedback.tabs.featureRequest.title")}
               </TabsTrigger>
               <TabsTrigger
                 value="feedback"
                 className="data-[state=active]:bg-white/10 data-[state=active]:text-white data-[state=active]:border-white/10 data-[state=active]:shadow-[0_0_15px_rgba(255,255,255,0.05)] transition-all duration-300 rounded-md border border-transparent"
               >
                 <Star className="w-4 h-4 mr-2" />
-                Survey
+                {t("exploreTab.feedback.tabs.survey.title")}
               </TabsTrigger>
             </TabsList>
 
