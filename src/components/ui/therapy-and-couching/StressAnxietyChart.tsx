@@ -438,7 +438,7 @@ export function StressAnxietyChart({
                     </Accordion>
                   </div>
                 </div>
-                <p className="text-sm text-gray-300 leading-relaxed mt-4">
+                <p className="text-sm text-gray-300 leading-relaxed mt-4 overflow-auto max-h-20">
                   {(typeof primarySession?.chart_insight === "string" &&
                   primarySession.chart_insight.trim().length > 0
                     ? (primarySession.chart_insight as string)

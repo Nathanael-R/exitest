@@ -12,6 +12,7 @@ import { LongTermProgressChart } from "./LongTermProgressChart";
 import { PromptSuggestions } from "./PromptSuggestions";
 import { StressAnxietyChart } from "./StressAnxietyChart";
 import { AvatarReactionsTable } from "./avatar-reactions-table";
+import { EmotionalIntensityChart } from "./EmotionalIntensityChart";
 
 export default function TherapyDashboard({
   persona,

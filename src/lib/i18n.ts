@@ -932,6 +932,22 @@ export const resources = {
                 lastSessions: "Last {{count}} sessions",
                 filterByEmotions: "Filter by emotions",
               },
+              dialog: {
+                title: "Understanding your Emotional patterns",
+                description:
+                  "We look at the emotional patterns displayed during your sessions and separate them from your cognitive states.",
+                text: "These are divided into five categories",
+                emotionalStatusTitle: {
+                  title: "Emotional Patterns",
+                  description:
+                    "How you feel right now (what you feel in your gut, the mood)",
+                },
+                cognitiveStatusTitle: {
+                  title: "Cognitive States",
+                  description:
+                    "What's happening in your head (thoughts, attention, inner struggles)",
+                },
+              },
             },
             fourth: {
               title: "Real-Time Avatar Reactions During Emotional Peaks",
@@ -1017,10 +1033,12 @@ export const resources = {
           },
         },
         intro: {
-          welcome: "Welcome to the sessions page! Here you can see all your sessions and navigate into each one to view them.",
-          filter: "Use these filters to find specific sessions by date, status, or duration.",
-          view: "Click on any session in the table to view its detailed analysis."
-        }
+          welcome:
+            "Welcome to the sessions page! Here you can see all your sessions and navigate into each one to view them.",
+          filter:
+            "Use these filters to find specific sessions by date, status, or duration.",
+          view: "Click on any session in the table to view its detailed analysis.",
+        },
       },
       extendedTruthMatrix: {
         title: "Extended Truth Matrix",
@@ -3503,6 +3521,22 @@ export const resources = {
                 lastSessions: "Últimas {{count}} sesiones",
                 filterByEmotions: "Filtrar por emociones",
               },
+              dialog: {
+                title: "Comprendiendo tus patrones emocionales",
+                description:
+                  "Analizamos los patrones emocionales que aparecen durante tus sesiones y los separamos de tus estados cognitivos.",
+                text: "Estos se dividen en cinco categorías",
+                emotionalStatusTitle: {
+                  title: "Patrones Emocionales",
+                  description:
+                    "Cómo te sientes en este momento (lo que sientes en el estómago, el ánimo)",
+                },
+                cognitiveStatusTitle: {
+                  title: "Estados Cognitivos",
+                  description:
+                    "Lo que ocurre en tu mente (pensamientos, atención, luchas internas)",
+                },
+              },
             },
 
             fourth: {
@@ -3590,13 +3624,13 @@ export const resources = {
               "Haz clic en actualizar, inténtalo de nuevo o activa el Observador de Eventos otra vez",
           },
         },
-intro: {
-  welcome: "¡Bienvenido a la página de sesiones! Aquí puedes ver todas tus sesiones y entrar en cada una para revisarlas.",
-  filter: "Usa estos filtros para encontrar sesiones específicas por fecha, estado o duración.",
-  view: "Haz clic en cualquier sesión de la tabla para ver su análisis detallado."
-}
-
-
+        intro: {
+          welcome:
+            "¡Bienvenido a la página de sesiones! Aquí puedes ver todas tus sesiones y entrar en cada una para revisarlas.",
+          filter:
+            "Usa estos filtros para encontrar sesiones específicas por fecha, estado o duración.",
+          view: "Haz clic en cualquier sesión de la tabla para ver su análisis detallado.",
+        },
       },
       admin: {
         view: "Ver",
@@ -5971,6 +6005,22 @@ intro: {
                 lastSessions: "Letzte {{count}} Sitzungen",
                 filterByEmotions: "Nach Emotionen filtern",
               },
+              dialog: {
+                title: "Verstehen deiner emotionalen Muster",
+                description:
+                  "Wir betrachten die emotionalen Muster, die während deiner Sitzungen auftreten, und trennen sie von deinen kognitiven Zuständen.",
+                text: "Diese werden in fünf Kategorien unterteilt",
+                emotionalStatusTitle: {
+                  title: "Emotionale Muster",
+                  description:
+                    "Wie du dich im Moment fühlst (das Bauchgefühl, die Stimmung)",
+                },
+                cognitiveStatusTitle: {
+                  title: "Kognitive Zustände",
+                  description:
+                    "Was in deinem Kopf passiert (Gedanken, Aufmerksamkeit, innere Konflikte)",
+                },
+              },
             },
 
             fourth: {
@@ -6060,11 +6110,12 @@ intro: {
           },
         },
         intro: {
-  welcome: "Willkommen auf der Sitzungsseite! Hier kannst du alle deine Sitzungen sehen und in jede einzelne navigieren, um sie anzusehen.",
-  filter: "Verwende diese Filter, um bestimmte Sitzungen nach Datum, Status oder Dauer zu finden.",
-  view: "Klicke auf eine Sitzung in der Tabelle, um ihre detaillierte Analyse anzusehen."
-}
-
+          welcome:
+            "Willkommen auf der Sitzungsseite! Hier kannst du alle deine Sitzungen sehen und in jede einzelne navigieren, um sie anzusehen.",
+          filter:
+            "Verwende diese Filter, um bestimmte Sitzungen nach Datum, Status oder Dauer zu finden.",
+          view: "Klicke auf eine Sitzung in der Tabelle, um ihre detaillierte Analyse anzusehen.",
+        },
       },
       admin: {
         view: "Anzeigen",
