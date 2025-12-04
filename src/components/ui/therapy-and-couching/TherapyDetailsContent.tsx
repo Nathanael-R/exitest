@@ -87,12 +87,12 @@ export default function TherapyDashboard({
         <PromptSuggestions conversationId={conversationId} persona={persona} />
       ) : null,
     },
-    // {
-    //   id: "7.5",
-    //   comp: conversationId ? (
-    //     <EmotionalIntensityChart conversationId={conversationId} />
-    //   ) : null,
-    // },
+    {
+      id: "7.5",
+      comp: conversationId ? (
+        <EmotionalIntensityChart conversationId={conversationId} />
+      ) : null,
+    },
   ];
 
   return (
