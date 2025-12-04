@@ -110,6 +110,8 @@ export default function TherapyDetailPage() {
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenTherapyDetailsTour");
     if (!hasSeenTour) {
+      // Set flag before starting to prevent race conditions with other components
+      localStorage.setItem("hasSeenTherapyDetailsTour", "true");
       const timer = setTimeout(() => {
         start();
       }, 500);

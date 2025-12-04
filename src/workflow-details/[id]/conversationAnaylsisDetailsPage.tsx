@@ -101,6 +101,8 @@ export default function ConversationAnalysisDetailsPage() {
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenDetailsPageTour");
     if (!hasSeenTour) {
+      // Set flag before starting to prevent race conditions with other components
+      localStorage.setItem("hasSeenDetailsPageTour", "true");
       const timer = setTimeout(() => {
         start();
       }, 500);

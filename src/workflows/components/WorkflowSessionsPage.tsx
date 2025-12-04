@@ -576,9 +576,10 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenWorkflowSessionsTour");
     if (!hasSeenTour) {
+      // Set flag before starting to prevent race conditions with other components
+      localStorage.setItem("hasSeenWorkflowSessionsTour", "true");
       const timer = setTimeout(() => {
         start();
-        localStorage.setItem("hasSeenWorkflowSessionsTour", "true");
       }, 500);
       return () => clearTimeout(timer);
     }

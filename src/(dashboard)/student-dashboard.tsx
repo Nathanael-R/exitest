@@ -232,6 +232,9 @@ export default function StudentDashboard() {
     onComplete: () => {
       localStorage.setItem("dashboard-tour-completed", "true");
     },
+    onExit: () => {
+      localStorage.setItem("dashboard-tour-completed", "true");
+    },
   });
 
   const hasAutoStartedRef = useRef(false);
@@ -240,6 +243,8 @@ export default function StudentDashboard() {
     const tourCompleted = localStorage.getItem("dashboard-tour-completed");
     if (!tourCompleted && !hasAutoStartedRef.current) {
       hasAutoStartedRef.current = true;
+      // Set flag before starting to prevent race conditions with other components
+      localStorage.setItem("dashboard-tour-completed", "true");
       const timer = setTimeout(() => {
         walkthrough.start();
       }, 1000);

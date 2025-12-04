@@ -5,6 +5,9 @@ import "@/styles/walkthrough.css";
 
 type IntroJs = any;
 
+// Global lock to prevent multiple walkthroughs from starting at once
+let globalWalkthroughActive = false;
+
 export interface WalkthroughStep {
   element?: string;
   intro: string;
@@ -58,6 +61,12 @@ export const useWalkthrough = (options: WalkthroughOptions) => {
 
   // Use useCallback to create a stable start function
   const start = useCallback(() => {
+    // Prevent multiple walkthroughs from running simultaneously
+    if (globalWalkthroughActive) {
+      console.log("Another walkthrough is already active, skipping...");
+      return;
+    }
+
     // Exit any existing tour first
     if (introRef.current) {
       try {
@@ -67,6 +76,9 @@ export const useWalkthrough = (options: WalkthroughOptions) => {
       }
     }
 
+    // Set global lock
+    globalWalkthroughActive = true;
+
     // Always create a new instance to ensure fresh state
     introRef.current = introJs.tour();
 
@@ -75,17 +87,21 @@ export const useWalkthrough = (options: WalkthroughOptions) => {
 
       introRef.current.setOptions(config);
 
-      if (options.onComplete) {
-        introRef.current.oncomplete(options.onComplete);
-      }
+      // Wrap callbacks to release the global lock
+      introRef.current.oncomplete(() => {
+        globalWalkthroughActive = false;
+        options.onComplete?.();
+      });
 
-      if (options.onExit) {
-        introRef.current.onexit(options.onExit);
-      }
+      introRef.current.onexit(() => {
+        globalWalkthroughActive = false;
+        options.onExit?.();
+      });
 
       introRef.current.start();
       isInitializedRef.current = true;
     } else {
+      globalWalkthroughActive = false;
       console.error("Failed to initialize Intro.js");
     }
   }, [config, options.onComplete, options.onExit]);

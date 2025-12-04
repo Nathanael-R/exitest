@@ -110,10 +110,11 @@ export default function OverviewDashboardPage() {
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenWorkflowsTour");
     if (!hasSeenTour) {
+      // Set flag before starting to prevent race conditions with other components
+      localStorage.setItem("hasSeenWorkflowsTour", "true");
       // Small delay to ensure DOM is ready
       const timer = setTimeout(() => {
         start();
-        localStorage.setItem("hasSeenWorkflowsTour", "true");
       }, 500);
       return () => clearTimeout(timer);
     }
