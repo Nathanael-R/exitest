@@ -110,10 +110,14 @@ export default function OverviewDashboardPage() {
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenWorkflowsTour");
     if (!hasSeenTour) {
-      start();
-      localStorage.setItem("hasSeenWorkflowsTour", "true");
+      // Small delay to ensure DOM is ready
+      const timer = setTimeout(() => {
+        start();
+        localStorage.setItem("hasSeenWorkflowsTour", "true");
+      }, 500);
+      return () => clearTimeout(timer);
     }
-  }, []);
+  }, [start]);
 
   return (
     <div className="relative w-full px-5 md:py-12 min-h-screen">

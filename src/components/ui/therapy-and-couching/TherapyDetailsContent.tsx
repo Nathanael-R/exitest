@@ -1,18 +1,17 @@
+import { PersonaSelect } from "@/components/conversation-analysis/persona-select";
+import { VideoComp } from "@/components/video-comp";
+import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
+import { useOniokoUser } from "@/hooks/useOniokoUser";
+import { useQueryClient } from "@tanstack/react-query";
 import { useCallback, useEffect, useState } from "react";
+import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
-import { EmotionalIntensityChart } from "./EmotionalIntensityChart";
+import { Card, CardContent } from "../card";
 import { EmotionalPatternsChart } from "./EmotionalPatternsChart";
 import { LongTermProgressChart } from "./LongTermProgressChart";
 import { PromptSuggestions } from "./PromptSuggestions";
 import { StressAnxietyChart } from "./StressAnxietyChart";
 import { AvatarReactionsTable } from "./avatar-reactions-table";
-import { Card, CardContent } from "../card";
-import { VideoComp } from "@/components/video-comp";
-import { PersonaSelect } from "@/components/conversation-analysis/persona-select";
-import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
-import { useQueryClient } from "@tanstack/react-query";
-import { useTranslation } from "react-i18next";
-import { useOniokoUser } from "@/hooks/useOniokoUser";
 
 export default function TherapyDashboard({
   persona,
@@ -24,7 +23,7 @@ export default function TherapyDashboard({
   const { conversationId } = useParams<{ conversationId: string }>();
   const [searchParams] = useSearchParams();
   const initialSectionsParam = searchParams.get("sections");
-  const { t } = useTranslation()
+  const { t } = useTranslation();
   // State to manage currently visible sections
   const [currentVisibleSections, setCurrentVisibleSections] = useState<
     string[]
@@ -36,11 +35,7 @@ export default function TherapyDashboard({
       if (nextPersona === persona) return;
       onPersonaChange(nextPersona);
       queryClient.invalidateQueries({
-        queryKey: [
-          "conversation",
-          "needs-objections-ideas",
-          conversationId,
-        ],
+        queryKey: ["conversation", "needs-objections-ideas", conversationId],
         exact: false,
       });
       queryClient.invalidateQueries({
@@ -92,23 +87,31 @@ export default function TherapyDashboard({
         <PromptSuggestions conversationId={conversationId} persona={persona} />
       ) : null,
     },
-    {
-      id: "7.5",
-      comp: conversationId ? (
-        <EmotionalIntensityChart conversationId={conversationId} />
-      ) : null,
-    },
+    // {
+    //   id: "7.5",
+    //   comp: conversationId ? (
+    //     <EmotionalIntensityChart conversationId={conversationId} />
+    //   ) : null,
+    // },
   ];
 
   return (
     <div className="w-full py-5 md:py-8 text-white">
       {isSuperAdmin && (
-        <div className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6">
+        <div
+          className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6"
+          data-tour="persona-selector"
+        >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-white">{t("persona.title", "Persona")}</h2>
+              <h2 className="text-lg font-semibold text-white">
+                {t("persona.title", "Persona")}
+              </h2>
               <p className="text-sm text-gray-300">
-                {t("persona.description", "These are possible personas you can select that will affect your result.")}
+                {t(
+                  "persona.description",
+                  "These are possible personas you can select that will affect your result."
+                )}
               </p>
             </div>
             <PersonaSelect
@@ -121,7 +124,10 @@ export default function TherapyDashboard({
         </div>
       )}
 
-      <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
+      <Card
+        className="bg-transparent border border-gray-700/40 overflow-hidden"
+        data-tour="therapy-video"
+      >
         <CardContent className="p-0">
           {conversationId && <VideoComp conversationId={conversationId} />}
         </CardContent>
@@ -143,7 +149,11 @@ export default function TherapyDashboard({
           {componentSections.map(
             (section) =>
               currentVisibleSections.includes(section.id) &&
-              conversationId && <div key={section.id}>{section.comp}</div>
+              conversationId && (
+                <div key={section.id} data-tour={`section-${section.id}`}>
+                  {section.comp}
+                </div>
+              )
           )}
         </div>
       </div>

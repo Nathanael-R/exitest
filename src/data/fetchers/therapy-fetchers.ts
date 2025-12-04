@@ -42,19 +42,24 @@ export interface EmotionalPatternsData {
   id?: string;
 }
 
-export interface EmotionalIntensityTopic {
+export interface EmotionalState {
+  tag: string;
+  value: number;
+}
+
+export interface EmotionalIntensityCluster {
   topic: string;
-  sad: number;
-  excited: number;
-  confused: number;
-  disappointed: number;
-  scared: number;
+  emotionalStates: EmotionalState[];
+  cognitiveStates: EmotionalState[];
+  cognitiveAffectiveStates: EmotionalState[];
+  stressFatigueStates: EmotionalState[];
+  expressionControlStates: EmotionalState[];
 }
 
 export interface EmotionalIntensityResponse {
-  _id: string;
+  _id?: string;
   conversationId: string;
-  topicClusters: EmotionalIntensityTopic[];
+  topicClusters: EmotionalIntensityCluster[];
   recommendation?: string;
 }
 
@@ -75,11 +80,11 @@ export interface LongTermProgressApiResponse {
 }
 
 export interface PromptSuggestion {
-    timestamp: string;
-    persona_context: string;
-    actionable_suggestion: string;
-    observed_signal: string;
-    type: string;
+  timestamp: string;
+  persona_context: string;
+  actionable_suggestion: string;
+  observed_signal: string;
+  type: string;
 }
 
 export interface PromptSuggestionsApiResponse {
@@ -225,7 +230,7 @@ export const fetchPromptSuggestions = async (
       body: JSON.stringify({ conversationId }),
     })
   );
-  
+
   if (!res.ok) {
     const body = await res.text();
     throw new Error(

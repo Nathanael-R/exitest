@@ -3,11 +3,12 @@ import TherapyDetailContent from "@/components/ui/therapy-and-couching/TherapyDe
 import { ManageTherapySectionModal } from "@/components/ui/therapy-and-couching/manageTherapySectionModal";
 import { Button } from "@/components/ui/button";
 import { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useParams, useSearchParams } from "react-router-dom";
-import { useWalkthrough } from "@/hooks/useWalkthrough";
 import { HelpCircle } from "lucide-react";
+import { useWalkthrough } from "@/hooks/useWalkthrough";
+import { useOniokoUser } from "@/hooks/useOniokoUser";
 
 export default function TherapyDetailPage() {
   const { t } = useTranslation();
@@ -41,23 +42,80 @@ export default function TherapyDetailPage() {
   const [persona, setPersona] = useState<ConversationPersona>(() =>
     parsePersonaParam(searchParams)
   );
+  const { isSuperAdmin } = useOniokoUser();
 
-  useEffect(() => {
-    const newSectionsParam = searchParams.get("sections");
-    const newSections = newSectionsParam ? newSectionsParam.split(",") : [];
-    if (
-      JSON.stringify(newSections) !== JSON.stringify(currentVisibleSections)
-    ) {
-      setCurrentVisibleSections(newSections);
-    }
-  }, [searchParams, currentVisibleSections]);
+  const walkthroughSteps = useMemo(
+    () => [
+      {
+        intro:
+          "Welcome to the Therapy & Coaching analysis! This comprehensive view shows emotional insights and therapeutic recommendations for the session.",
+        element: '[data-tour="therapy-video"]',
+      },
+      ...(isSuperAdmin
+        ? [
+            {
+              intro:
+                "As a super admin, you can switch between different personas to see how the analysis changes based on the conversation context (coach, speaker, CEO, salesperson).",
+              element: '[data-tour="persona-selector"]',
+            },
+          ]
+        : []),
+      {
+        intro:
+          "Watch the session video to see the conversation context. This helps you understand the emotional patterns in real-time.",
+        element: '[data-tour="therapy-video"]',
+      },
+      {
+        intro:
+          "Track stress and anxiety levels throughout the conversation. This chart helps identify moments of tension and emotional difficulty.",
+        element: '[data-tour="section-7.1"]',
+      },
+      {
+        intro:
+          "See emotional patterns and trends over the course of the session. This reveals recurring emotional states and transitions.",
+        element: '[data-tour="section-7.2"]',
+      },
+      {
+        intro:
+          "Monitor long-term emotional progress across multiple sessions. This helps track therapeutic improvement over time.",
+        element: '[data-tour="section-7.3"]',
+      },
+      {
+        intro:
+          "Review how the avatar/therapist responded at different moments. This shows the quality and timing of interventions.",
+        element: '[data-tour="section-7.4.1"]',
+      },
+      {
+        intro:
+          "Get AI-generated prompt suggestions to improve coaching effectiveness. These are personalized to the selected persona.",
+        element: '[data-tour="section-7.4"]',
+      },
+      {
+        intro:
+          "Analyze emotional intensity variations throughout the session. Higher intensities indicate stronger emotional experiences.",
+        element: '[data-tour="section-7.5"]',
+      },
+    ],
+    [isSuperAdmin]
+  );
 
+  const { start } = useWalkthrough({
+    steps: walkthroughSteps,
+    onExit: () => {
+      localStorage.setItem("hasSeenTherapyDetailsTour", "true");
+    },
+  });
+
+  // Auto-start on first visit
   useEffect(() => {
-    const paramPersona = parsePersonaParam(searchParams);
-    if (paramPersona !== persona) {
-      setPersona(paramPersona);
+    const hasSeenTour = localStorage.getItem("hasSeenTherapyDetailsTour");
+    if (!hasSeenTour) {
+      const timer = setTimeout(() => {
+        start();
+      }, 500);
+      return () => clearTimeout(timer);
     }
-  }, [searchParams, parsePersonaParam, persona]);
+  }, [start]);
 
   const handlePersonaChange = useCallback(
     (nextPersona: ConversationPersona) => {
@@ -71,29 +129,6 @@ export default function TherapyDetailPage() {
     },
     [searchParams, setSearchParams, currentVisibleSections]
   );
-
-  const { start } = useWalkthrough({
-    steps: [
-      {
-        intro:
-          "Welcome to the Therapy & Coaching analysis page! Explore emotional insights and therapeutic recommendations.",
-        element: '[data-tour="therapy-header"]',
-      },
-      {
-        intro:
-          "View detailed emotional analysis and coaching insights for this session below.",
-        element: '[data-tour="therapy-content"]',
-      },
-    ],
-  });
-
-  useEffect(() => {
-    const hasSeenTour = localStorage.getItem("hasSeenTherapyDetailsTour");
-    if (!hasSeenTour) {
-      start();
-      localStorage.setItem("hasSeenTherapyDetailsTour", "true");
-    }
-  }, []);
 
   return (
     <div className="relative w-full min-h-screen">
@@ -111,7 +146,7 @@ export default function TherapyDetailPage() {
             variant="ghost"
             size="icon"
             className="h-8 w-8 text-white/50 hover:text-white hover:bg-white/10 rounded-full"
-            onClick={start}
+            onClick={() => start()}
             title="Start Tour"
           >
             <HelpCircle className="h-5 w-5" />

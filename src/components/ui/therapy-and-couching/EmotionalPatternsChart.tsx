@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
 import { Loader, RefreshCcw } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useRef } from "react";
+import { useRef, useState, useMemo, useCallback, useEffect } from "react";
 import { createPortal } from "react-dom";
 import {
   CartesianGrid,
@@ -14,7 +14,14 @@ import {
   YAxis,
 } from "recharts";
 import { TherapyStateCard } from "./TherapyStateCard";
-import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "../dialog";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../dialog";
 import { Button } from "../button";
 
 interface EmotionalMapItem {
@@ -61,10 +68,10 @@ const getColorForEmotion = (emotion: string, index: number) => {
   return (
     emotionToColor[lowerEmotion] ||
     [
-      "#FF4D6D", 
-      "#4A9EFF", 
-      "#00D084", 
-      "#FFD93D", 
+      "#FF4D6D",
+      "#4A9EFF",
+      "#00D084",
+      "#FFD93D",
       "#8B5CF6",
       "#EC4899",
       "#F97316",
@@ -118,7 +125,7 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
   ].sort((a, b) => a - b);
 
   if (timePoints.length === 1) {
-    timePoints.push(timePoints[0] + 5); 
+    timePoints.push(timePoints[0] + 5);
   }
   type EmotionMap = Map<number, number>;
   const emotionMap = new Map<string, EmotionMap>();
@@ -148,8 +155,7 @@ const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
       if (emotionData) {
         if (emotionData.has(seconds)) {
           timeData[emotion] = emotionData.get(seconds) ?? 0;
-        }
-        else {
+        } else {
           const prevTimes = Array.from(emotionData.keys())
             .filter((t) => t <= seconds)
             .sort((a, b) => b - a);
@@ -192,6 +198,125 @@ export function EmotionalPatternsChart({
   const { data, isLoading, isError, error, refetch, isFetching } =
     useEmotionalPatterns(conversationId);
   const { t } = useTranslation();
+  const [selectedEmotions, setSelectedEmotions] = useState<string[]>([]);
+
+  const EMOTION_CATEGORIES: Record<string, string[]> = useMemo(
+    () => ({
+      [t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.mood.title"
+      )]: t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.mood.emotions",
+        { returnObjects: true }
+      ) as string[],
+      [t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.engagement.title"
+      )]: t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.engagement.emotions",
+        { returnObjects: true }
+      ) as string[],
+      [t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.tension.title"
+      )]: t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.tension.emotions",
+        { returnObjects: true }
+      ) as string[],
+      [t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.control.title"
+      )]: t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.control.emotions",
+        { returnObjects: true }
+      ) as string[],
+      [t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.stress.title"
+      )]: t(
+        "workflows.conversationAnalysis.sections.2.2.chart.filters.stress.emotions",
+        { returnObjects: true }
+      ) as string[],
+    }),
+    [t]
+  );
+
+  const emotionalMap = Array.isArray(data?.[0]?.emotionalMap)
+    ? (data?.[0]?.emotionalMap as EmotionalMapItem[])
+    : undefined;
+
+  const emotions = useMemo(() => extractEmotions(emotionalMap), [emotionalMap]);
+  const chartData = useMemo(
+    () => prepareChartData(emotionalMap || []),
+    [emotionalMap]
+  );
+
+  // Initialize selected emotions when emotions change
+  useEffect(() => {
+    if (emotions.length > 0 && selectedEmotions.length === 0) {
+      setSelectedEmotions(emotions);
+    }
+  }, [emotions, selectedEmotions.length]);
+
+  const toggleEmotion = useCallback((emotion: string) => {
+    setSelectedEmotions((prev) => {
+      if (prev.includes(emotion)) {
+        // Don't allow deselecting all emotions
+        if (prev.length === 1) return prev;
+        return prev.filter((e) => e !== emotion);
+      } else {
+        return [...prev, emotion];
+      }
+    });
+  }, []);
+
+  const toggleCategory = useCallback(
+    (category: string) => {
+      const categoryEmotions = EMOTION_CATEGORIES[category];
+      if (!categoryEmotions) return;
+
+      setSelectedEmotions((prev) => {
+        // Find which emotions from this category are currently available in the chart data
+        const availableCategoryEmotions = categoryEmotions.filter((e) =>
+          emotions.includes(e)
+        );
+
+        if (availableCategoryEmotions.length === 0) return prev;
+
+        // Check if all available emotions in this category are currently selected
+        const allSelected = availableCategoryEmotions.every((e) =>
+          prev.includes(e)
+        );
+
+        if (allSelected) {
+          // Deselect all
+          const newSelection = prev.filter(
+            (e) => !availableCategoryEmotions.includes(e)
+          );
+          // Prevent empty selection if needed
+          if (newSelection.length === 0 && emotions.length > 0) {
+            return prev;
+          }
+          return newSelection;
+        } else {
+          // Select all
+          const toAdd = availableCategoryEmotions.filter(
+            (e) => !prev.includes(e)
+          );
+          return [...prev, ...toAdd];
+        }
+      });
+    },
+    [emotions, EMOTION_CATEGORIES]
+  );
+
+  // Calculate max seconds for the timeline
+  const maxSeconds =
+    chartData.length > 0
+      ? Math.max(...chartData.map((d) => d.seconds as number))
+      : 0;
+
+  // Generate ticks every 30 seconds
+  const ticks = [];
+  for (let i = 0; i <= maxSeconds + 30; i += 30) {
+    ticks.push(i);
+  }
+
   const isRetrying = !isLoading && isFetching;
   const actionIcon = isRetrying ? (
     <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
@@ -259,10 +384,6 @@ export function EmotionalPatternsChart({
     );
   }
 
-  const emotionalMap = Array.isArray(data?.[0]?.emotionalMap)
-    ? (data?.[0]?.emotionalMap as EmotionalMapItem[])
-    : undefined;
-
   if (!emotionalMap || emotionalMap.length === 0) {
     return (
       <TherapyStateCard
@@ -283,21 +404,6 @@ export function EmotionalPatternsChart({
         onAction={() => refetch()}
       />
     );
-  }
-
-  const emotions = extractEmotions(emotionalMap);
-  const chartData = prepareChartData(emotionalMap);
-
-  // Calculate max seconds for the timeline
-  const maxSeconds =
-    chartData.length > 0
-      ? Math.max(...chartData.map((d) => d.seconds as number))
-      : 0;
-
-  // Generate ticks every 30 seconds
-  const ticks = [];
-  for (let i = 0; i <= maxSeconds + 30; i += 30) {
-    ticks.push(i);
   }
 
   // If no emotions found after processing
@@ -327,175 +433,280 @@ export function EmotionalPatternsChart({
     <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/10 mb-6">
       <CardHeader>
         <div className="">
-
-        <CardTitle className="text-lg md:text-xl text-white">
-          7.2 – {t("workflows.therapy.sections.second.title")}
-        </CardTitle>
-        <p className="text-sm text-gray-400">
-          {t("workflows.therapy.sections.second.subtitle")}
-        </p>
-                <Dialog>
-                  <DialogTrigger asChild>
-                    <Button className="border">
-                      {t("student.moreInfo", "More Info")}
-                    </Button>
-                  </DialogTrigger>
-                  <DialogContent className="bg-black text-white max-w-2xl max-h-[80vh] overflow-y-auto">
-                    <DialogHeader>
-                      <DialogTitle className="text-xl font-semibold text-white">
-                        {t(
-                          "workflows.conversationAnalysis.sections.2.2.chart.dialog.title",
-                          "Understanding Emotions"
-                        )}
-                      </DialogTitle>
-                      <DialogDescription className="text-gray-300 text-sm">
-                        {t(
-                          "workflows.conversationAnalysis.sections.2.2.chart.dialog.description",
-                          "We track your real-time Emotional Status and Cognitive Status during conversations."
-                        )}
-                      </DialogDescription>
-                      <p className="mt-2">
-                        {t(
-                          "workflows.conversationAnalysis.sections.2.2.chart.dialog.text",
-                          "These are divided into five categories"
-                        )}
-                      </p>
-                    </DialogHeader>
-                    <div className="space-y-6">
-                      <div className="">
-                        <div className="mb-2">
-                          <p className="text-white">
-                            {t(
-                              "workflows.conversationAnalysis.sections.2.2.chart.dialog.emotionalStatusTitle.title",
-                              "Emotional Status"
-                            )}
-                          </p>
-                          <p className="text-sm text-gray-400">
-                            {t(
-                              "workflows.conversationAnalysis.sections.2.2.chart.dialog.emotionalStatusTitle.description",
-                              "How you feel right now (what you feel in your gut, the mood)"
-                            )}
-                          </p>
-                        </div>
-                        <div className="grid gap-4 sm:grid-cols-2">
-                          {[
-                            {
-                              key: "mood",
-                              className:
-                                "bg-blue-500/10 border-blue-500/20 text-blue-200",
-                              titleColor: "text-blue-400",
-                            },
-                            {
-                              key: "stress",
-                              className:
-                                "bg-rose-500/10 border-rose-500/20 text-rose-200",
-                              titleColor: "text-rose-400",
-                            },
-                          ].map((item, index) => {
-                            const title = t(
-                              `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.title`
-                            );
-                            const emotions = t(
-                              `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.emotions`,
-                              { returnObjects: true }
-                            );
-                            return (
-                              <div
-                                key={item.key}
-                                className={`p-4 rounded-xl border ${item.className} transition-all hover:bg-opacity-20`}
-                              >
-                                <h4 className={`font-semibold mb-2 ${item.titleColor}`}>
-                                  {index + 1}. {title}
-                                </h4>
-                                <p className="text-sm leading-relaxed opacity-90">
-                                  {Array.isArray(emotions)
-                                    ? emotions.join(", ")
-                                    : String(emotions)}
-                                </p>
-                              </div>
-                            );
-                          })}
-                        </div>
-                      </div>
-                      <div className="">
-                        <div className="mb-2">
-                          <p className="text-white">
-                            {t(
-                              "workflows.conversationAnalysis.sections.2.2.chart.dialog.cognitiveStatusTitle.title",
-                              "Cognitive Status"
-                            )}
-                          </p>
-                          <p className="text-sm text-gray-400">
-                            {t(
-                              "workflows.conversationAnalysis.sections.2.2.chart.dialog.cognitiveStatusTitle.description",
-                              "What's happening in your head (thoughts, attention, inner struggles)"
-                            )}
+          <CardTitle className="text-lg md:text-xl text-white">
+            7.2 – {t("workflows.therapy.sections.second.title")}
+          </CardTitle>
+          <p className="text-sm text-gray-400">
+            {t("workflows.therapy.sections.second.subtitle")}
+          </p>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button className="border">
+                {t("student.moreInfo", "More Info")}
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-black text-white max-w-2xl max-h-[80vh] overflow-y-auto">
+              <DialogHeader>
+                <DialogTitle className="text-xl font-semibold text-white">
+                  {t(
+                    "workflows.conversationAnalysis.sections.2.2.chart.dialog.title",
+                    "Understanding Emotions"
+                  )}
+                </DialogTitle>
+                <DialogDescription className="text-gray-300 text-sm">
+                  {t(
+                    "workflows.conversationAnalysis.sections.2.2.chart.dialog.description",
+                    "We track your real-time Emotional Status and Cognitive Status during conversations."
+                  )}
+                </DialogDescription>
+                <p className="mt-2">
+                  {t(
+                    "workflows.conversationAnalysis.sections.2.2.chart.dialog.text",
+                    "These are divided into five categories"
+                  )}
+                </p>
+              </DialogHeader>
+              <div className="space-y-6">
+                <div className="">
+                  <div className="mb-2">
+                    <p className="text-white">
+                      {t(
+                        "workflows.conversationAnalysis.sections.2.2.chart.dialog.emotionalStatusTitle.title",
+                        "Emotional Status"
+                      )}
+                    </p>
+                    <p className="text-sm text-gray-400">
+                      {t(
+                        "workflows.conversationAnalysis.sections.2.2.chart.dialog.emotionalStatusTitle.description",
+                        "How you feel right now (what you feel in your gut, the mood)"
+                      )}
+                    </p>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {[
+                      {
+                        key: "mood",
+                        className:
+                          "bg-blue-500/10 border-blue-500/20 text-blue-200",
+                        titleColor: "text-blue-400",
+                      },
+                      {
+                        key: "stress",
+                        className:
+                          "bg-rose-500/10 border-rose-500/20 text-rose-200",
+                        titleColor: "text-rose-400",
+                      },
+                    ].map((item, index) => {
+                      const title = t(
+                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.title`
+                      );
+                      const emotions = t(
+                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.emotions`,
+                        { returnObjects: true }
+                      );
+                      return (
+                        <div
+                          key={item.key}
+                          className={`p-4 rounded-xl border ${item.className} transition-all hover:bg-opacity-20`}
+                        >
+                          <h4
+                            className={`font-semibold mb-2 ${item.titleColor}`}
+                          >
+                            {index + 1}. {title}
+                          </h4>
+                          <p className="text-sm leading-relaxed opacity-90">
+                            {Array.isArray(emotions)
+                              ? emotions.join(", ")
+                              : String(emotions)}
                           </p>
                         </div>
-                        <div className="grid gap-4 sm:grid-cols-2">
-                          {[
-                            {
-                              key: "engagement",
-                              className:
-                                "bg-emerald-500/10 border-emerald-500/20 text-emerald-200",
-                              titleColor: "text-emerald-400",
-                            },
-                            {
-                              key: "tension",
-                              className:
-                                "bg-amber-500/10 border-amber-500/20 text-amber-200",
-                              titleColor: "text-amber-400",
-                            },
-                            {
-                              key: "control",
-                              className:
-                                "bg-purple-500/10 border-purple-500/20 text-purple-200",
-                              titleColor: "text-purple-400",
-                            },
-                          ].map((item, index) => {
-                            const title = t(
-                              `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.title`
-                            );
-                            const emotions = t(
-                              `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.emotions`,
-                              { returnObjects: true }
-                            );
-                            return (
-                              <div
-                                key={item.key}
-                                className={`p-4 rounded-xl border ${item.className} transition-all hover:bg-opacity-20`}
-                              >
-                                <h4 className={`font-semibold mb-2 ${item.titleColor}`}>
-                                  {index + 3}. {title}
-                                </h4>
-                                <p className="text-sm leading-relaxed opacity-90">
-                                  {Array.isArray(emotions)
-                                    ? emotions.join(", ")
-                                    : String(emotions)}
-                                </p>
-                              </div>
-                            );
-                          })}
+                      );
+                    })}
+                  </div>
+                </div>
+                <div className="">
+                  <div className="mb-2">
+                    <p className="text-white">
+                      {t(
+                        "workflows.conversationAnalysis.sections.2.2.chart.dialog.cognitiveStatusTitle.title",
+                        "Cognitive Status"
+                      )}
+                    </p>
+                    <p className="text-sm text-gray-400">
+                      {t(
+                        "workflows.conversationAnalysis.sections.2.2.chart.dialog.cognitiveStatusTitle.description",
+                        "What's happening in your head (thoughts, attention, inner struggles)"
+                      )}
+                    </p>
+                  </div>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    {[
+                      {
+                        key: "engagement",
+                        className:
+                          "bg-emerald-500/10 border-emerald-500/20 text-emerald-200",
+                        titleColor: "text-emerald-400",
+                      },
+                      {
+                        key: "tension",
+                        className:
+                          "bg-amber-500/10 border-amber-500/20 text-amber-200",
+                        titleColor: "text-amber-400",
+                      },
+                      {
+                        key: "control",
+                        className:
+                          "bg-purple-500/10 border-purple-500/20 text-purple-200",
+                        titleColor: "text-purple-400",
+                      },
+                    ].map((item, index) => {
+                      const title = t(
+                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.title`
+                      );
+                      const emotions = t(
+                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.emotions`,
+                        { returnObjects: true }
+                      );
+                      return (
+                        <div
+                          key={item.key}
+                          className={`p-4 rounded-xl border ${item.className} transition-all hover:bg-opacity-20`}
+                        >
+                          <h4
+                            className={`font-semibold mb-2 ${item.titleColor}`}
+                          >
+                            {index + 3}. {title}
+                          </h4>
+                          <p className="text-sm leading-relaxed opacity-90">
+                            {Array.isArray(emotions)
+                              ? emotions.join(", ")
+                              : String(emotions)}
+                          </p>
                         </div>
-                      </div>
-                    </div>
-                  </DialogContent>
-                </Dialog>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
-        <div className="flex flex-wrap gap-4 text-sm mt-4">
-          {emotions.map((emotion, index) => (
-            <div key={emotion} className="flex items-center gap-2">
-              <div
-                className="w-2 h-2 rounded-full"
-                style={{
-                  backgroundColor: getColorForEmotion(emotion, index),
-                }}
-              />
-              <span className="text-white text-sm capitalize">
-                {emotion.replace(/([a-z])([A-Z])/g, "$1 $").toLowerCase()}
-              </span>
+
+        <div className="flex flex-col gap-4 mt-6">
+          {/* Category Filters */}
+          <div>
+            <span className="text-sm text-gray-400 block mb-2">
+              {t("common.filterByCategory", "Filter by category:")}
+            </span>
+            <div className="flex flex-wrap gap-2">
+              {Object.entries(EMOTION_CATEGORIES).map(
+                ([category, categoryEmotions]) => {
+                  const availableCategoryEmotions = categoryEmotions.filter(
+                    (e) => emotions.includes(e)
+                  );
+                  const isAvailable = availableCategoryEmotions.length > 0;
+
+                  const selectedCount = availableCategoryEmotions.filter((e) =>
+                    selectedEmotions.includes(e)
+                  ).length;
+                  const isAllSelected =
+                    isAvailable &&
+                    selectedCount === availableCategoryEmotions.length;
+                  const isSomeSelected =
+                    isAvailable && selectedCount > 0 && !isAllSelected;
+
+                  return (
+                    <button
+                      key={category}
+                      onClick={() => toggleCategory(category)}
+                      disabled={!isAvailable}
+                      className={`
+                        px-3 py-1.5 rounded-full text-xs font-medium transition-all border
+                        ${
+                          !isAvailable
+                            ? "bg-gray-800/20 border-gray-800/20 text-gray-600 cursor-not-allowed"
+                            : isAllSelected
+                            ? "bg-white text-black border-white"
+                            : isSomeSelected
+                            ? "bg-white/10 text-white border-white/30 hover:bg-white/20"
+                            : "bg-transparent text-white/50 border-white/10 hover:bg-white/5 hover:text-white/70"
+                        }
+                      `}
+                    >
+                      {category}
+                    </button>
+                  );
+                }
+              )}
             </div>
-          ))}
+          </div>
+
+          <div className="h-px bg-white/10 w-full" />
+
+          {/* Individual Emotion Filters */}
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <span className="text-sm text-gray-400">
+                {t("common.filterByEmotions", "Filter by emotions:")}
+              </span>
+              <button
+                onClick={() => setSelectedEmotions(emotions)}
+                className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                {t("common.filterButtons.select", "Select All")}
+              </button>
+              <span className="text-white/20">|</span>
+              <button
+                onClick={() => {
+                  if (selectedEmotions.length > 1) {
+                    setSelectedEmotions([emotions[0]]);
+                  }
+                }}
+                className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
+              >
+                {t("common.filterButtons.clear", "Clear All")}
+              </button>
+            </div>
+
+            <div className="flex flex-wrap gap-2">
+              {emotions.map((emotion, index) => {
+                const isSelected = selectedEmotions.includes(emotion);
+                const color = getColorForEmotion(emotion, index);
+
+                return (
+                  <button
+                    key={emotion}
+                    onClick={() => toggleEmotion(emotion)}
+                    className={`
+                      group flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all
+                      ${
+                        isSelected
+                          ? "bg-white/5 border-white/20 hover:bg-white/10"
+                          : "bg-transparent border-transparent hover:bg-white/5 opacity-50"
+                      }
+                    `}
+                  >
+                    <div
+                      className={`w-2 h-2 rounded-full transition-all ${
+                        isSelected ? "scale-100" : "scale-75 grayscale"
+                      }`}
+                      style={{
+                        backgroundColor: color,
+                        boxShadow: isSelected ? `0 0 8px ${color}60` : "none",
+                      }}
+                    />
+                    <span
+                      className={`text-xs font-medium capitalize ${
+                        isSelected ? "text-white" : "text-white/60"
+                      }`}
+                    >
+                      {emotion.replace(/([a-z])([A-Z])/g, "$1 $").toLowerCase()}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
         </div>
       </CardHeader>
       <CardContent>
@@ -552,7 +763,7 @@ export function EmotionalPatternsChart({
                     if (!active || !payload || !payload.length) return null;
 
                     const chartRect = chartRef.current?.getBoundingClientRect();
-                    
+
                     // If we can't get the chart rect, fallback to inline rendering (though it might clip)
                     // But usually we can.
                     if (!chartRect) return null;
@@ -562,12 +773,14 @@ export function EmotionalPatternsChart({
                     const left = chartRect.left + (coordinate?.x || 0) + 20; // Offset a bit
                     const top = chartRect.top + (coordinate?.y || 0) - 10;
 
-                    const activeEmotions = payload.filter((entry) => Number(entry.value) > 0);
+                    const activeEmotions = payload.filter(
+                      (entry) => Number(entry.value) > 0
+                    );
 
                     if (activeEmotions.length === 0) return null;
 
                     return createPortal(
-                      <div 
+                      <div
                         className="fixed z-50 pointer-events-none backdrop-blur-xl bg-black/80 border border-white/10 p-3 rounded-xl shadow-2xl min-w-[180px]"
                         style={{
                           left: `${left}px`,
@@ -586,9 +799,9 @@ export function EmotionalPatternsChart({
                               <div className="flex items-center gap-2">
                                 <div
                                   className="w-2 h-2 rounded-full"
-                                  style={{ 
+                                  style={{
                                     backgroundColor: entry.color,
-                                    boxShadow: `0 0 8px ${entry.color}80`
+                                    boxShadow: `0 0 8px ${entry.color}80`,
                                   }}
                                 />
                                 <span className="text-sm text-white font-medium capitalize">
@@ -607,6 +820,7 @@ export function EmotionalPatternsChart({
                   }}
                 />
                 {emotions.map((emotion, index) => {
+                  if (!selectedEmotions.includes(emotion)) return null;
                   const color = getColorForEmotion(emotion, index);
                   return (
                     <Line

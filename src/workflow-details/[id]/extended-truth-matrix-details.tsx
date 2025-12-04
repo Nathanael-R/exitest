@@ -51,10 +51,14 @@ export default function ExtendedTruthMatrixDetails() {
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenXTMDetailsTour");
     if (!hasSeenTour) {
-      start();
-      localStorage.setItem("hasSeenXTMDetailsTour", "true");
+      // Small delay to ensure DOM is ready
+      const timer = setTimeout(() => {
+        start();
+        localStorage.setItem("hasSeenXTMDetailsTour", "true");
+      }, 500);
+      return () => clearTimeout(timer);
     }
-  }, []);
+  }, [start]);
 
   return (
     <div className="p-2 md:py-12 space-y-6 w-full">

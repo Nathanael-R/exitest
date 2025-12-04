@@ -20,7 +20,7 @@ import {
   ChevronRight,
   ChevronsLeft,
   ChevronsRight,
-  Loader
+  Loader,
 } from "lucide-react";
 import React, { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -172,10 +172,14 @@ export const SessionsTable: React.FC<Props> = ({
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenSessionsTableTour");
     if (!hasSeenTour && items.length > 0) {
-      start();
-      localStorage.setItem("hasSeenSessionsTableTour", "true");
+      // Small delay to ensure DOM is ready
+      const timer = setTimeout(() => {
+        start();
+        localStorage.setItem("hasSeenSessionsTableTour", "true");
+      }, 500);
+      return () => clearTimeout(timer);
     }
-  }, [items.length, start]);
+  }, [start, items.length]);
 
   return (
     <div className="w-full">
@@ -232,7 +236,9 @@ export const SessionsTable: React.FC<Props> = ({
               return (
                 <TableRow
                   key={session.id}
-                  className={`border-white/10 ${isProcessing ? "bg-white/5" : "hover:bg-white/10"}`}
+                  className={`border-white/10 ${
+                    isProcessing ? "bg-white/5" : "hover:bg-white/10"
+                  }`}
                   data-tour={idx === 0 ? "table-row-0" : undefined}
                 >
                   {colVisible.session && (
@@ -260,7 +266,7 @@ export const SessionsTable: React.FC<Props> = ({
                       <div className="flex items-center gap-2">
                         <StatusBadge status={statusLabel} />
                         {isProcessing && (
-                          <Loader className="animate-spin size-4"/>
+                          <Loader className="animate-spin size-4" />
                         )}
                       </div>
                     </TableCell>
