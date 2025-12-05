@@ -36,7 +36,7 @@ export interface EmotionalMapItem {
 
 export interface EmotionalHighlightDrillDown {
   timestamp: string;
-  pattern: "positive" | "negative";
+  pattern: "positive" | "negative" | "Positive" | "Negative";
   emotion: string;
   intensity: number;
   context: string;
