@@ -1,87 +1,33 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
-import { Loader, RefreshCcw } from "lucide-react";
+import { Loader, RefreshCcw, ArrowRightLeft, Info } from "lucide-react";
 import { useTranslation } from "react-i18next";
-import { useRef, useState, useMemo, useCallback, useEffect } from "react";
-import { createPortal } from "react-dom";
+import { useRef, useState, useMemo } from "react";
 import {
+  Area,
+  AreaChart,
   CartesianGrid,
-  Line,
-  LineChart,
   ResponsiveContainer,
   Tooltip,
   XAxis,
   YAxis,
+  ReferenceLine,
 } from "recharts";
 import { TherapyStateCard } from "./TherapyStateCard";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogHeader,
-  DialogTitle,
-  DialogTrigger,
-} from "../dialog";
 import { Button } from "../button";
+import { Switch } from "@/components/ui/switch";
+import { Badge } from "@/components/ui/badge";
+import {
+  EmotionalHighlightTopic,
+  EmotionalHighlightDrillDown,
+  EmotionalPatternsData,
+} from "@/data/fetchers/therapy-fetchers";
+import { cn } from "@/lib/utils";
 
-interface EmotionalMapItem {
-  minute: string;
-  emotion: string;
-  intensity: number;
-}
-
-interface EmotionalPatternsChartProps {
-  conversationId: string;
-}
-
-const extractEmotions = (
-  emotionalMap: EmotionalMapItem[] | undefined | null
-): string[] => {
-  const emotions = new Set<string>();
-
-  if (
-    !emotionalMap ||
-    !Array.isArray(emotionalMap) ||
-    emotionalMap.length === 0
-  ) {
-    return [];
-  }
-
-  emotionalMap.forEach((item) => {
-    if (item && item.emotion && typeof item.emotion === "string") {
-      emotions.add(item.emotion.toLowerCase());
-    }
-  });
-
-  return Array.from(emotions);
-};
-
-const getColorForEmotion = (emotion: string, index: number) => {
-  const emotionToColor: Record<string, string> = {
-    happy: "#FF4D6D",
-    sad: "#4A9EFF",
-    angry: "#00D084",
-    surprised: "#FFD93D",
-  };
-
-  const lowerEmotion = emotion.toLowerCase();
-  return (
-    emotionToColor[lowerEmotion] ||
-    [
-      "#FF4D6D",
-      "#4A9EFF",
-      "#00D084",
-      "#FFD93D",
-      "#8B5CF6",
-      "#EC4899",
-      "#F97316",
-      "#14B8A6",
-    ][index % 8] ||
-    "#6B7280"
-  );
-};
+// --- Helper Functions ---
 
 const parseTimeToSeconds = (timeStr: string): number => {
+  if (!timeStr) return 0;
   const parts = timeStr.split(":").map(Number);
   if (parts.length === 3) {
     const [hours, minutes, seconds] = parts;
@@ -109,685 +55,793 @@ const formatSecondsToTime = (seconds: number): string => {
     .padStart(2, "0")}`;
 };
 
-const prepareChartData = (emotionalMap: EmotionalMapItem[]) => {
-  if (!emotionalMap?.length) return [];
+const getColorForEmotion = (emotion: string) => {
+  const emotionToColor: Record<string, string> = {
+    joy: "#F472B6", // Pink-400
+    sadness: "#60A5FA", // Blue-400
+    anger: "#F87171", // Red-400
+    fear: "#A78BFA", // Purple-400
+    surprise: "#FBBF24", // Amber-400
+    disgust: "#34D399", // Emerald-400
+    trust: "#2DD4BF", // Teal-400
+    anticipation: "#FB923C", // Orange-400
+    content: "#A3E635", // Lime-400
+    "cognitive load": "#818CF8", // Indigo-400
+    "micro-stress": "#FB7185", // Rose-400
+    calm: "#22D3EE", // Cyan-400
+  };
 
-  const dataWithSeconds = emotionalMap.map((item) => ({
-    ...item,
-    seconds: parseTimeToSeconds(item.minute),
-    emotion: item.emotion.toLowerCase(),
-    intensity: Math.round(item.intensity * 100),
-  }));
-
-  const emotions = [...new Set(dataWithSeconds.map((item) => item.emotion))];
-  const timePoints = [
-    ...new Set(dataWithSeconds.map((item) => item.seconds)),
-  ].sort((a, b) => a - b);
-
-  if (timePoints.length === 1) {
-    timePoints.push(timePoints[0] + 5);
-  }
-  type EmotionMap = Map<number, number>;
-  const emotionMap = new Map<string, EmotionMap>();
-
-  dataWithSeconds.forEach((item) => {
-    if (!emotionMap.has(item.emotion)) {
-      emotionMap.set(item.emotion, new Map());
-    }
-    const emotionSeconds = emotionMap.get(item.emotion);
-    if (emotionSeconds) {
-      emotionSeconds.set(item.seconds, item.intensity);
-    }
-  });
-
-  const chartData = timePoints.map((seconds) => {
-    const timeData: { [key: string]: number | string } = {
-      time: formatSecondsToTime(seconds),
-      seconds,
-    };
-
-    emotions.forEach((emotion) => {
-      timeData[emotion] = 0;
-    });
-
-    emotions.forEach((emotion) => {
-      const emotionData = emotionMap.get(emotion);
-      if (emotionData) {
-        if (emotionData.has(seconds)) {
-          timeData[emotion] = emotionData.get(seconds) ?? 0;
-        }
-      }
-    });
-
-    return timeData;
-  });
-
-  return chartData;
+  const lowerEmotion = emotion.toLowerCase();
+  return emotionToColor[lowerEmotion] || "#9CA3AF"; // Default gray
 };
+
+// const DUMMY_DATA: EmotionalPatternsData[] = [
+//   {
+//     conversationId: "dummy-id",
+//     output: {
+//       topics: [
+//         {
+//           topic_category: "EDUCATION & LEARNING",
+//           stats: {
+//             occurrence_count: 6,
+//             positive_sum: 3.1,
+//             negative_sum: 0.3,
+//           },
+//           pattern_findings: {
+//             dominance_pattern: "Positive",
+//             pattern_name: "Consistent Positive Engagement",
+//             top_specific_emotion: "joy",
+//             frequency_label: "High Frequency",
+//           },
+//           visualization_metadata: {
+//             alert: false,
+//             reason:
+//               "Overall positive sentiment surrounding educational concepts.",
+//             drill_down: [
+//               {
+//                 timestamp: "00:00:18",
+//                 pattern: "positive",
+//                 emotion: "joy",
+//                 intensity: 0.8,
+//                 context: "Finishing the book, which feels good.",
+//               },
+//               {
+//                 timestamp: "00:00:33",
+//                 pattern: "positive",
+//                 emotion: "joy",
+//                 intensity: 0.8,
+//                 context: "Feeling good about the inspiration.",
+//               },
+//               {
+//                 timestamp: "00:01:00",
+//                 pattern: "positive",
+//                 emotion: "joy",
+//                 intensity: 0.9,
+//                 context: "Describing integration of new technology.",
+//               },
+//               {
+//                 timestamp: "00:01:40",
+//                 pattern: "negative",
+//                 emotion: "anger",
+//                 intensity: 0.6,
+//                 context: "Frustration about schools not adapting.",
+//               },
+//               {
+//                 timestamp: "00:02:30",
+//                 pattern: "positive",
+//                 emotion: "content",
+//                 intensity: 0.8,
+//                 context: "Contentment while discussing the system.",
+//               },
+//             ],
+//           },
+//         },
+//         {
+//           topic_category: "STRATEGY & VISION",
+//           stats: {
+//             occurrence_count: 5,
+//             positive_sum: 2.7,
+//             negative_sum: 1.1,
+//           },
+//           pattern_findings: {
+//             dominance_pattern: "Neutral",
+//             pattern_name: "Strategic Tension",
+//             top_specific_emotion: "cognitive load",
+//             frequency_label: "Medium Frequency",
+//           },
+//           visualization_metadata: {
+//             alert: false,
+//             reason: "Mixed emotions around strategic planning.",
+//             drill_down: [
+//               {
+//                 timestamp: "00:01:20",
+//                 pattern: "negative",
+//                 emotion: "micro-stress",
+//                 intensity: 0.7,
+//                 context: "Discussing the power of avatars.",
+//               },
+//               {
+//                 timestamp: "00:01:30",
+//                 pattern: "positive",
+//                 emotion: "cognitive load",
+//                 intensity: 0.8,
+//                 context: "Thinking about potential.",
+//               },
+//               {
+//                 timestamp: "00:01:50",
+//                 pattern: "positive",
+//                 emotion: "cognitive load",
+//                 intensity: 0.8,
+//                 context: "Contemplating future readiness.",
+//               },
+//               {
+//                 timestamp: "00:03:10",
+//                 pattern: "negative",
+//                 emotion: "fear",
+//                 intensity: 0.5,
+//                 context: "Worrying about implementation risks.",
+//               },
+//             ],
+//           },
+//         },
+//         {
+//           topic_category: "TEAM DYNAMICS",
+//           stats: {
+//             occurrence_count: 4,
+//             positive_sum: 0.5,
+//             negative_sum: 3.2,
+//           },
+//           pattern_findings: {
+//             dominance_pattern: "Negative",
+//             pattern_name: "Conflict & Frustration",
+//             top_specific_emotion: "anger",
+//             frequency_label: "High Frequency",
+//           },
+//           visualization_metadata: {
+//             alert: true,
+//             reason: "Significant friction detected in team discussions.",
+//             drill_down: [
+//               {
+//                 timestamp: "00:04:20",
+//                 pattern: "negative",
+//                 emotion: "anger",
+//                 intensity: 0.9,
+//                 context: "Disagreement over resource allocation.",
+//               },
+//               {
+//                 timestamp: "00:04:45",
+//                 pattern: "negative",
+//                 emotion: "disgust",
+//                 intensity: 0.7,
+//                 context: "Reaction to proposed timeline changes.",
+//               },
+//               {
+//                 timestamp: "00:05:10",
+//                 pattern: "positive",
+//                 emotion: "trust",
+//                 intensity: 0.4,
+//                 context: "Brief moment of agreement on goals.",
+//               },
+//               {
+//                 timestamp: "00:05:30",
+//                 pattern: "negative",
+//                 emotion: "anger",
+//                 intensity: 0.8,
+//                 context: "Frustration with lack of communication.",
+//               },
+//             ],
+//           },
+//         },
+//       ],
+//     },
+//   },
+// ];
+
+// Helper to infer pattern from emotion if missing
+const EMOTION_PATTERN_MAP: Record<string, "positive" | "negative"> = {
+  joy: "positive",
+  trust: "positive",
+  surprise: "positive", // Can be both, but often positive in this context
+  content: "positive",
+  excitement: "positive",
+  relief: "positive",
+  pride: "positive",
+  amusement: "positive",
+  satisfaction: "positive",
+  happiness: "positive",
+  enthusiasm: "positive",
+  optimism: "positive",
+  gratitude: "positive",
+  love: "positive",
+
+  anger: "negative",
+  disgust: "negative",
+  fear: "negative",
+  sadness: "negative",
+  anxiety: "negative",
+  stress: "negative",
+  frustration: "negative",
+  confusion: "negative",
+  boredom: "negative",
+  disappointment: "negative",
+  doubt: "negative",
+  guilt: "negative",
+  shame: "negative",
+  envy: "negative",
+  jealousy: "negative",
+  "micro-stress": "negative",
+  "cognitive load": "negative", // Often treated as negative/stressor
+};
+
+interface ChartDataPoint {
+  seconds: number;
+  timeLabel: string;
+  [key: string]: number | string | any;
+}
 
 export function EmotionalPatternsChart({
   conversationId,
-}: EmotionalPatternsChartProps) {
-  const chartRef = useRef<HTMLDivElement>(null);
-  const { data, isLoading, isError, error, refetch, isFetching } =
-    useEmotionalPatterns(conversationId);
+}: {
+  conversationId: string;
+}) {
+  const {
+    data: apiData,
+    isLoading,
+    isError,
+    error,
+    refetch,
+    isFetching,
+  } = useEmotionalPatterns(conversationId);
   const { t } = useTranslation();
-  const [selectedEmotions, setSelectedEmotions] = useState<string[]>([]);
 
-  const EMOTION_CATEGORIES: Record<string, string[]> = useMemo(
-    () => ({
-      [t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.mood.title"
-      )]: t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.mood.emotions",
-        { returnObjects: true }
-      ) as string[],
-      [t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.engagement.title"
-      )]: t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.engagement.emotions",
-        { returnObjects: true }
-      ) as string[],
-      [t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.tension.title"
-      )]: t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.tension.emotions",
-        { returnObjects: true }
-      ) as string[],
-      [t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.control.title"
-      )]: t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.control.emotions",
-        { returnObjects: true }
-      ) as string[],
-      [t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.stress.title"
-      )]: t(
-        "workflows.conversationAnalysis.sections.2.2.chart.filters.stress.emotions",
-        { returnObjects: true }
-      ) as string[],
-    }),
-    [t]
-  );
+  // Use dummy data if API data is missing or empty for preview purposes
+  const data = apiData && apiData.length > 0 ? apiData : [];
 
-  const emotionalMap = Array.isArray(data?.[0]?.emotionalMap)
-    ? (data?.[0]?.emotionalMap as EmotionalMapItem[])
-    : undefined;
+  // State
+  const [selectedTopicIndex, setSelectedTopicIndex] = useState<number>(0);
+  const [isSwapped, setIsSwapped] = useState<boolean>(false);
 
-  const emotions = useMemo(() => extractEmotions(emotionalMap), [emotionalMap]);
-  const chartData = useMemo(
-    () => prepareChartData(emotionalMap || []),
-    [emotionalMap]
-  );
+  // Derived Data
+  const topics = useMemo(() => {
+    if (!data || !data[0] || !data[0].output || !data[0].output.topics)
+      return [];
+    return data[0].output.topics;
+  }, [data]);
 
-  useEffect(() => {
-    if (emotions.length > 0) {
-      setSelectedEmotions(emotions);
+  const selectedTopic: EmotionalHighlightTopic | undefined =
+    topics[selectedTopicIndex];
+
+  // Prepare Chart Data
+  const { chartData, foregroundColor, isPositiveDominant } = useMemo(() => {
+    if (!selectedTopic)
+      return {
+        chartData: [],
+        foregroundColor: "#9CA3AF",
+        isPositiveDominant: true,
+      };
+
+    const drillDown = selectedTopic.visualization_metadata.drill_down;
+    const dominance = selectedTopic.pattern_findings.dominance_pattern;
+    const isPosDom = dominance !== "Negative";
+
+    // Determine which pattern is foreground vs background based on swap state
+    const dominantPattern = isPosDom ? "positive" : "negative";
+    const foregroundPattern = isSwapped
+      ? isPosDom
+        ? "negative"
+        : "positive"
+      : dominantPattern;
+
+    // Sort items by time
+    const sortedItems = [...drillDown].sort(
+      (a, b) =>
+        parseTimeToSeconds(a.timestamp) - parseTimeToSeconds(b.timestamp)
+    );
+
+    // Debug: log the first item to see what fields it has
+    if (sortedItems.length > 0) {
+      console.log("First raw drill_down item:", sortedItems[0]);
     }
-  }, [emotions]);
 
-  const toggleEmotion = useCallback((emotion: string) => {
-    setSelectedEmotions((prev) => {
-      if (prev.includes(emotion)) {
-        if (prev.length === 1) return prev;
-        return prev.filter((e) => e !== emotion);
-      } else {
-        return [...prev, emotion];
+    // Process each data point directly
+    const finalData = sortedItems.map((item, idx) => {
+      const seconds = parseTimeToSeconds(item.timestamp);
+
+      // Infer pattern if missing
+      let patternLower = item.pattern?.toLowerCase();
+      if (
+        !patternLower ||
+        (patternLower !== "positive" && patternLower !== "negative")
+      ) {
+        const inferred = EMOTION_PATTERN_MAP[item.emotion.toLowerCase()];
+        patternLower = inferred || (isPosDom ? "positive" : "negative"); // Fallback to dominance
       }
+
+      // Handle intensity (0-1 vs 0-100)
+      let intensity = Number(item.intensity);
+      if (isNaN(intensity)) intensity = 0;
+      if (intensity <= 1 && intensity > 0) intensity = intensity * 100;
+
+      // Assign to foreground or background based on pattern match
+      // Use null for non-matching patterns so they don't draw a flat line at 0
+      const isForeground = patternLower === foregroundPattern;
+
+      if (idx < 3) {
+        console.log(`Item ${idx}:`, {
+          emotion: item.emotion,
+          pattern: patternLower,
+          foregroundPattern,
+          isForeground,
+          intensity,
+        });
+      }
+
+      return {
+        seconds,
+        timeLabel: item.timestamp,
+        context: item.context,
+        emotionName: item.emotion,
+        pattern: patternLower,
+        intensity,
+        foreground: isForeground ? intensity : null,
+        background: !isForeground ? intensity : null,
+      };
     });
-  }, []);
 
-  const toggleCategory = useCallback(
-    (category: string) => {
-      const categoryEmotions = EMOTION_CATEGORIES[category];
-      if (!categoryEmotions) return;
+    console.log("Final Chart Data Points:", finalData);
+    console.log(
+      "Foreground Pattern:",
+      foregroundPattern,
+      "isSwapped:",
+      isSwapped
+    );
 
-      setSelectedEmotions((prev) => {
-        const availableCategoryEmotions = categoryEmotions.filter((e) =>
-          emotions.includes(e)
-        );
+    // Determine Foreground Color - always use the dominant emotion color
+    const topEmotion = selectedTopic.pattern_findings.top_specific_emotion;
+    const fgColor = getColorForEmotion(topEmotion);
 
-        if (availableCategoryEmotions.length === 0) return prev;
-        const allSelected = availableCategoryEmotions.every((e) =>
-          prev.includes(e)
-        );
+    return {
+      chartData: finalData,
+      foregroundColor: fgColor,
+      isPositiveDominant: isPosDom,
+    };
+  }, [selectedTopic, isSwapped]);
 
-        if (allSelected) {
-          const newSelection = prev.filter(
-            (e) => !availableCategoryEmotions.includes(e)
-          );
-          if (newSelection.length === 0 && emotions.length > 0) {
-            return prev;
-          }
-          return newSelection;
-        } else {
-          const toAdd = availableCategoryEmotions.filter(
-            (e) => !prev.includes(e)
-          );
-          return [...prev, ...toAdd];
-        }
-      });
-    },
-    [emotions, EMOTION_CATEGORIES]
-  );
-
-  const maxSeconds =
-    chartData.length > 0
-      ? Math.max(...chartData.map((d) => d.seconds as number))
-      : 0;
-  const ticks = [];
-  for (let i = 0; i <= maxSeconds; i += 30) {
-    ticks.push(i);
-  }
-
+  // Loading / Error States
   const isRetrying = !isLoading && isFetching;
   const actionIcon = isRetrying ? (
-    <Loader className="h-4 w-4 animate-spin" aria-hidden="true" />
+    <Loader className="h-4 w-4 animate-spin" />
   ) : (
-    <RefreshCcw className="h-4 w-4" aria-hidden="true" />
+    <RefreshCcw className="h-4 w-4" />
   );
-  const retryLabel = isRetrying
-    ? t("common.retrying", "Retrying...")
-    : t("common.retry", "Try again");
-  const refreshLabel = isRetrying
-    ? t("common.refreshing", "Refreshing...")
-    : t("common.refresh", "Refresh data");
-  const errorMessage = String((error as Error)?.message ?? t("common.error"));
-  const titleText = `7.2 – ${t("workflows.therapy.sections.second.title")}`;
-  const subtitleText = t("workflows.therapy.sections.second.subtitle");
 
   if (isLoading) {
     return (
       <TherapyStateCard
-        title={titleText}
-        subtitle={subtitleText}
+        title={`7.2 – ${t("workflows.therapy.sections.second.title")}`}
+        subtitle={t("workflows.therapy.sections.second.subtitle")}
         variant="loading"
-        message={t(
-          "workflows.therapy.sections.second.loadingMessage",
-          "Preparing the emotional pattern lines."
-        )}
-        details={t(
-          "workflows.therapy.sections.second.loadingDetails",
-          "We’re mapping each emotion across the session transcript."
-        )}
+        message="Analyzing emotional patterns..."
+        details="Please wait while we process the conversation topics."
       />
     );
   }
 
-  if (isError) {
-    return (
-      <TherapyStateCard
-        title={titleText}
-        subtitle={subtitleText}
-        variant="error"
-        message={t(
-          "workflows.therapy.sections.second.errorState.title",
-          "We couldn't load the emotional patterns"
-        )}
-        details={
-          <>
-            <span>
-              {t(
-                "workflows.therapy.sections.second.errorBody",
-                "Something interrupted the emotional pattern request. Please try again."
-              )}
-            </span>
-            {errorMessage ? (
-              <span className="mt-3 block rounded-md bg-red-950/30 px-3 py-2 text-xs text-red-100/80">
-                {errorMessage}
-              </span>
-            ) : null}
-          </>
-        }
-        actionLabel={retryLabel}
-        actionIcon={actionIcon}
-        disableAction={isRetrying}
-        onAction={() => refetch()}
-      />
-    );
-  }
-
-  if (!emotionalMap || emotionalMap.length === 0) {
-    return (
-      <TherapyStateCard
-        title={titleText}
-        subtitle={subtitleText}
-        variant="empty"
-        message={t(
-          "workflows.therapy.sections.second.emptyState",
-          "No emotional data is available for this session yet."
-        )}
-        details={t(
-          "workflows.therapy.sections.second.emptyAction",
-          "Refresh or rerun the simulation to capture emotional patterns."
-        )}
-        actionLabel={refreshLabel}
-        actionIcon={actionIcon}
-        disableAction={isRetrying}
-        onAction={() => refetch()}
-      />
-    );
-  }
-
-  // If no emotions found after processing
-  if (emotions.length === 0) {
-    return (
-      <TherapyStateCard
-        title={titleText}
-        subtitle={subtitleText}
-        variant="empty"
-        message={t(
-          "workflows.therapy.sections.second.noEmotionData",
-          "No valid emotion data was found in the session."
-        )}
-        details={t(
-          "workflows.therapy.sections.second.noEmotionAction",
-          "Once more emotion cues are detected, you’ll see them mapped here."
-        )}
-        actionLabel={refreshLabel}
-        actionIcon={actionIcon}
-        disableAction={isRetrying}
-        onAction={() => refetch()}
-      />
-    );
+  if (isError || !topics.length) {
+    if (!data || data.length === 0) {
+      return (
+        <TherapyStateCard
+          title={`7.2 – ${t("workflows.therapy.sections.second.title")}`}
+          subtitle={t("workflows.therapy.sections.second.subtitle")}
+          variant="error"
+          message="Could not load emotional patterns."
+          details="Try refreshing the data."
+          actionLabel="Retry"
+          actionIcon={actionIcon}
+          onAction={() => refetch()}
+        />
+      );
+    }
   }
 
   return (
-    <Card className="rounded-2xl backdrop-blur-md bg-white/10 border border-white/10 mb-6">
-      <CardHeader>
-        <div className="">
-          <CardTitle className="text-lg md:text-xl text-white">
-            7.2 – {t("workflows.therapy.sections.second.title")}
-          </CardTitle>
-          <p className="text-sm text-gray-400">
-            {t("workflows.therapy.sections.second.subtitle")}
-          </p>
-          <Dialog>
-            <DialogTrigger asChild>
-              <Button className="border">
-                {t("student.moreInfo", "More Info")}
-              </Button>
-            </DialogTrigger>
-            <DialogContent className="bg-zinc-950 text-white max-w-2xl max-h-[80vh] overflow-y-auto border-white/10">
-              <DialogHeader className="pb-4 border-b border-white/10">
-                <DialogTitle className="text-xl font-light tracking-tight text-white">
-                  {t(
-                    "workflows.therapy.sections.third.dialog.title",
-                    "Understanding Emotions"
-                  )}
-                </DialogTitle>
-                <DialogDescription className="text-zinc-400 text-sm font-light">
-                  {t(
-                    "workflows.therapy.sections.third.dialog.description",
-                    "We track your real-time Emotional Status and Cognitive Status during conversations."
-                  )}
-                </DialogDescription>
-              </DialogHeader>
-
-              <div className="space-y-8 py-4">
-                {/* Emotional Status */}
-                <div className="space-y-4">
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-xs font-medium uppercase tracking-widest text-zinc-500">
-                      {t(
-                        "workflows.therapy.sections.third.dialog.emotionalStatusTitle.title",
-                        "Emotional Status"
-                      )}
-                    </h3>
-                    <p className="text-sm text-zinc-400">
-                      {t(
-                        "workflows.conversationAnalysis.sections.2.2.chart.dialog.emotionalStatusTitle.description",
-                        "How you feel right now (what you feel in your gut, the mood)"
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {[
-                      { key: "mood" },
-                      { key: "stress" },
-                    ].map((item, index) => {
-                      const title = t(
-                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.title`
-                      );
-                      const emotions = t(
-                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.emotions`,
-                        { returnObjects: true }
-                      );
-                      return (
-                        <div
-                          key={item.key}
-                          className="group relative p-4 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300"
-                        >
-                          <div className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-zinc-700 group-hover:bg-white transition-colors" />
-                          <h4 className="font-medium text-zinc-200 mb-2 text-sm tracking-wide">
-                            {index + 1}. {title}
-                          </h4>
-                          <p className="text-xs text-zinc-500 leading-relaxed group-hover:text-zinc-400 transition-colors">
-                            {Array.isArray(emotions)
-                              ? emotions.join(", ")
-                              : String(emotions)}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                {/* Cognitive Status */}
-                <div className="space-y-4">
-                  <div className="flex flex-col gap-1">
-                    <h3 className="text-xs font-medium uppercase tracking-widest text-zinc-500">
-                      {t(
-                        "workflows.therapy.sections.third.dialog.cognitiveStatusTitle.title",
-                        "Cognitive Status"
-                      )}
-                    </h3>
-                    <p className="text-sm text-zinc-400">
-                      {t(
-                        "workflows.conversationAnalysis.sections.2.2.chart.dialog.cognitiveStatusTitle.description",
-                        "What's happening in your head (thoughts, attention, inner struggles)"
-                      )}
-                    </p>
-                  </div>
-
-                  <div className="grid gap-3 sm:grid-cols-2">
-                    {[
-                      { key: "engagement" },
-                      { key: "tension" },
-                      { key: "control" },
-                    ].map((item, index) => {
-                      const title = t(
-                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.title`
-                      );
-                      const emotions = t(
-                        `workflows.conversationAnalysis.sections.2.2.chart.filters.${item.key}.emotions`,
-                        { returnObjects: true }
-                      );
-                      return (
-                        <div
-                          key={item.key}
-                          className="group relative p-4 rounded-lg border border-white/5 bg-white/[0.02] hover:bg-white/[0.04] hover:border-white/10 transition-all duration-300"
-                        >
-                          <div className="absolute top-4 right-4 w-1.5 h-1.5 rounded-full bg-zinc-700 group-hover:bg-white transition-colors" />
-                          <h4 className="font-medium text-zinc-200 mb-2 text-sm tracking-wide">
-                            {index + 3}. {title}
-                          </h4>
-                          <p className="text-xs text-zinc-500 leading-relaxed group-hover:text-zinc-400 transition-colors">
-                            {Array.isArray(emotions)
-                              ? emotions.join(", ")
-                              : String(emotions)}
-                          </p>
-                        </div>
-                      );
-                    })}
-                  </div>
-                </div>
-              </div>
-            </DialogContent>
-          </Dialog>
-        </div>
-
-        <div className="flex flex-col gap-4 mt-6">
-          {/* Category Filters */}
+    <Card className="rounded-3xl border-white/10 bg-black/40 backdrop-blur-xl shadow-2xl overflow-hidden mb-8 ring-1 ring-white/5">
+      <CardHeader className="border-b border-white/5 pb-6 bg-gradient-to-r from-white/[0.02] to-transparent">
+        <div className="flex items-center justify-between">
           <div>
-            <span className="text-sm text-gray-400 block mb-2">
-              {t("common.filterByCategory", "Filter by category:")}
-            </span>
-            <div className="flex flex-wrap gap-2">
-              {Object.entries(EMOTION_CATEGORIES).map(
-                ([category, categoryEmotions]) => {
-                  const availableCategoryEmotions = categoryEmotions.filter(
-                    (e) => emotions.includes(e)
-                  );
-                  const isAvailable = availableCategoryEmotions.length > 0;
-
-                  const selectedCount = availableCategoryEmotions.filter((e) =>
-                    selectedEmotions.includes(e)
-                  ).length;
-                  const isAllSelected =
-                    isAvailable &&
-                    selectedCount === availableCategoryEmotions.length;
-                  const isSomeSelected =
-                    isAvailable && selectedCount > 0 && !isAllSelected;
-
-                  return (
-                    <button
-                      key={category}
-                      onClick={() => toggleCategory(category)}
-                      disabled={!isAvailable}
-                      className={`
-                        px-3 py-1.5 rounded-full text-xs font-medium transition-all border
-                        ${
-                          !isAvailable
-                            ? "bg-gray-800/20 border-gray-800/20 text-gray-600 cursor-not-allowed"
-                            : isAllSelected
-                            ? "bg-white text-black border-white"
-                            : isSomeSelected
-                            ? "bg-white/10 text-white border-white/30 hover:bg-white/20"
-                            : "bg-transparent text-white/50 border-white/10 hover:bg-white/5 hover:text-white/70"
-                        }
-                      `}
-                    >
-                      {category}
-                    </button>
-                  );
-                }
-              )}
-            </div>
+            <CardTitle className="text-xl font-light text-white tracking-wide flex items-center gap-2">
+              7.2 – {t("workflows.therapy.sections.second.title")}
+            </CardTitle>
+            <p className="text-sm text-white/40 mt-1 font-light">
+              {t("workflows.therapy.sections.second.subtitle")}
+            </p>
           </div>
-
-          <div className="h-px bg-white/10 w-full" />
-
-          {/* Individual Emotion Filters */}
-          <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <span className="text-sm text-gray-400">
-                {t("common.filterByEmotions", "Filter by emotions:")}
-              </span>
-              <button
-                onClick={() => setSelectedEmotions(emotions)}
-                className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
-              >
-                {t("common.filterButtons.select", "Select All")}
-              </button>
-              <span className="text-white/20">|</span>
-              <button
-                onClick={() => {
-                  if (selectedEmotions.length > 1) {
-                    setSelectedEmotions([emotions[0]]);
-                  }
-                }}
-                className="text-xs text-blue-400 hover:text-blue-300 transition-colors"
-              >
-                {t("common.filterButtons.clear", "Clear All")}
-              </button>
-            </div>
-
-            <div className="flex flex-wrap gap-2">
-              {emotions.map((emotion, index) => {
-                const isSelected = selectedEmotions.includes(emotion);
-                const color = getColorForEmotion(emotion, index);
-
-                return (
-                  <button
-                    key={emotion}
-                    onClick={() => toggleEmotion(emotion)}
-                    className={`
-                      group flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all
-                      ${
-                        isSelected
-                          ? "bg-white/5 border-white/20 hover:bg-white/10"
-                          : "bg-transparent border-transparent hover:bg-white/5 opacity-50"
-                      }
-                    `}
-                  >
-                    <div
-                      className={`w-2 h-2 rounded-full transition-all ${
-                        isSelected ? "scale-100" : "scale-75 grayscale"
-                      }`}
-                      style={{
-                        backgroundColor: color,
-                        boxShadow: isSelected ? `0 0 8px ${color}60` : "none",
-                      }}
-                    />
-                    <span
-                      className={`text-xs font-medium capitalize ${
-                        isSelected ? "text-white" : "text-white/60"
-                      }`}
-                    >
-                      {emotion.replace(/([a-z])([A-Z])/g, "$1 $").toLowerCase()}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
+          <div className="flex items-center gap-2">
+            {/* Legend / Info could go here */}
           </div>
         </div>
       </CardHeader>
-      <CardContent>
-        <div className="overflow-x-auto">
-          {/* inner container gets a dynamic minWidth so chart can scroll horizontally on small screens */}
-          <div
-            ref={chartRef}
-            className="h-80"
-            style={{ minWidth: `${Math.max(600, ticks.length * 50)}px` }}
-          >
-            <ResponsiveContainer width="100%" height="100%">
-              <LineChart
-                data={chartData}
-                margin={{ top: 20, right: 30, left: 20, bottom: 20 }}
-              >
-                <CartesianGrid
-                  strokeDasharray="2 2"
-                  stroke="rgba(255, 255, 255, 0.2)"
-                  vertical={false}
-                />
-                <XAxis
-                  dataKey="seconds"
-                  type="number"
-                  domain={[0, "dataMax"]}
-                  ticks={ticks}
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
-                  tickMargin={8}
-                  minTickGap={0}
-                  tickFormatter={formatSecondsToTime}
-                />
-                <YAxis
-                  axisLine={false}
-                  tickLine={false}
-                  tick={{ fill: "rgba(255, 255, 255, 0.6)", fontSize: 12 }}
-                  tickMargin={8}
-                  domain={[0, 100]}
-                  label={{
-                    value: "Intensity (%)",
-                    angle: -90,
-                    position: "insideLeft",
-                    style: {
-                      textAnchor: "middle",
-                      fill: "rgba(255, 255, 255, 0.6)",
-                      fontSize: 12,
-                    },
-                    offset: -10,
+
+      <CardContent className="p-0">
+        <div className="grid grid-cols-1 lg:grid-cols-12 min-h-[500px]">
+          {/* LEFT COLUMN: Topics Table */}
+          <div className="lg:col-span-4 border-r border-white/5 bg-white/[0.02]">
+            <div className="p-4 border-b border-white/5">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-white/50">
+                Discussion Topics
+              </h3>
+            </div>
+            <div className="overflow-y-auto max-h-[500px] scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent">
+              {topics.map((topic, idx) => (
+                <div
+                  key={idx}
+                  onClick={() => {
+                    setSelectedTopicIndex(idx);
+                    setIsSwapped(false); // Reset swap on topic change
                   }}
-                />
-                <Tooltip
-                  cursor={{ stroke: "rgba(255,255,255,0.1)", strokeWidth: 1 }}
-                  content={({ active, payload, label, coordinate }) => {
-                    if (!active || !payload || !payload.length) return null;
+                  className={cn(
+                    "group cursor-pointer p-4 border-b border-white/5 transition-all duration-300 hover:bg-white/5 relative overflow-hidden",
+                    selectedTopicIndex === idx ? "bg-white/10" : ""
+                  )}
+                >
+                  {selectedTopicIndex === idx && (
+                    <div className="absolute left-0 top-0 bottom-0 w-1 bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.5)]" />
+                  )}
 
-                    const chartRect = chartRef.current?.getBoundingClientRect();
+                  <div className="flex justify-between items-start mb-2 pl-2">
+                    <h4
+                      className={cn(
+                        "font-medium text-sm transition-colors",
+                        selectedTopicIndex === idx
+                          ? "text-white"
+                          : "text-white/70 group-hover:text-white"
+                      )}
+                    >
+                      {topic.topic_category}
+                    </h4>
+                    <Badge
+                      variant="outline"
+                      className={cn(
+                        "text-[10px] px-1.5 py-0 h-5 border-white/10 backdrop-blur-sm",
+                        topic.pattern_findings.dominance_pattern === "Positive"
+                          ? "text-emerald-400 bg-emerald-400/10 shadow-[0_0_10px_rgba(52,211,153,0.1)]"
+                          : topic.pattern_findings.dominance_pattern ===
+                            "Negative"
+                          ? "text-rose-400 bg-rose-400/10 shadow-[0_0_10px_rgba(251,113,133,0.1)]"
+                          : "text-amber-400 bg-amber-400/10 shadow-[0_0_10px_rgba(251,191,36,0.1)]"
+                      )}
+                    >
+                      {topic.pattern_findings.dominance_pattern}
+                    </Badge>
+                  </div>
 
-                    // If we can't get the chart rect, fallback to inline rendering (though it might clip)
-                    // But usually we can.
-                    if (!chartRect) return null;
+                  <div className="flex items-center gap-3 text-xs text-white/40 pl-2">
+                    <div className="flex items-center gap-1.5">
+                      <div className="w-1.5 h-1.5 rounded-full bg-white/20" />
+                      <span>{topic.pattern_findings.top_specific_emotion}</span>
+                    </div>
+                    <span>•</span>
+                    <span>{topic.stats.occurrence_count} interactions</span>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
 
-                    // Calculate position relative to viewport
-                    // coordinate.x/y are relative to the chart container
-                    const left = chartRect.left + (coordinate?.x || 0) + 20; // Offset a bit
-                    const top = chartRect.top + (coordinate?.y || 0) - 10;
+          {/* RIGHT COLUMN: Interactive Chart */}
+          <div className="lg:col-span-8 p-6 flex flex-col bg-gradient-to-br from-black/20 via-black/10 to-black/30 relative">
+            {/* Subtle background glow */}
+            <div
+              className="absolute inset-0 opacity-20 pointer-events-none"
+              style={{
+                background: `radial-gradient(circle at 50% 50%, ${foregroundColor}20 0%, transparent 70%)`,
+              }}
+            />
 
-                    const activeEmotions = payload.filter(
-                      (entry) => Number(entry.value) > 0
-                    );
+            {selectedTopic && (
+              <>
+                {/* Chart Header */}
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-8 relative z-10">
+                  <div>
+                    <h3 className="text-lg font-medium text-white mb-1 flex items-center gap-2">
+                      {selectedTopic.pattern_findings.pattern_name}
+                    </h3>
+                    <p className="text-sm text-white/50 max-w-md">
+                      {selectedTopic.visualization_metadata.reason}
+                    </p>
+                  </div>
 
-                    if (activeEmotions.length === 0) return null;
-
-                    return createPortal(
-                      <div
-                        className="fixed z-50 pointer-events-none backdrop-blur-xl bg-black/80 border border-white/10 p-3 rounded-xl shadow-2xl min-w-[180px]"
-                        style={{
-                          left: `${left}px`,
-                          top: `${top}px`,
-                        }}
+                  <div className="flex items-center gap-3 bg-black/40 p-1.5 rounded-lg border border-white/10 backdrop-blur-md shadow-lg">
+                    <span className="text-xs font-medium text-white/60 pl-2">
+                      View:
+                    </span>
+                    <div className="flex items-center gap-2">
+                      <span
+                        className={cn(
+                          "text-xs transition-colors font-medium",
+                          !isSwapped ? "text-white" : "text-white/40"
+                        )}
                       >
-                        <p className="text-xs font-medium text-white/60 mb-3 uppercase tracking-wider border-b border-white/10 pb-2">
-                          {t("xtm.time", "Time")}: {formatSecondsToTime(label)}
-                        </p>
-                        <div className="space-y-2">
-                          {activeEmotions.map((entry, index) => (
-                            <div
-                              key={`item-${index}`}
-                              className="flex items-center justify-between gap-4"
-                            >
-                              <div className="flex items-center gap-2">
+                        Dominant
+                      </span>
+                      <Switch
+                        checked={isSwapped}
+                        onCheckedChange={setIsSwapped}
+                        className="data-[state=checked]:bg-blue-600 border border-white/10"
+                      />
+                      <span
+                        className={cn(
+                          "text-xs transition-colors font-medium",
+                          isSwapped ? "text-white" : "text-white/40"
+                        )}
+                      >
+                        Recessive
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* The Chart */}
+                <div className="flex-1 min-h-[350px] w-full relative z-10">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <AreaChart
+                      data={chartData}
+                      margin={{ top: 20, right: 10, left: 0, bottom: 0 }}
+                    >
+                      <defs>
+                        <filter
+                          id="glow"
+                          x="-20%"
+                          y="-20%"
+                          width="140%"
+                          height="140%"
+                        >
+                          <feGaussianBlur
+                            stdDeviation="3"
+                            result="coloredBlur"
+                          />
+                          <feMerge>
+                            <feMergeNode in="coloredBlur" />
+                            <feMergeNode in="SourceGraphic" />
+                          </feMerge>
+                        </filter>
+                        <linearGradient
+                          id="grad-foreground"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor={foregroundColor}
+                            stopOpacity={0.5}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor={foregroundColor}
+                            stopOpacity={0.05}
+                          />
+                        </linearGradient>
+                        <linearGradient
+                          id="grad-background"
+                          x1="0"
+                          y1="0"
+                          x2="0"
+                          y2="1"
+                        >
+                          <stop
+                            offset="0%"
+                            stopColor="#6B7280"
+                            stopOpacity={0.2}
+                          />
+                          <stop
+                            offset="100%"
+                            stopColor="#6B7280"
+                            stopOpacity={0.02}
+                          />
+                        </linearGradient>
+                      </defs>
+
+                      <CartesianGrid
+                        strokeDasharray="3 3"
+                        stroke="rgba(255,255,255,0.03)"
+                        vertical={false}
+                      />
+                      <XAxis
+                        dataKey="seconds"
+                        type="number"
+                        domain={["dataMin", "dataMax"]}
+                        tickFormatter={formatSecondsToTime}
+                        stroke="rgba(255,255,255,0.1)"
+                        tick={{
+                          fill: "rgba(255,255,255,0.4)",
+                          fontSize: 10,
+                          fontFamily: "var(--font-sans)",
+                        }}
+                        tickMargin={15}
+                        axisLine={false}
+                        tickLine={false}
+                      />
+                      <YAxis
+                        domain={[0, 100]}
+                        stroke="rgba(255,255,255,0.1)"
+                        tick={{
+                          fill: "rgba(255,255,255,0.4)",
+                          fontSize: 10,
+                          fontFamily: "var(--font-sans)",
+                        }}
+                        axisLine={false}
+                        tickLine={false}
+                        tickFormatter={(v) => `${v}%`}
+                        width={35}
+                      />
+                      <Tooltip
+                        cursor={{
+                          stroke: "rgba(255,255,255,0.1)",
+                          strokeWidth: 1,
+                          strokeDasharray: "4 4",
+                        }}
+                        content={({ active, payload, label }) => {
+                          if (!active || !payload || !payload.length)
+                            return null;
+
+                          const fgPoint = payload.find(
+                            (p) => p.dataKey === "foreground"
+                          );
+                          const bgPoint = payload.find(
+                            (p) => p.dataKey === "background"
+                          );
+
+                          // Prioritize foreground point for data display
+                          const pointData = fgPoint || bgPoint;
+                          const data = pointData?.payload as ChartDataPoint;
+
+                          if (!data) return null;
+
+                          const intensityValue =
+                            Number(data.foreground) > 0
+                              ? Number(data.foreground)
+                              : Number(data.background);
+
+                          return (
+                            <div className="bg-black/90 backdrop-blur-xl border border-white/10 p-4 rounded-xl shadow-2xl max-w-[280px] ring-1 ring-white/10">
+                              <div className="flex items-center justify-between mb-3 border-b border-white/10 pb-2">
+                                <span className="text-xs font-mono text-white/50 bg-white/5 px-2 py-0.5 rounded">
+                                  {data.timeLabel}
+                                </span>
+                                <Badge
+                                  variant="outline"
+                                  className="text-[10px] h-5 border-white/10 text-white/60"
+                                >
+                                  {data.pattern}
+                                </Badge>
+                              </div>
+
+                              <div className="flex items-center gap-3 mb-4">
                                 <div
-                                  className="w-2 h-2 rounded-full"
-                                  style={{
-                                    backgroundColor: entry.color,
-                                    boxShadow: `0 0 8px ${entry.color}80`,
-                                  }}
+                                  className="w-3 h-3 rounded-full shadow-[0_0_8px_rgba(255,255,255,0.3)]"
+                                  style={{ backgroundColor: foregroundColor }}
                                 />
-                                <span className="text-sm text-white font-medium capitalize">
-                                  {entry.name}
+                                <span className="text-lg font-medium text-white capitalize tracking-tight">
+                                  {data.emotionName}
                                 </span>
                               </div>
-                              <span className="text-sm font-bold text-white/90 tabular-nums">
-                                {entry.value}%
-                              </span>
+
+                              <div className="grid grid-cols-2 gap-3 mb-3">
+                                <div className="bg-white/5 rounded-lg p-2 border border-white/5">
+                                  <span className="text-[10px] text-white/40 uppercase tracking-wider block mb-1">
+                                    Intensity
+                                  </span>
+                                  <span className="text-lg font-bold text-white">
+                                    {Math.round(intensityValue)}%
+                                  </span>
+                                </div>
+                              </div>
+
+                              <p className="text-xs text-white/70 italic leading-relaxed bg-white/5 p-2 rounded-lg border border-white/5">
+                                "{data.context}"
+                              </p>
                             </div>
-                          ))}
-                        </div>
-                      </div>,
-                      document.body
-                    );
-                  }}
-                />
-                {emotions.map((emotion, index) => {
-                  if (!selectedEmotions.includes(emotion)) return null;
-                  const color = getColorForEmotion(emotion, index);
-                  return (
-                    <Line
-                      key={emotion}
-                      type="monotone"
-                      dataKey={emotion}
-                      name={emotion.charAt(0).toUpperCase() + emotion.slice(1)}
-                      stroke={color}
-                      strokeWidth={2.5}
-                      dot={false}
-                      activeDot={{
-                        r: 4,
-                        fill: color,
-                        stroke: "#fff",
-                        strokeWidth: 1.5,
+                          );
+                        }}
+                      />
+
+                      {/* BACKGROUND AREA - Secondary pattern (recessive) - rendered first so it's behind */}
+                      <Area
+                        type="natural"
+                        dataKey="background"
+                        stroke="#6B7280"
+                        strokeWidth={1}
+                        strokeDasharray="6 6"
+                        fill="url(#grad-background)"
+                        isAnimationActive={true}
+                        connectNulls={false}
+                        dot={{
+                          r: 3,
+                          fill: "#1f2937",
+                          stroke: "#6B7280",
+                          strokeWidth: 1.5,
+                        }}
+                        activeDot={{
+                          r: 5,
+                          fill: "#6B7280",
+                          stroke: "#fff",
+                          strokeWidth: 2,
+                        }}
+                      />
+
+                      {/* FOREGROUND AREA - Main visible chart (dominant) - rendered last so it's on top */}
+                      <Area
+                        type="natural"
+                        dataKey="foreground"
+                        stroke={foregroundColor}
+                        strokeWidth={3}
+                        fill="url(#grad-foreground)"
+                        filter="url(#glow)"
+                        isAnimationActive={true}
+                        connectNulls={false}
+                        dot={{
+                          r: 4,
+                          fill: "#000",
+                          stroke: foregroundColor,
+                          strokeWidth: 2,
+                        }}
+                        activeDot={{
+                          r: 7,
+                          fill: foregroundColor,
+                          stroke: "#fff",
+                          strokeWidth: 2,
+                          strokeOpacity: 0.8,
+                        }}
+                      />
+                    </AreaChart>
+                  </ResponsiveContainer>
+                </div>
+
+                {/* Legend for Current View */}
+                <div className="mt-6 flex flex-wrap gap-3 justify-center relative z-10">
+                  <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-sm">
+                    <div
+                      className="w-2 h-2 rounded-full shadow-[0_0_5px_currentColor]"
+                      style={{
+                        color: foregroundColor,
+                        backgroundColor: foregroundColor,
                       }}
-                      connectNulls={true}
-                      isAnimationActive={true}
-                      animationDuration={1500}
-                      animationEasing="ease-out"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      strokeDasharray=""
-                      strokeDashoffset={0}
-                      strokeOpacity={1}
-                      strokeMiterlimit={4}
                     />
-                  );
-                })}
-              </LineChart>
-            </ResponsiveContainer>
+                    <span className="text-xs text-white/80 capitalize font-medium">
+                      {selectedTopic.pattern_findings.top_specific_emotion}{" "}
+                      (Dominant)
+                    </span>
+                  </div>
+                </div>
+
+                {/* DEBUG OVERLAY */}
+                {/* <div className="mt-4 p-4 bg-black/50 text-xs font-mono text-white/70 overflow-auto max-h-40 border border-white/10 rounded">
+                  <p className="font-bold text-white mb-2">DEBUG INFO:</p>
+                  <p>Topic: {selectedTopic.topic_category}</p>
+                  <p>
+                    Dominance:{" "}
+                    {selectedTopic.pattern_findings.dominance_pattern}
+                  </p>
+                  <p>Swapped: {String(isSwapped)}</p>
+                  <p>
+                    ShowPosInFront:{" "}
+                    {String(
+                      isSwapped
+                        ? !(
+                            selectedTopic.pattern_findings.dominance_pattern !==
+                            "Negative"
+                          )
+                        : selectedTopic.pattern_findings.dominance_pattern !==
+                            "Negative"
+                    )}
+                  </p>
+                  <p>Chart Data Points (First 5):</p>
+                  <pre>{JSON.stringify(chartData.slice(0, 5), null, 2)}</pre>
+                </div> */}
+              </>
+            )}
           </div>
         </div>
       </CardContent>

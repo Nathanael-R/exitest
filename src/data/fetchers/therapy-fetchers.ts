@@ -34,13 +34,50 @@ export interface EmotionalMapItem {
   intensity: number;
 }
 
+export interface EmotionalHighlightDrillDown {
+  timestamp: string;
+  pattern: "positive" | "negative";
+  emotion: string;
+  intensity: number;
+  context: string;
+}
+
+export interface EmotionalHighlightStats {
+  occurrence_count: number;
+  positive_sum: number;
+  negative_sum: number;
+}
+
+export interface EmotionalHighlightPatternFindings {
+  dominance_pattern: "Positive" | "Negative" | "Neutral";
+  pattern_name: string;
+  top_specific_emotion: string;
+  frequency_label: "High Frequency" | "Medium Frequency" | "Low Frequency";
+}
+
+export interface EmotionalHighlightVisualizationMetadata {
+  alert: boolean;
+  reason: string;
+  drill_down: EmotionalHighlightDrillDown[];
+}
+
+export interface EmotionalHighlightTopic {
+  topic_category: string;
+  stats: EmotionalHighlightStats;
+  pattern_findings: EmotionalHighlightPatternFindings;
+  visualization_metadata: EmotionalHighlightVisualizationMetadata;
+}
+
+export interface EmotionalHighlightsOutput {
+  topics: EmotionalHighlightTopic[];
+}
+
 export interface EmotionalPatternsData {
   conversationId: string;
-  summary?: string;
-  emotionalMap: EmotionalMapItem[];
+  output: EmotionalHighlightsOutput;
   _id?: string;
-  id?: string;
 }
+
 
 export interface EmotionalState {
   tag: string;
