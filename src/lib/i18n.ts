@@ -911,6 +911,21 @@ export const resources = {
               errorState: {
                 title: "We couldn't load the emotional patterns",
               },
+              chart: {
+                topics: "Identified Topics",
+                switch: {
+                  view: "View", 
+                  dominant: "Dominant",
+                  recessive: "Recessive",
+                  intensity: "Intensity",
+                },
+                patterns: {
+                  positive: "positive",
+                  negative: "negative",
+                  Negative: "Negative",
+                  neutral: "neutral",
+                },
+              },
             },
             third: {
               title: "Long-Term Emotional Intensity Feedback",
@@ -3500,6 +3515,21 @@ export const resources = {
               title: "Mapeo de patrones emocionales a lo largo de una sesión",
               subtitle:
                 "Rastrea la intensidad y el tipo de emociones a lo largo del tiempo para revelar patrones recurrentes, puntos de escalada y momentos de alivio.",
+              chart: {
+                switch: {
+                  view: "Ver",
+                  dominant: "Dominante",
+                  recessive: "Recesivo",
+                  intensity: "Intensidad",
+                },
+                topics: "Temas Identificados",
+                patterns: {
+                  positive: "positivo",
+                  negative: "negativo",
+                  Negative: "Negativo",
+                  neutral: "neutral",
+                },
+              },
             },
             third: {
               title: "Retroalimentación de intensidad emocional a largo plazo",
@@ -5983,6 +6013,21 @@ export const resources = {
               title: "Kartierung emotionaler Muster im Verlauf einer Sitzung",
               subtitle:
                 "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
+              chart: {
+                switch: {
+                  view: "Ansicht",
+                  dominant: "Dominant",
+                  recessive: "Rezessiv",
+                  intensity: "Intensität",
+                },
+                topics: "Identifizierte Themen",
+                patterns: {
+                  positive: "positiv",
+                  negative: "negativ",
+                  Negative: "Negativ",
+                  neutral: "neutral",
+                },
+              },
             },
             third: {
               title: "Langfristiges Feedback zur emotionalen Intensität",

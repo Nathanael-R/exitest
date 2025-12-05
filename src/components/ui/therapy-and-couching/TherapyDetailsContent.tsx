@@ -70,12 +70,12 @@ export default function TherapyDashboard({
         <EmotionalPatternsChart conversationId={conversationId} />
       ) : null,
     },
-    {
-      id: "7.3",
-      comp: conversationId ? (
-        <LongTermProgressChart conversationId={conversationId} />
-      ) : null,
-    },
+    // {
+    //   id: "7.3",
+    //   comp: conversationId ? (
+    //     <LongTermProgressChart conversationId={conversationId} />
+    //   ) : null,
+    // },
     {
       id: "7.4.1",
       comp: conversationId ? (
