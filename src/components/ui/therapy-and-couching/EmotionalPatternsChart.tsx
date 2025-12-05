@@ -18,8 +18,6 @@ import {
 } from "recharts";
 import { TherapyStateCard } from "./TherapyStateCard";
 
-// --- Helper Functions ---
-
 const parseTimeToSeconds = (timeStr: string): number => {
   if (!timeStr) return 0;
   const parts = timeStr.split(":").map(Number);
