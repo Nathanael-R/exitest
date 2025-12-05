@@ -21,27 +21,31 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     title: t(it.title),
   }));
 
-  // const { start } = useWalkthrough({
-  //   steps: [
-  //     {
-  //       intro:
-  //         "Welcome! Use this sidebar to navigate between different sections of the app.",
-  //       element: '[data-tour="sidebar-brand"]',
-  //     },
-  //     {
-  //       intro: "Click on any workflow to view and manage your sessions.",
-  //       element: '[data-tour="sidebar-nav"]',
-  //     },
-  //   ],
-  // });
+  const { start } = useWalkthrough({
+    steps: [
+      {
+        intro:
+          "Welcome! Use this sidebar to navigate between different sections of the app.",
+        element: '[data-tour="sidebar-brand"]',
+      },
+      {
+        intro: "Click on any workflow to view and manage your sessions.",
+        element: '[data-tour="sidebar-nav"]',
+      },
+    ],
+  });
 
-  // useEffect(() => {
-  //   const hasSeenTour = localStorage.getItem("hasSeenSidebarTour");
-  //   if (!hasSeenTour) {
-  //     start();
-  //     localStorage.setItem("hasSeenSidebarTour", "true");
-  //   }
-  // }, []);
+  useEffect(() => {
+    const hasSeenTour = localStorage.getItem("hasSeenSidebarTour");
+    if (!hasSeenTour) {
+      // Small delay to ensure DOM is ready
+      const timer = setTimeout(() => {
+        start();
+        localStorage.setItem("hasSeenSidebarTour", "true");
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [start]);
 
   return (
     <Sidebar collapsible="icon" {...props} className="">

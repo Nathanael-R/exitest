@@ -112,7 +112,6 @@ export function StressAnxietyChart({
     return { display: rawValue, full: rawValue } as const;
   };
 
-  // Helper function to parse time string to seconds
   const parseTimeToSeconds = (timeStr: string): number => {
     const parts = timeStr.split(":").map(Number);
     if (parts.length === 3) {
@@ -126,7 +125,6 @@ export function StressAnxietyChart({
     return 0;
   };
 
-  // Helper function to format seconds to time string
   const formatSecondsToTime = (seconds: number): string => {
     const hours = Math.floor(seconds / 3600);
     const mins = Math.floor((seconds % 3600) / 60);
@@ -142,7 +140,7 @@ export function StressAnxietyChart({
       .padStart(2, "0")}`;
   };
 
-  const chartData = analysisTimeline.map((item) => {
+  const rawChartData = analysisTimeline.map((item) => {
     const record = item as Record<string, unknown>;
     const rawTimestamp =
       typeof record.timestamp === "string" ||
@@ -151,15 +149,10 @@ export function StressAnxietyChart({
         : undefined;
     const timestampInfo = formatTimestamp(rawTimestamp);
 
-    // Use the display time (usually MM:SS or HH:MM:SS) to parse seconds
-    // If formatTimestamp returns a date string, we might need to adjust,
-    // but assuming consistency with other charts for now.
-    // Ideally, we should parse rawTimestamp directly if it's a string like "00:00:05"
     let seconds = 0;
     if (typeof rawTimestamp === "string" && rawTimestamp.includes(":")) {
       seconds = parseTimeToSeconds(rawTimestamp);
     } else {
-      // Fallback to parsing the display string if raw is not in expected format
       seconds = parseTimeToSeconds(timestampInfo.display);
     }
 
@@ -167,31 +160,74 @@ export function StressAnxietyChart({
       time: timestampInfo.display,
       fullTime: timestampInfo.full || timestampInfo.display,
       seconds,
-      stress: getMetricValue(record, ["stress", "estrés", "estres"]) ?? 0,
-      anxiety: getMetricValue(record, ["anxiety", "ansiedad"]) ?? 0,
-      defensive:
-        getMetricValue(record, ["defensive_behaviour", "conducta_defensiva"]) ??
-        0,
+      stress: getMetricValue(record, ["stress", "estrés", "estres"]),
+      anxiety: getMetricValue(record, ["anxiety", "ansiedad"]),
+      defensive: getMetricValue(record, [
+        "defensive_behaviour",
+        "conducta_defensiva",
+      ]),
     };
   });
 
-  // Calculate max seconds for the timeline
-  const maxSeconds =
-    chartData.length > 0 ? Math.max(...chartData.map((d) => d.seconds)) : 0;
+  const aggregatedDataMap = new Map<
+    number,
+    {
+      time: string;
+      fullTime: string;
+      seconds: number;
+      stress: number | undefined;
+      anxiety: number | undefined;
+      defensive: number | undefined;
+      count: number;
+    }
+  >();
 
-  // Generate ticks every 30 seconds
-  const ticks = [];
-  for (let i = 0; i <= maxSeconds + 30; i += 30) {
-    ticks.push(i);
+  for (const point of rawChartData) {
+    const existing = aggregatedDataMap.get(point.seconds);
+    if (existing) {
+      existing.stress =
+        point.stress !== undefined
+          ? Math.max(existing.stress ?? 0, point.stress)
+          : existing.stress;
+      existing.anxiety =
+        point.anxiety !== undefined
+          ? Math.max(existing.anxiety ?? 0, point.anxiety)
+          : existing.anxiety;
+      existing.defensive =
+        point.defensive !== undefined
+          ? Math.max(existing.defensive ?? 0, point.defensive)
+          : existing.defensive;
+      existing.count += 1;
+    } else {
+      aggregatedDataMap.set(point.seconds, {
+        ...point,
+        count: 1,
+      });
+    }
   }
 
-  // Add tapering point to prevent abrupt ending
-  if (chartData.length > 0) {
+  const chartData = Array.from(aggregatedDataMap.values())
+    .sort((a, b) => a.seconds - b.seconds)
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    .map(({ count, ...rest }) => ({
+      ...rest,
+      stress: rest.stress ?? 0,
+      anxiety: rest.anxiety ?? 0,
+      defensive: rest.defensive ?? 0,
+    }));
+
+  const hasChartData = chartData.length > 0;
+
+  const maxSeconds = hasChartData
+    ? Math.max(...chartData.map((d) => d.seconds))
+    : 0;
+
+  let taperSeconds = maxSeconds;
+  if (hasChartData) {
     const lastPoint = chartData[chartData.length - 1];
     const lastSeconds = lastPoint.seconds;
 
-    // Taper out to the next 15-second mark after a small buffer
-    const taperSeconds = Math.ceil((lastSeconds + 10) / 15) * 15;
+    taperSeconds = Math.ceil((lastSeconds + 10) / 15) * 15;
 
     const taperPoint = {
       time: formatSecondsToTime(taperSeconds),
@@ -205,7 +241,11 @@ export function StressAnxietyChart({
     chartData.push(taperPoint);
   }
 
-  const hasChartData = chartData.length > 0;
+  const ticks: number[] = [];
+  const tickMax = hasChartData ? taperSeconds : 0;
+  for (let i = 0; i <= tickMax; i += 30) {
+    ticks.push(i);
+  }
 
   const fallbackInsightText = t(
     "workflows.therapy.sections.first.insightBlock.noData",
@@ -438,7 +478,7 @@ export function StressAnxietyChart({
                     </Accordion>
                   </div>
                 </div>
-                <p className="text-sm text-gray-300 leading-relaxed mt-4">
+                <p className="text-sm text-gray-300 leading-relaxed mt-4 overflow-auto max-h-20">
                   {(typeof primarySession?.chart_insight === "string" &&
                   primarySession.chart_insight.trim().length > 0
                     ? (primarySession.chart_insight as string)

@@ -31,11 +31,7 @@ export function ConversationDetailContent({
       if (nextPersona === persona) return;
       onPersonaChange(nextPersona);
       queryClient.invalidateQueries({
-        queryKey: [
-          "conversation",
-          "needs-objections-ideas",
-          conversationId,
-        ],
+        queryKey: ["conversation", "needs-objections-ideas", conversationId],
         exact: false,
       });
       queryClient.invalidateQueries({
@@ -46,16 +42,24 @@ export function ConversationDetailContent({
     [persona, onPersonaChange, queryClient, conversationId]
   );
   const { t } = useTranslation();
+
   return (
     <div className="space-y-4 md:space-y-6 w-full">
-      
-  {isSuperAdmin && (
-        <div className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6">
+      {isSuperAdmin && (
+        <div
+          className="w-full border border-white/20 bg-white/5 rounded-2xl p-4 md:p-6"
+          data-tour="persona-selector"
+        >
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 className="text-lg font-semibold text-white">{t("persona.title", "Persona")}</h2>
+              <h2 className="text-lg font-semibold text-white">
+                {t("persona.title", "Persona")}
+              </h2>
               <p className="text-sm text-gray-300">
-                {t("persona.description", "These are possible personas you can select that will affect your result.")}
+                {t(
+                  "persona.description",
+                  "These are possible personas you can select that will affect your result."
+                )}
               </p>
             </div>
             <PersonaSelect
@@ -68,7 +72,10 @@ export function ConversationDetailContent({
         </div>
       )}
 
-      <Card className="bg-transparent border border-gray-700/40 overflow-hidden">
+      <Card
+        className="bg-transparent border border-gray-700/40 overflow-hidden"
+        data-tour="conversation-video"
+      >
         <CardContent className="p-0">
           {conversationId && <VideoComp conversationId={conversationId} />}
         </CardContent>
@@ -76,25 +83,33 @@ export function ConversationDetailContent({
 
       <div className="flex-1 space-y-6 w-full max-w-full">
         {selectedSections.includes("2.2") && (
-          <EmotionalHighlightsSection conversationId={conversationId} />
+          <div data-tour="section-2.2">
+            <EmotionalHighlightsSection conversationId={conversationId} />
+          </div>
         )}
 
         {selectedSections.includes("2.3") && (
-          <NeedsObjectionsIdeasSection
-            conversationId={conversationId}
-            persona={persona}
-          />
+          <div data-tour="section-2.3">
+            <NeedsObjectionsIdeasSection
+              conversationId={conversationId}
+              persona={persona}
+            />
+          </div>
         )}
 
         {selectedSections.includes("2.4") && (
-          <FollowUpRecommendationsSection
-            conversationId={conversationId}
-            persona={persona}
-          />
+          <div data-tour="section-2.4">
+            <FollowUpRecommendationsSection
+              conversationId={conversationId}
+              persona={persona}
+            />
+          </div>
         )}
 
         {selectedSections.includes("2.5") && (
-          <ProtocolSection conversationId={conversationId} />
+          <div data-tour="section-2.5">
+            <ProtocolSection conversationId={conversationId} />
+          </div>
         )}
       </div>
     </div>

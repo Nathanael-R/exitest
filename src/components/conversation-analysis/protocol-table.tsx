@@ -157,66 +157,196 @@ export function ProtocolTable({
         </div>
         <Dialog>
           <DialogTrigger asChild>
-            <Button variant="outline" className="border-white/20 bg-transparent">
+            <Button
+              variant="outline"
+              className="border-white/20 bg-transparent"
+            >
               {t("student.moreInfo", "More Info")}
             </Button>
           </DialogTrigger>
           <DialogContent className="bg-black text-white max-w-2xl max-h-[80vh] overflow-y-auto">
             <DialogHeader>
               <DialogTitle className="text-xl font-semibold text-white">
-              {t("workflows.conversationAnalysis.sections.2.5.dialog.title", "Understanding Non-Verbal Communication")}
+                {t(
+                  "workflows.conversationAnalysis.sections.2.5.dialog.title",
+                  "Understanding Non-Verbal Communication"
+                )}
               </DialogTitle>
               <DialogDescription>
-                {t("workflows.conversationAnalysis.sections.2.5.dialog.description", "These are visual tells that can be used to identify the speaker's emotional state and intent.")}
+                {t(
+                  "workflows.conversationAnalysis.sections.2.5.dialog.description",
+                  "These are visual tells that can be used to identify the speaker's emotional state and intent."
+                )}
               </DialogDescription>
-              <p className="mt-3">{t("workflows.conversationAnalysis.sections.2.5.dialog.text", "These categories are")}</p>
+              <p className="mt-3">
+                {t(
+                  "workflows.conversationAnalysis.sections.2.5.dialog.text",
+                  "These categories are"
+                )}
+              </p>
             </DialogHeader>
             <div className="grid gap-4 sm:grid-cols-2">
               {[
                 {
-                  category: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.authority.title", "Authority"),
-                  description: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.authority.points", "Posture, stability, space usage"),
+                  category: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.authority.title",
+                    "Authority"
+                  ),
+                  question: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.authority.question",
+                    "Authority"
+                  ),
+                  description: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.authority.exp",
+                    "Authority"
+                  ),
+                  example: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.authority.example",
+                    "Posture, stability, space usage"
+                  ),
+                  points: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.authority.points",
+                    "Posture, stability, space usage"
+                  ),
                   className: "bg-blue-500/10 border-blue-500/20 text-blue-200",
                   titleColor: "text-blue-400",
                 },
                 {
-                  category: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.engagement.title", "Engagement"),
-                  description: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.engagement.points", "Eye contact, smiling, animation"),
+                  category: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.engagement.title",
+                    "Engagement"
+                  ),
+                  question: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.engagement.question",
+                    "Engagement"
+                  ),
+                  description: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.engagement.exp",
+                    "Eye contact, smiling, animation"
+                  ),
+                  example: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.engagement.example",
+                    "Eye contact, smiling, animation"
+                  ),
+                  points: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.engagement.points",
+                    "Posture, stability, space usage"
+                  ),
                   className:
                     "bg-emerald-500/10 border-emerald-500/20 text-emerald-200",
                   titleColor: "text-emerald-400",
                 },
                 {
-                  category: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.congruence.title", "Congruence"),
-                  description: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.congruence.points", "Match between Face/Body and Words"),
+                  category: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.congruence.title",
+                    "Congruence"
+                  ),
+                  question: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.congruence.question",
+                    "Congruence"
+                  ),
+                  description: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.congruence.exp",
+                    "Match between Face/Body and Words"
+                  ),
+                  example: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.congruence.example",
+                    "Match between Face/Body and Words"
+                  ),
+                  points: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.congruence.points",
+                    "Posture, stability, space usage"
+                  ),
                   className:
                     "bg-purple-500/10 border-purple-500/20 text-purple-200",
                   titleColor: "text-purple-400",
                 },
                 {
-                  category: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.clarity.title", "Clarity"),
-                  description: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.clarity.points", "Pacing, pauses, filler words visible in text"),
+                  category: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.clarity.title",
+                    "Clarity"
+                  ),
+                  question: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.clarity.question",
+                    "Clarity"
+                  ),
+                  description: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.clarity.exp",
+                    "Pacing, pauses, filler words visible in text"
+                  ),
+                  example: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.clarity.example",
+                    "Pacing, pauses, filler words visible in text"
+                  ),
+                  points: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.clarity.points",
+                    "Posture, stability, space usage"
+                  ),
                   className:
                     "bg-amber-500/10 border-amber-500/20 text-amber-200",
                   titleColor: "text-amber-400",
                 },
                 {
-                  category: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.confidence.title", "Confidence"),
-                  description: t("workflows.conversationAnalysis.sections.2.5.dialog.categories.confidence.points", "Nervous signals, fidgeting, blinking"),
+                  category: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.confidence.title",
+                    "Confidence"
+                  ),
+                  question: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.confidence.question",
+                    "Confidence"
+                  ),
+                  description: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.confidence.exp",
+                    "Confidence"
+                  ),
+                  example: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.confidence.example",
+                    "Nervous signals, fidgeting, blinking"
+                  ),
+                  points: t(
+                    "workflows.conversationAnalysis.sections.2.5.dialog.categories.confidence.points",
+                    "Posture, stability, space usage"
+                  ),
                   className: "bg-rose-500/10 border-rose-500/20 text-rose-200",
                   titleColor: "text-rose-400",
                 },
               ].map((item) => (
                 <div
                   key={item.category}
-                  className={`p-4 rounded-xl border ${item.className} transition-all hover:bg-opacity-20`}
+                  className={`p-4 rounded-xl border ${item.className} transition-all hover:bg-opacity-20 space-y-3`}
                 >
                   <h4 className={`font-semibold mb-2 ${item.titleColor}`}>
                     {item.category}
                   </h4>
-                  <p className="text-sm leading-relaxed opacity-90">
-                    {item.description}
-                  </p>
+                  <div className="space-y-1 text-sm">
+                    <p className="">
+                      {t(
+                        "workflows.conversationAnalysis.sections.2.5.dialog.categories.titles.question"
+                      )}
+                      :
+                    </p>
+                    <p>
+                      {item.question}
+                    </p>
+                  </div>
+                  <div className="space-y-1 text-sm">
+                    <p className="">
+                      {t(
+                        "workflows.conversationAnalysis.sections.2.5.dialog.categories.titles.items"
+                      )}:
+                    </p>
+                    <p className="">{item.description}</p>
+                  </div>
+                  <div className="text-sm space-y-1">
+                    <p>
+                      {t(
+                        "workflows.conversationAnalysis.sections.2.5.dialog.categories.titles.example"
+                      )}:
+                    </p>
+                    <p className="leading-relaxed opacity-90">
+                      {item.example}
+                    </p>
+                  </div>
                 </div>
               ))}
             </div>
@@ -224,7 +354,11 @@ export function ProtocolTable({
         </Dialog>
       </div>
 
-      <InfoTable columns={columns} data={currentItems} className="border-none" />
+      <InfoTable
+        columns={columns}
+        data={currentItems}
+        className="border-none"
+      />
 
       {/* Pagination */}
       {totalPages > 1 && (

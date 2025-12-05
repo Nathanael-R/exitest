@@ -34,27 +34,69 @@ export interface EmotionalMapItem {
   intensity: number;
 }
 
-export interface EmotionalPatternsData {
-  conversationId: string;
-  summary?: string;
-  emotionalMap: EmotionalMapItem[];
-  _id?: string;
-  id?: string;
+export interface EmotionalHighlightDrillDown {
+  timestamp: string;
+  pattern: "positive" | "negative";
+  emotion: string;
+  intensity: number;
+  context: string;
 }
 
-export interface EmotionalIntensityTopic {
+export interface EmotionalHighlightStats {
+  occurrence_count: number;
+  positive_sum: number;
+  negative_sum: number;
+}
+
+export interface EmotionalHighlightPatternFindings {
+  dominance_pattern: "Positive" | "Negative" | "Neutral";
+  pattern_name: string;
+  top_specific_emotion: string;
+  frequency_label: "High Frequency" | "Medium Frequency" | "Low Frequency";
+}
+
+export interface EmotionalHighlightVisualizationMetadata {
+  alert: boolean;
+  reason: string;
+  drill_down: EmotionalHighlightDrillDown[];
+}
+
+export interface EmotionalHighlightTopic {
+  topic_category: string;
+  stats: EmotionalHighlightStats;
+  pattern_findings: EmotionalHighlightPatternFindings;
+  visualization_metadata: EmotionalHighlightVisualizationMetadata;
+}
+
+export interface EmotionalHighlightsOutput {
+  topics: EmotionalHighlightTopic[];
+}
+
+export interface EmotionalPatternsData {
+  conversationId: string;
+  output: EmotionalHighlightsOutput;
+  _id?: string;
+}
+
+
+export interface EmotionalState {
+  tag: string;
+  value: number;
+}
+
+export interface EmotionalIntensityCluster {
   topic: string;
-  sad: number;
-  excited: number;
-  confused: number;
-  disappointed: number;
-  scared: number;
+  emotionalStates: EmotionalState[];
+  cognitiveStates: EmotionalState[];
+  cognitiveAffectiveStates: EmotionalState[];
+  stressFatigueStates: EmotionalState[];
+  expressionControlStates: EmotionalState[];
 }
 
 export interface EmotionalIntensityResponse {
-  _id: string;
+  _id?: string;
   conversationId: string;
-  topicClusters: EmotionalIntensityTopic[];
+  topicClusters: EmotionalIntensityCluster[];
   recommendation?: string;
 }
 
@@ -75,18 +117,18 @@ export interface LongTermProgressApiResponse {
 }
 
 export interface PromptSuggestion {
-    timestamp: string;
-    emotion: string;
-    suggestedPrompt: string;
-    communicationSignal: string;
-    type: string;
+  timestamp: string;
+  persona_context: string;
+  actionable_suggestion: string;
+  observed_signal: string;
+  type: string;
 }
 
 export interface PromptSuggestionsApiResponse {
   _id: string;
   conversationId: string;
   persona: string;
-  recommendations: PromptSuggestion[];
+  output: PromptSuggestion[];
 }
 
 export interface AvatarReactionRow {
@@ -225,8 +267,7 @@ export const fetchPromptSuggestions = async (
       body: JSON.stringify({ conversationId }),
     })
   );
-  
-  console.log("Prompt suggestions response status:", res.json());
+
   if (!res.ok) {
     const body = await res.text();
     throw new Error(
@@ -236,7 +277,7 @@ export const fetchPromptSuggestions = async (
   const text = await res.text();
   if (!text.trim()) return [];
   const parsed = JSON.parse(text) as PromptSuggestionsApiResponse[];
-  return parsed.flatMap((p) => p.recommendations) || [];
+  return parsed.flatMap((p) => p.output) || [];
 };
 
 export const fetchAvatarReactions = async (): Promise<AvatarReactionRow[]> => {

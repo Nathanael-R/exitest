@@ -641,25 +641,49 @@ export const resources = {
                   "These are visual tells that can be used to identify the speaker's emotional state and intent.",
                 text: "These categories are",
                 categories: {
+                  titles: {
+                    question: "The Question",
+                    items: "What falls into this",
+                    example: "Example",
+                  },
                   authority: {
                     title: "Authority",
+                    exp: "Upright posture, square shoulders, head stability (no swaying side-to-side), taking up space in the frame",
+                    question: "Do you project stability through the screen?",
                     points: "Posture, stability, space usage",
+                    example:
+                      " Slumping your shoulders or swaying nervously in your chair → Gap in Authority",
                   },
                   engagement: {
                     title: "Engagement",
+                    exp: "Sustained eye contact (looking at the lens), authentic smiling, lively facial expressions",
+                    question:
+                      "Are you connecting with the viewer, or checking out?",
                     points: "Eye contact, smiling, animation",
+                    example:
+                      "Staring strictly at your notes or looking away from the camera → Gap in Engagement",
                   },
                   congruence: {
                     title: "Congruence",
+                    exp: "Contradictions between text and micro-expressions (e.g., irony, sarcasm, or hidden doubt)",
+                    question: "Does your face match your words?",
                     points: "Match between Face/Body and Words",
+                    example: `Saying "This is a serious issue" while smiling nervously → Gap in Congruence`,
                   },
                   clarity: {
                     title: "Clarity",
+                    exp: `Structure of sentences, strategic pauses (silence), and the absence of filler words ("Um", "Uh", "Like")`,
+                    question: " Is your message instantly clear, or a puzzle?",
                     points: "Pacing, pauses, filler words visible in text",
+                    example: `Speaking in run-on sentences without breaks and using many "Ums" → Gap in Clarity`,
                   },
                   confidence: {
                     title: "Confidence",
+                    exp: "Control of blinking rate, stillness, and self-soothing gestures (touching neck/face/hair)",
+                    question: "Are you internally nervous or relaxed?",
                     points: "Nervous signals, fidgeting, blinking",
+                    example:
+                      "Playing nervously with your hair or touching your face constantly → Gap in Confidence",
                   },
                 },
               },
@@ -908,6 +932,22 @@ export const resources = {
                 lastSessions: "Last {{count}} sessions",
                 filterByEmotions: "Filter by emotions",
               },
+              dialog: {
+                title: "Understanding your Emotional patterns",
+                description:
+                  "We look at the emotional patterns displayed during your sessions and separate them from your cognitive states.",
+                text: "These are divided into five categories",
+                emotionalStatusTitle: {
+                  title: "Emotional Patterns",
+                  description:
+                    "How you feel right now (what you feel in your gut, the mood)",
+                },
+                cognitiveStatusTitle: {
+                  title: "Cognitive States",
+                  description:
+                    "What's happening in your head (thoughts, attention, inner struggles)",
+                },
+              },
             },
             fourth: {
               title: "Real-Time Avatar Reactions During Emotional Peaks",
@@ -926,6 +966,8 @@ export const resources = {
                 timestamp: "Timestamp",
                 emotion: "Emotion",
                 prompt: "Actionable Suggestion",
+                behavior: "Behavior",
+                persona: "Persona",
               },
             },
             sixth: {
@@ -939,6 +981,35 @@ export const resources = {
                 confused: "Confused",
                 disappointed: "Disappointed",
                 scared: "Scared",
+                focused_thinking: "Focused Thinking",
+                calm_neutral: "Calm / Neutral",
+              },
+              dialog: {
+                title: "How to read the Intensity Score",
+                description:
+                  "The percentage indicates how strong and clear an emotion or cognitive state was measured. High values often result from the <highlight>{{text}}</highlight>, where text sentiment amplifies non-verbal signals.",
+                zones: {
+                  title: "Intensity Zones",
+                  low: {
+                    title: "Low",
+                    presence: "Subliminal presence",
+                    description:
+                      "The emotion is only weak or subliminally present. This represents the normal conversation baseline.",
+                  },
+                  medium: {
+                    title: "Medium",
+                    presence: "Moderate presence",
+                    description:
+                      "The emotion is moderately present. This represents the normal conversation baseline.",
+                  },
+                  high: {
+                    title: "High",
+                    presence: "Significant activation",
+                    description:
+                      "Strong reactions that trigger significant emotional activation. These topics should be",
+                    span: "given special attention",
+                  },
+                },
               },
             },
             info: "This chart shows how stress, anxiety, and defensive behaviour change over several sessions. The goal is to see long-term progress, not just what happens in one meeting.",
@@ -960,6 +1031,13 @@ export const resources = {
             subtitle:
               "Click refresh or try again or turn on the Event Observer again",
           },
+        },
+        intro: {
+          welcome:
+            "Welcome to the sessions page! Here you can see all your sessions and navigate into each one to view them.",
+          filter:
+            "Use these filters to find specific sessions by date, status, or duration.",
+          view: "Click on any session in the table to view its detailed analysis.",
         },
       },
       extendedTruthMatrix: {
@@ -1904,6 +1982,12 @@ export const resources = {
         refresh: "Refresh data",
         refreshing: "Refreshing...",
         summary: "View Summary",
+        filterByCategory: "Filter by Category",
+        filterByEmotions: "Filter by Emotions",
+        filterButtons: {
+          select: "Select All",
+          clear: "Clear All",
+        },
       },
       account: {
         tabs: {
@@ -3135,16 +3219,56 @@ export const resources = {
                 },
               },
               dialog: {
-                title: "Comprendiendo las Categorías del Protocolo",
+                title: "Comprensión de las Categorías del Protocolo",
                 description:
-                  "Estos son indicios visuales que pueden usarse para identificar el estado emocional e intención del hablante.",
+                  "Son señales visuales que pueden utilizarse para identificar el estado emocional y la intención del hablante.",
                 text: "Estas categorías son",
                 categories: {
-                  Authority: "Postura, estabilidad, uso del espacio",
-                  Engagement: "Contacto visual, sonrisas, expresividad",
-                  Congruence: "Coincidencia entre rostro/cuerpo y palabras",
-                  Clarity: "Ritmo, pausas, muletillas visibles en el texto",
-                  Confidence: "Señales nerviosas, inquietud, parpadeo",
+                  titles: {
+                    question: "La Pregunta",
+                    items: "Qué incluye",
+                    example: "Ejemplo",
+                  },
+                  authority: {
+                    title: "Autoridad",
+                    exp: "Postura erguida, hombros rectos, estabilidad de la cabeza (sin balanceo lateral), ocupar espacio dentro del encuadre",
+                    question: "¿Proyectas estabilidad a través de la pantalla?",
+                    points: "Postura, estabilidad, uso del espacio",
+                    example:
+                      "Encoger los hombros o balancearse nerviosamente en la silla → Falta en Autoridad",
+                  },
+                  engagement: {
+                    title: "Compromiso",
+                    exp: "Contacto visual sostenido (mirando al lente), sonrisa auténtica, expresiones faciales dinámicas",
+                    question:
+                      "¿Te estás conectando con el espectador o desconectándote?",
+                    points: "Contacto visual, sonrisa, expresividad",
+                    example:
+                      "Mirar únicamente tus notas o apartar la mirada de la cámara → Falta en Compromiso",
+                  },
+                  congruence: {
+                    title: "Congruencia",
+                    exp: "Contradicciones entre el texto y las microexpresiones (como ironía, sarcasmo o duda oculta)",
+                    question: "¿Tu rostro coincide con tus palabras?",
+                    points: "Concordancia entre rostro/cuerpo y palabras",
+                    example: `Decir "Este es un asunto serio" mientras sonríes nerviosamente → Falta en Congruencia`,
+                  },
+                  clarity: {
+                    title: "Claridad",
+                    exp: "Estructura de las oraciones, pausas estratégicas (silencio) y ausencia de muletillas (“Em”, “Eh”, “Como que”)",
+                    question:
+                      "¿Tu mensaje es instantáneamente claro o un rompecabezas?",
+                    points: "Ritmo, pausas, muletillas visibles en el texto",
+                    example: `Hablar con oraciones interminables sin pausas y usar muchos "Ems" → Falta en Claridad`,
+                  },
+                  confidence: {
+                    title: "Confianza",
+                    exp: "Control del parpadeo, quietud y evitar gestos de autoconsuelo (tocar cuello, cara o cabello)",
+                    question: "¿Estás internamente nervioso o relajado?",
+                    points: "Señales nerviosas, inquietud, parpadeo",
+                    example:
+                      "Jugar nerviosamente con el cabello o tocarse la cara constantemente → Falta en Confianza",
+                  },
                 },
               },
             },
@@ -3397,6 +3521,22 @@ export const resources = {
                 lastSessions: "Últimas {{count}} sesiones",
                 filterByEmotions: "Filtrar por emociones",
               },
+              dialog: {
+                title: "Comprendiendo tus patrones emocionales",
+                description:
+                  "Analizamos los patrones emocionales que aparecen durante tus sesiones y los separamos de tus estados cognitivos.",
+                text: "Estos se dividen en cinco categorías",
+                emotionalStatusTitle: {
+                  title: "Patrones Emocionales",
+                  description:
+                    "Cómo te sientes en este momento (lo que sientes en el estómago, el ánimo)",
+                },
+                cognitiveStatusTitle: {
+                  title: "Estados Cognitivos",
+                  description:
+                    "Lo que ocurre en tu mente (pensamientos, atención, luchas internas)",
+                },
+              },
             },
 
             fourth: {
@@ -3417,6 +3557,8 @@ export const resources = {
                 timestamp: "Marca de tiempo",
                 emotion: "Emoción",
                 prompt: "Sugerencia accionable",
+                behavior: "Comportamiento",
+                persona: "Persona",
               },
             },
             sixth: {
@@ -3429,6 +3571,36 @@ export const resources = {
                 confused: "Confundido",
                 disappointed: "Decepcionado",
                 scared: "Asustado",
+                focused_thinking: "Pensamiento Enfocado",
+                calm_neutral: "Calma / Neutral",
+              },
+
+              dialog: {
+                title: "Cómo leer la Puntuación de Intensidad",
+                description:
+                  "El porcentaje indica cuán fuerte y clara fue la emoción o el estado cognitivo medido. Los valores altos suelen ocurrir por el <highlight>{{text}}</highlight>, donde el sentimiento del texto amplifica las señales no verbales.",
+                zones: {
+                  title: "Zonas de Intensidad",
+                  low: {
+                    title: "Baja",
+                    presence: "Presencia subliminal",
+                    description:
+                      "La emoción está presente de forma débil o subliminal. Esto representa la línea base de una conversación normal.",
+                  },
+                  medium: {
+                    title: "Media",
+                    presence: "Presencia moderada",
+                    description:
+                      "La emoción está moderadamente presente. Esto representa la línea base de una conversación normal.",
+                  },
+                  high: {
+                    title: "Alta",
+                    presence: "Activación significativa",
+                    description:
+                      "Reacciones fuertes que generan una activación emocional significativa. A estos temas se les debe",
+                    span: "prestar especial atención",
+                  },
+                },
               },
             },
             info: "Este gráfico muestra cómo cambian el estrés, la ansiedad y el comportamiento defensivo a lo largo de varias sesiones. El objetivo es observar el progreso a largo plazo, no solo lo que ocurre en una sola reunión.",
@@ -3451,6 +3623,13 @@ export const resources = {
             subtitle:
               "Haz clic en actualizar, inténtalo de nuevo o activa el Observador de Eventos otra vez",
           },
+        },
+        intro: {
+          welcome:
+            "¡Bienvenido a la página de sesiones! Aquí puedes ver todas tus sesiones y entrar en cada una para revisarlas.",
+          filter:
+            "Usa estos filtros para encontrar sesiones específicas por fecha, estado o duración.",
+          view: "Haz clic en cualquier sesión de la tabla para ver su análisis detallado.",
         },
       },
       admin: {
@@ -4322,6 +4501,12 @@ export const resources = {
         delete: "Eliminar",
         refresh: "Actualizar datos",
         refreshing: "Actualizando...",
+        filterByCategory: "Filtrar por categoría",
+        filterByEmotions: "Filtrar por emociones",
+        filterButtons: {
+          select: "Seleccionar todo",
+          clear: "Limpiar todo",
+        },
       },
       account: {
         tabs: {
@@ -5516,17 +5701,59 @@ export const resources = {
                 },
               },
               dialog: {
-                title: "Verstehen der Protokollkategorien",
+                title: "Verständnis der Protokollkategorien",
                 description:
-                  "Dies sind visuelle Hinweise, die verwendet werden können, um den emotionalen Zustand und die Absicht des Sprechers zu erkennen.",
+                  "Dies sind visuelle Hinweise, die genutzt werden können, um den emotionalen Zustand und die Absicht des Sprechers zu erkennen.",
                 text: "Diese Kategorien sind",
                 categories: {
-                  Authority: "Haltung, Stabilität, Raumnutzung",
-                  Engagement: "Augenkontakt, Lächeln, Animation",
-                  Congruence:
-                    "Übereinstimmung zwischen Gesicht/Körper und Worten",
-                  Clarity: "Sprechtempo, Pausen, Füllwörter im Text",
-                  Confidence: "Nervositätssignale, Zappeln, Blinzeln",
+                  titles: {
+                    question: "Die Frage",
+                    items: "Was gehört dazu",
+                    example: "Beispiel",
+                  },
+                  authority: {
+                    title: "Autorität",
+                    exp: "Aufrechte Haltung, quadratische Schultern, stabile Kopfhaltung (kein seitliches Schwanken), raumeinnehmende Präsenz im Bild",
+                    question: "Vermittelst du Stabilität durch den Bildschirm?",
+                    points: "Haltung, Stabilität, Raumnutzung",
+                    example:
+                      "Die Schultern hängen lassen oder nervös im Stuhl wippen → Lücke in der Autorität",
+                  },
+                  engagement: {
+                    title: "Engagement",
+                    exp: "Beständiger Blickkontakt (in die Kameralinse schauen), authentisches Lächeln, lebendige Gesichtsausdrücke",
+                    question:
+                      "Verbindest du dich mit dem Zuschauer – oder schaltest du ab?",
+                    points: "Blickkontakt, Lächeln, Ausdrucksanimation",
+                    example:
+                      "Streng auf die Notizen starren oder von der Kamera wegschauen → Lücke im Engagement",
+                  },
+                  congruence: {
+                    title: "Kongruenz",
+                    exp: "Widersprüche zwischen Text und Mikroexpressionen (z. B. Ironie, Sarkasmus oder versteckte Zweifel)",
+                    question: "Passt dein Gesichtsausdruck zu deinen Worten?",
+                    points:
+                      "Übereinstimmung zwischen Gesicht/Körper und Worten",
+                    example:
+                      "„Das ist ein ernstes Thema“ sagen, dabei aber nervös lächeln → Lücke in der Kongruenz",
+                  },
+                  clarity: {
+                    title: "Klarheit",
+                    exp: "Satzstruktur, strategische Pausen (Stille) und das Fehlen von Füllwörtern („Ähm“, „Hm“, „Wie“)",
+                    question:
+                      "Ist deine Botschaft sofort klar – oder ein Rätsel?",
+                    points: "Tempo, Pausen, Füllwörter im Text sichtbar",
+                    example:
+                      "In endlosen Schachtelsätzen ohne Pausen sprechen und viele „Ähms“ benutzen → Lücke in der Klarheit",
+                  },
+                  confidence: {
+                    title: "Selbstvertrauen",
+                    exp: "Kontrolle der Blinkrate, Ruhe und das Vermeiden von Selbstberührungen (Nacken/Gesicht/Haare)",
+                    question: "Bist du innerlich nervös oder entspannt?",
+                    points: "Nervöse Signale, Zappeln, Blinzeln",
+                    example:
+                      "Nervös mit den Haaren spielen oder ständig das Gesicht berühren → Lücke im Selbstvertrauen",
+                  },
                 },
               },
             },
@@ -5778,6 +6005,22 @@ export const resources = {
                 lastSessions: "Letzte {{count}} Sitzungen",
                 filterByEmotions: "Nach Emotionen filtern",
               },
+              dialog: {
+                title: "Verstehen deiner emotionalen Muster",
+                description:
+                  "Wir betrachten die emotionalen Muster, die während deiner Sitzungen auftreten, und trennen sie von deinen kognitiven Zuständen.",
+                text: "Diese werden in fünf Kategorien unterteilt",
+                emotionalStatusTitle: {
+                  title: "Emotionale Muster",
+                  description:
+                    "Wie du dich im Moment fühlst (das Bauchgefühl, die Stimmung)",
+                },
+                cognitiveStatusTitle: {
+                  title: "Kognitive Zustände",
+                  description:
+                    "Was in deinem Kopf passiert (Gedanken, Aufmerksamkeit, innere Konflikte)",
+                },
+              },
             },
 
             fourth: {
@@ -5798,6 +6041,8 @@ export const resources = {
                 timestamp: "Zeitstempel",
                 emotion: "Emotion",
                 prompt: "Umsetzbarer Vorschlag",
+                behavior: "Verhalten",
+                persona: "Persona",
               },
             },
             sixth: {
@@ -5811,6 +6056,34 @@ export const resources = {
                 confused: "Verwirrt",
                 disappointed: "Enttäuscht",
                 scared: "Verängstigt",
+              },
+
+              dialog: {
+                title: "Wie man den Intensitätswert liest",
+                description:
+                  "Der Prozentsatz zeigt an, wie stark und klar eine Emotion oder ein kognitiver Zustand gemessen wurde. Hohe Werte entstehen oft durch den {{text}}, bei dem die Textstimmung nonverbale Signale verstärkt.",
+                zones: {
+                  title: "Intensitätszonen",
+                  low: {
+                    title: "Niedrig",
+                    presence: "Subliminale Präsenz",
+                    description:
+                      "Die Emotion ist nur schwach oder unterschwellig vorhanden. Dies entspricht dem normalen Gesprächsgrundwert.",
+                  },
+                  medium: {
+                    title: "Mittel",
+                    presence: "Moderate Präsenz",
+                    description:
+                      "Die Emotion ist moderat vorhanden. Dies entspricht dem normalen Gesprächsgrundwert.",
+                  },
+                  high: {
+                    title: "Hoch",
+                    presence: "Signifikante Aktivierung",
+                    description:
+                      "Starke Reaktionen, die eine bedeutende emotionale Aktivierung auslösen. Diese Themen sollten",
+                    span: "besonders beachtet werden",
+                  },
+                },
               },
             },
             info: "Dieses Diagramm zeigt, wie sich Stress, Angst und Defensivverhalten über mehrere Sitzungen hinweg verändern. Ziel ist es, langfristige Fortschritte zu beobachten, nicht nur das, was in einem einzelnen Meeting passiert.",
@@ -5835,6 +6108,13 @@ export const resources = {
             subtitle:
               "Klicke auf Aktualisieren, versuche es erneut oder aktiviere den Ereignisbeobachter erneut",
           },
+        },
+        intro: {
+          welcome:
+            "Willkommen auf der Sitzungsseite! Hier kannst du alle deine Sitzungen sehen und in jede einzelne navigieren, um sie anzusehen.",
+          filter:
+            "Verwende diese Filter, um bestimmte Sitzungen nach Datum, Status oder Dauer zu finden.",
+          view: "Klicke auf eine Sitzung in der Tabelle, um ihre detaillierte Analyse anzusehen.",
         },
       },
       admin: {
@@ -6702,6 +6982,12 @@ export const resources = {
 
         refresh: "Daten aktualisieren",
         refreshing: "Aktualisiere...",
+        filterByCategory: "Nach Kategorie filtern",
+        filterByEmotions: "Nach Emotionen filtern",
+        filterButtons: {
+          select: "Alle auswählen",
+          clear: "Alle löschen",
+        },
       },
       account: {
         tabs: {

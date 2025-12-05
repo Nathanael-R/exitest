@@ -1,13 +1,14 @@
+import { PageBreadcrumb } from "@/components/ui/page-breadcrumb";
 import { ConversationDetailContent } from "@/components/conversation-analysis/ConversationDetailContent";
 import { ManageConversationPageSectionsModal } from "@/components/conversation-analysis/ManageConversationPageSectionsModal";
-import PageBreadcrumb from "@/components/ui/page-breadcrumb";
 import { Button } from "@/components/ui/button";
 import { useTranslation } from "react-i18next";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { useParams, useSearchParams } from "react-router-dom";
 import type { ConversationPersona } from "@/data/fetchers/conversation-analysis-fetchers";
-import { useWalkthrough } from "@/hooks/useWalkthrough";
 import { HelpCircle } from "lucide-react";
+import { useWalkthrough } from "@/hooks/useWalkthrough";
+import { useOniokoUser } from "@/hooks/useOniokoUser";
 
 export default function ConversationAnalysisDetailsPage() {
   const { t } = useTranslation();
@@ -42,6 +43,72 @@ export default function ConversationAnalysisDetailsPage() {
   const [persona, setPersona] = useState<ConversationPersona>(() =>
     parsePersonaParam(searchParams)
   );
+  const { isSuperAdmin } = useOniokoUser();
+
+  const walkthroughSteps = useMemo(
+    () => [
+      {
+        intro:
+          "Welcome to the Conversation Analysis! This detailed view provides insights into the conversation's emotional dynamics, needs, and protocol adherence.",
+        element: '[data-tour="conversation-video"]',
+      },
+      ...(isSuperAdmin
+        ? [
+            {
+              intro:
+                "As a super admin, you can switch personas to tailor the analysis based on different conversation contexts (coach, speaker, CEO, salesperson).",
+              element: '[data-tour="persona-selector"]',
+            },
+          ]
+        : []),
+      {
+        intro:
+          "Watch the session video to understand the conversational context and flow.",
+        element: '[data-tour="conversation-video"]',
+      },
+      {
+        intro:
+          "View emotional highlights throughout the conversation. This chart tracks emotional intensity and types over time.",
+        element: '[data-tour="section-2.2"]',
+      },
+      {
+        intro:
+          "Explore identified needs, objections, and ideas from the conversation. This helps understand what the speaker wants and their concerns.",
+        element: '[data-tour="section-2.3"]',
+      },
+      {
+        intro:
+          "Get AI-generated follow-up recommendations tailored to the conversation. These suggestions help continue the dialogue effectively.",
+        element: '[data-tour="section-2.4"]',
+      },
+      {
+        intro:
+          "Review protocol adherence analysis. This shows how well communication guidelines and best practices were followed.",
+        element: '[data-tour="section-2.5"]',
+      },
+    ],
+    [isSuperAdmin]
+  );
+
+  const { start } = useWalkthrough({
+    steps: walkthroughSteps,
+    onExit: () => {
+      localStorage.setItem("hasSeenDetailsPageTour", "true");
+    },
+  });
+
+  // Auto-start on first visit
+  useEffect(() => {
+    const hasSeenTour = localStorage.getItem("hasSeenDetailsPageTour");
+    if (!hasSeenTour) {
+      // Set flag before starting to prevent race conditions with other components
+      localStorage.setItem("hasSeenDetailsPageTour", "true");
+      const timer = setTimeout(() => {
+        start();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [start]);
 
   useEffect(() => {
     const newSectionsParam = searchParams.get("sections");
@@ -73,29 +140,6 @@ export default function ConversationAnalysisDetailsPage() {
     [searchParams, setSearchParams, currentVisibleSections]
   );
 
-  const { start } = useWalkthrough({
-    steps: [
-      {
-        intro:
-          "Welcome to the session details page! Here you can explore in-depth analysis of this conversation.",
-        element: '[data-tour="details-header"]',
-      },
-      {
-        intro:
-          "This section shows the detailed analysis and insights for this session.",
-        element: '[data-tour="details-content"]',
-      },
-    ],
-  });
-
-  useEffect(() => {
-    const hasSeenTour = localStorage.getItem("hasSeenDetailsPageTour");
-    if (!hasSeenTour) {
-      start();
-      localStorage.setItem("hasSeenDetailsPageTour", "true");
-    }
-  }, []);
-
   return (
     <div className="relative w-full min-h-screen">
       <div className="p-2 md:p-10 space-y-6">
@@ -114,7 +158,7 @@ export default function ConversationAnalysisDetailsPage() {
             variant="ghost"
             size="icon"
             className="h-8 w-8 text-white/50 hover:text-white hover:bg-white/10 rounded-full"
-            onClick={start}
+            onClick={() => start()}
             title="Start Tour"
           >
             <HelpCircle className="h-5 w-5" />

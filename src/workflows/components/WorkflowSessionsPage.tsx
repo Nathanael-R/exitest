@@ -557,17 +557,17 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
   const { start } = useWalkthrough({
     steps: [
       {
-        intro: `Welcome to the ${title} workflow! Here you can manage your sessions.`,
+        intro: t("workflows.intro.welcome"),
         element: '[data-tour="workflow-title"]',
       },
       {
         intro:
-          "Use these filters to find specific sessions by date, status, or duration.",
+          t("workflows.intro.filter"),
         element: '[data-tour="workflow-filters"]',
       },
       {
         intro:
-          "Click on any session in the table to view its detailed analysis.",
+          t("workflows.intro.view"),
         element: '[data-tour="workflow-table"]',
       },
     ],
@@ -576,8 +576,12 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
   useEffect(() => {
     const hasSeenTour = localStorage.getItem("hasSeenWorkflowSessionsTour");
     if (!hasSeenTour) {
-      start();
+      // Set flag before starting to prevent race conditions with other components
       localStorage.setItem("hasSeenWorkflowSessionsTour", "true");
+      const timer = setTimeout(() => {
+        start();
+      }, 500);
+      return () => clearTimeout(timer);
     }
   }, [start]);
 
@@ -596,7 +600,13 @@ const WorkflowSessionsPage: React.FC<WorkflowSessionsPageProps> = ({
     try {
       const result = await sessionStatusMutation.mutateAsync(conversationId);
       if (!result.processed) {
-        toast(result.status || t("workflows.sessionTable.notReady", "This session is not ready for viewing yet."));
+        toast(
+          result.status ||
+            t(
+              "workflows.sessionTable.notReady",
+              "This session is not ready for viewing yet."
+            )
+        );
         return;
       }
 

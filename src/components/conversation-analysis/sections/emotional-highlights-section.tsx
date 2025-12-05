@@ -22,6 +22,7 @@ export function EmotionalHighlightsSection({
   const {
     data: emotionalData,
     isLoading,
+    isRefetching,
     isError,
     error,
     isSuccess,
@@ -219,8 +220,13 @@ export function EmotionalHighlightsSection({
       )}
 
       {conversationId && emotionalData && (
-        <div>
+        <div className="relative">
           <EmotionalHighlightsChart data={emotionalData.output || []} />
+          {isRefetching && (
+            <div className="absolute inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-10 rounded-lg">
+              <div className="animate-spin rounded-full h-8 w-8 border-b-2 border-green-400"></div>
+            </div>
+          )}
         </div>
       )}
 
