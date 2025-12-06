@@ -4,7 +4,7 @@ import { Switch } from "@/components/ui/switch";
 import { EmotionalHighlightTopic } from "@/data/fetchers/therapy-fetchers";
 import { useEmotionalPatterns } from "@/data/hooks/useTherapy";
 import { cn } from "@/lib/utils";
-import { Loader, RefreshCcw } from "lucide-react";
+import { BookOpenText, Loader, RefreshCcw } from "lucide-react";
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
@@ -17,8 +17,15 @@ import {
   YAxis,
 } from "recharts";
 import { TherapyStateCard } from "./TherapyStateCard";
-
-// --- Helper Functions ---
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "../dialog";
+import { Button } from "../button";
+import { Accordion } from "../accordion";
 
 const parseTimeToSeconds = (timeStr: string): number => {
   if (!timeStr) return 0;
@@ -104,79 +111,90 @@ export function EmotionalPatternsChart({
   const selectedTopic: EmotionalHighlightTopic | undefined =
     topics[selectedTopicIndex];
 
-  const { chartData, foregroundColor, isPositiveDominant } = useMemo(() => {
-    if (!selectedTopic)
-      return {
-        chartData: [],
-        foregroundColor: "#9CA3AF",
-        isPositiveDominant: true,
-      };
+  const { chartData, foregroundColor, isPositiveDominant, ticks } =
+    useMemo(() => {
+      if (!selectedTopic)
+        return {
+          chartData: [],
+          foregroundColor: "#9CA3AF",
+          isPositiveDominant: true,
+          ticks: [],
+        };
 
-    const drillDown = selectedTopic.visualization_metadata.drill_down;
-    const dominance = selectedTopic.pattern_findings.dominance_pattern;
-    const isPosDom = dominance !== "Negative";
-    const dominantPattern = isPosDom ? "positive" : "negative";
-    const foregroundPattern = isSwapped
-      ? isPosDom
-        ? "negative"
-        : "positive"
-      : dominantPattern;
+      const drillDown = selectedTopic.visualization_metadata.drill_down;
+      const dominance = selectedTopic.pattern_findings.dominance_pattern;
+      const isPosDom = dominance !== "Negative";
+      const dominantPattern = isPosDom ? "positive" : "negative";
+      const foregroundPattern = isSwapped
+        ? isPosDom
+          ? "negative"
+          : "positive"
+        : dominantPattern;
 
-    const sortedItems = [...drillDown].sort(
-      (a, b) =>
-        parseTimeToSeconds(a.timestamp) - parseTimeToSeconds(b.timestamp)
-    );
+      const sortedItems = [...drillDown].sort(
+        (a, b) =>
+          parseTimeToSeconds(a.timestamp) - parseTimeToSeconds(b.timestamp)
+      );
 
-    const finalData = sortedItems.map((item, idx) => {
-      const seconds = parseTimeToSeconds(item.timestamp);
+      const finalData = sortedItems.map((item, idx) => {
+        const seconds = parseTimeToSeconds(item.timestamp);
 
-      let patternLower = item.pattern?.toLowerCase();
+        let patternLower = item.pattern?.toLowerCase();
 
-      if (
-        !patternLower ||
-        (patternLower !== "positive" && patternLower !== "negative")
-      ) {
-        patternLower = isPosDom ? "positive" : "negative";
+        if (
+          !patternLower ||
+          (patternLower !== "positive" && patternLower !== "negative")
+        ) {
+          patternLower = isPosDom ? "positive" : "negative";
+        }
+
+        let intensity = Number(item.intensity);
+        if (isNaN(intensity)) intensity = 0;
+        if (intensity <= 1 && intensity > 0) intensity = intensity * 100;
+
+        const isForeground = patternLower === foregroundPattern;
+
+        return {
+          seconds,
+          timeLabel: item.timestamp,
+          context: item.context,
+          emotionName: item.emotion,
+          pattern: patternLower,
+          intensity,
+          foreground: isForeground ? intensity : null,
+          background: !isForeground ? intensity : null,
+        };
+      });
+
+      if (finalData.length > 0 && finalData[0].seconds > 0) {
+        finalData.unshift({
+          seconds: 0,
+          timeLabel: "00:00",
+          intensity: 0,
+          foreground: 0,
+          background: 0,
+          pattern: isPosDom ? "positive" : "negative",
+          context: "Start of session",
+          emotionName: "Start",
+        });
+      }
+      const fgColor = foregroundPattern === "positive" ? "#10b981" : "#ef4444";
+
+      // Generate ticks at 30s intervals
+      const maxSeconds =
+        finalData.length > 0 ? Math.max(...finalData.map((d) => d.seconds)) : 0;
+      const ticksArray: number[] = [];
+      for (let i = 0; i <= maxSeconds; i += 30) {
+        ticksArray.push(i);
       }
 
-      let intensity = Number(item.intensity);
-      if (isNaN(intensity)) intensity = 0;
-      if (intensity <= 1 && intensity > 0) intensity = intensity * 100;
-
-      const isForeground = patternLower === foregroundPattern;
-
       return {
-        seconds,
-        timeLabel: item.timestamp,
-        context: item.context,
-        emotionName: item.emotion,
-        pattern: patternLower,
-        intensity,
-        foreground: isForeground ? intensity : null,
-        background: !isForeground ? intensity : null,
+        chartData: finalData,
+        foregroundColor: fgColor,
+        isPositiveDominant: isPosDom,
+        ticks: ticksArray,
       };
-    });
-
-    if (finalData.length > 0 && finalData[0].seconds > 0) {
-      finalData.unshift({
-        seconds: 0,
-        timeLabel: "00:00",
-        intensity: 0,
-        foreground: 0,
-        background: 0,
-        pattern: isPosDom ? "positive" : "negative",
-        context: "Start of session",
-        emotionName: "Start",
-      });
-    }
-    const fgColor = foregroundPattern === "positive" ? "#10b981" : "#ef4444";
-
-    return {
-      chartData: finalData,
-      foregroundColor: fgColor,
-      isPositiveDominant: isPosDom,
-    };
-  }, [selectedTopic, isSwapped]);
+    }, [selectedTopic, isSwapped]);
 
   const isRetrying = !isLoading && isFetching;
   const actionIcon = isRetrying ? (
@@ -226,6 +244,121 @@ export function EmotionalPatternsChart({
               {t("workflows.therapy.sections.second.subtitle")}
             </p>
           </div>
+          <Dialog>
+            <DialogTrigger asChild>
+              <Button
+                className="self-start bg-transparent text-white"
+                variant="outline"
+              >
+                {t("student.moreInfo")}
+              </Button>
+            </DialogTrigger>
+            <DialogContent className="bg-zinc-950 text-white border-white/10 max-w-2xl max-h-[85vh] overflow-y-auto p-0 gap-0 overflow-hidden">
+              <div className="p-6 border-b border-white/10 bg-white/5 backdrop-blur-xl">
+                <DialogHeader>
+                  <DialogTitle className="text-xl font-semibold text-white flex items-center gap-2">
+                    <BookOpenText className="w-5 h-5" />
+                    {t("workflows.therapy.sections.second.dialog.title")}
+                  </DialogTitle>
+                </DialogHeader>
+              </div>
+
+              <div className="p-6 space-y-6 bg-zinc-950/50">
+                <div className="space-y-3">
+                  <h3 className="text-sm font-semibold text-blue-400 uppercase tracking-wider flex items-center gap-2">
+                    <div className="w-1 h-4 bg-blue-400 rounded-full"></div>
+                    {t("workflows.therapy.sections.second.dialog.topicTitle")}
+                  </h3>
+                  <p className="text-sm text-zinc-300 leading-relaxed pl-3">
+                    {t("workflows.therapy.sections.second.dialog.description")}
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="space-y-2">
+                    <h3 className="text-sm font-semibold text-purple-400 uppercase tracking-wider flex items-center gap-2">
+                      <div className="w-1 h-4 bg-purple-400 rounded-full"></div>
+                      {t("workflows.therapy.sections.second.dialog.pattern")}
+                    </h3>
+                    <p className="text-sm text-zinc-300 leading-relaxed pl-3">
+                      {t(
+                        "workflows.therapy.sections.second.dialog.patternDescription"
+                      )}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3 mt-4">
+                    <div className="group relative overflow-hidden rounded-xl border border-emerald-500/20 bg-emerald-500/5 p-4 transition-all hover:bg-emerald-500/10 hover:border-emerald-500/30">
+                      <div className="space-y-1">
+                        <div className="">
+                          <span className="font-bold text-lg text-emerald-100">
+                            {t(
+                              "workflows.therapy.sections.second.dialog.patterns.recurring.title"
+                            )}
+                          </span>
+                        </div>
+                        <p className="text-sm text-emerald-200/70 leading-relaxed">
+                          {t(
+                            "workflows.therapy.sections.second.dialog.patterns.recurring.description"
+                          )}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="group relative overflow-hidden rounded-xl border border-amber-500/20 bg-amber-500/5 p-4 transition-all hover:bg-amber-500/10 hover:border-amber-500/30">
+                      <div className="space-y-1">
+                        <div className="">
+                          <span className="font-bold text-lg text-amber-100">
+                            {t(
+                              "workflows.therapy.sections.second.dialog.patterns.sporadic.title"
+                            )}
+                          </span>
+                        </div>
+                        <p className="text-sm text-amber-200/70 leading-relaxed">
+                          {t(
+                            "workflows.therapy.sections.second.dialog.patterns.sporadic.description"
+                          )}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="group relative overflow-hidden rounded-xl border border-blue-500/20 bg-blue-500/5 p-4 transition-all hover:bg-blue-500/10 hover:border-blue-500/30">
+                      <div className="space-y-1">
+                        <div className="">
+                          <span className="font-bold text-lg text-blue-100">
+                            {t(
+                              "workflows.therapy.sections.second.dialog.patterns.consistent.title"
+                            )}
+                          </span>
+                        </div>
+                        <p className="text-sm text-blue-200/70 leading-relaxed">
+                          {t(
+                            "workflows.therapy.sections.second.dialog.patterns.consistent.description"
+                          )}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="pt-4 mt-4 border-t border-white/10">
+                  <div className="rounded-lg bg-gradient-to-br from-indigo-500/10 to-purple-500/10 border border-indigo-500/20 p-4">
+                    <h4 className="text-sm font-semibold text-indigo-300 mb-2 flex items-center gap-2">
+                      <div className="w-1.5 h-1.5 bg-indigo-400 rounded-full animate-pulse"></div>
+                      {t(
+                        "workflows.therapy.sections.second.dialog.footer.title"
+                      )}
+                    </h4>
+                    <p className="text-sm text-zinc-200 leading-relaxed">
+                      {t(
+                        "workflows.therapy.sections.second.dialog.footer.description"
+                      )}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </DialogContent>
+          </Dialog>
         </div>
       </CardHeader>
 
@@ -414,7 +547,8 @@ export function EmotionalPatternsChart({
                       <XAxis
                         dataKey="seconds"
                         type="number"
-                        domain={["dataMin", "dataMax"]}
+                        domain={[0, "dataMax"]}
+                        ticks={ticks}
                         tickFormatter={formatSecondsToTime}
                         stroke="rgba(255,255,255,0.1)"
                         tick={{
@@ -425,6 +559,14 @@ export function EmotionalPatternsChart({
                         tickMargin={15}
                         axisLine={false}
                         tickLine={false}
+                        minTickGap={0}
+                        label={{
+                          value: t("xtm.time", "Time"),
+                          position: "insideBottom",
+                          offset: -10,
+                          fill: "rgba(255,255,255,0.5)",
+                          fontSize: 12,
+                        }}
                       />
                       <YAxis
                         domain={[0, 100]}
@@ -438,6 +580,17 @@ export function EmotionalPatternsChart({
                         tickLine={false}
                         tickFormatter={(v) => `${v}%`}
                         width={35}
+                        label={{
+                          value: t(
+                            "workflows.therapy.sections.second.chart.switch.intensity",
+                            "Intensity (%)"
+                          ),
+                          angle: -90,
+                          position: "insideLeft",
+                          fill: "rgba(255,255,255,0.5)",
+                          fontSize: 12,
+                          textAnchor: "middle",
+                        }}
                       />
                       <Tooltip
                         cursor={{
