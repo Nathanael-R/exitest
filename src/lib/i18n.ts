@@ -905,7 +905,32 @@ export const resources = {
               },
             },
             second: {
-              title: "Mapping Emotional Patterns Throughout a Session",
+              title: "Topic & Pattern Intelligence (emotional behavioral insights)",
+              dialog: {
+                title: "How to read this data?",
+                topicTitle: "Topic Categories",
+                description: "Our AI automatically groups your conversation into core themes (e.g., Finance, Team, Mindset, Sales) to show you context",
+                pattern: "Pattern Recognition",
+                patternDescription: `Instead of just showing "positive" or "negative," we analyze consistency`,
+                patterns: {
+                  recurring: {
+                    title: "Recurring",
+                    description: "A strong emotional reaction that appears frequently (>3 times) regarding this topic"
+                  },
+                  sporadic: {
+                    title: "Sporadic",
+                    description: "An isolated emotional spike (1-2 times)"
+                  },
+                  consistent: {
+                    title: "Consistent",
+                    description: "A steady emotional baseline throughout the discussion"
+                  }
+                },
+                footer: {
+                  title: "Why this matters",
+                  description: "This helps you distinguish between a temporary mood swing and a deeply rooted emotional stance toward a specific subject"
+                }
+              },
               subtitle:
                 "Tracks emotional intensity and type over time to reveal recurring patterns, escalation points, and moments of relief.",
               errorState: {
@@ -3512,7 +3537,33 @@ export const resources = {
               },
             },
             second: {
-              title: "Mapeo de patrones emocionales a lo largo de una sesión",
+title: "Inteligencia de Temas y Patrones (insights emocionales y conductuales)",
+dialog: {
+  title: "¿Cómo leer estos datos?",
+  topicTitle: "Categorías de Temas",
+  description: "Nuestra IA agrupa automáticamente tu conversación en temas centrales (p. ej., Finanzas, Equipo, Mentalidad, Ventas) para darte contexto.",
+  pattern: "Reconocimiento de Patrones",
+  patternDescription: "En lugar de mostrar solo “positivo” o “negativo”, analizamos la consistencia.",
+  patterns: {
+    recurring: {
+      title: "Recurrente",
+      description: "Una reacción emocional fuerte que aparece con frecuencia (>3 veces) sobre este tema."
+    },
+    sporadic: {
+      title: "Esporádico",
+      description: "Un pico emocional aislado (1–2 veces)."
+    },
+    consistent: {
+      title: "Consistente",
+      description: "Una línea emocional estable a lo largo de toda la conversación."
+    }
+  },
+  footer: {
+    title: "Por qué esto importa",
+    description: "Esto te ayuda a distinguir entre un cambio de ánimo temporal y una postura emocional profundamente arraigada hacia un tema específico."
+  }
+},
+
               subtitle:
                 "Rastrea la intensidad y el tipo de emociones a lo largo del tiempo para revelar patrones recurrentes, puntos de escalada y momentos de alivio.",
               chart: {
@@ -6010,7 +6061,33 @@ export const resources = {
               },
             },
             second: {
-              title: "Kartierung emotionaler Muster im Verlauf einer Sitzung",
+             title: "Themen- & Musterintelligenz (emotionale Verhaltensanalysen)",
+dialog: {
+  title: "Wie liest man diese Daten?",
+  topicTitle: "Themenkategorien",
+  description: "Unsere KI gruppiert deine Gespräche automatisch in Kernthemen (z. B. Finanzen, Team, Mindset, Vertrieb), um dir Kontext zu geben.",
+  pattern: "Mustererkennung",
+  patternDescription: "Anstatt nur „positiv“ oder „negativ“ zu zeigen, analysieren wir die Konsistenz.",
+  patterns: {
+    recurring: {
+      title: "Wiederkehrend",
+      description: "Eine starke emotionale Reaktion, die häufig auftritt (>3 Mal) in Bezug auf dieses Thema."
+    },
+    sporadic: {
+      title: "Sporadisch",
+      description: "Ein einzelner emotionaler Ausschlag (1–2 Mal)."
+    },
+    consistent: {
+      title: "Konsistent",
+      description: "Eine gleichmäßige emotionale Grundlinie während der gesamten Diskussion."
+    }
+  },
+  footer: {
+    title: "Warum das wichtig ist",
+    description: "Dies hilft dir zu unterscheiden, ob es sich um einen vorübergehenden Stimmungsschwankung handelt oder um eine tief verwurzelte emotionale Haltung zu einem bestimmten Thema."
+  }
+},
+
               subtitle:
                 "Verfolgt die Intensität und Art von Emotionen im Laufe der Zeit, um wiederkehrende Muster, Eskalationspunkte und Momente der Erleichterung aufzudecken.",
               chart: {
