@@ -1,0 +1,495 @@
+@import "tailwindcss";
+@plugin 'tailwindcss-animate';
+
+video::-webkit-media-controls {
+  transform: scaleX(-1);
+}
+
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --font-medieval: MedievalSharp, cursive;
+  --font-geist: Geist, sans-serif;
+  --font-cinzel: "Cinzel Decorative", serif;
+  --font-orbitron: "Orbitron", sans-serif;
+  --font-zendot: "Zen Dots", cursive;
+
+  --radius-lg: var(--radius);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-sm: calc(var(--radius) - 4px);
+
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-brand-primary: hsl(var(--bg-primary));
+  --color-brand-border: hsl(var(--bg-border));
+  --color-card: hsl(var(--card));
+  --color-card-foreground: hsl(var(--card-foreground));
+
+  --color-popover: hsl(var(--popover));
+  --color-popover-foreground: hsl(var(--popover-foreground));
+
+  --color-primary: hsl(var(--primary));
+  --color-primary-foreground: hsl(var(--primary-foreground));
+
+  --color-secondary: hsl(var(--secondary));
+  --color-secondary-foreground: hsl(var(--secondary-foreground));
+
+  --color-muted: hsl(var(--muted));
+  --color-muted-foreground: hsl(var(--muted-foreground));
+
+  --color-accent: hsl(var(--accent));
+  --color-accent-foreground: hsl(var(--accent-foreground));
+
+  --color-destructive: hsl(var(--destructive));
+  --color-destructive-foreground: hsl(var(--destructive-foreground));
+
+  --color-border: hsl(var(--border));
+  --color-input: hsl(var(--input));
+  --color-ring: hsl(var(--ring));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  --color-sidebar: hsl(var(--sidebar-background));
+  --color-sidebar-foreground: hsl(var(--sidebar-foreground));
+  --color-sidebar-primary: hsl(var(--sidebar-primary));
+  --color-sidebar-primary-foreground: hsl(var(--sidebar-primary-foreground));
+  --color-sidebar-accent: hsl(var(--sidebar-accent));
+  --color-sidebar-accent-foreground: hsl(var(--sidebar-accent-foreground));
+  --color-sidebar-border: hsl(var(--sidebar-border));
+  --color-sidebar-ring: hsl(var(--sidebar-ring));
+}
+
+/*
+  The default border color has changed to `currentcolor` in Tailwind CSS v4,
+  so we've added these compatibility styles to make sure everything still
+  looks the same as it did with Tailwind CSS v3.
+
+  If we ever want to remove these styles, we need to add an explicit border
+  color utility to any element that depends on these defaults.
+*/
+@layer base {
+  *,
+  ::after,
+  ::before,
+  ::backdrop,
+  ::file-selector-button {
+    border-color: var(--color-gray-200, currentcolor);
+  }
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 0 0% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 3.9%;
+    --primary: 0 0% 9%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 0 0% 96.1%;
+    --secondary-foreground: 0 0% 9%;
+    --muted: 0 0% 96.1%;
+    --muted-foreground: 0 0% 45.1%;
+    --accent: 0 0% 96.1%;
+    --accent-foreground: 0 0% 9%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 89.8%;
+    --input: 0 0% 89.8%;
+    --ring: 0 0% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --chart-6: 45 100% 80%;
+    --chart-7: 38 92% 55%;
+    --radius: 0.5rem;
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    --bg-primary: 0 0% 7.06%;
+    --bg-border: 0 0% 100% / 0.1;
+  }
+  .dark {
+    --background: 0 0% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 0 0% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 0 0% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 0 0% 9%;
+    --secondary: 0 0% 14.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 0 0% 14.9%;
+    --muted-foreground: 0 0% 63.9%;
+    --accent: 0 0% 14.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 0 0% 14.9%;
+    --input: 0 0% 14.9%;
+    --ring: 0 0% 83.1%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+    /* Custom tokens available in dark mode as well */
+    --bg-121212: 0 0% 7.06%; /* #121212 */
+    --white: 0 0% 100%;
+    --white-10: 0 0% 100% / 0.1;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Fallback utility in case Tailwind doesn't generate a font-orbitron class */
+.font-orbitron {
+  font-family: var(--font-orbitron) !important;
+}
+
+/* Fallback utility for Zen Dots */
+.font-zendot {
+  font-family: var(--font-zendot) !important;
+}
+
+/*
+  ---break---
+*/
+
+:root {
+  --sidebar: hsl(0 0% 98%);
+  --sidebar-foreground: hsl(240 5.3% 26.1%);
+  --sidebar-primary: hsl(240 5.9% 10%);
+  --sidebar-primary-foreground: hsl(0 0% 98%);
+  --sidebar-accent: hsl(240 4.8% 95.9%);
+  --sidebar-accent-foreground: hsl(240 5.9% 10%);
+  --sidebar-border: hsl(220 13% 91%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+/*
+  ---break---
+*/
+
+.dark {
+  --sidebar: hsl(240 5.9% 10%);
+  --sidebar-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-primary: hsl(224.3 76.3% 48%);
+  --sidebar-primary-foreground: hsl(0 0% 100%);
+  --sidebar-accent: hsl(240 3.7% 15.9%);
+  --sidebar-accent-foreground: hsl(240 4.8% 95.9%);
+  --sidebar-border: hsl(240 3.7% 15.9%);
+  --sidebar-ring: hsl(217.2 91.2% 59.8%);
+}
+
+/*
+  ---break---
+*/
+
+@theme inline {
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+/*
+  ---break---
+*/
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Chamfered corners utility for cut-corner buttons/cards */
+@layer utilities {
+  .chamfer {
+    --chamfer: 10px;
+    clip-path: polygon(
+      var(--chamfer) 0%,
+      calc(100% - var(--chamfer)) 0%,
+      100% var(--chamfer),
+      100% calc(100% - var(--chamfer)),
+      calc(100% - var(--chamfer)) 100%,
+      var(--chamfer) 100%,
+      0% calc(100% - var(--chamfer)),
+      0% var(--chamfer)
+    );
+  }
+  .chamfer-sm {
+    --chamfer: 6px;
+  }
+  .chamfer-md {
+    --chamfer: 10px;
+  }
+  .chamfer-lg {
+    --chamfer: 14px;
+  }
+
+  /* Sci-fi chamfered button with center notches */
+  .btn-chamfer {
+    /* Tunables */
+    --ch: 16px; /* corner cut size */
+    --notch: 70px; /* width of top/bottom notch opening */
+    /* Flatter slope: inner width closer to outer */
+    --notch-b: calc(
+      var(--notch) - 12px
+    ); /* width at the notch's inner edge (trapezoid bottom) */
+    --nd: 9px; /* notch depth */
+    --bd: 5px; /* border thickness */
+    /* Color system (override per-instance) */
+    --btn-border: #22d3ee; /* outer frame color */
+    --btn-text: #67e8f9; /* default text color */
+    --btn-fill-start: rgba(5, 33, 39, 0.9); /* inner gradient start */
+    --btn-fill-end: rgba(12, 53, 61, 0.9); /* inner gradient end */
+    --btn-glow: rgba(34, 211, 238, 0.35); /* soft glow */
+    --btn-glow-strong: rgba(34, 211, 238, 0.6); /* hover glow */
+    --btn-border-inset: rgba(34, 211, 238, 0.25); /* inner border */
+    /* Left/Right notch controls */
+    /* Default: even narrower side notches */
+    --notch-y: 22px; /* opening height on the left/right */
+    /* Flatter slope: inner height closer to outer */
+    --notch-by: calc(var(--notch-y) - 8px); /* inner height for trapezoid */
+    --nd-y: 7px; /* horizontal depth of the side notches */
+
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: var(--bd);
+    background: var(--btn-border);
+    color: var(--btn-text);
+    text-shadow: 0 0 10px var(--btn-glow);
+    /* Trapezoidal center notches (top & bottom) */
+    clip-path: polygon(
+      /* top edge with trapezoid notch */ var(--ch) 0,
+      calc(50% - var(--notch) / 2) 0,
+      calc(50% - var(--notch-b) / 2) var(--nd),
+      calc(50% + var(--notch-b) / 2) var(--nd),
+      calc(50% + var(--notch) / 2) 0,
+      calc(100% - var(--ch)) 0,
+      /* right edge with chamfers + trapezoid notch */ 100% var(--ch),
+      100% calc(50% - var(--notch-y) / 2),
+      calc(100% - var(--nd-y)) calc(50% - var(--notch-by) / 2),
+      calc(100% - var(--nd-y)) calc(50% + var(--notch-by) / 2),
+      100% calc(50% + var(--notch-y) / 2),
+      100% calc(100% - var(--ch)),
+      calc(100% - var(--ch)) 100%,
+      /* bottom edge with trapezoid notch */ calc(50% + var(--notch) / 2) 100%,
+      calc(50% + var(--notch-b) / 2) calc(100% - var(--nd)),
+      calc(50% - var(--notch-b) / 2) calc(100% - var(--nd)),
+      calc(50% - var(--notch) / 2) 100%,
+      /* left edge with trapezoid notch + chamfers */ var(--ch) 100%,
+      0 calc(100% - var(--ch)),
+      0 calc(50% + var(--notch-y) / 2),
+      var(--nd-y) calc(50% + var(--notch-by) / 2),
+      var(--nd-y) calc(50% - var(--notch-by) / 2),
+      0 calc(50% - var(--notch-y) / 2),
+      0 var(--ch)
+    );
+    box-shadow: 0 0 0 1px var(--btn-border-inset) inset,
+      0 0 16px var(--btn-glow),
+      0 0 48px color-mix(in oklab, var(--btn-glow) 45%, transparent);
+    transition: filter 0.28s ease, transform 0.1s ease,
+      /* Smoothly animate our geometry variables */ --notch-y 0.28s
+        cubic-bezier(0.22, 0.61, 0.36, 1),
+      --notch-by 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --nd-y 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --notch 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --notch-b 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --nd 0.28s cubic-bezier(0.22, 0.61, 0.36, 1),
+      --ch 0.28s cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+  .btn-chamfer:hover {
+    /* Hover: use the previous wider notch values */
+    --notch-y: 40px;
+    /* Flatter hover taper */
+    --notch-by: calc(var(--notch-y) - 10px);
+    --nd-y: 10px;
+    filter: drop-shadow(0 0 18px var(--btn-glow-strong));
+  }
+  .btn-chamfer:active {
+    transform: translateY(0.5px);
+  }
+
+  .btn-chamfer-inner {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    padding: 0.5rem 2.5rem; /* 8px 40px */
+    color: var(--btn-text);
+    background: linear-gradient(
+      90deg,
+      var(--btn-fill-start),
+      var(--btn-fill-end)
+    );
+    clip-path: polygon(
+      /* top with inset trapezoid */ calc(var(--ch) - var(--bd)) 0,
+      calc(50% - var(--notch) / 2 + var(--bd)) 0,
+      calc(50% - var(--notch-b) / 2 + var(--bd)) calc(var(--nd) - var(--bd)),
+      calc(50% + var(--notch-b) / 2 - var(--bd)) calc(var(--nd) - var(--bd)),
+      calc(50% + var(--notch) / 2 - var(--bd)) 0,
+      calc(100% - var(--ch) + var(--bd)) 0,
+      /* right with inset trapezoid */ 100% calc(var(--ch) - var(--bd)),
+      100% calc(50% - var(--notch-y) / 2),
+      calc(100% - var(--nd-y) + var(--bd)) calc(50% - var(--notch-by) / 2),
+      calc(100% - var(--nd-y) + var(--bd)) calc(50% + var(--notch-by) / 2),
+      100% calc(50% + var(--notch-y) / 2),
+      100% calc(100% - var(--ch) + var(--bd)),
+      calc(100% - var(--ch) + var(--bd)) 100%,
+      /* bottom with inset trapezoid */ calc(50% + var(--notch) / 2 - var(--bd))
+        100%,
+      calc(50% + var(--notch-b) / 2 - var(--bd))
+        calc(100% - var(--nd) + var(--bd)),
+      calc(50% - var(--notch-b) / 2 + var(--bd))
+        calc(100% - var(--nd) + var(--bd)),
+      calc(50% - var(--notch) / 2 + var(--bd)) 100%,
+      /* left with inset trapezoid */ calc(var(--ch) - var(--bd)) 100%,
+      0 calc(100% - var(--ch) + var(--bd)),
+      0 calc(50% + var(--notch-y) / 2),
+      calc(var(--nd-y) - var(--bd)) calc(50% + var(--notch-by) / 2),
+      calc(var(--nd-y) - var(--bd)) calc(50% - var(--notch-by) / 2),
+      0 calc(50% - var(--notch-y) / 2),
+      0 calc(var(--ch) - var(--bd))
+    );
+  }
+
+  /* Preset color themes for chamfered buttons */
+  .btn-theme-cyan {
+    --btn-border: #22d3ee;
+    --btn-text: #67e8f9;
+    --btn-fill-start: rgba(5, 33, 39, 0.9);
+    --btn-fill-end: rgba(12, 53, 61, 0.9);
+    --btn-glow: rgba(34, 211, 238, 0.35);
+    --btn-glow-strong: rgba(34, 211, 238, 0.6);
+    --btn-border-inset: rgba(34, 211, 238, 0.25);
+  }
+  .btn-theme-white {
+    --btn-border: #ffffff80;
+    --btn-text: #ffffff;
+    --btn-fill-start: rgba(5, 33, 39, 0.9);
+    --btn-fill-end: rgba(12, 53, 61, 0.9);
+    --btn-glow: rgba(34, 211, 238, 0.35);
+    --btn-glow-strong: rgba(34, 211, 238, 0.6);
+    --btn-border-inset: rgba(34, 211, 238, 0.25);
+  }
+  .btn-theme-magenta {
+    --btn-border: #ff4bd1;
+    --btn-text: #ffd6f3;
+    --btn-fill-start: rgba(54, 0, 43, 0.9);
+    --btn-fill-end: rgba(88, 0, 70, 0.9);
+    --btn-glow: rgba(255, 75, 209, 0.35);
+    --btn-glow-strong: rgba(255, 75, 209, 0.6);
+    --btn-border-inset: rgba(255, 75, 209, 0.25);
+  }
+  .btn-theme-lime {
+    --btn-border: #a3e635; /* lime-400 */
+    --btn-text: #ecfccb; /* lime-50 */
+    --btn-fill-start: rgba(20, 41, 10, 0.9);
+    --btn-fill-end: rgba(42, 69, 18, 0.9);
+    --btn-glow: rgba(163, 230, 53, 0.35);
+    --btn-glow-strong: rgba(163, 230, 53, 0.6);
+    --btn-border-inset: rgba(163, 230, 53, 0.25);
+  }
+  .btn-theme-amber {
+    --btn-border: #fbbf24; /* amber-400 */
+    --btn-text: #fffbeb; /* amber-50 */
+    --btn-fill-start: rgba(41, 30, 0, 0.9);
+    --btn-fill-end: rgba(85, 61, 0, 0.9);
+    --btn-glow: rgba(251, 191, 36, 0.35);
+    --btn-glow-strong: rgba(251, 191, 36, 0.6);
+    --btn-border-inset: rgba(251, 191, 36, 0.25);
+  }
+}
+
+/* Register custom properties so notch sizes animate smoothly */
+@property --notch-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 40px;
+}
+@property --notch-by {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 24px;
+}
+@property --nd-y {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 10px;
+}
+@property --notch {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 68px;
+}
+@property --notch-b {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 44px;
+}
+@property --nd {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 10px;
+}
+@property --ch {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 16px;
+}
+
+/* Subtle pulsing animation for More Info buttons */
+@keyframes pulseSubtle {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(139, 92, 246, 0), 0 0 0 0 rgba(139, 92, 246, 0);
+  }
+  50% {
+    box-shadow: 0 0 15px 3px rgba(139, 92, 246, 0.4),
+      0 0 30px 6px rgba(139, 92, 246, 0.2);
+  }
+}
+
+.animate-pulse-subtle {
+  animation: pulseSubtle 2s ease-in-out infinite;
+}

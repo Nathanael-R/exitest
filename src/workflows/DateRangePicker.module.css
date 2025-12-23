@@ -1,0 +1,81 @@
+/* Date Range Picker Styles */
+.dateRangePicker {
+  background: #1f2937 !important;
+  border: 1px solid #4b5563 !important;
+  border-radius: 0.5rem !important;
+  color: rgb(12, 12, 12) !important;
+  width: auto !important;
+  max-width: 100%;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  overflow: visible !important;
+  position: relative;
+  z-index: 100;
+}
+
+.dateRangePicker .rdrMonth {
+  width: 100% !important;
+  padding: 0 0.5rem;
+}
+
+.dateRangePicker .rdrMonthAndYearWrapper {
+  background: #1f2937 !important;
+  color: white !important;
+  padding: 1rem 0.5rem !important;
+  position: relative;
+}
+
+.dateRangePicker .rdrMonthAndYearPickers {
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+.dateRangePicker .rdrMonthAndYearPickers select {
+  color: white !important;
+  background: #374151 !important;
+  border: 1px solid #4b5563 !important;
+  border-radius: 0.375rem;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.dateRangePicker .rdrWeekDay {
+  color: #9ca3af !important;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.dateRangePicker .rdrDay {
+  color: white !important;
+  height: 2rem;
+  width: 2rem;
+}
+
+.dateRangePicker .rdrDayDisabled {
+  color: #4b5563 !important;
+  cursor: not-allowed;
+}
+
+.dateRangePicker .rdrDayToday .rdrDayNumber span:after {
+  background: #3b82f6 !important;
+}
+
+.dateRangePicker .rdrDayNumber span {
+  color: white !important;
+  font-size: 0.875rem;
+}
+
+.dateRangePicker .rdrDayHovered {
+  border-color: #3b82f6 !important;
+}
+
+.dateRangePicker .rdrDayStartOfWeek,
+.dateRangePicker .rdrDayEndOfWeek,
+.dateRangePicker .rdrDayStartOfMonth,
+.dateRangePicker .rdrDayEndOfMonth {
+  border-top-left-radius: 50% !important;
+  border-bottom-left-radius: 50% !important;
+  border-top-right-radius: 50% !important;
+  border-bottom-right-radius: 50% !important;
+}
